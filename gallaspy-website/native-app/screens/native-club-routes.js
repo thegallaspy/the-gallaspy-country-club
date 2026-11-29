@@ -36,6 +36,15 @@
     if(busy)return;
     let url;try{url=new URL(route,'https://thegallaspy.com');if(url.origin!=='https://thegallaspy.com')throw Error();}catch{info('Unavailable','This destination cannot be opened in the app.',[]);return;}
     const p=url.pathname;
+    // Native-first routing: these destinations already have native screens.
+    // Keep remote requests limited to the APIs used by those screens.
+    if(p==='/'||p==='/clubhouse'||p==='/club')return window.showNativeScreen?.('home');
+    if(p==='/play')return window.showNativeScreen?.('play');
+    if(p==='/rounds')return window.openGallaspyPlayFeature?.('playClubRounds');
+    if(p==='/shop'||p==='/apparel')return window.showNativeScreen?.('shop');
+    if(p==='/my-gallaspy')return window.showNativeScreen?.('my-gallaspy');
+    if(p==='/community'||p==='/club/clubhouse')return window.showNativeScreen?.('community');
+    if(p==='/events'||p==='/the-gallaspy')return window.openGallaspyEventHub?.('annuals');
     if(p==='/rounds/register'&&url.searchParams.get('round'))return round(url.searchParams.get('round'));
     if(p==='/invitational/sponsors')return sponsor(url.hash==='#vendor-application');
     if(p==='/calendar')return window.openGallaspyPlayFeature?.('playGolfCalendar');
