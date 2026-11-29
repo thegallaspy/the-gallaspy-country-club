@@ -1,0 +1,43 @@
+name: Gallaspy Native Navigation Gate
+
+on:
+  pull_request:
+    paths:
+      - 'gallaspy-website/native-app/**'
+      - 'gallaspy-website/ios/**'
+      - 'gallaspy-website/public/.well-known/**'
+      - 'gallaspy-website/scripts/check-native-links.mjs'
+      - 'gallaspy-website/next.config.ts'
+      - '.github/workflows/gallaspy-native-navigation.yml'
+  push:
+    branches:
+      - gallaspy/round-onboarding-preview
+    paths:
+      - 'gallaspy-website/native-app/**'
+      - 'gallaspy-website/ios/**'
+      - 'gallaspy-website/public/.well-known/**'
+      - 'gallaspy-website/scripts/check-native-links.mjs'
+      - 'gallaspy-website/next.config.ts'
+      - '.github/workflows/gallaspy-native-navigation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  native-links:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: gallaspy-website
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate native Universal Links, app identifier and navigation dispatch
+        run: node scripts/check-native-links.mjs
+      - name: Syntax check native handlers
+        run: |
+          node --check native-app/screens/gallaspy-v328-deeplinks.js
+          node --check native-app/screens/foursomes.js
+          node --check native-app/screens/my-auth.js
