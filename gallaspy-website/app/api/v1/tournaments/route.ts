@@ -204,8 +204,8 @@ export async function POST(request: Request) {
     }
 
     if (event.state !== "live") throw new ApiError(409, "Cup scoring is not live.");
-    if (!Number.isInteger(input.slot) || (input.slot as number) < 1 || (input.slot as number) > 8 ||
-        !Number.isInteger(input.hole) || (input.hole as number) < 1 || (input.hole as number) > 18 ||
+    if (typeof input.slot !== "number" || !Number.isInteger(input.slot) || input.slot < 1 || input.slot > 8 ||
+        typeof input.hole !== "number" || !Number.isInteger(input.hole) || input.hole < 1 || input.hole > 18 ||
         !["falcon", "crest", "halved"].includes(input.winner as string)) {
       throw new ApiError(400, "Invalid match result.");
     }
