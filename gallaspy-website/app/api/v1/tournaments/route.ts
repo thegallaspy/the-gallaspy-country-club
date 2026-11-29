@@ -139,7 +139,7 @@ export async function GET(request: Request) {
       });
     }
 
-    if (!["published", "live", "completed"].includes(event.state)) {
+    if (!["published", "live", "final"].includes(event.state)) {
       throw new ApiError(503, "Cup status unavailable.");
     }
 
