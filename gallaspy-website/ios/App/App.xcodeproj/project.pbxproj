@@ -204,7 +204,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "set -e\nFRAMEWORKS=\"${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}\"\nSETUP_SCRIPT=\"${FRAMEWORKS}/SquareInAppPaymentsSDK.framework/setup\"\n\nif [ ! -f \"$SETUP_SCRIPT\" ]; then\n    echo \"error: Square setup script missing\"\n    exit 1\nfi\n\n\"$SETUP_SCRIPT\"\necho \"Square SDK setup completed.\"\n";
+			shellScript = "set -e\n# Unsigned simulator validation cannot run Square's embedded framework codesign.\n# Keep the complete Square setup for signed device and release builds.\nif [ \"$CODE_SIGNING_ALLOWED\" = \"NO\" ]; then\n    echo \"Square SDK setup skipped for unsigned simulator build.\"\n    exit 0\nfi\nFRAMEWORKS=\"${BUILT_PRODUCTS_DIR}/${FRAMEWORKS_FOLDER_PATH}\"\nSETUP_SCRIPT=\"${FRAMEWORKS}/SquareInAppPaymentsSDK.framework/setup\"\n\nif [ ! -f \"$SETUP_SCRIPT\" ]; then\n    echo \"error: Square setup script missing\"\n    exit 1\nfi\n\n\"$SETUP_SCRIPT\"\necho \"Square SDK setup completed.\"\n";
 		};
 		9592DBEFFC6D2A0C8D5DEB22 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
