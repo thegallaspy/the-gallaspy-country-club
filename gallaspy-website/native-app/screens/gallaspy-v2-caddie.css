@@ -1,0 +1,28 @@
+/* V2.06 — actual AI advice and manually supplied telemetry; no simulated GPS. */
+#nativeContent #nativeAiCaddieScreen .caddie-screen{display:flex;flex-direction:column;gap:16px;padding:4px 0 24px}
+#nativeContent #nativeAiCaddieScreen .caddie-screen > h2{font-size:clamp(40px,12vw,52px)!important;line-height:.98;letter-spacing:-.05em;margin:0!important}
+#nativeContent #nativeAiCaddieScreen .caddie-screen > .intro-label{font:700 10px var(--gg-mono);letter-spacing:.12em;margin:0!important;color:#B5E5CA!important}
+#nativeContent #nativeAiCaddieScreen .caddie-intro{font-size:13px;line-height:1.5;margin:0!important;color:#C1CDDC!important}
+#nativeContent #nativeAiCaddieScreen #caddieBackHome{align-self:flex-start;min-height:44px;margin:0!important;color:var(--gg-white)!important}
+#nativeContent #nativeAiCaddieScreen .gg-yardage-hud{position:relative;gap:12px;margin:0!important;border:1px solid var(--gg-dark-line);border-top:3px solid var(--gg-emerald);border-radius:10px;padding:20px;background:var(--gg-smoked)}
+.gg-caddie-signal{display:flex;align-items:center;gap:8px;font:700 10px var(--gg-mono);letter-spacing:.08em;color:#C1CDDC}.gg-caddie-dot{width:8px;height:8px;border-radius:50%;background:#18A56B;flex:none}
+#nativeContent #nativeAiCaddieScreen .gg-yardage-value{font-size:56px!important;min-width:3ch;display:inline-block}
+#nativeContent #nativeAiCaddieScreen .gg-yardage-unit{font:700 14px var(--gg-mono)}
+#nativeContent #nativeAiCaddieScreen .gg-sunlight-toggle{justify-self:start}
+#nativeContent #nativeAiCaddieScreen .caddie-panel{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:10px!important;padding:16px!important;margin:0!important;box-shadow:none!important}
+#nativeContent #nativeAiCaddieScreen .caddie-panel :is(h3,label,.intro-label){color:var(--gg-navy)!important}
+#nativeContent #nativeAiCaddieScreen .caddie-panel label{font:700 10px var(--gg-mono);letter-spacing:.08em;display:block;margin:16px 0 8px!important}
+#nativeContent #nativeAiCaddieScreen .caddie-panel :is(input,select,textarea){background:var(--gg-paper)!important;border:1px solid var(--gg-line)!important;color:var(--gg-navy)!important;border-radius:6px!important;min-height:48px}
+#nativeContent #nativeAiCaddieScreen #caddieDistance{font:800 32px var(--gg-mono)!important;min-height:64px;text-align:center}
+#nativeContent #nativeAiCaddieScreen .gg-caddie-context summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--gg-navy);cursor:pointer}
+#nativeContent #nativeAiCaddieScreen #caddieAskButton{background:var(--gg-forest)!important;border-radius:6px!important;min-height:52px;margin-top:12px;color:white!important}
+#nativeContent #nativeAiCaddieScreen #caddieAskButton:disabled{background:#66758A!important;color:white!important}
+#nativeContent #nativeAiCaddieScreen #caddieStatus{color:var(--gg-slate)!important;font-size:12px;line-height:1.5;margin:12px 0 0!important;min-height:18px}
+#nativeContent #nativeAiCaddieScreen #caddieStatus[data-gg-state=notice]{color:var(--gg-danger-ink)!important}#nativeContent #nativeAiCaddieScreen #caddieStatus[data-gg-state=success]{color:var(--gg-forest)!important}#nativeContent #nativeAiCaddieScreen #caddieStatus[data-gg-state=loading]{color:var(--gg-navy)!important}
+#nativeContent #nativeAiCaddieScreen .caddie-response:not([hidden]){background:var(--gg-white)!important;border:1px solid var(--gg-line)!important;border-left:4px solid var(--gg-emerald)!important;border-radius:10px!important;color:var(--gg-navy)!important;padding:20px!important;margin:0!important}
+#nativeContent #nativeAiCaddieScreen .caddie-response .intro-label{color:var(--gg-forest)!important;font:700 10px var(--gg-mono);letter-spacing:.1em}
+#nativeContent #nativeAiCaddieScreen #caddieAnswer{color:var(--gg-navy)!important;line-height:1.6;font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.gg-round-caddie{width:100%;background:var(--gg-smoked)!important;color:var(--gg-white)!important;border:1px solid var(--gg-dark-line)!important;border-radius:6px!important;min-height:44px;margin-bottom:16px;font-weight:800}
+body.gg-caddie-in-round .tabbar{display:none!important}body.gg-caddie-in-round #nativeContent{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)!important}
+body.gg-sunlight #nativeContent #nativeAiCaddieScreen .gg-caddie-signal{color:var(--gg-slate)}
+@media(prefers-reduced-motion:no-preference){.gg-caddie-busy .gg-caddie-dot{animation:gg-caddie-live 1.3s ease-in-out infinite}@keyframes gg-caddie-live{50%{opacity:.45}}}

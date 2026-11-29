@@ -1,0 +1,158 @@
+/* Phase 05 — scoped storefront only. Existing checkout and access gates stay intact. */
+#nativeContent #nativeShopScreen[data-proshop-ready]:not([hidden]) {
+  background: transparent !important;
+  color: #fff !important;
+  padding: 0 0 24px !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] > .my-heading {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 0 18px !important;
+  margin: 0 !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] > .my-heading .intro-label {
+  color: #a8dbc5 !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] > .my-heading > p:not(.intro-label) {
+  color: #b9cadb !important;
+  margin: 0 !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] #nativeShopViewBag {
+  position: relative;
+  display: grid !important;
+  place-items: center;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  padding: 0 !important;
+  background: #18344b !important;
+  border: 1px solid #36536b !important;
+  color: #fff !important;
+  border-radius: 14px !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] #nativeShopViewBag svg {
+  display: block !important;
+  width: 24px !important;
+  height: 24px !important;
+  opacity: 1 !important;
+  stroke: #fff !important;
+  fill: none !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] #nativeShopViewBag svg path {
+  stroke: #fff !important;
+  fill: none !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-bag-drawer:has(#nativeShopBag[hidden]) {
+  display: none !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] :is(.shop-landing,.native-shop-catalog):not([hidden]) {
+  background: transparent !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing { gap: 16px; }
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial {
+  background: linear-gradient(135deg,#fff,#e7efeb) !important;
+  padding: 20px 16px !important;
+  border: 0 !important;
+  border-radius: 18px !important;
+  gap: 12px;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial p { color: #175b45 !important; }
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial h3 {
+  color: #10263f !important;
+  font-size: clamp(24px,7vw,36px) !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial img {
+  height: clamp(145px,44vw,225px);
+  background: transparent !important;
+  object-fit: contain;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial button {
+  background: #175b45 !important;
+  color: white !important;
+  border-radius: 10px !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing > .intro-label {
+  color: #a8dbc5 !important;
+  margin: 8px 0 0 !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button {
+  background: #f9fbfa !important;
+  color: #10263f !important;
+  border: 1px solid #dbe6df !important;
+  min-height: 112px !important;
+  border-radius: 13px !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button img {
+  object-fit: contain;
+  max-width: 100%;
+  background: transparent !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry {
+  background: linear-gradient(135deg,#142b63,#10263f) !important;
+  border: 1px solid #52658a !important;
+  border-radius: 16px !important;
+  margin: 22px 0 0 !important;
+  padding: 20px 16px !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry .intro-label {
+  color: #e7c680 !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry button {
+  background: #c91537 !important;
+  color: white !important;
+  min-height: 48px;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] #nativeShopLandingBack {
+  background: #18344b !important;
+  color: #fff !important;
+  border-color: #36536b !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-filters {
+  background: #142a40 !important;
+  border-color: #36536b !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-filters button {
+  color: #c2d1df !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-filters button[aria-pressed="true"] {
+  color: white !important;
+  background: #175b45 !important;
+  border-bottom-color: #a8dbc5 !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-color-filter {
+  color: #e3edf5 !important;
+  background: #142a40 !important;
+  border-color: #36536b !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-color-filter select {
+  background: #f9fbfa !important;
+  color: #10263f !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product {
+  background: #f9fbfa !important;
+  color: #10263f !important;
+  border: 1px solid #dbe6df !important;
+  border-radius: 13px !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product-info :is(h4,strong) {
+  color: #10263f !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product-info p { color: #526478 !important; }
+#nativeContent #nativeShopScreen[data-proshop-ready] #nativeShopStatus { color: #c2d1df !important; }
+#nativeContent #nativeShopScreen[data-proshop-ready] :is(.native-shop-detail,.native-shop-bag):not([hidden]) {
+  background: #fff !important;
+  color: #10263f !important;
+  border-radius: 14px !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] button:focus-visible {
+  outline: 2px solid #39a77c !important;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #nativeContent #nativeShopScreen[data-proshop-ready] button { transition: transform 140ms ease; }
+  #nativeContent #nativeShopScreen[data-proshop-ready] button:active:not(:disabled) { transform: scale(.98); }
+}

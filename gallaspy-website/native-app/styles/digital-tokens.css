@@ -1,0 +1,25 @@
+/* The Gallaspy Digital Experience — interface tokens, not logo recoloring. */
+:root {
+  --gd-midnight: #071426;
+  --gd-heritage: #10243b;
+  --gd-elevated: #172f48;
+  --gd-white: #ffffff;
+  --gd-forest: #174d3b;
+  --gd-green: #237453;
+  --gd-green-light: #a5dbbd;
+  --gd-red: #b52532;
+  --gd-gold: #c5a66b;
+  --gd-muted: #b8c9da;
+  --gd-line: #34516a;
+  --gd-paper: #f5f8f7;
+  --gd-space: 8px;
+  --gd-radius: 12px;
+  --gd-ease: cubic-bezier(.22,.8,.25,1);
+  --gd-fast: 160ms;
+  --gd-reveal: 320ms;
+  --gd-depth: 0 14px 34px #030b1640;
+}
+@keyframes gd-enter {
+  from { opacity: .35; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

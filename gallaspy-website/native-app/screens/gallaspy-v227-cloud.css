@@ -1,0 +1,52 @@
+
+.gg227-cloud {
+  padding: 16px;
+  margin: 12px 0;
+  background: #101D33;
+  border: 1px solid #38465B;
+  border-radius: 12px;
+  color: white;
+  display: grid;
+  gap: 12px;
+}
+
+.gg227-cloud h3,
+.gg227-cloud h4 {
+  margin: 0;
+  color: white !important;
+}
+
+.gg227-cloud p,
+.gg227-cloud small {
+  color: #C1CDDC !important;
+  line-height: 1.5;
+}
+
+.gg227-cloud button {
+  min-height: 44px;
+  border: 1px solid #39755F;
+  background: #133C2D;
+  border-radius: 8px;
+  color: white !important;
+  padding: 10px 14px;
+  font-weight: 700;
+}
+
+.gg227-round {
+  display: grid;
+  gap: 7px;
+  padding: 13px 0;
+  border-bottom: 1px solid #38465B;
+}
+
+.gg227-round strong {
+  color: white !important;
+}
+
+.gg227-round b {
+  color: #B4E1CC !important;
+}
+
+.gg227-status {
+  font-size: 13px;
+}

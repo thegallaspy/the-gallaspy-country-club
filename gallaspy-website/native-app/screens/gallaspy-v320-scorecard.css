@@ -1,0 +1,10 @@
+#nativeContent #playScorecard .gallaspy-hole-editor {font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+#nativeContent #playScorecard :is(#scoreboardMinus,#scoreboardPlus,#scoreboardPrevious,#scoreboardNext,#playSaveRound) {min-height:48px!important;}
+#nativeContent #playScorecard .gg-stat-options {display:flex;flex-wrap:wrap;gap:6px;}
+#nativeContent #playScorecard .gg-stat-option {min-height:44px!important;min-width:44px!important;flex:1 0 auto;}
+#nativeContent #playScorecard .gg-stat-option[aria-pressed=true] {outline:2px solid #C5A059!important;outline-offset:1px;}
+.gg-recap[open] {box-sizing:border-box;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);width:min(94vw,440px);}
+.gg-recap .gg320-receipt {grid-column:1/-1;padding:12px;border:1px solid #39755F;background:#133C2D;color:white;border-radius:10px;font-size:.875rem;line-height:1.5;}
+.gg-recap .gg320-receipt strong {display:block;margin-bottom:4px;}
+.gg-recap .gg320-cloud-link {grid-column:1/-1;min-height:48px;}
+#nativeContent #gg227Cloud .gg227-status {overflow-wrap:anywhere;line-height:1.45;}

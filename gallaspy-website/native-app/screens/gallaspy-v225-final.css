@@ -1,0 +1,90 @@
+
+/* GALLASPY V2.25 FINAL REFINEMENT */
+
+#nativeContent #nativeCommunityScreen .gg23-discover {
+  padding: 12px !important;
+  gap: 6px !important;
+}
+
+#nativeContent #nativeCommunityScreen .gg23-discover h3 {
+  font-size: 16px !important;
+}
+
+#nativeContent #nativeCommunityScreen .gg23-discover form {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px !important;
+}
+
+#communityGolferSearch label {
+  grid-column: 1 / -1;
+  font-size: 12px !important;
+}
+
+#communityGolferSearch input {
+  min-width: 0;
+  font-size: 16px !important;
+}
+
+#communityGolferSearch button {
+  padding: 8px 14px !important;
+  font-size: 13px !important;
+  width: auto !important;
+}
+
+#communityTimelineView.gg225-feed #communityBackHome {
+  display: none !important;
+}
+
+#communityTimelineView .gg-community-kicker {
+  margin-bottom: 12px !important;
+}
+
+#communityTimelineView .ng-compose-toggle {
+  min-height: 48px !important;
+  font-size: 14px !important;
+}
+
+.gg-personal-telemetry .gg-telemetry-ring.gg-no-data {
+  opacity: 1 !important;
+  background: #101D33 !important;
+  border: 3px solid #347B65;
+  color: #B4E1CC !important;
+  box-sizing: border-box;
+}
+
+#nativeMyGallaspyScreen .gg225-details {
+  margin: 12px 0;
+  border: 1px solid #38465B;
+  background: #101D33;
+  color: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#nativeMyGallaspyScreen .gg225-details summary {
+  padding: 18px 14px;
+  color: white !important;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+#nativeMyGallaspyScreen .gg225-details[open] summary {
+  border-bottom: 1px solid #38465B;
+  color: #B4E1CC !important;
+}
+
+#nativeMyGallaspyScreen .gg225-details > section {
+  margin: 0 !important;
+}
+
+.gg19-panel select:disabled {
+  color: #596577 !important;
+  -webkit-text-fill-color: #596577 !important;
+  opacity: 1 !important;
+}
+
+.gg225-details[hidden] {
+  display: none !important;
+}

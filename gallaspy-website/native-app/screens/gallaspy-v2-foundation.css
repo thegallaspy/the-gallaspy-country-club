@@ -1,0 +1,61 @@
+/* Shared shell, actual feed/product components and honest manual yardage HUD. */
+body,#nativeContent{background:var(--gg-midnight)!important;font-family:var(--gg-font)!important;font-variant-numeric:tabular-nums}
+#nativeContent{padding-inline:var(--gg-space-5)!important;padding-bottom:calc(var(--gg-tab-height) + env(safe-area-inset-bottom,0px) + 32px)!important;scroll-padding-bottom:calc(var(--gg-tab-height) + env(safe-area-inset-bottom,0px) + 16px)}
+#nativeContent :is(button,input,select,textarea),.tabbar button{font-family:inherit;font-variant-numeric:tabular-nums}
+#nativeContent :is(h1,h2,h3){letter-spacing:-.03em}
+#nativeContent :is(button,a,summary,[role=button]):focus-visible,.tabbar button:focus-visible{outline:2px solid var(--gg-gold)!important;outline-offset:2px}
+#nativeContent :is(button,[role=button]):not(:disabled):active,.tabbar button:not(:disabled):active{filter:brightness(.88)}
+#nativeContent :is(button,input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea){min-height:var(--gg-tap)}
+#nativeContent :is(input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea){font-size:16px;border-radius:var(--gg-radius-button)}
+#nativeContent [aria-busy=true]{cursor:progress}#nativeContent button[disabled]{cursor:not-allowed}
+.topbar,.tabbar{background:var(--gg-midnight)!important;border-color:var(--gg-dark-line)!important}
+.tabbar .tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;min-height:var(--gg-tab-height);padding:4px 6px;box-sizing:border-box}
+.tabbar .tab{min-height:52px;color:#C1CDDC!important;border-radius:8px;gap:4px}
+.tabbar .tab[aria-current=page]{color:var(--gg-white)!important;background:var(--gg-smoked)!important;box-shadow:inset 0 -2px var(--gg-red)}
+.tabbar .tab[data-route='/play']{background:var(--gg-forest)!important;color:var(--gg-white)!important;border:1px solid #39755F!important}
+.tabbar .tab-label{font-size:9px!important;letter-spacing:0!important;white-space:normal;text-align:center}
+.tabbar .ng5-tab-indicator{display:none!important}
+.tabbar svg{width:22px;height:22px;stroke-width:1.7}
+/* HOME: single official slogan. White cards, authentic logo, decisive accents. */
+#nativeContent #nativeHomeScreen .gd-pulse-hero{background:var(--gg-midnight)!important;border:1px solid var(--gg-dark-line)!important;border-radius:var(--gg-radius-card)!important;min-height:176px;padding:20px!important;box-shadow:none!important;margin-bottom:var(--gg-space-6)!important}
+#nativeContent #nativeHomeScreen .gd-pulse-copy{max-width:78%}
+#nativeContent #nativeHomeScreen .gg-brand-lockup{display:flex;flex-direction:column;gap:0;font-size:clamp(28px,9vw,44px)!important;line-height:1.02;letter-spacing:-.045em;font-weight:900;margin:0!important}
+#nativeContent #nativeHomeScreen .gg-brand-lockup .gg-play{color:var(--gg-white)!important}
+#nativeContent #nativeHomeScreen .gg-brand-lockup .gg-compete{color:var(--gg-forest)!important;background:var(--gg-white);width:max-content;padding:0 4px}
+#nativeContent #nativeHomeScreen .gg-brand-lockup .gg-gather{color:var(--gg-red)!important}
+#nativeContent #nativeHomeScreen .gd-pulse-copy #homePersonalWelcome{font-size:12px!important;margin-top:12px!important;color:var(--gg-white)!important}
+#nativeContent #nativeHomeScreen .ng4-quick{gap:12px!important}
+#nativeContent #nativeHomeScreen .ng4-quick button:not(:nth-child(2)){background:var(--gg-white)!important;border:1px solid var(--gg-line)!important;border-radius:var(--gg-radius-card)!important;color:var(--gg-navy)!important}
+#nativeContent #nativeHomeScreen .ng4-quick button:not(:nth-child(2)) :is(strong,small){color:var(--gg-navy)!important}
+#nativeContent #nativeHomeScreen .ng4-quick button:nth-child(2){background:var(--gg-forest)!important;border-radius:var(--gg-radius-card)!important;color:var(--gg-white)!important;box-shadow:inset 4px 0 var(--gg-red)!important}
+#nativeContent #nativeHomeScreen .home-community-section,#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"]{background:var(--gg-white)!important;border:1px solid var(--gg-line)!important;border-radius:var(--gg-radius-card)!important;padding:16px!important;margin-block:24px!important;box-shadow:none!important;color:var(--gg-navy)!important}
+#nativeContent #nativeHomeScreen :is(.home-community-section,[aria-labelledby="homeRoundsTitle"]) :is(h2,h3,strong,p,small,.home-section-link){color:var(--gg-navy)!important}
+#nativeContent #nativeHomeScreen .gd-pulse-action{background:var(--gg-paper)!important;color:var(--gg-navy)!important;border-color:var(--gg-line)!important;border-radius:var(--gg-radius-button)!important;min-height:64px}
+#nativeContent #nativeHomeScreen .gd-pulse-action :is(small,.gd-pulse-arrow){color:var(--gg-slate)!important}
+#nativeContent #nativeHomeScreen .gd-pulse-arrow{color:var(--gg-forest)!important}
+#nativeContent #nativeHomeScreen .gd-pulse-label{color:var(--gg-white)!important;border-left:3px solid var(--gg-red);padding-left:8px}
+/* Reusable real community posts and real catalog products. */
+#nativeContent #nativeCommunityScreen #communityFeed .community-post,#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:var(--gg-radius-card)!important;box-shadow:none!important;overflow:hidden}
+#nativeContent #nativeCommunityScreen #communityFeed .community-post :is(.community-post-author,.community-post-body){color:var(--gg-navy)!important}
+#nativeContent #nativeCommunityScreen #communityFeed .community-post .community-post-time{color:var(--gg-slate)!important}
+#nativeContent #nativeCommunityScreen #communityFeed :is(.gallaspy-community-video,.gallaspy-community-gallery){border-radius:8px;overflow:hidden}
+#nativeContent #nativeCommunityScreen #communityFeed video{width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--gg-midnight)}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product{padding:0!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product .native-shop-cutout{background:#F1F3F5!important;aspect-ratio:4/5;object-fit:contain;padding:12px;box-sizing:border-box}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product-info{padding:12px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product-info :is(h4,strong){color:var(--gg-navy)!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product-info p{color:var(--gg-slate)!important}
+/* Tactical HUD uses the existing manually entered distance; no fictitious GPS or pin data. */
+#nativeContent #nativeAiCaddieScreen .gg-yardage-hud{background:var(--gg-glass);border:1px solid var(--gg-dark-line);backdrop-filter:blur(16px);border-radius:var(--gg-radius-card);padding:20px;margin:16px 0;color:var(--gg-white);display:grid;gap:8px}
+.gg-hud-label{font:700 10px var(--gg-mono);letter-spacing:.12em;text-transform:uppercase;color:#C1CDDC}
+.gg-yardage-value{font:800 48px/1 var(--gg-mono);font-variant-numeric:tabular-nums;letter-spacing:-.05em}.gg-yardage-unit{font-size:14px;letter-spacing:.08em;margin-left:8px}.gg-hud-note{font-size:12px;line-height:1.45;color:#C1CDDC;margin:0}
+#nativeContent .gg-sunlight-toggle{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:6px;min-height:44px;padding:8px 12px;font-size:12px;font-weight:800}
+#nativeContent #nativePlayScreen #playScorecard:not([hidden]){background:var(--gg-paper)!important;color:var(--gg-navy)!important;border-radius:var(--gg-radius-card)!important;padding:16px!important}
+#nativeContent #nativePlayScreen #playScorecard #scoreboardSelectedScore{font:800 48px/1 var(--gg-mono)!important;font-variant-numeric:tabular-nums}
+#nativeContent #nativePlayScreen #playScorecard :is(#scoreboardMinus,#scoreboardPlus){min-height:56px;min-width:56px}
+#nativeContent #nativePlayScreen #playScorecard [data-gg-score=under]{color:var(--gg-forest)!important}#nativeContent #nativePlayScreen #playScorecard [data-gg-score=par]{color:var(--gg-amber)!important}#nativeContent #nativePlayScreen #playScorecard [data-gg-score=over]{color:var(--gg-danger-ink)!important}
+body.gg-on-course .tabbar{display:none!important}body.gg-on-course #nativeContent{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)!important}
+body.gg-sunlight #nativeContent #nativeAiCaddieScreen .gg-yardage-hud{background:var(--gg-paper)!important;color:var(--gg-navy)!important;border-color:var(--gg-line)!important;backdrop-filter:none}
+body.gg-sunlight #nativeContent #nativeAiCaddieScreen .gg-yardage-hud :is(.gg-hud-label,.gg-hud-note){color:var(--gg-slate)!important}
+@media(max-width:340px){#nativeContent{padding-inline:12px!important}.tabbar .tab-label{font-size:8px!important}}
+@media(prefers-reduced-motion:reduce){.tabbar *,#nativeContent .native-screen,#nativeContent .gg-yardage-hud{animation:none!important;transition:none!important}}

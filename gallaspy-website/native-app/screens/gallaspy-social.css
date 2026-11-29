@@ -1,0 +1,142 @@
+/* Phase 07 — social presentation; existing account, feed and privacy logic unchanged. */
+#nativeContent #nativeCommunityScreen:not([hidden]) {
+  background: transparent !important;
+  color: #fff !important;
+}
+#nativeContent #nativeCommunityScreen .community-screen {
+  background: transparent !important;
+  padding: 8px 0 28px !important;
+}
+#nativeContent #nativeCommunityScreen .community-header {
+  background: transparent !important;
+  padding: 4px 0 16px !important;
+}
+#nativeContent #nativeCommunityScreen .community-title {
+  color: #fff !important;
+  font-size: clamp(23px,7vw,32px) !important;
+  letter-spacing: -.04em;
+}
+#nativeContent #nativeCommunityScreen .community-back {
+  color: #a8dbc5 !important;
+  background: #18344b !important;
+  border-radius: 12px !important;
+}
+#nativeContent #nativeCommunityScreen .community-composer:not([hidden]) {
+  background: #142a40 !important;
+  color: #fff !important;
+  border: 1px solid #36536b !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+}
+#nativeContent #nativeCommunityScreen .community-composer h3 {
+  color: #a8dbc5 !important;
+  letter-spacing: .07em;
+  font-size: 12px;
+}
+#nativeContent #nativeCommunityScreen #communityPostBody {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  border: 1px solid #cbd9d4 !important;
+  min-height: 88px !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+  font-size: 16px;
+}
+#nativeContent #nativeCommunityScreen #communityPostBody::placeholder { color: #526478 !important; }
+#nativeContent #nativeCommunityScreen .community-composer .gallaspy-photo-choose {
+  background: #203d56 !important;
+  color: #fff !important;
+  border: 1px solid #526f87 !important;
+  border-radius: 10px !important;
+  min-height: 44px;
+}
+#nativeContent #nativeCommunityScreen :is(#communityPhotoInfo,#communityVideoInfo,#communityPostStatus) {
+  color: #becddd !important;
+}
+#nativeContent #nativeCommunityScreen #communityPublishButton:not(:disabled) {
+  color: white !important;
+  background: #175b45 !important;
+  border-radius: 12px !important;
+}
+#nativeContent #nativeCommunityScreen #communityPublishButton:disabled {
+  color: #d4dfeb !important;
+  background: #354a60 !important;
+}
+#nativeContent #nativeCommunityScreen .community-feed-heading {
+  color: #fff !important;
+  font-size: 22px;
+  letter-spacing: -.035em;
+}
+#nativeContent #nativeCommunityScreen #communityTimelineView > section[aria-label="Community posts"] > details {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  border: 1px solid #cbd9d4;
+  border-radius: 12px;
+  padding: 12px;
+}
+#nativeContent #nativeCommunityScreen #communityTimelineView > section[aria-label="Community posts"] > details > summary {
+  color: #175b45 !important;
+  font-weight: 800;
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+}
+#nativeContent #nativeCommunityScreen #communityGolferQuery {
+  width: 100%;
+  min-height: 44px;
+  background: white !important;
+  color: #10263f !important;
+  border: 1px solid #a9bdb5;
+  border-radius: 9px;
+  font-size: 16px;
+}
+#nativeContent #nativeCommunityScreen .gallaspy-community-media-filters {
+  border: 0 !important;
+  background: #142a40 !important;
+  border-radius: 12px;
+  padding: 4px;
+  margin: 14px 0 !important;
+}
+#nativeContent #nativeCommunityScreen .gallaspy-community-media-filters button {
+  color: #becddd !important;
+  border-radius: 8px !important;
+}
+#nativeContent #nativeCommunityScreen .gallaspy-community-media-filters button[aria-pressed=true] {
+  background: #203d56 !important;
+  color: #fff !important;
+  border-bottom: 3px solid #a8dbc5 !important;
+}
+#nativeContent #nativeCommunityScreen #communityFeed {
+  border-radius: 14px;
+  background: #fff;
+  color: #10263f;
+}
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post {
+  padding: 16px 12px !important;
+  background: #fff !important;
+  border-bottom: 1px solid #dbe5e1 !important;
+}
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post:first-child { border-radius: 14px 14px 0 0 !important; }
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post:last-child { border-radius: 0 0 14px 14px !important; }
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post:only-child { border-radius: 14px !important; }
+#nativeContent #nativeCommunityScreen #communityFeed > p { padding: 16px; color: #526478; }
+#nativeContent #nativeCommunityScreen .community-post-time { color: #526478 !important; }
+#nativeContent #nativeCommunityScreen .community-post-body { overflow-wrap: anywhere; }
+#nativeContent #nativeCommunityScreen .gallaspy-social-like[aria-pressed=true] {
+  background: #e0f1e8 !important;
+  color: #175b45 !important;
+}
+#nativeContent #nativeCommunityScreen #communityPublicProfileView:not([hidden]) {
+  background: #142a40 !important;
+  color: #fff !important;
+  border: 1px solid #36536b;
+  border-radius: 16px;
+}
+#nativeContent #nativeCommunityScreen .gallaspy-public-profile-header { border-color: #36536b; }
+#nativeContent #nativeCommunityScreen .gallaspy-public-profile-header h2,
+#nativeContent #nativeCommunityScreen .gallaspy-public-profile-details h3 { color: #fff !important; }
+#nativeContent #nativeCommunityScreen .gallaspy-public-profile-details p,
+#nativeContent #nativeCommunityScreen .gallaspy-public-profile-content > p { color: #a8dbc5 !important; }
+@media (prefers-reduced-motion: no-preference) {
+  #nativeContent #nativeCommunityScreen .gallaspy-social-action { transition: background-color 150ms ease; }
+}

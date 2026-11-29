@@ -1,0 +1,32 @@
+/* Phase 04 — player headquarters. Do not restyle payment or membership forms. */
+#nativeContent #nativeMyGallaspyScreen {background:var(--gd-midnight)!important;color:white!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-heading {padding:7px 0 14px!important;border:0!important;box-shadow:none!important;margin:0!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-heading > p:last-child {display:block!important;color:var(--gd-muted)!important;font-size:12px!important;margin:5px 0 0!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myOpenSettings {width:auto!important;min-width:74px!important;min-height:44px!important;flex:0 0 auto!important;border:1px solid var(--gd-line)!important;border-radius:9px!important;background:var(--gd-heritage)!important;color:var(--gd-green-light)!important;font-size:10px!important;}
+#nativeContent #myPlayerIdentity {position:relative;isolation:isolate;overflow:hidden;}
+.gd-identity-mark {position:absolute;z-index:-1;width:116px;height:116px;object-fit:contain;right:8px;bottom:6px;opacity:.12;pointer-events:none;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity {background:radial-gradient(ellipse at 92% 0%,#24594b 0%,transparent 65%),linear-gradient(145deg,#172f48,#10243b)!important;padding:16px!important;border:1px solid var(--gd-gold)!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-identity-top {gap:12px!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-identity-note {color:var(--gd-muted)!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards:not([hidden]) {background:linear-gradient(145deg,#26384a,#172f48)!important;color:white!important;border-color:var(--gd-gold)!important;padding:14px!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards :is(small,strong) {color:white!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards > small {color:#f0d69e!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards p {display:block!important;color:var(--gd-muted)!important;font-size:11px!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards button {background:var(--gd-gold)!important;color:#10243b!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance {background:var(--gd-heritage)!important;border-color:var(--gd-line)!important;color:white!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance h3 {display:block!important;color:white!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-empty {color:var(--gd-muted)!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-stats>div {background:transparent!important;border-color:var(--gd-line)!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-stats>div strong {color:white!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-stats>div span {color:var(--gd-muted)!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng5-first-round {background:var(--gd-forest)!important;color:white!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myClubhouseIntro :is(p,h3) {color:white!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myClubhouseIntro p {color:var(--gd-green-light)!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-dashboard-content {background:transparent!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myRoundShortcuts {background:transparent!important;border:0!important;gap:8px!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myRoundShortcuts button {background:var(--gd-elevated)!important;border:1px solid var(--gd-line)!important;border-radius:10px!important;color:white!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myRoundShortcuts small {color:var(--gd-muted)!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button:not([data-my-view="overview"]) {background:var(--gd-heritage)!important;border:1px solid var(--gd-line)!important;color:white!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button small {color:var(--gd-muted)!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button .ng4-icon {color:var(--gd-green-light)!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]:has(#mySettingsPanel:not([hidden])) :is(#myPlayerIdentity,#myGolfPerformance,#myClubhouseIntro,#myDashboardNavigation) {display:none!important;}

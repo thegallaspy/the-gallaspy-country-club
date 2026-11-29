@@ -1,0 +1,14 @@
+/* V2.19 — local challenges, course intel and practice history. */
+.gg19-panel{display:grid;gap:12px;background:#101D33;color:#fff!important;border:1px solid #38465B;border-radius:10px;padding:16px;margin:12px 0}
+.gg19-panel h3,.gg19-panel summary{font:800 20px/1.2 system-ui;color:#fff!important;margin:0}
+.gg19-panel summary{cursor:pointer;min-height:44px}
+.gg19-panel:not([open])>summary{margin:0}
+.gg19-panel input,.gg19-panel select,.gg19-panel textarea{box-sizing:border-box;width:100%;min-height:44px;border:1px solid #E2E6EA;border-radius:6px;padding:10px;background:#fff!important;color:#08101E!important;font:16px system-ui}
+.gg19-panel textarea{min-height:90px;resize:vertical}
+.gg19-button{min-height:44px;padding:8px 12px;background:#133C2D;color:#fff!important;border:1px solid #39755F;border-radius:6px;font:700 13px system-ui}
+.gg19-kicker{font:800 10px/1.4 monospace;letter-spacing:.1em;text-transform:uppercase;color:#B5E5CA!important}
+.gg19-note{color:#C1CDDC!important;font:400 12px/1.5 system-ui;margin:0}
+.gg19-ghost-result,.gg19-note-card{display:grid;gap:8px;padding:12px;background:#08101E;border:1px solid #38465B;border-radius:8px}
+.gg19-ghost-result strong,.gg19-metric{font:800 26px monospace;color:#fff!important}
+.gg19-list{display:grid;gap:10px}.gg19-note-card p{margin:0;overflow-wrap:anywhere;color:#fff}
+.gg19-note-card svg{width:100%;height:auto}

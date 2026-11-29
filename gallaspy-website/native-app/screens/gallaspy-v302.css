@@ -1,0 +1,119 @@
+/* Gallaspy Heritage Luxury / visual layer. Preserve existing semantic states. */
+:root {
+  --gh-canvas:#080E1A;
+  --gh-surface:#111A2E;
+  --gh-nested:#17233B;
+  --gh-white:#F8FAFC;
+  --gh-muted:#94A3B8;
+  --gh-readable:#CBD5E1;
+  --gh-gold:#D4AF37;
+  --gh-champagne:#F3D574;
+  --gh-crimson:#E63946;
+  --gh-line:rgba(255,255,255,.10);
+  --gh-green:linear-gradient(180deg,#176347 0%,#0E3F2D 100%);
+  --gh-depth:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.18);
+  --gh-green-depth:inset 0 1px 0 rgba(255,255,255,.20),0 8px 20px rgba(14,63,45,.35);
+  --gh-serif:Georgia,'Times New Roman',serif;
+  --gh-sans:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --gg3-canvas:var(--gh-canvas);--gg3-surface:var(--gh-surface);
+  --gg3-crimson:var(--gh-crimson);--gg3-readable:var(--gh-readable);
+  --gg3-muted:var(--gh-muted);--gg3-border:var(--gh-line);
+}
+body .app {font-family:var(--gh-sans);background:radial-gradient(ellipse at 50% 0,#101B30 0,transparent 42%),var(--gh-canvas)!important;}
+body .app #nativeContent {background:transparent!important;overscroll-behavior-y:contain;}
+body .app .topbar {background:rgba(8,14,26,.88)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:1px solid var(--gh-line)!important;z-index:4;}
+body .app .topbar .identity .eyebrow {color:var(--gh-champagne)!important;font-family:var(--gh-serif)!important;letter-spacing:.12em!important;}
+body .app .topbar .identity .club-name {font-weight:650!important;}
+body .app .tabbar {background:rgba(8,14,26,.82)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:.5px solid rgba(255,255,255,.12)!important;}
+body .app .tabbar .tabs > button.tab svg {stroke-width:1.5!important;}
+body .app .tabbar .tabs > button.tab svg :is(path,line,polyline,rect,circle) {stroke-width:1.5!important;}
+body .app .tabbar .tabs > button.tab:is(.active,[aria-current="page"])::after {background:var(--gh-crimson)!important;height:2px!important;}
+body .app .topbar .gg301-member-pill {background:var(--gh-nested)!important;border-color:#716344!important;box-shadow:var(--gh-depth)!important;}
+#nativeContent :is(.gg-home-kicker,.gg-schedule-kicker,.ng3-feature-label,.gg-r16-label,.my-identity-eyebrow),#nativeContent :is(.play-heading,.my-heading,.native-shop-heading) .intro-label {color:var(--gh-champagne)!important;letter-spacing:.14em!important;font-size:11px!important;font-weight:700!important;}
+#nativeContent :is(.gg-schedule-heading,.play-heading,.my-heading,.native-shop-heading) h2 {letter-spacing:-.02em!important;}
+#nativeContent #nativeHomeScreen .gd-pulse-hero {position:relative;isolation:isolate;border-radius:20px!important;background:radial-gradient(ellipse at 85% 48%,#D4AF3729 0,transparent 42%),radial-gradient(ellipse at 98% 0,#17634740 0,transparent 65%),linear-gradient(135deg,#080E1A,#17233B)!important;border:1px solid var(--gh-line)!important;box-shadow:var(--gh-depth)!important;}
+#nativeContent #nativeHomeScreen .gd-pulse-hero::before {content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 240'%3E%3Cg fill='none' stroke='white' stroke-opacity='.03' stroke-width='1.1'%3E%3Cpath d='M-35 50Q90 -65 200 35T320 175M-35 67Q90 -48 200 52T320 192M-35 84Q90 -31 200 69T320 209M-35 101Q90 -14 200 86T320 226M-35 118Q90 3 200 103T320 243M-35 135Q90 20 200 120T320 260M-35 152Q90 37 200 137T320 277M-35 169Q90 54 200 154T320 294M-35 186Q90 71 200 171T320 311M-35 203Q90 88 200 188T320 328'/%3E%3C/g%3E%3C/svg%3E");background-size:cover;}
+#nativeContent #nativeHomeScreen .gd-pulse-falcon {z-index:1;object-fit:contain!important;filter:none!important;}
+#nativeContent #nativeHomeScreen .gg-brand-lockup .gg-compete {color:var(--gh-white)!important;background:var(--gh-green)!important;border:1px solid #ffffff33;border-radius:8px;padding:0 6px 3px;box-shadow:var(--gh-green-depth);}
+#nativeContent #nativeHomeScreen .gg-brand-lockup .gg-gather {color:var(--gh-crimson)!important;text-shadow:0 1px 0 #ffffff22;}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-championship {background:linear-gradient(145deg,var(--gh-nested),var(--gh-surface))!important;border:1px solid var(--gh-line)!important;border-top:1px solid #D4AF3766!important;border-radius:20px!important;box-shadow:var(--gh-depth)!important;}
+#nativeContent #nativeHomeScreen .ng3-championship-copy h2 {font-family:var(--gh-serif)!important;font-weight:600!important;letter-spacing:-.02em!important;}
+#nativeContent #nativeHomeScreen .ng3-event-actions button:first-child {background:var(--gh-white)!important;color:var(--gh-canvas)!important;}
+#nativeContent #nativeHomeScreen .ng3-event-actions button:not(:first-child) {background:var(--gh-nested)!important;color:var(--gh-white)!important;border:1px solid var(--gh-line)!important;border-radius:999px!important;}
+/* Selected card families only: never invert status chips, input states or scorecard controls. */
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target="playShotTracer"],[data-play-target="playGolfRules"],[data-play-target="playProgressSection"],.gg18-launch),
+#nativeContent #ggScheduleHub .gg-schedule-entry:not([data-gg-schedule-action=host]),
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myDashboardNavigation:not(.my-v3-detail-open) button:not([data-my-view=overview]),
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button,
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product,
+#nativeContent #nativeHomeScreen .gg301-next-round,
+#nativeContent #ggScheduleHub .gg-schedule-upcoming,
+#nativeContent #nativePlayScreen .play-dashboard-nav .gg229-course-planner,
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance,
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post:nth-child(n) {
+  background:linear-gradient(165deg,#17233B 0,var(--gh-surface) 58%)!important;color:var(--gh-white)!important;border:1px solid var(--gh-line)!important;border-radius:14px!important;box-shadow:var(--gh-depth)!important;
+}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target="playShotTracer"],[data-play-target="playGolfRules"],[data-play-target="playProgressSection"]) span:not(.ng4-icon),
+#nativeContent #ggScheduleHub .gg-schedule-entry strong,
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myDashboardNavigation:not(.my-v3-detail-open) button:not([data-my-view=overview]) :is(strong,span:not(.gg229-meta)),
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button .gg-collection-copy strong,
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product-info h4,
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post:nth-child(n) :is(.community-post-author,.community-post-body) {color:var(--gh-white)!important;-webkit-text-fill-color:var(--gh-white)!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button small,
+#nativeContent #ggScheduleHub .gg-schedule-entry small,
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myDashboardNavigation:not(.my-v3-detail-open) button small,
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product-info p,
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post:nth-child(n) .community-post-time {color:var(--gh-muted)!important;-webkit-text-fill-color:var(--gh-muted)!important;line-height:1.45!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button[data-play-target="playScorecardLaunch"],
+#nativeContent #ggScheduleHub .gg-schedule-entry[data-gg-schedule-action=host],
+#nativeContent #nativeHomeScreen .gg301-next-round button,
+#nativeContent .gg229-course-planner button,#nativeContent .ng-compose-toggle {background:var(--gh-green)!important;border:1px solid #ffffff33!important;border-radius:14px!important;box-shadow:var(--gh-green-depth)!important;color:var(--gh-white)!important;}
+#nativeContent #ggScheduleHub .gg-schedule-entry[data-gg-schedule-action=host] small,#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button[data-play-target="playScorecardLaunch"] small {color:var(--gh-readable)!important;-webkit-text-fill-color:var(--gh-readable)!important;}
+#nativeContent #ggScheduleHub .gg-schedule-entry svg,#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button .ng4-icon,#nativeContent #myDashboardNavigation:not(.my-v3-detail-open) button .ng4-icon {box-sizing:content-box;padding:6px;border-radius:50%;background:#D4AF3714;color:var(--gh-champagne)!important;stroke:var(--gh-champagne)!important;}
+#nativeContent #ggScheduleHub .gg-schedule-arrow {color:var(--gh-crimson)!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button.gg18-launch::after {display:block!important;content:'→'!important;position:absolute;top:14px;right:14px;color:var(--gh-crimson)!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial {background:var(--gh-white)!important;border-radius:20px!important;box-shadow:var(--gh-depth)!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial h3 {font-family:var(--gh-serif)!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1.05!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] :is(.shop-editorial img,.shop-landing-categories button img,.native-shop-product .native-shop-cutout) {background:radial-gradient(ellipse at 50% 35%,#EEF2F6,#CBD5E1)!important;border-radius:12px!important;object-fit:contain!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button .gg-collection-copy {width:100%;min-width:0;overflow-wrap:anywhere;}
+#nativeContent #nativeShopScreen[data-proshop-ready] :is(.gg-collection-copy small,.native-shop-product-info strong) {color:var(--gh-champagne)!important;font-variant-numeric:tabular-nums;}
+.gh-collection-badge {display:inline-flex;align-self:flex-start;border:1px solid #D4AF3766!important;border-radius:999px;padding:4px 8px;font-size:9px!important;font-weight:700;letter-spacing:.08em;color:var(--gh-champagne)!important;background:#D4AF3710;white-space:normal;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity {background:repeating-linear-gradient(100deg,#ffffff02 0 1px,transparent 1px 4px),linear-gradient(125deg,#080E1A,#17233B 50%,#10192A)!important;border:1px solid #D4AF37A0!important;border-top:1px solid var(--gh-champagne)!important;border-radius:20px!important;box-shadow:var(--gh-depth)!important;}
+#myPlayerIdentity .gg-holo-sheen {background:radial-gradient(ellipse at var(--gg-holo-x,50%) var(--gg-holo-y,50%),#F3D57430 0,#ffffff13 20%,#17634712 45%,transparent 72%)!important;}
+#myPlayerIdentity .gh-id-points {color:var(--gh-champagne)!important;}
+#myPlayerIdentity .my-identity-footer {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+#myPlayerIdentity .my-identity-footer strong {overflow-wrap:anywhere;}
+#nativeContent #myGolfPerformance .gg21-grid > * {background:var(--gh-nested)!important;border:1px solid var(--gh-line)!important;border-radius:14px!important;box-shadow:var(--gh-depth)!important;}
+#nativeContent #myDashboardNavigation button .gg229-meta {background:#D4AF3714!important;color:var(--gh-champagne)!important;border:1px solid #D4AF3755!important;border-radius:999px!important;}
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post:nth-child(n) > button {color:var(--gh-readable)!important;}
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post:nth-child(n) .gallaspy-social-action-row > button {color:var(--gh-readable)!important;background:transparent!important;border-color:var(--gh-line)!important;}
+#nativeContent #nativeCommunityScreen #communityFeed > article.community-post:nth-child(n) .gallaspy-social-action-row > button[aria-pressed=true] {color:var(--gh-champagne)!important;}
+/* Preserve the dark text contrast of existing light inputs and nested dialogs. */
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial p {color:#13523B!important;}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-feature-label {color:var(--gh-champagne)!important;}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-event-actions button:first-child {background:var(--gh-white)!important;color:var(--gh-canvas)!important;}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-event-actions button:not(:first-child) {background:var(--gh-nested)!important;border-radius:999px!important;}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick button:not(:nth-child(2)) {background:var(--gh-surface)!important;border:1px solid var(--gh-line)!important;box-shadow:var(--gh-depth)!important;color:var(--gh-white)!important;}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick button:not(:nth-child(2)) :is(strong,small) {color:var(--gh-white)!important;}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick button:nth-child(2) {background:var(--gh-green)!important;border:1px solid #ffffff33!important;box-shadow:var(--gh-green-depth)!important;}
+#nativeContent #nativeHomeScreen #ggHomePlay [aria-labelledby=homeRoundsTitle] {background:var(--gh-surface)!important;border:1px solid var(--gh-line)!important;border-radius:14px!important;box-shadow:var(--gh-depth)!important;color:var(--gh-white)!important;}
+#nativeContent #nativeHomeScreen #ggHomePlay [aria-labelledby=homeRoundsTitle] :is(h2,h3,strong,p,.home-section-link,span) {color:var(--gh-white)!important;}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section {background:var(--gh-surface)!important;border:1px solid var(--gh-line)!important;border-radius:14px!important;box-shadow:var(--gh-depth)!important;}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section :is(.home-section-title,h2,h3,.home-section-link) {color:var(--gh-white)!important;}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post {background:var(--gh-nested)!important;color:var(--gh-white)!important;border:1px solid var(--gh-line)!important;}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post :is(.community-post-author,.community-post-body) {color:var(--gh-white)!important;-webkit-text-fill-color:var(--gh-white)!important;}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post .community-post-time {color:var(--gh-muted)!important;}
+#nativeContent #nativePlayScreen:not(.gg-schedule-mode) .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target="playShotTracer"],[data-play-target="playGolfRules"],[data-play-target="playProgressSection"]) {background:var(--gh-surface)!important;border:1px solid var(--gh-line)!important;box-shadow:var(--gh-depth)!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button.gg18-launch {position:relative;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-footer {grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-footer .gh-id-points {color:var(--gh-champagne)!important;}
+.gh-refresh {position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:8px;height:0;overflow:hidden;pointer-events:none;color:var(--gh-champagne);font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--gh-canvas);}
+.gh-refresh[hidden] {display:none!important;}
+.gh-refresh svg {width:38px;height:24px;flex:none;}
+.gh-refresh[data-state=loading] .gh-ball {animation:gh-flight 700ms ease-in-out infinite;}
+@keyframes gh-flight {0%{transform:translate(0,0);opacity:1}50%{transform:translate(12px,-10px)}100%{transform:translate(24px,0);opacity:.3}}
+@media(prefers-reduced-motion:no-preference) {
+  body .app :is(button,[role=button]) {transition:transform 140ms cubic-bezier(.2,.8,.2,1),border-color 140ms ease;}
+  body .app :is(button,[role=button]):not(:disabled):not([aria-disabled=true]):active {transform:scale(.98);border-color:rgba(255,255,255,.22)!important;}
+}
+@media(prefers-reduced-motion:reduce) {.gh-refresh .gh-ball{animation:none!important;}#myPlayerIdentity .gg-holo-sheen{background:none!important;}}

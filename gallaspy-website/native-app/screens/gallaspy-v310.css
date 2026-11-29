@@ -1,0 +1,10 @@
+.gg-v310-course-selector {display:grid;gap:10px;margin:12px 0 20px;padding:16px;background:#131d31;color:#fff;border:1px solid rgba(255,255,255,.12);border-radius:14px;font-variant-numeric:tabular-nums}
+.gg-v310-course-selector h4 {margin:0;color:#f3d574;font-size:13px;letter-spacing:.1em}
+.gg-v310-course-selector p {margin:0;color:#d1d9e4;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.gg-v310-course-selector input,.gg-v310-course-selector select,.gg-v310-course-selector button {width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid rgba(255,255,255,.18);border-radius:10px;background:#17233b;color:#fff;font:inherit;text-align:left;white-space:normal}
+.gg-v310-course-selector button {background:#13523b;font-weight:700;text-align:center}
+.gg-v310-course-selector div {display:grid;gap:8px}
+.gg-v310-course-selector [hidden],.gg-v310-course-selector div:empty,.gg-v310-course-selector p:empty {display:none!important}
+.gg-v310-course-selector :focus-visible {outline:2px solid #f3d574;outline-offset:2px}
+
+#ggV311TeeData{font-variant-numeric:tabular-nums;font-size:14px;line-height:1.45;margin:8px 0;color:inherit!important} #ggV311TeeData[hidden]{display:none!important}

@@ -1,0 +1,19 @@
+/* V2.21 — Player HQ */
+#nativeMyGallaspyScreen .gg21-hero,#nativeMyGallaspyScreen .gg21-section{display:grid;gap:12px;background:#08101E;color:#fff!important;padding:16px;border:1px solid #38465B;border-radius:10px;margin:12px 0}
+#nativeMyGallaspyScreen .gg21-hero{border-top:3px solid #E62E2D}
+#nativeMyGallaspyScreen :is(.gg21-hero,.gg21-section) h3{font:850 23px/1.15 system-ui;color:white!important;margin:0}
+.gg21-kicker{font:800 10px/1.4 monospace;letter-spacing:.1em;color:#B5E5CA!important}
+.gg21-note{font:400 12px/1.5 system-ui;color:#C1CDDC!important;margin:0}
+.gg21-grid,.gg21-badges{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gg21-cell,.gg21-badge{display:grid;gap:8px;background:#101D33;border:1px solid #38465B;border-radius:8px;padding:12px;min-width:0;color:#fff}
+.gg21-cell small,.gg21-badge small{font:600 11px/1.35 system-ui;color:#C1CDDC}
+.gg21-cell strong{font:800 26px monospace;color:#fff!important}
+.gg21-badge[data-unlocked=true]{border-color:#C5A059;background:#133C2D}
+.gg21-badge[data-unlocked=true] .gg21-kicker{color:#E5C88D!important}
+.gg21-badge strong{font:800 15px system-ui;color:white!important}
+.gg21-button{min-height:44px;border:1px solid #39755F;border-radius:6px;background:#133C2D;color:#fff!important;font:750 13px system-ui;padding:10px}
+.gg21-graph-body,.gg21-equipment{display:grid;gap:8px}
+.gg21-graph-body svg{width:100%;height:auto}
+.gg21-club-row{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;border-bottom:1px solid #38465B;padding:10px 0;font:12px monospace;color:#fff}
+.gg21-club-row small{color:#B5E5CA}
+#nativeMyGallaspyScreen :is(.gg-bag,.gg18-passport,.gg18-wear,.gg19-panel)[hidden]{display:none!important}

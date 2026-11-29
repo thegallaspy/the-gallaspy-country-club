@@ -1,0 +1,25 @@
+/* V3.18 — compact returning-player greeting and Feed, scoped to existing screens. */
+#nativeContent #nativeHomeScreen .gd-pulse-hero.gg318-returning {
+  min-height:0!important;padding:16px!important;gap:12px!important;
+}
+#nativeContent #nativeHomeScreen .gg318-returning .gd-pulse-copy {
+  min-width:0;flex:1;display:flex;flex-direction:column-reverse;gap:8px;
+}
+#nativeContent #nativeHomeScreen .gg318-returning .gg-brand-lockup {
+  font-size:clamp(13px,3.5vw,18px)!important;flex-direction:row!important;flex-wrap:wrap;gap:4px!important;line-height:1.35!important;letter-spacing:-.02em!important;
+}
+#nativeContent #nativeHomeScreen .gg318-returning .gg-brand-lockup .gg-compete {padding:0 3px!important;border-radius:4px;}
+#nativeContent #nativeHomeScreen .gg318-returning .gd-pulse-falcon {width:58px!important;height:58px!important;max-width:22%!important;flex:none;position:relative!important;}
+#nativeContent #nativeHomeScreen .gg318-returning #homePersonalWelcome {font-size:1.25rem!important;margin:0!important;line-height:1.3!important;overflow-wrap:anywhere;letter-spacing:-.02em!important;}
+#nativeContent #nativeHomeScreen #ggHomePlay .gg-club-activity {padding:14px!important;gap:8px!important;}
+#nativeContent #nativeHomeScreen .gg318-pulse-summary {color:#CBD5E1!important;font-size:.875rem;line-height:1.45;margin:0;}
+#nativeContent #nativeHomeScreen .gg318-pulse-summary[hidden],#nativeContent #nativeHomeScreen .gg-activity-rows.gg318-duplicate {display:none!important;}
+#nativeContent #nativeCommunityScreen .ng-compose-toggle {min-height:48px!important;font-size:1rem!important;letter-spacing:0!important;}
+#nativeContent #nativeCommunityScreen .community-composer:not([hidden]) {padding:14px!important;}
+#nativeContent #nativeCommunityScreen .community-composer textarea {min-height:88px!important;width:100%;box-sizing:border-box;resize:vertical;font-size:1rem!important;}
+#nativeContent #nativeCommunityScreen .gg318-character-count {display:block;color:#475569!important;text-align:right;font-variant-numeric:tabular-nums;margin:4px 0 8px;}
+#nativeContent #nativeCommunityScreen .community-composer .gallaspy-photo-choose {min-height:44px!important;box-sizing:border-box;}
+#nativeContent #nativeCommunityScreen .gallaspy-community-media-filters {display:grid!important;grid-template-columns:repeat(auto-fit,minmax(84px,1fr));gap:6px!important;overflow:visible!important;}
+#nativeContent #nativeCommunityScreen .gallaspy-community-media-filters button {min-width:0!important;min-height:44px!important;white-space:normal!important;padding:8px!important;}
+#nativeContent #nativeCommunityScreen .community-post-author-info {min-width:0;overflow-wrap:anywhere;}
+#nativeContent #nativeCommunityScreen .community-post-body {overflow-wrap:anywhere;line-height:1.55!important;}

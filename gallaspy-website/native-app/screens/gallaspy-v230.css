@@ -1,0 +1,372 @@
+
+/* =========================================
+   THE GALLASPY V2.30
+   FINAL NATIVE DESIGN REFINEMENTS
+   ========================================= */
+
+:root {
+  --gg230-navy: #101D33;
+  --gg230-midnight: #08101E;
+  --gg230-white: #FFFFFF;
+  --gg230-muted: #C1CDDC;
+  --gg230-mint: #B5E5CA;
+  --gg230-green: #0E4D38;
+  --gg230-gold: #E5C88D;
+  --gg230-line: #38465B;
+}
+
+/* CLUBHOUSE — PRESERVE ORIGINAL FALCON */
+
+#nativeContent #nativeHomeScreen
+.gd-pulse-falcon {
+  animation: gg3201-falcon-spin 5s linear infinite !important;
+  transform-origin: center center;
+  backface-visibility: visible;
+  width: 88px !important;
+  height: 88px !important;
+  object-fit: contain !important;
+  aspect-ratio: 1 / 1;
+  filter: none !important;
+}
+
+/* FEED — SEARCH CONTRAST */
+
+#nativeContent #nativeCommunityScreen
+#communityGolferQuery {
+  background: #101D33 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border: 1px solid #52647C !important;
+  border-radius: 10px !important;
+  min-height: 44px !important;
+  font-size: 14px !important;
+  opacity: 1 !important;
+}
+
+#nativeContent #nativeCommunityScreen
+#communityGolferQuery::placeholder {
+  color: #B7C5D6 !important;
+  -webkit-text-fill-color: #B7C5D6 !important;
+  opacity: 1 !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-feed-toolbar {
+  gap: 8px !important;
+  margin-bottom: 12px !important;
+}
+
+/* SCHEDULE — COMPACT POCKET ACTIONS */
+
+#nativeContent .gg-schedule-upcoming
+.gg226-pocket-button {
+  min-height: 44px !important;
+  width: auto !important;
+  max-width: 110px;
+  padding: 8px 12px !important;
+  border-radius: 24px !important;
+  background: transparent !important;
+  color: #B5E5CA !important;
+  border: 1px solid #39755F !important;
+  font-size: 11px !important;
+  font-weight: 750 !important;
+  white-space: nowrap;
+  justify-self: end;
+}
+
+/* PLAY — RANGE MODE */
+
+#nativeContent #nativePlayScreen
+.play-dashboard-nav[data-command-ready]
+> button.gg18-launch {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto !important;
+  align-items: center !important;
+  text-align: left !important;
+  gap: 6px !important;
+  padding: 16px !important;
+  background: #101D33 !important;
+  border: 1px solid #38465B !important;
+}
+
+#nativeContent #nativePlayScreen
+.play-dashboard-nav[data-command-ready]
+> button.gg18-launch::after {
+  content: none !important;
+  display: none !important;
+}
+
+#nativeContent #nativePlayScreen
+.gg18-launch strong {
+  grid-column: 1 !important;
+  color: #FFFFFF !important;
+}
+
+#nativeContent #nativePlayScreen
+.gg18-launch small {
+  grid-column: 1 !important;
+  color: #C1CDDC !important;
+}
+
+#nativeContent #nativePlayScreen
+.gg18-launch > span:last-child {
+  grid-column: 2 !important;
+  grid-row: 1 / 3 !important;
+  color: #B5E5CA !important;
+  align-self: center !important;
+}
+
+/* PLAY — CADDIE'S POCKET */
+
+#nativeContent #nativePlayScreen
+.gg229-course-planner {
+  min-width: 0;
+  border-radius: 12px !important;
+}
+
+#nativeContent #nativePlayScreen
+.gg229-course-planner button {
+  width: 100% !important;
+  min-height: 46px !important;
+  border-radius: 8px !important;
+  background: #0E4D38 !important;
+  border: 1px solid #39755F !important;
+  color: white !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+  text-align: center !important;
+  justify-content: center !important;
+}
+
+#nativeContent #nativePlayScreen
+.gg229-course-planner button::after,
+#nativeContent #nativePlayScreen
+.gg229-course-planner button::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* PRO SHOP — PRODUCT GRID */
+
+@media (max-width: 600px) {
+
+  #nativeContent #nativeShopScreen[data-proshop-ready]
+  .shop-landing-categories {
+    display: grid !important;
+    grid-template-columns:
+      repeat(2,minmax(0,1fr)) !important;
+    gap: 12px !important;
+  }
+
+  #nativeContent #nativeShopScreen[data-proshop-ready]
+  .shop-landing-categories button {
+    min-width: 0 !important;
+    height: 100% !important;
+    padding: 12px !important;
+  }
+
+  #nativeContent #nativeShopScreen
+  .shop-landing-categories button img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    object-fit: contain !important;
+  }
+
+  #nativeContent #nativeShopScreen
+  .gg-collection-copy strong {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: break-word !important;
+  }
+}
+
+/* MY GALLASPY — UNIFIED TELEMETRY */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance.gg229-unified {
+  background: #101D33 !important;
+  border: 1px solid #38465B !important;
+  border-radius: 12px !important;
+  color: #FFFFFF !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance.gg229-unified > h3.gg230-redundant {
+  display: none !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance.gg229-unified .gg21-hero {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 0 12px !important;
+  box-shadow: none !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance.gg229-unified h3 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance.gg229-unified .my-empty {
+  color: #C1CDDC !important;
+  -webkit-text-fill-color: #C1CDDC !important;
+  opacity: 1 !important;
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance .gg21-cell {
+  background: #08101E !important;
+  border: 1px solid #38465B !important;
+  border-radius: 10px !important;
+  min-width: 0 !important;
+  padding: 12px !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance .gg21-cell small {
+  color: #C1CDDC !important;
+  font-size: 10px !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance .gg21-cell strong {
+  color: #FFFFFF !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* SHOT PERFORMANCE */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance .gg-personal-telemetry {
+  color: #FFFFFF !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance .gg-personal-telemetry h3 {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  font-size: 22px !important;
+  margin-bottom: 8px !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance .gg-personal-telemetry p {
+  color: #C1CDDC !important;
+  opacity: 1 !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+.gg-telemetry-ring {
+  background:
+    radial-gradient(
+      circle closest-side,
+      #101D33 calc(100% - 3px),
+      transparent calc(100% - 3px)
+    ),
+    conic-gradient(
+      #36B982 var(--gg-ring,0%),
+      #38465B 0
+    ) !important;
+  opacity: 1 !important;
+  color: #B5E5CA !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+.gg-telemetry-ring.gg-no-data {
+  background: transparent !important;
+  border: 3px solid #38465B !important;
+  box-sizing: border-box !important;
+}
+
+/* PLAYER HQ — CONSISTENT ICONS & BADGES */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myDashboardNavigation:not(.my-v3-detail-open)
+button:not([data-my-view=overview]) svg {
+  color: #0E4D38 !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myDashboardNavigation:not(.my-v3-detail-open)
+button .gg229-meta {
+  display: inline-flex !important;
+  align-items: center;
+  color: #0E4D38 !important;
+  background: #E7F3EC !important;
+  border: 1px solid #CDE5D8 !important;
+  border-radius: 20px !important;
+  padding: 4px 8px !important;
+  font-size: 10px !important;
+  font-weight: 750 !important;
+  width: fit-content;
+}
+
+/* FLIGHT LOG — SIGNATURE GOLD ACCENT */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myDashboardNavigation:not(.my-v3-detail-open)
+button.gg228-flight:not([data-my-view=overview]) {
+  grid-column: 1 / -1 !important;
+  background: #101D33 !important;
+  border: 1px solid #B99A58 !important;
+  color: #FFFFFF !important;
+  min-height: 104px !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myDashboardNavigation:not(.my-v3-detail-open)
+button.gg228-flight :is(strong,span) {
+  color: #FFFFFF !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myDashboardNavigation:not(.my-v3-detail-open)
+button.gg228-flight small {
+  color: #C1CDDC !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myDashboardNavigation:not(.my-v3-detail-open)
+button.gg228-flight svg {
+  color: #E5C88D !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myDashboardNavigation:not(.my-v3-detail-open)
+button.gg228-flight .gg229-meta {
+  background: #263447 !important;
+  border: 1px solid #B99A58 !important;
+  color: #E5C88D !important;
+  -webkit-text-fill-color: #E5C88D !important;
+}
+
+/* ACCESSIBILITY */
+
+#nativeContent button:focus-visible,
+#nativeContent input:focus-visible,
+#nativeContent select:focus-visible {
+  outline: 2px solid #B5E5CA !important;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nativeContent .gd-pulse-falcon {
+    animation: none !important;
+  }
+}
+
+
+/* V3.20.1 — continuous original Falcon mark rotation. */
+@keyframes gg3201-falcon-spin { from { transform: perspective(600px) rotateY(0deg); } to { transform: perspective(600px) rotateY(360deg); } }
+@media (prefers-reduced-motion: reduce) { #nativeContent #nativeHomeScreen .gd-pulse-falcon { animation: none !important; transform: none !important; } }

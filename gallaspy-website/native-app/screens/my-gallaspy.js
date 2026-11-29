@@ -122,7 +122,88 @@
       score.className = "my-round-score";
       score.textContent = `${round.total} (${round.scores.length} holes)`;
 
+
+      // GALLASPY V2.31 PERSONAL ROUND DELETE
       item.append(details, score);
+
+      if (typeof round.id === "string" && round.id) {
+        const actions = document.createElement("div");
+        actions.className = "gg231-round-actions";
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.className = "gg231-delete-round";
+        remove.textContent = "Delete local round";
+
+        remove.setAttribute(
+          "aria-label",
+          `Delete personal scorecard at ${round.course}`
+        );
+
+        remove.addEventListener("click", () => {
+
+          if (!window.confirm(
+            `Delete your personal scorecard at ${round.course}? ` +
+            `This removes the saved copy from this device. ` +
+            `It does not delete official club or cloud records.`
+          )) return;
+
+          try {
+            const raw = JSON.parse(
+              localStorage.getItem(ROUNDS_KEY) || "[]"
+            );
+
+            if (!Array.isArray(raw)) {
+              throw new Error("Invalid round storage.");
+            }
+
+            const matches = raw
+              .map((record, index) => ({record, index}))
+              .filter(entry => entry.record?.id === round.id);
+
+            if (matches.length !== 1) {
+              throw new Error(
+                "Unable to uniquely identify this round."
+              );
+            }
+
+            const target = matches[0].record;
+
+            if (
+              target.course !== round.course ||
+              target.date !== round.date ||
+              JSON.stringify(target.scores) !==
+              JSON.stringify(round.scores)
+            ) {
+              throw new Error(
+                "This round changed. Refresh and try again."
+              );
+            }
+
+            const updated = raw.filter(
+              (_, index) => index !== matches[0].index
+            );
+
+            localStorage.setItem(
+              ROUNDS_KEY,
+              JSON.stringify(updated)
+            );
+
+            window.dispatchEvent(
+              new Event("gallaspy:rounds-changed")
+            );
+
+          } catch (error) {
+            window.alert(
+              error?.message || "Unable to delete scorecard."
+            );
+          }
+        });
+
+        actions.append(remove);
+        item.append(actions);
+      }
+
       recent.append(item);
     });
   }

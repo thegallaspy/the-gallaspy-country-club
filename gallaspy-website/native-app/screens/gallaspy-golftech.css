@@ -1,0 +1,128 @@
+/* Phase 06 — presentation only. No camera, overlay, API or export changes. */
+#nativeContent #nativeAiCaddieScreen:not([hidden]) {
+  background: transparent !important;
+  color: #fff !important;
+}
+#nativeContent #nativeAiCaddieScreen .caddie-screen {
+  color: #fff;
+  padding: 8px 0 28px;
+}
+#nativeContent #nativeAiCaddieScreen .caddie-screen > h2 {
+  color: #fff !important;
+  font-size: clamp(32px,10vw,46px);
+  letter-spacing: -.045em;
+}
+#nativeContent #nativeAiCaddieScreen .caddie-intro {
+  color: #becddd !important;
+  line-height: 1.6;
+}
+#nativeContent #nativeAiCaddieScreen #caddieBackHome {
+  color: #a8dbc5 !important;
+  margin-bottom: 12px;
+}
+#nativeContent #nativeAiCaddieScreen .intro-label {
+  color: #a8dbc5 !important;
+}
+#nativeContent #nativeAiCaddieScreen :is(.caddie-panel,.caddie-response) {
+  background: #142a40 !important;
+  border: 1px solid #36536b !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+#nativeContent #nativeAiCaddieScreen .caddie-panel h3 {
+  color: #fff !important;
+  font-size: 19px;
+  margin: 8px 0 16px;
+}
+#nativeContent #nativeAiCaddieScreen .caddie-panel label {
+  color: #a8dbc5 !important;
+}
+#nativeContent #nativeAiCaddieScreen .caddie-panel :is(input,select,textarea) {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  border: 1px solid #cad9d4 !important;
+  border-radius: 10px !important;
+  font-size: 16px;
+}
+#nativeContent #nativeAiCaddieScreen .caddie-panel :is(input,textarea)::placeholder {
+  color: #526478 !important;
+}
+#nativeContent #nativeAiCaddieScreen #caddieAskButton:not(:disabled) {
+  background: #175b45 !important;
+  color: #fff !important;
+  border-radius: 12px;
+}
+#nativeContent #nativeAiCaddieScreen #caddieAskButton:disabled {
+  background: #354a60 !important;
+  color: #d4dfeb !important;
+  opacity: 1;
+}
+#nativeContent #nativeAiCaddieScreen #caddieStatus { color: #becddd !important; }
+#nativeContent #nativeAiCaddieScreen .caddie-response {
+  background: linear-gradient(150deg,#183e37,#142a40) !important;
+  border-color: #578b79 !important;
+}
+#nativeContent #nativeAiCaddieScreen #caddieAnswer {
+  color: #fff !important;
+  overflow-wrap: anywhere;
+}
+
+/* Shot Tracer: preserve video/overlay sizing and all hidden states. */
+#nativeContent #nativePlayScreen #playShotTracer:not([hidden]) {
+  background: #142a40 !important;
+  color: #fff !important;
+  border: 1px solid #36536b !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+}
+#nativeContent #nativePlayScreen #playShotTracer > h3 {
+  color: #fff !important;
+  font-size: clamp(28px,8vw,38px);
+  letter-spacing: -.04em;
+}
+#nativeContent #nativePlayScreen #playShotTracer > .intro-label {
+  color: #a8dbc5 !important;
+}
+#nativeContent #nativePlayScreen #playShotTracer > p:not(.intro-label),
+#nativeContent #nativePlayScreen #playShotTracer :is(.gallaspy-shot-capture-note,#shotTracerManualNote,#shotTracerStatus) {
+  color: #becddd !important;
+}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-capture-choices label {
+  background: #175b45 !important;
+  color: #fff !important;
+  border: 1px solid #458873 !important;
+  min-height: 56px;
+}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-capture-choices label:nth-of-type(2) {
+  background: #203d56 !important;
+  border-color: #526f87 !important;
+}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-capture-choices:has(input:focus-visible) {
+  outline: 2px solid #a8dbc5;
+  outline-offset: 4px;
+}
+#nativeContent #nativePlayScreen #playShotTracer #shotTracerControls > p {
+  color: #a8dbc5 !important;
+}
+#nativeContent #nativePlayScreen #playShotTracer :is(.gallaspy-tracer-timing,.gallaspy-tracer-studio):not([hidden]) {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  border: 1px solid #cbd9d4 !important;
+  border-radius: 14px !important;
+}
+#nativeContent #nativePlayScreen #playShotTracer :is(.gallaspy-tracer-timing,.gallaspy-tracer-studio) :is(h4,label,p) {
+  color: #10263f !important;
+}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-tracer-timing-readout { color: #40576a !important; }
+#nativeContent #nativePlayScreen #playShotTracer #shotTracerReset {
+  background: #203d56 !important;
+  color: #fff !important;
+  border: 1px solid #526f87 !important;
+  min-height: 44px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #nativeContent :is(#nativeAiCaddieScreen,#playShotTracer) button:not(.gallaspy-tracer-swatch) {
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+}

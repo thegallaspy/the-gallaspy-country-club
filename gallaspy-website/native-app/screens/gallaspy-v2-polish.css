@@ -1,0 +1,207 @@
+/* V2.12 — remaining utility views, entrance screens and safe-area consistency. */
+#gallaspyWelcome,#gallaspyAuthScreen{background:var(--gg-midnight)!important;font-family:var(--gg-font)!important;color:var(--gg-white)!important}
+.gg-auth-lockup{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;letter-spacing:.04em;font-weight:900}
+.gg-auth-lockup .gg-play{color:var(--gg-white)!important}.gg-auth-lockup .gg-compete{color:var(--gg-forest)!important;background:var(--gg-white);padding:0 4px}.gg-auth-lockup .gg-gather{color:var(--gg-red)!important}
+#gallaspyWelcome .gallaspy-welcome-button:not(.secondary),#gallaspyAuthScreen .my-auth-panel :is(#myAuthSubmit,#myAuthVerifySubmit):not(:disabled){background:var(--gg-forest)!important;color:var(--gg-white)!important;border-radius:6px!important;min-height:48px}
+#gallaspyWelcome .gallaspy-welcome-button.secondary{background:var(--gg-white)!important;color:var(--gg-navy)!important;border-radius:6px!important;min-height:48px}
+#gallaspyAuthScreen .my-auth-panel{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:10px!important;padding:20px!important;box-shadow:none!important}
+#gallaspyAuthScreen .my-auth-panel :is(h3,p,label){color:var(--gg-navy)!important}
+#gallaspyAuthScreen .my-auth-panel input{background:var(--gg-paper)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:6px!important;font-size:16px!important;min-height:48px}
+#gallaspyAuthScreen .auth-method-selector button{min-height:44px;border-radius:6px!important;color:var(--gg-navy)!important;background:var(--gg-paper)!important}
+#gallaspyAuthScreen .auth-method-selector button[aria-pressed=true]{background:var(--gg-forest)!important;color:white!important}
+#nativeContent #nativePlayScreen :is(#playWeather,#playGolfRules):not([hidden]){background:var(--gg-paper)!important;color:var(--gg-navy)!important;border-radius:10px!important;border:1px solid var(--gg-line)!important;padding:16px!important;box-shadow:none!important}
+#nativeContent #nativePlayScreen :is(#playWeather,#playGolfRules)>:is(h3,p){color:var(--gg-navy)!important}
+#nativeContent #nativePlayScreen #playWeather .gallaspy-weather{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:8px!important;padding:12px!important}
+#nativeContent #nativePlayScreen #playWeather .gallaspy-weather :is(.weather-label,h4,p){color:var(--gg-navy)!important}
+#nativeContent #nativePlayScreen #playWeather #weatherTemperature{font:800 40px/1 var(--gg-mono)!important;color:var(--gg-forest)!important}
+#nativeContent #nativePlayScreen #playWeather .weather-metrics strong{font-family:var(--gg-mono);font-variant-numeric:tabular-nums}
+#nativeContent #nativePlayScreen #playGolfRules #gallaspyRulesSearch{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:6px!important}
+#nativeContent #nativePlayScreen #playGolfRules :is(.gallaspy-rules>label,#gallaspyRulesStatus,.gallaspy-rules-disclaimer){color:var(--gg-slate)!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rules-categories button{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:6px!important;min-height:44px}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rules-categories button[aria-pressed=true]{background:var(--gg-forest)!important;color:var(--gg-white)!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card{background:var(--gg-white)!important;border:1px solid var(--gg-line)!important;border-left:3px solid var(--gg-forest)!important;border-radius:8px!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card :is(h4,p,summary){color:var(--gg-navy)!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card .gallaspy-rule-reference{color:var(--gg-forest)!important}
+#nativeContent #nativePlayScreen .gg-schedule-hub:not([hidden]){min-width:0}
+#nativeContent .native-screen{min-width:0;max-width:100%}
+.tabbar .tabs{min-height:var(--gg-tab-height);box-sizing:border-box;padding-bottom:4px}
+body.gg-on-course .topbar .ng4-profile-shortcut,body.gg-caddie-in-round .topbar .ng4-profile-shortcut{display:none!important}
+@media(prefers-reduced-motion:reduce){#gallaspyWelcome *,#gallaspyAuthScreen *,#nativeContent .native-screen{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* V2.13 — final route isolation and shared Pro Shop display typography. */
+:root{--gg-display-size:clamp(34px,10vw,48px);--gg-display-weight:900;--gg-display-tracking:-.05em}
+#nativeContent #nativePlayScreen .gg-schedule-heading h2,
+#nativeContent #nativePlayScreen .play-heading h2,
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-heading-row h2,
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-dashboard-title h2,
+#nativeContent #nativeCommunityScreen .community-title,
+#nativeContent #nativeAiCaddieScreen .caddie-screen>h2,
+#nativeContent #nativePlayScreen #playShotTracer>h3,
+#nativeContent #nativeEventScreen .gallaspy-hub-hero h1{font-family:var(--gg-font)!important;font-size:var(--gg-display-size)!important;font-weight:var(--gg-display-weight)!important;line-height:1!important;letter-spacing:var(--gg-display-tracking)!important;text-transform:uppercase}
+#nativeContent #nativePlayScreen{width:100%!important;max-width:100%!important;padding-inline:0!important;margin-inline:0!important;box-sizing:border-box}
+#nativeContent #nativePlayScreen .play-heading:not([hidden]){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 24px!important;margin:0!important;width:100%!important;box-sizing:border-box}
+#nativeContent #nativePlayScreen .gg-schedule-heading{gap:12px}
+#nativeContent #nativePlayScreen :is(.play-heading .intro-label,.gg-schedule-kicker){font:800 10px/1.4 var(--gg-font)!important;letter-spacing:.12em!important;color:#B5E5CA!important;margin:0 0 8px!important}
+#nativeContent #nativePlayScreen :is(.play-heading,.gg-schedule-heading) h2{color:var(--gg-white)!important;margin:0 0 8px!important}
+#nativeContent #nativePlayScreen :is(.play-heading,.gg-schedule-heading)>p:last-child{font:400 14px/1.5 var(--gg-font)!important;color:#C1CDDC!important;margin:0!important}
+#nativeContent #nativePlayScreen :is(.gg-schedule-hub,.gg-schedule-list,.play-dashboard-nav,.ng2-weather-launch){width:100%!important;max-width:none!important;box-sizing:border-box;margin-inline:0!important}
+#nativeContent #nativePlayScreen.gg-schedule-mode .play-heading:not([hidden]),
+#nativeContent #nativePlayScreen.gg-schedule-mode .ng2-weather-launch:not([hidden]),
+#nativeContent #nativePlayScreen.gg-schedule-mode .play-dashboard-nav[data-command-ready]:not([hidden]){display:none!important}
+#nativeContent #nativePlayScreen .gg-schedule-list{gap:12px}
+#nativeContent #nativePlayScreen .gg-schedule-entry{width:100%;min-height:88px;padding:16px;border-radius:12px;box-sizing:border-box}
+#nativeContent #nativePlayScreen .gg-schedule-entry[data-gg-schedule-action=host]{min-height:104px}
+#nativeContent #nativePlayScreen .gg-schedule-entry[data-gg-schedule-action=host] strong{font-size:20px}
+#nativeContent #nativePlayScreen .gg-schedule-entry small{font-size:12px;overflow-wrap:anywhere}
+#nativeContent #nativePlayScreen:not(.gg-schedule-mode) .play-dashboard-nav[data-command-ready]:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-rows:auto!important;gap:12px!important;align-items:stretch!important;padding:0!important}
+#nativeContent #nativePlayScreen:not(.gg-schedule-mode) .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target=playShotTracer],[data-play-target=playGolfRules],[data-play-target=playProgressSection]){grid-column:auto!important;grid-row:auto!important;min-width:0!important;width:100%!important;min-height:116px!important;height:100%!important;padding:16px!important;justify-content:flex-start!important;gap:8px!important;box-sizing:border-box}
+#nativeContent #nativePlayScreen:not(.gg-schedule-mode) .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target=playShotTracer],[data-play-target=playGolfRules],[data-play-target=playProgressSection]) span:not(.ng4-icon){font-size:14px!important;font-weight:850!important;line-height:1.2!important;padding-right:0!important}
+#nativeContent #nativePlayScreen:not(.gg-schedule-mode) .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target=playShotTracer],[data-play-target=playGolfRules],[data-play-target=playProgressSection]) small{text-transform:none!important;letter-spacing:0!important;font-size:12px!important;line-height:1.4!important}
+#nativeContent #nativePlayScreen:not(.gg-schedule-mode) .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target=playShotTracer],[data-play-target=playGolfRules],[data-play-target=playProgressSection])::after{color:var(--gg-red)!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section{display:grid!important;gap:12px!important;padding:16px!important;color:var(--gg-navy)!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .home-section-heading{display:flex!important;align-items:center!important;min-height:0!important;margin:0!important;padding:0 0 12px!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section :is(.home-section-title,h2,h3,strong,.ng5-post-meta strong){color:var(--gg-navy)!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .home-section-title{font-size:18px!important;line-height:1.2!important;font-weight:850!important;margin:0!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .home-section-eyebrow{color:var(--gg-forest)!important;font-size:10px!important;font-weight:800!important;margin:0 0 4px!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .home-community-card{display:grid!important;gap:12px!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .ng4-community-preview{padding:12px!important;margin:0!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .ng4-community-preview :is(p,small,time){color:var(--gg-slate)!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .ng4-community-preview p{color:var(--gg-navy)!important;line-height:1.5!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section [data-home-community]{display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;min-height:48px!important;color:white!important;background:var(--gg-forest)!important;border:0!important;border-radius:8px!important;margin:0!important;box-sizing:border-box}
+#nativeContent #nativeHomeScreen #ggHomeGather :is(.gd-pulse-social,.gd-pulse-account){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:1fr;gap:12px!important;margin:0!important}
+#nativeContent #nativeHomeScreen #ggHomeGather :is(.gd-pulse-social,.gd-pulse-account) .gd-pulse-action{justify-content:flex-start!important;min-height:80px!important;height:100%;padding:12px 24px 12px 12px!important;box-sizing:border-box;min-width:0}
+#nativeContent #nativeHomeScreen #ggHomeGather .gd-pulse-social .gd-pulse-action{background:var(--gg-paper)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gd-pulse-social .gd-pulse-action small{color:var(--gg-slate)!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gd-pulse-social .gd-pulse-arrow{color:var(--gg-red)!important}
+@keyframes gg-falcon-revolve{from{transform:perspective(600px) rotateY(0deg)}to{transform:perspective(600px) rotateY(360deg)}}
+@media(prefers-reduced-motion:no-preference){#nativeContent #nativeHomeScreen .gd-pulse-falcon{animation:gg-falcon-revolve 5s linear infinite!important;transform-origin:center center;backface-visibility:visible}}
+@media(prefers-reduced-motion:reduce){#nativeContent #nativeHomeScreen .gd-pulse-falcon{animation:none!important}}
+/* V2.14 — Club Annuals, quick access and Player HQ refinements. */
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-event-entry{margin:0!important;gap:16px!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-event-entry>article{padding:16px!important;gap:12px!important;margin:0 0 16px!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-event-entry>article :is(.gallaspy-signature-event-logo,.gallaspy-signature-cup-logo){height:76px!important;width:100%!important;object-fit:contain!important;margin:4px 0!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-event-entry>article :is(.gallaspy-signature-event-title,.gallaspy-signature-cup-heading){font:850 21px/1.15 var(--gg-font)!important;letter-spacing:-.035em!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-event-entry>article :is(.gallaspy-signature-event-detail,.gallaspy-signature-event-subtitle,.gallaspy-signature-cup-tagline){font:650 11px/1.5 var(--gg-font)!important;letter-spacing:.045em!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-event-entry>article .gallaspy-event-direct-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;width:100%!important;padding:4px 0 0!important;margin:0!important;border:0!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-event-entry>article .gallaspy-event-direct-actions>button:nth-child(n){display:flex!important;align-items:center!important;justify-content:center!important;grid-column:auto!important;width:100%!important;min-width:0!important;min-height:48px!important;height:100%!important;margin:0!important;padding:8px!important;font:800 10px/1.35 var(--gg-font)!important;letter-spacing:.025em!important;text-align:center!important;white-space:normal!important;box-sizing:border-box;border:1px solid rgba(255,255,255,.35)!important;border-radius:8px!important;background:rgba(255,255,255,.07)!important;color:white!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-event-entry>article .gallaspy-event-direct-actions>button:first-child{grid-column:1/-1!important;background:white!important;color:var(--gg-navy)!important;border-color:white!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-cup-feature .gallaspy-event-direct-actions>button:last-child{grid-column:1/-1!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=club] .gallaspy-signature-teams{margin:4px 0!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=tools] .course-home-label{font:900 clamp(24px,7vw,32px)/1.1 var(--gg-font)!important;letter-spacing:-.04em!important;color:white!important;margin:0 0 16px!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=tools] .course-home-grid{gap:12px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=tools] .course-home-grid>.course-home-tile:nth-child(n){display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-start!important;gap:6px!important;min-height:108px!important;width:100%!important;padding:12px!important;border-radius:10px!important;background:var(--gg-white)!important;border:1px solid var(--gg-line)!important;box-sizing:border-box;text-align:left!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=tools] .course-home-grid>.course-home-tile:nth-child(n) strong{color:var(--gg-navy)!important;font:850 13px/1.2 var(--gg-font)!important;letter-spacing:0!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=tools] .course-home-grid>.course-home-tile:nth-child(n) small{color:var(--gg-slate)!important;font:400 12px/1.4 var(--gg-font)!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=tools] .course-home-grid>.course-home-tile .course-home-tile-icon{color:var(--gg-forest)!important;width:24px!important;height:24px!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=tools] .course-home-grid>.course-home-tile::after{color:var(--gg-red)!important;top:12px!important;right:12px!important}
+#nativeContent #nativeHomeScreen [data-ng2-page=tools] .course-home-grid>[data-home-community]{grid-column:1/-1!important;min-height:76px!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button:not([data-my-view=overview]){justify-content:flex-start!important;min-height:104px!important;height:100%!important;gap:6px!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myRoundShortcuts button{justify-content:flex-start!important;min-height:84px!important;height:100%!important;text-align:left!important}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-details{min-width:0;overflow-wrap:anywhere}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-footer{padding-top:12px!important;margin-top:12px!important}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-footer strong{font-variant-numeric:tabular-nums}
+#nativeContent #nativeMyGallaspyScreen #myGolfPerformance .my-stats>div{display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:8px!important;min-width:0;min-height:72px;text-align:center}
+#nativeContent #nativeMyGallaspyScreen #myGolfPerformance .my-stats>div span{min-height:24px;display:grid;place-items:center;line-height:1.25!important}
+/* V2.15 — safe areas, content-first Clubhouse, unified navigation. */
+html,body,.app,.status-safe,.topbar{background:#08101E!important}
+.status-safe{background-color:#08101E!important}
+.tabbar .tabs{gap:4px!important}
+.tabbar .tabs .tab:not([data-route='/play']){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;position:relative;color:#C1CDDC!important}
+.tabbar .tabs .tab:not([data-route='/play']):is(.active,[aria-current=page]){color:#fff!important;box-shadow:none!important}
+.tabbar .tabs .tab:not([data-route='/play']):is(.active,[aria-current=page])::after{content:"";position:absolute;bottom:0;left:25%;right:25%;height:2px;background:#E62E2D;border-radius:2px}
+.tabbar .tabs .tab[data-route='/play']{background:#133C2D!important;border-color:#39755F!important;border-radius:10px!important}
+#nativeContent #nativeHomeScreen .ng2-segments{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#nativeContent #nativeHomeScreen :is([data-ng2-tab=tools],[data-ng2-page=tools],.ng4-quick>button[hidden],.ng3-daily-weather[hidden]){display:none!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick.gg-social-rounds>button:nth-child(n):not([hidden]){grid-column:auto!important;grid-row:auto!important;min-height:72px!important;padding:12px!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick.gg-social-rounds>button:nth-child(2){grid-column:auto!important;grid-row:1!important;min-height:72px!important}
+#nativeContent #nativePlayScreen:not(.gg-schedule-mode) .play-dashboard-nav[data-command-ready]>button[data-play-target=playScorecardLaunch]{min-height:84px!important;padding:12px!important;gap:4px!important}
+#nativeContent #nativePlayScreen .gg-schedule-entry[data-gg-schedule-action=host]{min-height:84px!important;padding:12px!important}
+#nativeContent #nativePlayScreen .gg-schedule-entry{min-height:68px!important;padding:12px!important}
+#nativeContent #nativePlayScreen.gg-schedule-mode .play-dashboard-nav[data-command-ready]:not([hidden]){display:none!important}
+#nativeContent #nativePlayScreen .gg-schedule-note,.gg-profile-footer{font-size:11px!important;line-height:1.5!important;color:#B1BECE!important;margin:0 0 16px!important;padding:0!important;border:0!important}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity{margin-bottom:8px!important}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-details{position:relative;z-index:1}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity::before,#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity::after{opacity:.07!important}
+.gg-club-activity,.gg-schedule-upcoming{display:grid;gap:12px;background:#101D33;border:1px solid #38465B;border-radius:12px;padding:16px;color:#fff}
+.gg-club-activity h3,.gg-schedule-upcoming h3{font:800 18px/1.2 var(--gg-font);margin:0!important;color:white!important}
+.gg-activity-rows{display:grid;gap:8px}
+.gg-activity-rows p{font:400 12px/1.5 var(--gg-font);color:#C1CDDC;margin:0}
+.gg-content-row{display:grid;gap:4px;background:transparent;border:0;border-bottom:1px solid #38465B;text-align:left;color:white;padding:8px 0;width:100%}
+.gg-content-row small{color:#C1CDDC;font-size:11px}
+.gg-inline-action{background:var(--gg-forest);color:white;border:0;border-radius:8px;padding:10px 12px;min-height:44px;font-weight:750;width:100%}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .ng5-post-meta strong,#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .community-post-author{color:#08101E!important;-webkit-text-fill-color:#08101E!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section .ng4-community-preview.gg-preview-replaced,#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post[hidden]{display:none!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post:not([hidden]){display:grid;gap:12px;color:#08101E;background:#fff;border:1px solid var(--gg-line);border-radius:10px;padding:12px;min-width:0}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post :is(.community-post-author,.community-post-body){color:#08101E!important;font-size:14px!important;line-height:1.5!important;margin:0!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post .community-post-time{color:var(--gg-slate)!important;font-size:11px!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post .community-post-header{display:flex;gap:10px;align-items:center;margin:0!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post .community-post-avatar{width:36px;height:36px;border-radius:50%;overflow:hidden;background:var(--gg-forest);color:#fff;display:grid;place-items:center;flex:none}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post .community-post-avatar img{width:100%;height:100%;object-fit:cover}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post .gallaspy-community-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:4px}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-post :is(.gallaspy-community-gallery img,video){width:100%;max-height:280px;object-fit:contain;background:#101D33;border-radius:8px}
+.gg-rich-actions{display:flex;flex-wrap:wrap;gap:8px}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-action{flex:1;background:var(--gg-paper);border:1px solid var(--gg-line);border-radius:8px;color:var(--gg-navy)!important;min-height:44px;font-size:12px;font-weight:700}
+#nativeContent #nativeHomeScreen #ggHomeGather .gg-rich-action[aria-pressed=true]{background:#E4F4EC;color:#0E4D38!important;border-color:#0E4D38}
+.gg-feed-feedback{font-size:11px!important;color:#5A6577!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gd-pulse-arrow,#nativeContent #nativePlayScreen .gg-schedule-arrow{color:#E62E2D!important;font-weight:600!important}
+#nativeContent #nativePlayScreen .gg-weather-wind{display:block!important;color:#C1CDDC!important;font-size:11px!important;letter-spacing:0!important;text-transform:none!important}
+#nativeContent #nativePlayScreen .gg-course-preview{font-size:11px!important;color:#D5E8E0!important;font-weight:600!important}
+#nativeContent #nativeShopScreen .shop-landing-categories .gg-collection-copy{display:grid;gap:4px;text-align:left;color:#08101E;min-width:0;padding:4px 0}
+#nativeContent #nativeShopScreen .gg-collection-copy strong{font-size:12px!important;line-height:1.3;letter-spacing:0!important;text-transform:none!important}
+#nativeContent #nativeShopScreen .gg-collection-copy small{font-size:11px!important;color:#5A6577!important}
+#nativeContent #nativeShopScreen .gg-collection-copy .gg-collection-tag{color:#0E4D38!important;font-weight:700}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick.gg-social-rounds>button[hidden]{display:none!important}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity[hidden]+.gg-profile-footer{display:none!important}
+.gg-schedule-upcoming h4{font-size:12px;color:#B5E5CA;margin:0;text-transform:uppercase;letter-spacing:.08em}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .gd-identity-mark{opacity:.07!important}
+/* V2.16: round continuity and real personal golf telemetry. */
+.gg-live-round-pill[hidden],.gg-preround[hidden],.gg-bag-edit[hidden]{display:none!important}
+.gg-live-round-pill:not([hidden]){position:fixed;bottom:calc(var(--gg-tab-height) + env(safe-area-inset-bottom,0px) + 12px);left:16px;right:16px;z-index:50;min-height:48px;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:12px;border-radius:8px;border:1px solid #38465B;background:#101D33;color:white;font:800 10px/1.3 var(--gg-mono);box-shadow:0 8px 24px #0005}
+.gg-live-dot{width:9px;height:9px;border-radius:50%;background:#E62E2D;flex:none;animation:gg-live 1.7s infinite}
+@keyframes gg-live{0%,100%{box-shadow:0 0 0 0 #E62E2D60}50%{box-shadow:0 0 0 6px #E62E2D00}}
+body.gg-has-live-round #nativeContent{padding-bottom:calc(var(--gg-tab-height) + env(safe-area-inset-bottom,0px) + 96px)!important}
+.gg-preround,.gg-bag{display:grid;gap:12px;background:#101D33;border:1px solid #38465B;border-radius:12px;padding:16px;color:#fff}
+.gg-preround{border-top:3px solid #E62E2D}
+.gg-preround h3,.gg-bag h3{margin:0!important;font:850 22px/1.2 var(--gg-font)!important;color:#fff!important}
+.gg-preround p,.gg-bag p{margin:0!important;color:#C1CDDC!important;font-size:12px}
+.gg-r16-label{font:700 10px/1.3 var(--gg-mono)!important;text-transform:uppercase;letter-spacing:.10em}
+.gg-r16-countdown{font:800 24px/1.2 var(--gg-mono)!important;color:white!important}
+.gg-r16-button{min-height:44px;border:1px solid #39755F;border-radius:8px;padding:10px 12px;background:#133C2D;color:white!important;font:750 12px/1.3 var(--gg-font)}
+.gg-tactical-yardages{display:grid;gap:10px;background:#08101E;color:#fff!important;border:1px solid #38465B;border-radius:10px;padding:14px;margin-bottom:12px}
+.gg-tactical-hud{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;align-items:center}
+.gg-yardage-field{display:grid;gap:4px;text-align:center;color:#B5E5CA!important;font:700 10px var(--gg-mono);text-transform:uppercase}
+#nativeContent #playScorecard .gg-yardage-field input{background:#101D33!important;color:#fff!important;border:1px solid #38465B!important;border-radius:8px!important;width:100%;min-width:0;text-align:center;font:800 20px var(--gg-mono)!important;padding:8px 0!important}
+#nativeContent #playScorecard .gg-yardage-field:nth-child(2) input{font-size:32px!important}
+.gg-tactical-wind,.gg-tactical-yardages .gg-telemetry-note{color:#C1CDDC!important;font-size:11px;margin:0}
+.gg-shot-capture{display:grid;grid-template-columns:1fr 2fr;gap:8px;align-items:end;padding:12px;background:#101D33;border-radius:10px;margin-bottom:12px;color:white}
+.gg-shot-capture label{display:grid;gap:4px;font-size:11px;color:white!important}
+#nativeContent #playScorecard .gg-shot-capture select{min-height:44px;background:white;color:#08101E;border-radius:8px}
+.gg-shot-capture .gg-telemetry-note{grid-column:1/-1;color:#C1CDDC!important;margin:0}
+.gg-hole-telemetry{display:grid;gap:10px;margin-top:16px;padding:12px;background:#101D33;color:#fff;border:1px solid #38465B;border-radius:8px}
+.gg-hole-telemetry h4{margin:0!important;color:#fff!important;font-size:15px}
+.gg-stat-choice{display:grid;gap:6px}
+.gg-stat-options{display:flex;flex-wrap:wrap;gap:4px}
+#nativeContent #playScorecard .gg-stat-option{flex:1;min-height:44px;min-width:32px;background:#f8f9fa!important;color:#08101E!important;border:1px solid #E2E6EA!important;border-radius:6px!important;font-size:11px!important;padding:4px!important}
+#nativeContent #playScorecard .gg-stat-option[aria-pressed=true]{background:#133C2D!important;border-color:#18A56B!important;color:#fff!important}
+.gg-personal-telemetry{display:grid;gap:12px;border-top:1px solid #E2E6EA;margin-top:16px;padding-top:16px}
+.gg-personal-telemetry h3{font-size:18px!important;margin:0!important}
+.gg-personal-telemetry p{font-size:12px!important;color:#5A6577!important;margin:0!important}
+.gg-telemetry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gg-telemetry-cell{display:grid;justify-items:center;gap:8px;text-align:center;min-width:0}
+.gg-telemetry-ring{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,#08101E 60%,transparent 62%),conic-gradient(#18A56B var(--gg-ring),#36465C 0);font:800 17px var(--gg-mono);color:white}
+.gg-telemetry-ring.gg-no-data{opacity:.55}
+.gg-telemetry-note{font-size:11px!important;line-height:1.45}
+.gg-bag{margin:0 0 24px}
+.gg-club-rack{display:flex;overflow-x:auto;gap:8px;padding:4px 0;scroll-snap-type:x proximity}
+.gg-club{flex:0 0 65px;min-height:78px;background:#fff;color:#08101E;border:1px solid #E2E6EA;border-radius:8px;display:grid;align-content:center;gap:6px;text-align:center;scroll-snap-align:start}
+.gg-club strong{font:800 18px var(--gg-mono);color:#08101E!important}
+.gg-club small{font-size:10px;color:#5A6577!important}
+.gg-bag-edit{display:grid;gap:8px}
+.gg-bag-edit label{display:grid;gap:8px;color:#fff!important;font-size:12px}
+.gg-bag-edit input{background:white!important;color:#08101E!important;border-radius:6px!important;padding:12px}
+.gg-recap{background:#08101E;color:white;border:1px solid #38465B;border-radius:16px;padding:16px;width:min(92vw,420px);max-height:90dvh;overflow:auto}
+.gg-recap[open]{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.gg-recap h2,.gg-recap p,.gg-recap canvas{grid-column:1/-1;margin:0}
+.gg-recap canvas{width:100%;max-height:42vh;object-fit:contain}
+.gg-recap::backdrop{background:#000a}
+.gg-recap-status{font-size:11px;color:#C1CDDC}
+@media(prefers-reduced-motion:reduce){.gg-live-dot{animation:none}}

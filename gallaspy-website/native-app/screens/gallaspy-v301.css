@@ -1,0 +1,54 @@
+:root {
+  --gg3-canvas:#0A111F; --gg3-surface:#131D31; --gg3-forest:#13523B;
+  --gg3-crimson:#E63946; --gg3-white:#FFFFFF; --gg3-muted:#94A3B8;
+  --gg3-readable:#C1CDDC; --gg3-border:rgba(255,255,255,.08);
+  --gg-midnight:var(--gg3-canvas); --gg-smoked:var(--gg3-surface);
+  --gg-forest:var(--gg3-forest); --gg-red:var(--gg3-crimson);
+  --gg-dark-line:var(--gg3-border);
+}
+body, body * {font-variant-numeric:tabular-nums;}
+body .app, body .app .status-safe, body .app .topbar, body .app .tabbar {background:var(--gg3-canvas)!important;}
+body .app .topbar {gap:8px; border-bottom:1px solid var(--gg3-border)!important;}
+.topbar .identity {min-width:0; flex:1;}
+.topbar .identity-copy {min-width:0;}
+.topbar .identity-copy .club-name {font-size:clamp(12px,3.1vw,16px)!important; white-space:normal!important; line-height:1.25!important;}
+.topbar .identity-copy .eyebrow {font-size:clamp(8px,2vw,10px)!important; white-space:normal!important;}
+body .topbar .gg301-member-pill {display:flex;align-items:center;justify-content:center;gap:6px;flex:none;min-height:44px;max-width:110px;padding:6px 8px;border-radius:24px;border:1px solid #526579;background:var(--gg3-surface);color:white;box-shadow:none;}
+.gg301-member-pill .gg301-avatar {display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:100%;overflow:hidden;background:var(--gg3-forest);color:white;font-weight:800;font-size:12px;}
+.gg301-avatar img {width:100%;height:100%;object-fit:cover;}
+.gg301-avatar img[hidden],.gg301-avatar span[hidden] {display:none!important;}
+.gg301-balance {display:grid;gap:1px;text-align:left;min-width:0;}
+.gg301-balance strong {font-size:12px;overflow-wrap:anywhere;line-height:1.1;}
+.gg301-balance small {font-size:9px;color:var(--gg3-readable);line-height:1.1;}
+body .app .tabbar .tabs > button.tab {position:relative;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--gg3-readable)!important;min-height:56px!important;}
+body .app .tabbar .tabs > button.tab:is(.active,[aria-current="page"]) {background:transparent!important;color:white!important;border:0!important;box-shadow:none!important;}
+body .app .tabbar .tabs > button.tab::before {content:none!important;}
+body .app .tabbar .tabs > button.tab::after {content:none!important;}
+body .app .tabbar .tabs > button.tab:is(.active,[aria-current="page"])::after {content:""!important;position:absolute;left:25%;right:25%;bottom:0;height:2px;background:var(--gg3-crimson);border-radius:2px;}
+body .app .tabbar .tabs > button.tab svg {color:inherit!important;}
+body button:focus-visible,body a:focus-visible,body input:focus-visible,body select:focus-visible {outline:2px solid #B4E1CC!important;outline-offset:3px;}
+#nativeContent #ggScheduleHub .gg-schedule-list {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important;}
+#nativeContent #ggScheduleHub .gg-schedule-entry {display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px!important;padding:12px!important;min-height:104px!important;box-shadow:none!important;position:relative;}
+#nativeContent #ggScheduleHub .gg-schedule-entry strong {font-size:15px!important;line-height:1.2;}
+#nativeContent #ggScheduleHub .gg-schedule-entry small {font-size:11px!important;line-height:1.3;}
+#nativeContent #ggScheduleHub .gg-schedule-entry[data-gg-schedule-action=host] {background:var(--gg3-forest)!important;color:white!important;border:1px solid #47816A!important;box-shadow:none!important;}
+#nativeContent #ggScheduleHub .gg-schedule-entry[data-gg-schedule-action=host] small {color:white!important;}
+#nativeContent #ggScheduleHub .gg-schedule-entry .gg-schedule-arrow {position:absolute;top:12px;right:12px;}
+#nativeContent #ggScheduleHub .gg-schedule-entry:is([data-gg-schedule-action=partners],[data-gg-schedule-action=club]) {min-height:44px!important;flex-direction:row;align-items:center;padding:8px!important;background:var(--gg3-surface)!important;color:white!important;}
+#nativeContent #ggScheduleHub .gg-schedule-entry:is([data-gg-schedule-action=partners],[data-gg-schedule-action=club]) :is(small,.gg-schedule-arrow) {display:none!important;}
+#nativeContent #ggScheduleHub .gg-schedule-entry:is([data-gg-schedule-action=partners],[data-gg-schedule-action=club]) svg {width:18px;stroke:#B4E1CC;flex:none;}
+#nativeContent #ggScheduleHub .gg226-pocket-button {min-height:44px!important;max-width:115px!important;white-space:normal!important;font-size:11px!important;padding:8px!important;}
+#nativeContent #ggScheduleHub .gg-schedule-heading {margin-bottom:8px!important;}
+#nativeContent #ggScheduleHub .gg-schedule-heading h2 {margin-block:8px!important;}
+#nativeContent #ggScheduleHub .gg-schedule-upcoming {margin-top:16px!important;background:var(--gg3-surface)!important;}
+#nativeContent .gg18-launch > span:last-child {display:none!important;}
+#nativeContent #ggHomeCompete-title {word-spacing:normal!important;letter-spacing:-.02em!important;}
+.gg301-feed-title {display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.gg301-search-toggle {width:44px;height:44px;border-radius:12px;border:1px solid #526579;background:var(--gg3-surface);color:white;display:grid;place-items:center;flex:none;}
+.gg301-search-toggle svg {width:22px;height:22px;}
+#nativeContent .gg229-inline-search[hidden] {display:none!important;}
+#nativeContent .gg301-next-round {padding:16px;border:1px solid #526579;border-radius:16px;background:var(--gg3-surface);color:white;display:grid;gap:8px;}
+#nativeContent .gg301-next-round[hidden],#nativeContent .gg-social-rounds[hidden] {display:none!important;}
+.gg301-next-round small {color:var(--gg3-readable);}
+.gg301-next-round button {min-height:44px;background:var(--gg3-forest);color:white;border:1px solid #47816A;border-radius:8px;font-weight:700;}
+@media(prefers-reduced-motion:reduce){.gg301-member-pill,.gg301-search-toggle,.gg301-next-round button{transition:none!important;}}

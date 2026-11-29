@@ -1,0 +1,19 @@
+/* V2.20 — flagship catalog surfaces */
+#nativeContent #nativeShopScreen .gg20-variants,#nativeContent #nativeShopScreen .gg20-kit,#nativeContent #nativeShopScreen .gg20-spec,#nativeContent #nativeShopScreen .gg20-saved{display:grid;gap:12px;padding:16px;background:#F8F9FA;color:#08101E;border:1px solid #E2E6EA;border-radius:10px;margin:12px 0}
+#nativeContent #nativeShopScreen .gg20-kicker{font:800 10px/1.4 monospace;letter-spacing:.1em;color:#133C2D!important}
+#nativeContent #nativeShopScreen :is(.gg20-kit,.gg20-spec,.gg20-saved) h3{font:850 22px/1.15 system-ui;color:#08101E!important;margin:0}
+#nativeContent #nativeShopScreen .gg20-note{font:400 12px/1.5 system-ui;color:#5A6577!important;margin:0}
+#nativeContent #nativeShopScreen .gg20-button{min-height:44px;padding:8px 10px;border:1px solid #CBD2D9;border-radius:6px;color:#08101E!important;background:#fff!important;font:700 12px system-ui}
+#nativeContent #nativeShopScreen .gg20-button[aria-pressed=true]{background:#133C2D!important;color:white!important;border-color:#133C2D}
+.gg20-swatches,.gg20-size-grid{display:flex;flex-wrap:wrap;gap:8px}
+.gg20-dot{display:inline-block;vertical-align:middle;width:16px;height:16px;border-radius:50%;border:1px solid #AAB4C1;margin-right:6px}
+.gg20-size-grid button{min-width:44px}
+.gg20-kit-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(145px,70%);overflow-x:auto;gap:12px;scroll-snap-type:x proximity;padding-bottom:8px}
+#nativeContent #nativeShopScreen .gg20-kit-card,.gg20-saved .gg20-button{display:grid;gap:8px;align-content:start;text-align:left;background:white;border:1px solid #E2E6EA;border-radius:8px;padding:10px;scroll-snap-align:start;color:#08101E}
+.gg20-kit-card img,.gg20-saved img{width:100%;height:132px;object-fit:contain;background:#F1F3F5;border-radius:6px}
+.gg20-kit-card strong,.gg20-saved strong{font-size:13px;color:#08101E!important}
+.gg20-kit-card small,.gg20-saved small{font-size:11px;color:#5A6577!important}
+#nativeContent #nativeShopScreen .gg20-kit-card select{width:100%;min-height:44px;background:#fff;color:#08101E;border:1px solid #CBD2D9;border-radius:6px;font:16px system-ui}
+#nativeContent #nativeShopScreen .gg20-kit-card label{display:grid;gap:4px;color:#08101E!important;font-size:12px}
+#nativeContent #nativeShopScreen .gg20-kit-card button{background:#133C2D!important;color:#fff!important}
+#nativeContent #nativeShopScreen .gg20-spec p:not(.gg20-note){margin:0;color:#08101E!important;font-size:13px}

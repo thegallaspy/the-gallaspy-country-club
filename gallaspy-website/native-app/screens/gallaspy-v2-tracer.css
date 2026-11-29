@@ -1,0 +1,25 @@
+/* V2.07 — presentation only; never alter video/overlay sizing or native export logic. */
+#nativeContent #nativePlayScreen #playShotTracer:not([hidden]){background:var(--gg-midnight)!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:4px 0 24px!important;color:var(--gg-white)!important}
+#nativeContent #nativePlayScreen #playShotTracer>h3{font-size:clamp(36px,11vw,48px)!important;letter-spacing:-.045em;line-height:1;margin:8px 0 12px!important}
+#nativeContent #nativePlayScreen #playShotTracer>.intro-label{font:700 10px var(--gg-mono);letter-spacing:.12em;color:#B5E5CA!important}
+.gg-tracer-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:20px 0 16px}
+.gg-tracer-steps span{font:700 10px var(--gg-mono);letter-spacing:.08em;padding:10px 8px;color:#C1CDDC;border-bottom:2px solid var(--gg-dark-line)}.gg-tracer-steps span[aria-current=step]{color:var(--gg-white);border-color:var(--gg-red)}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-tracer{gap:16px!important}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-capture-choices{gap:12px!important}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-capture-choices label{min-height:64px!important;border-radius:8px!important;font-size:12px!important;letter-spacing:.04em!important}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-capture-choices label[for=shotTracerCaptureVideo]{background:#B42323!important;color:var(--gg-white)!important;border-color:#E62E2D!important}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-capture-choices label[for=shotTracerVideo]{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-capture-choices input[type=file]{min-height:0!important}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-shot-capture-note{font-size:13px;line-height:1.55;color:#C1CDDC!important}
+#nativeContent #nativePlayScreen #playShotTracer #shotTracerStatus{background:var(--gg-smoked);border:1px solid var(--gg-dark-line);border-radius:8px;padding:12px;font-size:12px;line-height:1.5;min-height:44px;color:var(--gg-white)!important}
+#nativeContent #nativePlayScreen #playShotTracer #shotTracerStatus[data-gg-state=working]{border-left:4px solid var(--gg-emerald)}#nativeContent #nativePlayScreen #playShotTracer #shotTracerStatus[data-gg-state=error]{border-left:4px solid var(--gg-red)}#nativeContent #nativePlayScreen #playShotTracer #shotTracerStatus[data-gg-state=success]{border-left:4px solid var(--gg-emerald)}
+#nativeContent #nativePlayScreen #playShotTracer :is(.gallaspy-tracer-timing,.gallaspy-tracer-studio):not([hidden]){background:var(--gg-white)!important;border:1px solid var(--gg-line)!important;border-radius:10px!important;padding:16px!important;gap:16px!important;box-shadow:none!important}
+#nativeContent #nativePlayScreen #playShotTracer :is(.gallaspy-tracer-studio,.gallaspy-tracer-timing) :is(h4,label,p,span){color:var(--gg-navy)!important}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-tracer-palette{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-tracer-swatch{min-height:44px!important;max-width:56px;aspect-ratio:1;border-radius:8px!important}
+#nativeContent #nativePlayScreen #playShotTracer .gallaspy-tracer-swatch[aria-pressed=true]{outline:3px solid var(--gg-forest)!important;outline-offset:2px}
+#nativeContent #nativePlayScreen #playShotTracer #shotTracerControls button:not(.gallaspy-tracer-swatch){min-height:44px;border-radius:6px!important}
+#nativeContent #nativePlayScreen #playShotTracer #shotTracerControls :is(input[type=range],input[type=range]:focus){accent-color:var(--gg-forest)}
+#nativeContent #nativePlayScreen #playShotTracer #shotTracerControls :is([id*="Save"],[id*="Export"]):not(:disabled){background:var(--gg-forest)!important;color:var(--gg-white)!important}
+#nativeContent #nativePlayScreen #playShotTracer #shotTracerControls :is([id*="Save"],[id*="Export"]):disabled{opacity:.65}
+@media(prefers-reduced-motion:reduce){#nativeContent #playShotTracer *{transition:none!important;animation:none!important}}

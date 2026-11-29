@@ -1,0 +1,24 @@
+/* Phase 02 — editorial HOME, deliberately separate from the PLAY dashboard. */
+#nativeContent #nativeHomeScreen .gd-pulse-hero{position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;min-height:158px;padding:18px 15px;margin-bottom:10px;border:1px solid var(--gd-line);border-radius:18px;background:radial-gradient(ellipse at 94% 10%,#23745355,transparent 60%),linear-gradient(130deg,var(--gd-elevated),var(--gd-midnight));box-shadow:var(--gd-depth)}
+.gd-pulse-copy{position:relative;z-index:1;max-width:73%}
+.gd-pulse-eyebrow,.gd-pulse-label{color:var(--gd-green-light)!important;font-size:10px!important;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.gd-pulse-copy h1{color:white!important;font-size:clamp(36px,10vw,52px)!important;letter-spacing:-.06em;line-height:1;margin:6px 0!important}
+.gd-pulse-tagline{color:var(--gd-muted)!important;font-size:13px!important;margin:6px 0}
+#nativeContent #nativeHomeScreen .gd-pulse-copy #homePersonalWelcome{font-size:13px!important;color:white!important;line-height:1.4!important;margin:8px 0 0!important}
+.gd-pulse-falcon{position:absolute;right:12px;width:84px;height:84px;object-fit:contain;max-width:25%;filter:none}
+#nativeContent #nativeHomeScreen .ng4-daily-falcon[hidden]{display:none!important}
+#nativeContent #nativeHomeScreen .ng3-daily-weather{min-height:72px!important;padding:10px 12px!important;border-radius:10px!important;box-shadow:none!important}
+.gd-pulse-label{margin:16px 0 8px!important}
+#nativeContent #nativeHomeScreen .ng4-quick{gap:8px}
+#nativeContent #nativeHomeScreen .ng4-quick button:nth-child(2){grid-column:1/-1;grid-row:1;min-height:78px!important}
+#nativeContent #nativeHomeScreen .ng4-quick button:nth-child(2) strong{font-size:19px!important}
+.gd-pulse-social,.gd-pulse-account{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.gd-pulse-action{position:relative;display:flex;flex-direction:column;text-align:left;justify-content:center;gap:4px;min-height:68px;background:var(--gd-elevated);color:white;border:1px solid var(--gd-line);border-radius:10px;padding:10px 22px 10px 10px}
+.gd-pulse-action strong{font-size:12px;line-height:1.25}
+.gd-pulse-action small{color:var(--gd-muted);font-size:10px;line-height:1.35}
+.gd-pulse-arrow{position:absolute;right:7px;top:9px;color:var(--gd-green-light)}
+#nativeContent #nativeHomeScreen .home-community-section .home-section-title{font-size:21px!important;letter-spacing:-.025em}
+#nativeContent #nativeHomeScreen .home-community-section .ng4-community-preview{padding:9px 0!important;border-bottom:1px solid var(--gd-line)!important}
+#nativeContent #nativeHomeScreen .gd-pulse-account{margin:12px 0}
+@media(prefers-reduced-motion:no-preference){.gd-pulse-falcon{animation:gd-enter 550ms var(--gd-ease) both}.gd-pulse-action{transition:transform var(--gd-fast) var(--gd-ease)}}
+@media(prefers-reduced-motion:reduce){.gd-pulse-falcon,.gd-pulse-action{animation:none!important;transition:none!important}}

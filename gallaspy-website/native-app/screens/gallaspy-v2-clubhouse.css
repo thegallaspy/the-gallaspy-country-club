@@ -1,0 +1,25 @@
+/* V2.23 — two-tab clubhouse, public profile discovery, compact Player HQ. */
+#nativeContent #nativeHomeScreen :is([data-ng2-tab=tools],[data-ng2-tab=club],[data-ng2-page=tools],[data-ng2-page=club],#ggHomeGather){display:none!important}
+#nativeContent :is(#nativeHomeScreen,#nativeCommunityScreen) .gg23-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px;padding:4px!important;background:#101D33!important;border:1px solid #38465B!important;border-radius:10px;margin:0 0 20px!important}
+#nativeContent :is(#nativeHomeScreen,#nativeCommunityScreen) .gg23-tabs button{min-height:48px!important;border:0!important;border-radius:6px!important;background:transparent!important;color:#C1CDDC!important;font-size:13px!important;font-weight:850!important;text-transform:uppercase;letter-spacing:.04em;box-shadow:none!important}
+#nativeContent :is(#nativeHomeScreen,#nativeCommunityScreen) .gg23-tabs button[aria-current=page]{background:white!important;color:#08101E!important;box-shadow:inset 0 -3px #E62E2D!important}
+#nativeContent #nativeCommunityScreen .gg23-discover{background:#F8F9FA!important;color:#08101E!important;padding:16px!important;border:1px solid #DFE3E8;border-radius:12px;margin:0 0 16px!important;display:grid;gap:8px}
+#nativeContent #nativeCommunityScreen .gg23-discover :is(h3,label,p,summary){color:#08101E!important;margin:0}
+#nativeContent #nativeCommunityScreen .gg23-discover input{color:#08101E!important;background:white!important;-webkit-text-fill-color:#08101E!important;min-height:48px;border:1px solid #9BA6B5!important;border-radius:8px;padding:10px}
+#nativeContent #nativeCommunityScreen .gg23-discover form{display:grid;gap:8px}
+#nativeContent #nativeCommunityScreen .gg23-discover button{min-height:44px;background:#133C2D!important;color:white!important;border-radius:8px}
+#nativeContent #nativeCommunityScreen .community-post .community-post-author{color:#08101E!important;-webkit-text-fill-color:#08101E!important}
+#nativeContent #nativeMyGallaspyScreen #myGolfPerformance .gg21-hero{background:#08101E!important;color:white!important}
+#nativeContent #nativeMyGallaspyScreen #myGolfPerformance .gg21-hero h3{color:#fff!important;-webkit-text-fill-color:#fff!important;margin:0!important}
+#nativeContent #nativeMyGallaspyScreen #myGolfPerformance .gg21-hero .gg21-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#nativeContent #nativeMyGallaspyScreen #myGolfPerformance .gg21-hero .gg21-cell{padding:10px;min-width:0}
+#nativeContent #nativeMyGallaspyScreen .gg18-tags>.gg18-note{grid-column:1/-1}
+#nativeContent #nativeMyGallaspyScreen .gg19-panel :is(select,textarea){color:#08101E!important;-webkit-text-fill-color:#08101E!important}
+#nativeContent #nativeMyGallaspyScreen .gg19-panel :is(select,textarea,button):disabled{opacity:.6}
+#nativeContent #nativeShopScreen .gg20-saved .gg20-kit-grid:empty{display:none}
+#nativeContent #nativeShopScreen .gg20-saved{gap:8px;padding:16px!important}
+#nativeContent #nativeShopScreen .shop-landing-categories button{display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:flex-start!important;height:100%;min-width:0}
+#nativeContent #nativeShopScreen .shop-landing-categories .gg-collection-copy{flex:1;grid-template-rows:1fr auto auto;align-items:start}
+#nativeContent #nativeShopScreen .shop-landing-categories .gg-collection-copy strong{overflow-wrap:anywhere}
+#nativeContent #nativePlayScreen .gg-schedule-note{max-width:100%;font-size:11px!important}
+@media(max-width:360px){#nativeContent #nativeMyGallaspyScreen #myGolfPerformance .gg21-hero .gg21-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

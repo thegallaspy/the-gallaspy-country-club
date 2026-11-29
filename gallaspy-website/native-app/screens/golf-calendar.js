@@ -55,9 +55,11 @@
 
   function renderRound(item) {
     const card = make("article", undefined, "golf-calendar-card");
+    card.dataset.roundDate = item.round.round_date || "";
+    card.dataset.roundTime = item.round.tee_time || "";
     const date = make("p", dateLabel(item.round.round_date), "golf-calendar-date");
     const course = make("h5", item.round.course_name || "Golf Round");
-    const time = make("p", "TEE TIME · " + timeLabel(item.round.tee_time));
+    const time = make("p", "TEE TIME · " + timeLabel(item.round.tee_time), "gg301-tee-time");
     const state = make("span", item.label, "golf-calendar-state");
 
     const openLabel = make(
@@ -66,6 +68,7 @@
       "golf-calendar-open-label"
     );
 
+    card.dataset.roundId = String(item.round.id || "");
     card.append(date, course, time, state, openLabel);
 
     card.setAttribute("role", "button");
@@ -94,8 +97,10 @@
     return card;
   }
 
+  let calendarGeneration = 0;
   async function loadCalendar() {
     if (loading) return;
+    const generation = ++calendarGeneration;
 
     loading = true;
     refresh.disabled = true;
@@ -108,6 +113,7 @@
       }
 
       const result = await window.gallaspyAuth.foursomeRequest("/mine");
+      if (generation !== calendarGeneration) return;
 
       const items = [];
 
@@ -119,6 +125,7 @@
 
       for (const request of (Array.isArray(result.joined) ? result.joined : [])) {
         if (!request.round) continue;
+        if (!["open", "full"].includes(request.round.status)) continue;
 
         if (request.status === "approved") {
           items.push({
@@ -133,6 +140,9 @@
         }
       }
 
+      const now = new Date();
+      const today = [now.getFullYear(), String(now.getMonth()+1).padStart(2,"0"), String(now.getDate()).padStart(2,"0")].join("-");
+      for (let i=items.length-1;i>=0;i--) if (/^\d{4}-\d{2}-\d{2}$/.test(items[i].round.round_date) && items[i].round.round_date < today) items.splice(i,1);
       items.sort((a, b) => {
         const first = a.round.round_date + "T" + a.round.tee_time;
         const second = b.round.round_date + "T" + b.round.tee_time;
@@ -152,16 +162,25 @@
 
 
     } catch (error) {
+      if (generation !== calendarGeneration) return;
       list.replaceChildren(
         make("p", error.message || "Unable to load your golf schedule.")
       );
     } finally {
-      loading = false;
-      refresh.disabled = false;
+      if (generation === calendarGeneration) {
+        loading = false;
+        refresh.disabled = false;
+      }
     }
   }
 
   refresh.addEventListener("click", loadCalendar);
+  window.addEventListener('gallaspy:auth-changed', () => {
+    ++calendarGeneration;
+    loading = false;
+    refresh.disabled = false;
+    list.replaceChildren();
+  });
 
   window.loadGallaspyGolfCalendar = loadCalendar;
 })();

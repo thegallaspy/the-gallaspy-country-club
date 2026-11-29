@@ -1,0 +1,52 @@
+/* Immersive destinations; retain bright operational instruments and forms. */
+body, #nativeContent { background: var(--gd-midnight)!important; }
+.topbar,.tabbar { background: var(--gd-heritage)!important; border-color:var(--gd-line)!important; }
+.topbar .identity-copy .club-name { color:var(--gd-white)!important; }
+.topbar .identity-copy .eyebrow { color:var(--gd-green-light)!important; }
+.tabbar .tab { color:var(--gd-muted)!important; }
+.tabbar .tab.active { color:var(--gd-green-light)!important; }
+.tabbar .ng5-tab-indicator { background:var(--gd-green-light)!important; }
+.ng4-profile-shortcut { background:var(--gd-elevated)!important;color:var(--gd-white)!important; }
+#nativeContent :is(button,a):focus-visible { outline:2px solid var(--gd-gold)!important;outline-offset:3px; }
+#nativeContent .native-screen:not([hidden]) { animation:gd-enter var(--gd-reveal) var(--gd-ease); }
+#nativeContent #nativeHomeScreen .ng2-segments { background:var(--gd-heritage)!important;border:1px solid var(--gd-line); }
+#nativeContent #nativeHomeScreen .ng2-segments button { color:var(--gd-muted);min-height:44px; }
+#nativeContent #nativeHomeScreen .ng2-segments button[aria-pressed=true] { background:var(--gd-elevated);color:white;box-shadow:inset 0 -2px var(--gd-green-light); }
+#nativeContent #nativeHomeScreen .ng3-daily-weather { background:radial-gradient(ellipse at 86% 0%,#24594b 0%,transparent 58%),linear-gradient(135deg,var(--gd-elevated),var(--gd-heritage))!important;border:1px solid var(--gd-line);box-shadow:var(--gd-depth); }
+#nativeContent #nativeHomeScreen .ng4-daily-falcon { animation:none!important; }
+#nativeContent #nativeHomeScreen .ng4-quick button { background:var(--gd-heritage)!important;color:white!important;border:1px solid var(--gd-line)!important;min-height:76px!important; }
+#nativeContent #nativeHomeScreen .ng4-quick button small { color:var(--gd-muted)!important; }
+#nativeContent #nativeHomeScreen .ng4-quick button .ng4-icon { color:var(--gd-green-light)!important; }
+#nativeContent #nativeHomeScreen .ng4-quick button:nth-child(2) { background:var(--gd-forest)!important;border-color:var(--gd-green)!important; }
+#nativeContent #nativeHomeScreen :is(.course-home-label,.gallaspy-event-kicker) { color:white!important; }
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile:nth-child(n) { background:var(--gd-heritage)!important;border:1px solid var(--gd-line)!important; }
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile strong { color:white!important; }
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile small { color:var(--gd-muted)!important; }
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile .course-home-tile-icon,#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile::after { color:var(--gd-green-light)!important; }
+#nativeContent #nativeHomeScreen .ng3-championship { background:linear-gradient(145deg,#213b54,var(--gd-heritage))!important;border:1px solid var(--gd-gold); }
+#nativeContent #nativeHomeScreen .home-community-section { background:var(--gd-heritage)!important;border:1px solid var(--gd-line)!important; }
+#nativeContent #nativeHomeScreen .home-community-section :is(.home-section-title,.ng4-community-preview strong) { color:white!important; }
+#nativeContent #nativeHomeScreen .home-community-section :is(p,small) { color:var(--gd-muted)!important; }
+#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"] { background:var(--gd-elevated)!important;border-color:var(--gd-line)!important; }
+#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"] :is(h2,h3) { color:white!important; }
+#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"] :is(p,.home-section-link) { color:var(--gd-muted)!important; }
+#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"] .home-club-card button { color:white!important; }
+#nativeContent #nativePlayScreen .play-heading { background:linear-gradient(110deg,var(--gd-midnight),var(--gd-elevated))!important;border-left:3px solid var(--gd-green-light);padding:16px!important; }
+#nativeContent #nativePlayScreen .play-heading :is(h2,p) { color:white!important; }
+#nativeContent #nativePlayScreen .play-dashboard-nav>button:not(.play-primary-action) { background:var(--gd-heritage)!important;border-color:var(--gd-line)!important;color:white!important; }
+#nativeContent #nativePlayScreen .play-dashboard-nav>button:not(.play-primary-action) :is(span,small) { color:var(--gd-muted)!important; }
+#nativeContent #nativePlayScreen .play-dashboard-nav>button:not(.play-primary-action) .ng4-icon { color:var(--gd-green-light)!important; }
+#nativeContent #nativePlayScreen .play-dashboard-nav>button.play-primary-action:nth-child(2) { background:var(--gd-forest)!important;border:1px solid var(--gd-green)!important; }
+#nativeContent #nativeShopScreen .my-heading,#nativeContent #nativeMyGallaspyScreen .my-heading { background:var(--gd-midnight)!important;color:white!important; }
+#nativeContent :is(#nativeShopScreen,#nativeMyGallaspyScreen) .my-heading :is(h2,p,button) { color:white!important; }
+#nativeContent #nativeMyGallaspyScreen .my-player-identity { background:radial-gradient(ellipse at 85% 5%,#24594b,transparent 55%),linear-gradient(145deg,var(--gd-elevated),var(--gd-heritage))!important;box-shadow:var(--gd-depth)!important;border-color:var(--gd-gold)!important; }
+#nativeContent #nativeMyGallaspyScreen .my-v2-navigation:not(.my-v3-detail-open) button { background:var(--gd-heritage)!important;border-color:var(--gd-line)!important;color:white!important; }
+#nativeContent #nativeMyGallaspyScreen .my-v2-navigation:not(.my-v3-detail-open) button :is(span,small,strong) { color:var(--gd-muted)!important; }
+#nativeContent #nativeMyGallaspyScreen .my-v2-navigation:not(.my-v3-detail-open) button .ng4-icon { color:var(--gd-green-light)!important; }
+/* Operational sub-screens retain their established light surfaces and controls. */
+#nativeContent :is(#nativeCommunityScreen,#nativeAiCaddieScreen,#nativeCheckoutScreen) { background:var(--gd-paper);color:var(--gd-heritage); }
+#nativeContent #nativePlayScreen .play-feature:not([hidden]) { background:var(--gd-paper)!important;color:var(--gd-heritage)!important;border-radius:var(--gd-radius); }
+@media(prefers-reduced-motion:reduce) {
+  #nativeContent .native-screen:not([hidden]),#nativeContent .ng3-weather-icon { animation:none!important; }
+  #nativeContent :is(button,a),.ng5-tab-indicator { transition:none!important; }
+}

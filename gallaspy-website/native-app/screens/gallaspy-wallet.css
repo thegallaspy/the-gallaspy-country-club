@@ -1,0 +1,61 @@
+/* Phase 09: presentation only; no balance, membership, or checkout mutations. */
+#nativeContent #nativeMyGallaspyScreen :is(#myClubPoints,#myMembershipSection):not([hidden]) {
+  background: #142a40 !important;
+  color: #fff !important;
+  border: 1px solid #36536b !important;
+  border-radius: 16px !important;
+  padding: 16px !important;
+}
+#nativeContent #nativeMyGallaspyScreen :is(#myClubPoints,#myMembershipSection) > h3 { color: #fff !important; letter-spacing: -.035em; }
+#nativeContent #nativeMyGallaspyScreen :is(#myClubPoints,#myMembershipSection) > .intro-label { color: #a8dbc5 !important; }
+#nativeContent #nativeMyGallaspyScreen :is(#myClubPoints,#myMembershipSection) > p:not(.intro-label) { color: #becddd !important; }
+#nativeContent #myClubPoints .my-points-stats > div {
+  background: #203d56 !important;
+  border: 1px solid #526f87 !important;
+  border-radius: 14px;
+}
+#nativeContent #myClubPoints .my-points-stats > div:first-child {
+  background: linear-gradient(145deg,#164b3a,#123d32) !important;
+  border-color: #78b19c !important;
+}
+#nativeContent #myClubPoints .my-points-stats strong { color: #fff !important; font-variant-numeric: tabular-nums; }
+#nativeContent #myClubPoints .my-points-stats span { color: #c2e5d6 !important; }
+#nativeContent #myClubPoints #myPointsRefresh { color: #fff !important; background: #203d56 !important; border: 1px solid #526f87 !important; min-height: 44px; }
+#nativeContent #myClubPoints .my-points-history { border-color: #36536b !important; }
+#nativeContent #myClubPoints .my-points-history > .intro-label { color: #a8dbc5 !important; }
+#nativeContent #myClubPoints #myPointsActivity { background: #f8fbfa !important; color: #10263f !important; padding: 12px; border-radius: 12px; }
+#nativeContent #myClubPoints #myPointsActivity .my-empty { color: #526478 !important; }
+#nativeContent #myClubPoints .my-points-wallet { background: #f8fbfa !important; color: #10263f !important; border: 1px solid #cbd9d4 !important; border-top: 3px solid #d5b771 !important; }
+#nativeContent #myClubPoints .my-points-wallet > .intro-label { color: #175b45 !important; }
+#nativeContent #myClubPoints .my-wallet-earning-row b { background: #e0f1e8; border-radius: 7px; padding: 8px 6px; color: #175b45 !important; }
+#nativeContent #myClubPoints .my-wallet-coming-soon { background: #eef3f0 !important; color: #10263f !important; }
+#nativeContent #myClubPoints .my-reward-tiers li { background: #fff !important; color: #10263f !important; font-size: 10px; }
+#nativeContent #myMembershipSection .my-membership-details {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  padding: 12px !important;
+  border-radius: 12px;
+}
+#nativeContent #myMembershipSection .my-membership-details > div { border-color: #d5e1db !important; }
+#nativeContent #myMembershipSection .my-membership-details span { color: #526478 !important; }
+#nativeContent #myMembershipSection .my-membership-details strong { color: #10263f !important; overflow-wrap: anywhere; }
+#nativeContent #nativeMyGallaspyScreen #myMembershipSection .my-membership-benefits {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  padding: 14px !important;
+}
+#nativeContent #myMembershipSection .my-membership-benefits > h4 { color: #10263f !important; }
+#nativeContent #myMembershipSection .my-membership-benefits > p { color: #526478 !important; }
+#nativeContent #myMembershipSection .my-membership-benefits > .intro-label { color: #175b45 !important; }
+#nativeContent #myMembershipSection .membership-price {
+  background: linear-gradient(135deg,#142a40,#203d56) !important;
+  border: 1px solid #d5b771 !important;
+  border-radius: 14px;
+}
+#nativeContent #myMembershipSection .membership-price :is(strong,p,small) { color: #fff !important; }
+#nativeContent #myMembershipSection .membership-price span { color: #e7c680 !important; }
+#nativeContent #myMembershipSection .ng6-disclosure summary { color: #175b45 !important; }
+#nativeContent #myMembershipSection .membership-benefit-group li { background: transparent !important; border-color: #d5e1db !important; }
+#nativeContent #myMembershipSection .membership-benefit-group li strong { color: #10263f !important; }
+#nativeContent #myMembershipSection .membership-benefit-group li span { color: #526478 !important; }
+#nativeContent #myMembershipSection #myMembership:not(:disabled) { background: #175b45 !important; color: #fff !important; min-height: 48px; }

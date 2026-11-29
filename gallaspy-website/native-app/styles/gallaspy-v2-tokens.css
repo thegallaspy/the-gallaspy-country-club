@@ -1,0 +1,8 @@
+/* Gallaspy V2 — brand, semantic and platform-native interface tokens. */
+:root{
+ --gg-midnight:#08101E;--gg-smoked:#101D33;--gg-navy:#0F1E36;--gg-forest:#0E4D38;--gg-emerald:#18A56B;--gg-red:#E62E2D;--gg-white:#FFFFFF;--gg-paper:#F8F9FA;--gg-ink:#111827;--gg-slate:#5A6577;--gg-gold:#C5A059;--gg-amber:#A85B00;--gg-danger-ink:#B42323;--gg-line:#E2E6EA;--gg-dark-line:rgba(255,255,255,.14);--gg-glass:rgba(8,16,30,.85);
+ --gg-space-1:4px;--gg-space-2:8px;--gg-space-3:12px;--gg-space-4:16px;--gg-space-5:20px;--gg-space-6:24px;--gg-space-8:32px;
+ --gg-radius-tag:4px;--gg-radius-button:6px;--gg-radius-card:12px;--gg-radius-pill:999px;--gg-tap:44px;--gg-tab-height:68px;
+ --gg-font:-apple-system,BlinkMacSystemFont,Roboto,system-ui,sans-serif;--gg-mono:ui-monospace,SFMono-Regular,"Roboto Mono",Menlo,monospace;--gg-ease:cubic-bezier(.2,.8,.2,1);--gg-feedback:140ms;--gg-reveal:280ms;--gg-shadow:0 8px 24px rgba(8,16,30,.1);
+ --gd-midnight:var(--gg-midnight);--gd-heritage:var(--gg-smoked);--gd-elevated:var(--gg-smoked);--gd-white:var(--gg-white);--gd-forest:var(--gg-forest);--gd-red:var(--gg-red);--gd-paper:var(--gg-paper);--gd-line:#38465B;--gd-green-light:#B5E5CA;--tab-height:var(--gg-tab-height);
+}

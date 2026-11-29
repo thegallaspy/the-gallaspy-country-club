@@ -1,0 +1,22 @@
+/* V3.03: targeted device QA corrections, scoped to existing screens. */
+#nativeContent #nativeHomeScreen #ggHomePlay:has(.gg301-next-round:not([hidden])) .ng4-quick {display:none!important;}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick[hidden] {display:none!important;}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick button:not(:nth-child(2)) .ng4-icon,
+#nativeContent #nativePlayScreen:not(.gg-schedule-mode) .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target="playShotTracer"],[data-play-target="playGolfRules"],[data-play-target="playProgressSection"]) .ng4-icon,
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button .ng4-icon {color:#F3D574!important;stroke:#F3D574!important;}
+#nativeContent #nativePlayScreen:not(.gg-schedule-mode) .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target="playShotTracer"],[data-play-target="playGolfRules"],[data-play-target="playProgressSection"]) .ng4-icon svg {color:inherit!important;stroke:currentColor!important;}
+#nativeContent #nativePlayScreen #ggScheduleHub:not([hidden]) {gap:12px!important;}
+#nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-heading {gap:4px!important;margin-bottom:0!important;}
+#nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-heading h2 {font-size:34px!important;margin:4px 0!important;line-height:1.05!important;}
+#nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-entry:not([data-gg-schedule-action=partners],[data-gg-schedule-action=club]) {min-height:94px!important;padding:10px!important;gap:5px!important;}
+#nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-entry svg {width:20px!important;height:20px!important;padding:4px!important;}
+#nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-entry small {line-height:1.25!important;color:#CBD5E1!important;}
+#nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-upcoming {margin-top:4px!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .gg20-saved {background:#111A2E!important;color:#F8FAFC!important;border:1px solid rgba(255,255,255,.10)!important;border-radius:14px!important;box-shadow:var(--gh-depth);}
+#nativeContent #nativeShopScreen[data-proshop-ready] .gg20-saved h3 {color:#F8FAFC!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .gg20-saved > .gg20-kicker {color:#F3D574!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .gg20-saved > .gg20-note {color:#CBD5E1!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial h3 {font-size:clamp(24px,7vw,32px)!important;letter-spacing:-.035em!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .gh-collection-badge {font-size:9px!important;letter-spacing:.03em!important;padding:3px 6px!important;max-width:100%;box-sizing:border-box;}
+#nativeContent #nativeHomeScreen #ggHomePlay .gg-club-activity {background:#111A2E!important;border:1px solid rgba(255,255,255,.10)!important;box-shadow:var(--gh-depth);}
+#nativeContent .gg303-round-manage {min-height:44px;padding:8px 12px;background:transparent;color:#F3D574;border:1px solid #D4AF3766;border-radius:999px;font-weight:700;}

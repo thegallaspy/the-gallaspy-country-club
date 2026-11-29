@@ -21,6 +21,8 @@ import "./site-v11.css";
 import "./site-v12.css";
 import "./site-final.css";
 import "./site-compact.css";
+import "../native-app/styles/digital-tokens.css";
+import "./site-digital.css";
 
 export const dynamic = "force-dynamic";
 

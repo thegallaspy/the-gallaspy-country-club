@@ -18,7 +18,9 @@
     const verified = typeof window.gallaspyVerifiedPlayerName === "string"
       ? window.gallaspyVerifiedPlayerName.trim() : "";
     const firstName = verified.split(/\s+/)[0]?.slice(0, 32) || "";
-    el.textContent = firstName ? `WELCOME BACK, ${firstName.toLocaleUpperCase()}` : "WELCOME TO YOUR CLUBHOUSE";
+    const hour = new Date().getHours();
+    const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+    el.textContent = firstName ? `${greeting}, ${firstName}` : "Welcome to your clubhouse";
   }
 
   function getLocalRounds() {
@@ -49,10 +51,23 @@
     }
   }
 
-  function setRound(name, details, status = "") {
+  const roundButton = screen.querySelector('[aria-labelledby="homeRoundsTitle"] .home-club-card button');
+  let selectedRegistration = null;
+  roundButton?.addEventListener('click', event => {
+    if (!selectedRegistration) return;
+    event.stopImmediatePropagation();
+    window.openClubRoute?.(selectedRegistration);
+  }, true);
+  function setRound(name, details, status = "", href = null) {
     if ($("homeNextRoundName")) $("homeNextRoundName").textContent = name;
     if ($("homeNextRoundDetails")) $("homeNextRoundDetails").textContent = details;
     if ($("homeNextRoundStatus")) $("homeNextRoundStatus").textContent = status;
+    selectedRegistration = null;
+    if (typeof href === 'string' && href.startsWith('/rounds/register?') && ['REGISTRATION OPEN','WAITLIST AVAILABLE'].includes(status)) {
+      const url = new URL(href, 'https://thegallaspy.com');
+      if (url.searchParams.get('round')) selectedRegistration = href;
+    }
+    if (roundButton) roundButton.textContent = selectedRegistration ? (status === 'WAITLIST AVAILABLE' ? 'Join waitlist →' : 'Register for round →') : 'View club rounds →';
   }
 
   async function loadNextRound() {
@@ -87,7 +102,7 @@
         const venue = [place.name, place.city, place.state].filter(Boolean).join(" · ");
         setRound(next.name || "Upcoming Gallaspy Round",
           [next.dateLabel || next.date, venue].filter(Boolean).join(" · ") || "Course and date to be announced",
-          next.status === "REGISTRATION_OPEN" ? "REGISTRATION OPEN" : next.status === "WAITLIST" ? "WAITLIST AVAILABLE" : "SEE EVENT DETAILS");
+          next.status === "REGISTRATION_OPEN" ? "REGISTRATION OPEN" : next.status === "WAITLIST" ? "WAITLIST AVAILABLE" : "SEE EVENT DETAILS", next.registrationHref);
       }
       lastFetch = Date.now();
     } catch {

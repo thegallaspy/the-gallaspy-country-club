@@ -1,0 +1,467 @@
+
+/* THE GALLASPY V2.29
+   Schedule / Telemetry / Community */
+
+:root {
+  --gg229-navy: #0B1220;
+  --gg229-panel: #111D31;
+  --gg229-line: #38465B;
+  --gg229-green: #104D3A;
+  --gg229-mint: #B4E1CC;
+  --gg229-gold: #D4B477;
+}
+
+/* ===================================
+   01 / SCHEDULE
+   =================================== */
+
+#nativeContent #ggScheduleHub .gg-activity-rows {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  column-gap: 8px;
+}
+
+#nativeContent #ggScheduleHub .gg-activity-rows > p {
+  grid-column: 1 / -1;
+}
+
+#nativeContent #ggScheduleHub .gg-activity-rows .gg-content-row {
+  width: 100% !important;
+  min-width: 0;
+  text-align: left !important;
+  padding: 12px 0 !important;
+}
+
+#nativeContent #ggScheduleHub
+.gg-activity-rows .gg-content-row strong {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+
+#nativeContent #ggScheduleHub
+.gg-activity-rows .gg-content-row small {
+  font-size: 11px !important;
+  line-height: 1.4 !important;
+}
+
+#nativeContent #ggScheduleHub
+.gg-activity-rows .gg226-pocket-button {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  justify-self: end;
+  width: auto !important;
+  min-width: 72px;
+  min-height: 44px !important;
+  padding: 6px 9px !important;
+  border: 1px solid #39755F !important;
+  border-radius: 24px !important;
+  background: transparent !important;
+  color: #B4E1CC !important;
+  font-size: 10px !important;
+  font-weight: 750 !important;
+  white-space: nowrap;
+  box-shadow: none !important;
+}
+
+/* The existing course picker now belongs to PLAY. */
+
+#nativeContent #nativePlayScreen
+.play-dashboard-nav .gg229-course-planner {
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  box-sizing: border-box;
+  border: 1px solid #38465B;
+  border-radius: 12px;
+  padding: 14px;
+  background: #111D31;
+  display: grid;
+  gap: 9px;
+}
+
+#nativeContent #nativePlayScreen
+.gg229-course-planner[hidden],
+#nativeContent #nativePlayScreen.gg-schedule-mode
+.gg229-course-planner {
+  display: none !important;
+}
+
+.gg229-course-planner h3 {
+  font-size: 18px !important;
+  margin: 0 !important;
+  color: white !important;
+}
+
+.gg229-course-planner p {
+  font-size: 12px;
+  margin: 0;
+  color: #C1CDDC;
+}
+
+.gg229-course-planner select {
+  min-height: 44px !important;
+  width: 100%;
+  font-size: 16px !important;
+}
+
+.gg229-course-planner button {
+  min-height: 44px !important;
+  background: #104D3A !important;
+  color: white !important;
+  border: 1px solid #39755F;
+  border-radius: 8px;
+  font-weight: 750;
+}
+
+/* ===================================
+   02 / UNIFIED PLAYER HQ TELEMETRY
+   =================================== */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myGolfPerformance {
+  padding: 15px !important;
+  background: #111D31 !important;
+  border: 1px solid #38465B !important;
+  border-radius: 14px !important;
+  color: white !important;
+  margin-bottom: 20px !important;
+}
+
+/* Preserve original metric IDs and updates,
+   but remove their duplicated presentation. */
+
+#myGolfPerformance.gg229-unified > h3,
+#myGolfPerformance.gg229-unified > .my-stats {
+  display: none !important;
+}
+
+#nativeContent #myGolfPerformance.gg229-unified
+.gg21-hero {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+#nativeContent #myGolfPerformance.gg229-unified
+.gg21-hero h3 {
+  color: white !important;
+  font-size: 23px !important;
+  line-height: 1.2 !important;
+  margin: 6px 0 14px !important;
+}
+
+#nativeContent #myGolfPerformance.gg229-unified
+.gg21-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 8px !important;
+}
+
+#nativeContent #myGolfPerformance.gg229-unified
+.gg21-cell {
+  min-height: 78px !important;
+  padding: 11px 8px !important;
+  border: 1px solid #38465B !important;
+  border-radius: 10px !important;
+  background: #0D192B !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+#nativeContent #myGolfPerformance.gg229-unified
+.gg21-cell small {
+  color: #C1CDDC !important;
+  font-size: 10px !important;
+  line-height: 1.25 !important;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+#nativeContent #myGolfPerformance.gg229-unified
+.gg21-cell strong {
+  color: white !important;
+  font: 750 26px/1.1 -apple-system,
+    BlinkMacSystemFont,sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: normal !important;
+}
+
+#nativeContent #myGolfPerformance.gg229-unified
+.my-empty {
+  color: #C1CDDC !important;
+  font-size: 11px !important;
+}
+
+/* Thin 3px radial progress indicators. */
+
+#nativeContent #myGolfPerformance
+.gg-personal-telemetry {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid #38465B !important;
+  border-radius: 0 !important;
+  padding: 16px 0 4px !important;
+  margin: 14px 0 0 !important;
+}
+
+#nativeContent #myGolfPerformance
+.gg-personal-telemetry h3 {
+  color: white !important;
+  font-size: 16px !important;
+}
+
+#nativeContent #myGolfPerformance
+.gg-personal-telemetry p {
+  color: #C1CDDC !important;
+  font-size: 11px !important;
+}
+
+#nativeContent
+.gg-personal-telemetry .gg-telemetry-ring {
+  width: 64px !important;
+  height: 64px !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  opacity: 1 !important;
+  background:
+    radial-gradient(
+      circle,
+      #111D31 0,
+      #111D31 calc(50% * 1.41421356 - 3px),
+      transparent calc(50% * 1.41421356 - 2.5px)
+    ),
+    conic-gradient(
+      #25A87B var(--gg-ring,0%),
+      #38465B 0
+    ) !important;
+  color: #B4E1CC !important;
+  font: 750 17px/1 -apple-system,
+    BlinkMacSystemFont,sans-serif !important;
+}
+
+/* Exactly 3px inset face, independent of screen size. */
+
+#nativeContent
+.gg-personal-telemetry .gg-telemetry-ring {
+  position: relative;
+  isolation: isolate;
+  background:
+    conic-gradient(
+      #25A87B var(--gg-ring,0%),
+      #38465B 0
+    ) !important;
+}
+
+#nativeContent
+.gg-personal-telemetry .gg-telemetry-ring::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: #111D31;
+  z-index: -1;
+}
+
+#nativeContent
+.gg-personal-telemetry .gg-telemetry-ring.gg-no-data,
+#nativeContent
+.gg-personal-telemetry .gg229-putts-ring {
+  background: #38465B !important;
+}
+
+/* PUTTS is a measured count, not a percentage. */
+
+#nativeContent
+.gg-personal-telemetry .gg-telemetry-cell small {
+  color: #C1CDDC !important;
+  font-size: 10px !important;
+  letter-spacing: .05em;
+}
+
+/* Player HQ live metadata */
+
+#nativeContent #myDashboardNavigation
+.gg229-meta {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 4px 7px;
+  border-radius: 20px;
+  background: #EAF5EF;
+  border: 1px solid #D4E9DC;
+  color: #104D3A !important;
+  font-size: 9px !important;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: .04em;
+}
+
+#nativeContent #myDashboardNavigation
+.gg228-flight .gg229-meta {
+  background: #253346;
+  border-color: #76643E;
+  color: #D4B477 !important;
+}
+
+/* ===================================
+   03 / COMMUNITY FEED
+   =================================== */
+
+#nativeContent #nativeCommunityScreen
+.gg23-tabs {
+  margin-bottom: 12px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.community-header {
+  margin-bottom: 4px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.community-title {
+  font-size: 29px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg-community-kicker {
+  margin: 4px 0 10px !important;
+  font-size: 10px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-feed-toolbar {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-inline-search {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-inline-search h3 {
+  display: none !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-inline-search form {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) 44px !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-inline-search input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px !important;
+  background: #111D31 !important;
+  border: 1px solid #38465B !important;
+  border-radius: 9px !important;
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+  font-size: 16px !important;
+  padding: 8px 12px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-inline-search input::placeholder {
+  color: #AEBCCC !important;
+  -webkit-text-fill-color: #AEBCCC !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-inline-search form button {
+  display: grid;
+  place-items: center;
+  width: 44px !important;
+  min-height: 44px !important;
+  background: #104D3A !important;
+  border-radius: 9px !important;
+  padding: 0 !important;
+}
+
+.gg229-inline-search form button svg {
+  width: 21px;
+  height: 21px;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-inline-search #communityGolferStatus:empty,
+#nativeContent #nativeCommunityScreen
+.gg229-inline-search #communityGolferResults:empty {
+  display: none !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-inline-search #communityGolferStatus {
+  color: #C1CDDC !important;
+  font-size: 12px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-feed-toolbar .gallaspy-community-media-filters {
+  margin: 0 !important;
+  gap: 3px !important;
+  padding: 3px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-feed-toolbar .gallaspy-community-media-filters button {
+  min-height: 44px !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.gg229-feed-toolbar #communityRefreshPosts {
+  flex: 0 0 44px !important;
+  min-width: 44px !important;
+  font-size: 0 !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.community-feed-heading {
+  margin: 10px 0 !important;
+  font-size: 18px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+.ng-compose-toggle {
+  min-height: 44px !important;
+  margin-bottom: 8px !important;
+  padding: 8px 12px !important;
+  font-size: 12px !important;
+}
+
+#nativeContent #nativeCommunityScreen
+#communityFeed {
+  gap: 10px !important;
+}
+
+/* Maintain navigation clarity and safe interaction. */
+
+@media (max-width: 350px) {
+  #nativeContent #ggScheduleHub
+  .gg226-pocket-button {
+    min-width: 64px !important;
+    padding-inline: 6px !important;
+  }
+
+  #myGolfPerformance.gg229-unified
+  .gg21-cell strong {
+    font-size: 22px !important;
+  }
+}

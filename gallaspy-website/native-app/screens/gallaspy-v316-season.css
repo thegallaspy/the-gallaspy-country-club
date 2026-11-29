@@ -1,0 +1,21 @@
+#nativeContent #nativeEventScreen[data-season] .gg316-calendar{display:grid;gap:12px;color:#F8FAFC;min-width:0}
+#nativeContent #nativeEventScreen[data-season] .gg316-calendar[hidden]{display:none!important}
+#nativeContent #nativeEventScreen[data-season] .gg316-calendar h1{font-size:clamp(1.8rem,7vw,2.5rem);line-height:1.08;letter-spacing:-.04em;margin:0}
+#nativeContent #nativeEventScreen[data-season] .gg316-calendar p,#nativeContent #nativeEventScreen[data-season] .gg316-portal-body p{color:#C9D4E3;line-height:1.5;margin:0 0 8px;font-size:.875rem}
+#nativeContent #nativeEventScreen[data-season] .gg316-kicker{font-size:.7rem!important;color:#F3D574!important;letter-spacing:.1em;font-weight:800;margin:0;font-variant-numeric:tabular-nums}
+#nativeContent #nativeEventScreen[data-season] .gg316-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px;min-width:0}
+#nativeContent #nativeEventScreen[data-season] .gg316-tabs button{min-height:44px;white-space:normal;overflow-wrap:anywhere;background:#17233B;color:#D4DDE9;border:1px solid #ffffff20;border-radius:8px;font:inherit;font-size:.75rem;font-weight:800;padding:8px 4px}
+#nativeContent #nativeEventScreen[data-season] .gg316-tabs button[aria-pressed=true]{background:#F8FAFC;color:#080E1A;border-bottom:3px solid #E63946}
+#nativeContent #nativeEventScreen[data-season] .gg316-list,#nativeContent #nativeEventScreen[data-season] .gg316-board,#nativeContent #nativeEventScreen[data-season] .gg316-portal-body{display:grid;gap:10px;min-width:0}
+#nativeContent #nativeEventScreen[data-season] .gg316-month{font-size:1.1rem;color:#F3D574;margin:12px 0 0}
+#nativeContent #nativeEventScreen[data-season] .gg316-row{background:#17233B;border:1px solid #ffffff20;border-radius:14px;padding:14px;display:grid;gap:10px;min-width:0;color:#F8FAFC}
+#nativeContent #nativeEventScreen[data-season] .gg316-row strong{display:block;font-size:1.05rem;line-height:1.3;margin:4px 0;overflow-wrap:anywhere}
+#nativeContent #nativeEventScreen[data-season] .gg316-status{color:#B6E4CF!important;font-size:.8rem}
+#nativeContent #nativeEventScreen[data-season] .gg316-action{min-height:44px;background:#13523B;border:1px solid #ffffff25;color:#fff;font:inherit;font-size:.875rem;font-weight:800;border-radius:10px;padding:10px 12px;white-space:normal;width:100%;overflow-wrap:anywhere}
+#nativeContent #nativeEventScreen[data-season] .gg316-note{background:#17233B;border-left:2px solid #D4AF37;padding:12px;border-radius:8px;color:#D4DDE9;font-size:.875rem;line-height:1.45}
+#nativeContent #nativeEventScreen[data-season] .gg316-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#nativeContent #nativeEventScreen[data-season] .gg316-teams>div{display:grid;justify-items:center;gap:8px;background:#17233B;border-radius:12px;padding:14px 6px;text-align:center}
+#nativeContent #nativeEventScreen[data-season] .gg316-teams img{width:64px;height:64px;object-fit:contain}
+#nativeContent #nativeEventScreen[data-season] .gg316-portal-body .gg22-event-card{margin:8px 0 0!important;padding:12px!important}
+#nativeContent #nativeEventScreen[data-season] .gg316-portal-body .gg22-count{font-size:1.3rem!important;line-height:1.3!important;white-space:normal!important}
+@media(max-width:350px){#nativeContent #nativeEventScreen[data-season] .gg316-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}

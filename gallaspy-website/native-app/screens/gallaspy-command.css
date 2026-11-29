@@ -1,0 +1,31 @@
+/* Phase 03: dark dashboard, bright operational forms. */
+#nativeContent #nativePlayScreen {background:var(--gd-midnight)!important;color:var(--gd-white)!important;}
+#nativeContent #nativePlayScreen .play-heading:not([hidden]) {padding:20px 16px!important;border-radius:14px!important;margin-bottom:10px!important;}
+#nativeContent #nativePlayScreen .play-heading h2 {font-size:clamp(24px,7vw,32px)!important;line-height:1.06!important;}
+#nativeContent #nativePlayScreen .play-heading p:last-child {color:var(--gd-muted)!important;font-size:13px!important;}
+#nativeContent #nativePlayScreen .ng2-weather-launch:not([hidden]) {background:var(--gd-elevated)!important;color:white!important;border:1px solid var(--gd-line)!important;border-radius:12px!important;}
+#nativeContent #nativePlayScreen .ng2-weather-launch :is(span,strong,small) {color:white!important;}
+#nativeContent #nativePlayScreen .ng2-weather-launch small {color:var(--gd-green-light)!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]:not([hidden]) {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;background:transparent!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>.gd-command-label {grid-column:1/-1;color:var(--gd-green-light)!important;font-size:16px!important;letter-spacing:.05em;margin:16px 0 3px!important;text-transform:uppercase;}
+.gd-command-label small {display:block;color:var(--gd-muted)!important;font-size:12px;font-weight:500;letter-spacing:0;text-transform:none;margin-top:4px;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button:nth-child(n) {background:var(--gd-heritage)!important;border:1px solid var(--gd-line)!important;border-radius:12px!important;min-height:84px!important;padding:12px!important;color:white!important;display:flex!important;flex-direction:column;justify-content:center!important;align-items:flex-start!important;gap:5px!important;text-align:left!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button:nth-child(n) span {color:white!important;font-size:14px!important;line-height:1.25!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button:nth-child(n) small {color:var(--gd-muted)!important;font-size:12px!important;line-height:1.35!important;text-transform:none!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button:nth-child(n) .ng4-icon {color:var(--gd-green-light)!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button:nth-child(n)::after {color:var(--gd-green-light)!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button[data-play-mode="host"] {grid-column:1/-1;background:linear-gradient(125deg,#174d3b,#10392e)!important;border-color:var(--gd-green)!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button[data-play-mode="host"] span:not(.ng4-icon) {font-size:19px!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button[data-play-target="playProgressSection"] {grid-column:1/-1;min-height:70px!important;}
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button.gd-command-event {grid-column:1/-1;background:linear-gradient(115deg,#172f48,#10243b)!important;border-color:var(--gd-gold)!important;min-height:74px!important;}
+#nativeContent #nativePlayScreen .gallaspy-play-page-header :is(h2,button) {color:white!important;}
+#nativeContent #nativePlayScreen .gallaspy-play-page-header button {background:var(--gd-heritage)!important;}
+/* Immediate screenshot contrast repairs; shop and profile layouts remain intact. */
+#nativeContent #nativeMyGallaspyScreen .my-v2-navigation:not(.my-v3-detail-open) button:nth-child(n) {background:var(--gd-heritage)!important;color:white!important;border-color:var(--gd-line)!important;}
+#nativeContent #nativeMyGallaspyScreen .my-v2-navigation:not(.my-v3-detail-open) button:nth-child(n) small {color:var(--gd-muted)!important;}
+#nativeContent #nativeMyGallaspyScreen #myGolfPerformance h3 {color:#10243b!important;visibility:visible!important;}
+#nativeContent #nativeMyGallaspyScreen #myOpenSettings {color:var(--gd-green-light)!important;}
+#nativeContent #nativeShopScreen #nativeShopViewBag {background:var(--gd-elevated)!important;color:white!important;border-color:var(--gd-line)!important;}
+#nativeContent #nativeShopScreen #nativeShopViewBag svg {color:white!important;stroke:currentColor!important;}
+#nativeContent #nativeHomeScreen .ng4-quick button {min-height:70px!important;}
+@media(prefers-reduced-motion:reduce){#nativeContent #nativePlayScreen button {transition:none!important;}}

@@ -1,0 +1,118 @@
+/* Phase 08 — personal scoring and passport. Data and scoring rules unchanged. */
+#nativeContent #nativePlayScreen :is(#playScorecardLaunch,[data-play-panel="progress"]):not([hidden]) {
+  background: #142a40 !important;
+  color: #fff !important;
+  border: 1px solid #36536b !important;
+  border-radius: 16px !important;
+}
+#nativeContent #nativePlayScreen :is(#playScorecardLaunch,[data-play-panel="progress"]) > h3 {
+  color: #fff !important;
+  letter-spacing: -.035em;
+}
+#nativeContent #nativePlayScreen :is(#playScorecardLaunch,[data-play-panel="progress"]) > p {
+  color: #becddd !important;
+}
+#nativeContent #nativePlayScreen .play-stats > div {
+  background: #203d56 !important;
+  border-color: #36536b !important;
+  border-radius: 12px;
+}
+#nativeContent #nativePlayScreen .play-stats span { color: #a8dbc5 !important; }
+#nativeContent #nativePlayScreen .play-stats strong { color: #fff !important; font-variant-numeric: tabular-nums; }
+#nativeContent #nativePlayScreen #playStartScorecard {
+  background: #175b45 !important;
+  color: #fff !important;
+  min-height: 48px;
+}
+#nativeContent #nativePlayScreen #playContinueScorecard {
+  background: #203d56 !important;
+  color: #fff !important;
+  min-height: 48px;
+}
+/* Keep the score table light for outdoor legibility. */
+#nativeContent #nativePlayScreen #playScorecard:not([hidden]) {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  border: 1px solid #cbd9d4;
+  padding: 12px !important;
+}
+#nativeContent #nativePlayScreen #playScorecard > h3 { color: #10263f !important; font-size: 26px; }
+#nativeContent #nativePlayScreen #playScorecard > .intro-label { color: #175b45 !important; }
+#nativeContent #playScorecard .gallaspy-hole-editor {
+  background: linear-gradient(145deg,#142a40,#184637) !important;
+  color: #fff !important;
+  border: 1px solid #36536b;
+  border-radius: 16px;
+}
+#nativeContent #playScorecard :is(#scoreboardHoleLabel,.gallaspy-hole-par,#scoreboardHoleResult) { color: #d0e9dd !important; }
+#nativeContent #playScorecard #scoreboardSelectedScore { color: #fff !important; font-size: 48px; font-variant-numeric: tabular-nums; }
+#nativeContent #playScorecard .gallaspy-score-controls button {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+#nativeContent #playScorecard .gallaspy-hole-navigation button:not(:disabled) {
+  background: #203d56 !important;
+  color: #fff !important;
+  min-height: 44px;
+}
+#nativeContent #playScorecard .gallaspy-hole-navigation button:disabled { min-height: 44px; }
+#nativeContent #playScorecard .gallaspy-scoreboard-stats > div {
+  background: #e5f1eb !important;
+  border: 1px solid #d0e1d8;
+}
+#nativeContent #playScorecard .gallaspy-scoreboard-stats span { color: #175b45 !important; }
+#nativeContent #playScorecard .gallaspy-scoreboard-stats strong { color: #10263f !important; font-variant-numeric: tabular-nums; }
+#nativeContent #playScorecard .gallaspy-scoreboard-total { background: #142a40 !important; color: #fff !important; }
+#nativeContent #playScorecard .gallaspy-scoreboard-total > :is(span,strong) { color: #fff !important; }
+#nativeContent #playScorecard #playSaveRound:not(:disabled) { background: #175b45 !important; color: #fff !important; min-height: 48px; }
+#nativeContent #playScorecard :is(.play-fields input,#playRoundLength) { font-size: 16px; }
+#nativeContent #nativePlayScreen #playRoundHistory {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  border-radius: 12px;
+  padding: 10px;
+}
+/* Passport and season history retain real computed values and status labels. */
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport:not([hidden]),
+#nativeContent #nativeMyGallaspyScreen .my-panel:has(#myGolfYear):not([hidden]) {
+  background: #142a40 !important;
+  color: #fff !important;
+  border: 1px solid #36536b !important;
+  border-radius: 16px !important;
+}
+#nativeContent #nativeMyGallaspyScreen :is(#myGolfPassport,.my-panel:has(#myGolfYear)) > :is(h3,h4) { color: #fff !important; }
+#nativeContent #nativeMyGallaspyScreen :is(#myGolfPassport,.my-panel:has(#myGolfYear)) > :is(.intro-label,label) { color: #a8dbc5 !important; }
+#nativeContent #nativeMyGallaspyScreen :is(#myGolfPassport,.my-panel:has(#myGolfYear)) > p:not(.intro-label) { color: #becddd !important; }
+#nativeContent #nativeMyGallaspyScreen :is(.my-passport-stats,.my-season-stats) > div {
+  background: #203d56 !important;
+  border-color: #526f87 !important;
+  border-radius: 10px;
+  padding-inline: 6px;
+}
+#nativeContent #nativeMyGallaspyScreen :is(.my-passport-stats,.my-season-stats) strong { color: #fff !important; font-variant-numeric: tabular-nums; }
+#nativeContent #nativeMyGallaspyScreen :is(.my-passport-stats,.my-season-stats) span { color: #a8dbc5 !important; overflow-wrap: anywhere; }
+#nativeContent #myGolfPassport .passport-course strong { color: #fff !important; }
+#nativeContent #myGolfPassport :is(.passport-course span,.passport-empty) { color: #becddd !important; }
+#nativeContent #myGolfPassport .passport-stamp {
+  color: #e7c680 !important;
+  border-color: #e7c680 !important;
+  transform: rotate(-8deg);
+}
+#nativeContent #myGolfPassport .passport-badge {
+  background: #203d56 !important;
+  border: 1px solid #e7c680 !important;
+  border-radius: 12px;
+}
+#nativeContent #myGolfPassport .passport-badge strong { color: #fff !important; }
+#nativeContent #myGolfPassport .passport-badge span { color: #e7c680 !important; }
+#nativeContent #myGolfPassport .passport-badge.locked { opacity: 1; border-color: #526f87 !important; }
+#nativeContent #myGolfPassport .passport-badge.locked span { color: #becddd !important; }
+#nativeContent #nativeMyGallaspyScreen #myRecentRounds {
+  background: #f8fbfa !important;
+  color: #10263f !important;
+  border-radius: 12px;
+  padding: 10px;
+}

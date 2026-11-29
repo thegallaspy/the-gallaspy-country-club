@@ -1,0 +1,35 @@
+/* V2.02 HOME — editorial, breathable, no alternate marketing headline. */
+#nativeContent #nativeHomeScreen [data-ng2-page=today]:not([hidden]){display:flex;flex-direction:column;gap:24px}
+#nativeContent #nativeHomeScreen [data-ng2-page=today] > [hidden]{display:none!important}
+#nativeContent #nativeHomeScreen .ng2-segments{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-radius:8px!important;padding:4px!important;gap:4px!important;margin-bottom:20px!important}
+#nativeContent #nativeHomeScreen .ng2-segments button{border-radius:6px!important;font-size:12px!important;color:#C1CDDC!important;min-height:44px!important}
+#nativeContent #nativeHomeScreen .ng2-segments button[aria-pressed=true]{color:var(--gg-navy)!important;background:var(--gg-white)!important;box-shadow:inset 0 -3px var(--gg-red)!important}
+#nativeContent #nativeHomeScreen .gd-pulse-hero{margin:0!important;padding:20px!important;min-height:184px!important;border-radius:12px!important;background:linear-gradient(135deg,var(--gg-midnight) 30%,var(--gg-smoked))!important;box-shadow:none!important}
+#nativeContent #nativeHomeScreen .gd-pulse-falcon{right:12px;width:88px!important;height:88px!important;object-fit:contain;animation:none!important;filter:none!important}
+#nativeContent #nativeHomeScreen .gg-brand-lockup{font-size:clamp(30px,9.5vw,46px)!important;letter-spacing:-.05em!important}
+#nativeContent #nativeHomeScreen .gg-home-section{display:grid;gap:12px;margin:0!important;min-width:0}
+.gg-home-section-head{display:grid;gap:4px;margin:0}.gg-home-section-head h2{color:var(--gg-white)!important;font-size:24px;line-height:1.12;letter-spacing:-.03em;margin:0!important;font-weight:800}.gg-home-kicker{font:700 10px/1.2 var(--gg-mono);letter-spacing:.12em;color:var(--gg-white);margin:0!important}
+#ggHomePlay .gg-home-kicker{color:#B5E5CA}#ggHomeCompete .gg-home-kicker{color:#FF7776}#ggHomeGather .gg-home-kicker{color:var(--gg-white)}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin:0!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick button:nth-child(2){grid-column:1/-1!important;grid-row:1!important;padding:16px!important;min-height:88px!important;background:var(--gg-forest)!important;border:1px solid #39755F!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick button:not(:nth-child(2)){min-height:80px!important;padding:12px!important;background:var(--gg-white)!important;border-radius:12px!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick button:not(:nth-child(2)) .ng4-icon{color:var(--gg-forest)!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng3-daily-weather{padding:16px!important;background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-radius:12px!important;box-shadow:none!important;margin:0!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng3-temp{font:800 36px/1 var(--gg-mono)!important;color:var(--gg-white)!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng3-day strong{color:var(--gg-white)!important}
+#nativeContent #nativeHomeScreen #ggHomePlay [aria-labelledby=homeRoundsTitle],#nativeContent #nativeHomeScreen #ggHomeGather .home-community-section{background:var(--gg-white)!important;margin:0!important;padding:16px!important;border:1px solid var(--gg-line)!important;border-radius:12px!important;box-shadow:none!important}
+#nativeContent #nativeHomeScreen #ggHomePlay [aria-labelledby=homeRoundsTitle] .home-club-card,#nativeContent #nativeHomeScreen #ggHomeGather .home-community-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important}
+#nativeContent #nativeHomeScreen #ggHomePlay [aria-labelledby=homeRoundsTitle] .home-section-heading,#nativeContent #nativeHomeScreen #ggHomeGather .home-section-heading{border-bottom:1px solid var(--gg-line);padding-bottom:12px;margin-bottom:12px}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-championship{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-top:3px solid var(--gg-red)!important;border-radius:12px!important;padding:16px!important;margin:0!important;box-shadow:none!important;gap:12px!important}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-feature-label{color:#FF7776!important;font:700 10px/1.2 var(--gg-mono);letter-spacing:.08em}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-event-actions{gap:12px!important}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-event-actions button{min-height:44px!important;border-radius:6px!important;color:var(--gg-white)!important;border-color:var(--gg-dark-line)!important}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-event-actions button:first-child{background:var(--gg-white)!important;color:var(--gg-navy)!important;border-color:var(--gg-white)!important}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng4-countdown{font-family:var(--gg-mono);color:var(--gg-white)!important;animation:none!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .ng4-community-preview{background:var(--gg-paper)!important;border:1px solid var(--gg-line)!important;border-radius:8px!important;padding:12px!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gd-pulse-social,#nativeContent #nativeHomeScreen #ggHomeGather .gd-pulse-account{gap:12px!important;margin:0!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gd-pulse-account .gd-pulse-action{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;color:var(--gg-white)!important;min-height:72px}
+#nativeContent #nativeHomeScreen #ggHomeGather .gd-pulse-account .gd-pulse-action small{color:#C1CDDC!important}
+#nativeContent #nativeHomeScreen #ggHomeGather .gd-pulse-account .gd-pulse-arrow{color:#FF7776!important}
+@media(max-width:340px){#nativeContent #nativeHomeScreen .gg-home-section-head h2{font-size:21px}#nativeContent #nativeHomeScreen .ng2-segments button{font-size:10px!important}}
+@media(prefers-reduced-motion:reduce){#nativeContent #nativeHomeScreen [data-ng2-page=today] *{animation:none!important;scroll-behavior:auto!important;transition:none!important}}

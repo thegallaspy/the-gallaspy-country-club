@@ -1,0 +1,362 @@
+
+/* THE GALLASPY — V2.28 SIGNATURE FINISH */
+
+:root {
+  --gg228-navy: #0B1220;
+  --gg228-panel: #111D31;
+  --gg228-green: #104D3A;
+  --gg228-mint: #B4E1CC;
+  --gg228-gold: #D4B477;
+  --gg228-line: #38465B;
+}
+
+/* HEADER */
+
+.topbar .ng4-profile-shortcut,
+.topbar .ng5-header-avatar {
+  display: none !important;
+}
+
+.topbar {
+  background: var(--gg228-navy) !important;
+  box-shadow: none !important;
+}
+
+/* NAVIGATION */
+
+.tabbar .tab {
+  min-height: 52px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #C1CDDC !important;
+  box-shadow: none !important;
+}
+
+.tabbar .tab.active,
+.tabbar .tab[aria-current="page"] {
+  background: transparent !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 -2px #E62E2D !important;
+}
+
+.tabbar .tab[data-route="/play"].active,
+.tabbar .tab[data-route="/play"][aria-current="page"] {
+  background: #133C2D !important;
+  border-color: #39755F !important;
+  color: white !important;
+}
+
+.tabbar .tab[data-route="/play"]:not(.active):not([aria-current="page"]) {
+  background: transparent !important;
+  color: #C1CDDC !important;
+  border-color: transparent !important;
+}
+
+.tabbar .tab svg {
+  width: 23px !important;
+  height: 23px !important;
+}
+
+.tabbar .tab-label {
+  font-size: 9px !important;
+}
+
+/* CHAMPIONSHIP */
+
+#nativeContent #ggHomeCompete-title {
+  letter-spacing: -.025em !important;
+  font-size: clamp(24px, 7vw, 32px) !important;
+  line-height: 1.15 !important;
+  word-spacing: .04em;
+}
+
+#nativeContent #ggHomeCompete .ng3-championship {
+  padding: 16px !important;
+  border-radius: 14px !important;
+}
+
+#nativeContent #ggHomeCompete .ng3-event-actions {
+  gap: 8px !important;
+}
+
+#nativeContent #ggHomeCompete .ng3-event-actions button {
+  min-height: 44px !important;
+  padding: 10px 6px !important;
+  font-size: 12px !important;
+}
+
+/* PLAYER ID */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-dashboard-title h2 {
+  font-size: clamp(27px, 8vw, 38px) !important;
+  letter-spacing: -.035em !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity {
+  padding: 16px !important;
+  margin-bottom: 14px !important;
+  border-radius: 14px !important;
+}
+
+#nativeContent #myPlayerIdentity .my-identity-top {
+  gap: 12px !important;
+  min-width: 0;
+}
+
+#nativeContent #myPlayerIdentity .my-identity-details {
+  min-width: 0;
+}
+
+#nativeContent #myPlayerIdentity .my-identity-details h3 {
+  font-size: clamp(18px, 5.7vw, 26px) !important;
+  overflow-wrap: anywhere;
+}
+
+#nativeContent #myPlayerIdentity .gg-holo-flip {
+  min-height: 44px !important;
+  padding: 10px !important;
+  font-size: 14px !important;
+}
+
+#nativeContent #myPlayerIdentity .my-identity-note {
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+}
+
+/* REWARDS */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards {
+  padding: 14px !important;
+  margin-bottom: 18px !important;
+  background: #172D40 !important;
+  border: 1px solid var(--gg228-gold) !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards .ng3-point-balance {
+  font: 800 32px/1.1 -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-feature-settings: normal !important;
+  font-variant-numeric: normal !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen .ng3-profile-rewards button {
+  font-size: 13px !important;
+}
+
+/* PLAYER HQ — CONSISTENT DESTINATION TILES */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myDashboardNavigation:not(.my-v3-detail-open) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0,1fr)) !important;
+  gap: 10px !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myDashboardNavigation:not(.my-v3-detail-open) button:not([data-my-view="overview"]) {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  min-height: 112px !important;
+  padding: 13px !important;
+  gap: 7px !important;
+  background: #FFFFFF !important;
+  border: 1px solid #DDE3EA !important;
+  border-radius: 12px !important;
+  color: #101D33 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+}
+
+#nativeContent #myDashboardNavigation button small {
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+  color: #596577 !important;
+}
+
+#myDashboardNavigation .gg228-icon,
+#myDashboardNavigation .ng4-icon {
+  width: 23px !important;
+  height: 23px !important;
+  color: #104D3A !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myDashboardNavigation:not(.my-v3-detail-open) .gg228-flight {
+  grid-column: 1 / -1 !important;
+  background: #142238 !important;
+  color: white !important;
+  border: 1px solid var(--gg228-gold) !important;
+  min-height: 90px !important;
+}
+
+#nativeContent #myDashboardNavigation .gg228-flight small,
+#nativeContent #myDashboardNavigation .gg228-flight svg {
+  color: var(--gg228-gold) !important;
+}
+
+/* PERFORMANCE */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-stats strong,
+#nativeContent #nativeMyGallaspyScreen .gg21-cell strong {
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  font-feature-settings: normal !important;
+}
+
+#nativeContent #myGolfPerformance .gg21-hero h3 {
+  color: white !important;
+  font-size: 21px !important;
+}
+
+#nativeContent #myGolfPerformance .gg21-hero {
+  padding: 12px !important;
+  border-radius: 12px !important;
+}
+
+#nativeContent #myGolfPerformance .gg21-grid {
+  gap: 7px !important;
+}
+
+#nativeContent #myGolfPerformance .gg21-cell {
+  padding: 9px !important;
+}
+
+#nativeContent #myGolfPerformance .gg21-cell small {
+  font-size: 11px !important;
+}
+
+.gg-personal-telemetry .gg-telemetry-ring.gg-no-data {
+  background: #101D33 !important;
+  border: 3px solid #39755F;
+  opacity: 1 !important;
+  color: #B4E1CC !important;
+  box-sizing: border-box;
+}
+
+/* PLAY */
+
+#nativeContent #nativePlayScreen .play-heading h2 {
+  font-size: clamp(32px, 9vw, 44px) !important;
+  letter-spacing: -.04em !important;
+}
+
+#nativeContent #nativePlayScreen .play-heading {
+  padding-bottom: 12px !important;
+}
+
+#nativeContent #nativePlayScreen .ng2-weather-launch {
+  min-height: 65px !important;
+  padding: 12px !important;
+  border-radius: 12px !important;
+}
+
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button[data-play-target="playScorecardLaunch"] {
+  min-height: 95px !important;
+  padding: 14px !important;
+  border-radius: 12px !important;
+}
+
+#nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button:is([data-play-caddie],[data-play-target="playShotTracer"],[data-play-target="playGolfRules"],[data-play-target="playProgressSection"]) {
+  min-height: 99px !important;
+  padding: 13px !important;
+  border-radius: 12px !important;
+}
+
+#nativeContent #nativePlayScreen .play-dashboard-nav button small {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+
+/* SCHEDULE — ONE COURSE PLANNING ACTION */
+
+#nativeContent #ggScheduleHub .gg-schedule-upcoming {
+  padding: 14px !important;
+}
+
+#nativeContent #ggScheduleHub .gg-schedule-upcoming h3 {
+  font-size: 20px !important;
+  line-height: 1.2 !important;
+}
+
+#nativeContent #ggScheduleHub .gg-content-row {
+  padding-block: 10px !important;
+  min-height: 54px !important;
+}
+
+#nativeContent #ggScheduleHub .gg-content-row strong {
+  font-size: 15px !important;
+}
+
+#nativeContent #ggScheduleHub .gg-content-row small {
+  font-size: 12px !important;
+}
+
+#ggScheduleHub .gg228-planning-label {
+  font-size: 12px !important;
+  font-weight: 750;
+  letter-spacing: .06em;
+  color: #B4E1CC !important;
+  margin: 4px 0 0 !important;
+}
+
+#ggScheduleHub.gg228-single-pocket .gg226-pocket-button {
+  display: none !important;
+}
+
+#nativeContent #ggScheduleHub .gg24-schedule-picker select {
+  min-height: 44px !important;
+  font-size: 14px !important;
+}
+
+#nativeContent #ggScheduleHub .gg-schedule-note {
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+}
+
+/* COMMUNITY */
+
+#nativeContent #communityTimelineView .community-post {
+  border-radius: 12px !important;
+  padding: 14px !important;
+}
+
+#nativeContent #communityTimelineView .gg23-discover {
+  border-radius: 12px !important;
+  padding: 12px !important;
+}
+
+#nativeContent #communityTimelineView .ng-compose-toggle {
+  min-height: 44px !important;
+}
+
+#nativeContent #communityTimelineView .community-feed-heading {
+  font-size: 21px !important;
+}
+
+/* PRESS FEEDBACK */
+
+@media (prefers-reduced-motion: no-preference) {
+  #myDashboardNavigation button,
+  .play-dashboard-nav button,
+  .gg-schedule-entry {
+    transition: transform 120ms ease,
+                background-color 120ms ease;
+  }
+
+  #myDashboardNavigation button:active,
+  .play-dashboard-nav button:active,
+  .gg-schedule-entry:active {
+    transform: scale(.98);
+  }
+}
+
+@media (max-width: 350px) {
+  #nativeContent #myDashboardNavigation button {
+    padding: 10px !important;
+  }
+
+  #nativeContent #nativeMyGallaspyScreen .my-dashboard-title h2 {
+    font-size: 26px !important;
+  }
+}

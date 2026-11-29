@@ -23,6 +23,7 @@
     const [lat, lon] = (region?.value || "33.7490,-84.3880").split(",");
     const params = new URLSearchParams({lat, lon});
     const status = $("weatherStatus");
+    delete $("weatherLocation").dataset.forecastTime;
     status.textContent = "Updating playing conditions...";
     refresh.disabled = true;
     $("weatherLocation").textContent = region?.selectedOptions[0]?.textContent || "Atlanta, GA";
@@ -83,6 +84,7 @@
         hourly.append(card);
       });
 
+      $("weatherLocation").dataset.forecastTime = current.time || "";
       status.textContent = "Forecast updated.";
 
     } catch (error) {

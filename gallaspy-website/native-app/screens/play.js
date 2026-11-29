@@ -18,6 +18,33 @@
   let holeCount = 18;
   let selectedHole = 0;
   let selectedNine = 0;
+  let draftId = null;
+  // V3.11: active-round persistence
+  let courseSnapshot = null, snapshotVisible = false;
+  function tokenOwner(token) {
+    try { const part=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+      const sub=JSON.parse(atob(part)).sub; return typeof sub==='string'&&sub ? sub : null;
+    } catch { return null; }
+  }
+  function renderCourseSnapshot() {
+    const label=$("scoreboardHoleLabel");
+    let line=$("ggV311TeeData");
+    if (!line) { line=document.createElement('p'); line.id='ggV311TeeData'; label.after(line); }
+    const row=courseSnapshot?.holes?.[selectedHole];
+    line.hidden=!row || !snapshotVisible;
+    line.textContent=line.hidden?'':`${courseSnapshot.teeName} · ${row.yards} yd${row.hcp===null?'':` · Stroke index ${row.hcp}`} · ${courseSnapshot.provisional?'Provisional':'Published'} tee data`;
+  }
+  async function refreshSnapshotOwner() {
+    snapshotVisible=false; renderCourseSnapshot();
+    const snap=courseSnapshot;
+    try { const owner=tokenOwner(await window.gallaspyAuth?.getCheckoutAccessToken?.());
+      if(snap===courseSnapshot && snap) snapshotVisible=!!owner&&owner===snap.owner;
+    } catch {}
+    renderCourseSnapshot();
+  }
+  function invalidateSnapshot() { courseSnapshot=null; snapshotVisible=false; }
+
+  const newRoundId = () => `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 
   if (!start || !form || !holes || !course || !date || !save || !history) return;
 
@@ -45,6 +72,13 @@
       values.every(n => Number.isInteger(n) && n >= 3 && n <= 6);
   }
 
+  // V3.06: never overwrite unreadable or filtered-out history.
+  function rawRounds() {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+    if (!Array.isArray(raw)) throw new Error("Invalid round history.");
+    return raw;
+  }
+
   function getRounds() {
     const value = readJSON(STORAGE_KEY, []);
     return Array.isArray(value)
@@ -53,7 +87,7 @@
           [9, 18].includes(r.holeCount ?? 18) &&
           validScores(r.scores, r.holeCount ?? 18) &&
           (!r.pars || validPars(r.pars, r.holeCount ?? 18))
-        )
+        ).map(r => ({ ...r, total: r.scores.reduce((a, b) => a + b, 0) }))
       : [];
   }
 
@@ -64,13 +98,17 @@
 
   function saveDraft() {
     try {
+      draftId ||= newRoundId();
       localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        id: draftId,
         course: course.value,
         date: date.value,
         holeCount,
         pars: pars.slice(0, holeCount),
-        strokes: strokes.slice(0, holeCount)
+        strokes: strokes.slice(0, holeCount),
+        selectedHole, courseSnapshot
       }));
+      window.dispatchEvent(new Event("gallaspy:draft-changed"));
     } catch {
       message.textContent = "Unable to save draft on this device.";
     }
@@ -79,6 +117,8 @@
   function clearDraft() {
     try {
       localStorage.removeItem(DRAFT_KEY);
+      draftId = null;
+      window.dispatchEvent(new Event("gallaspy:draft-changed"));
     } catch {}
   }
 
@@ -156,6 +196,7 @@
           input.addEventListener("change", () => {
             const n = Number(input.value);
             if (Number.isInteger(n) && n >= 3 && n <= 6) {
+              if (pars[i] !== n) invalidateSnapshot();
               pars[i] = n;
               saveDraft();
               renderHoles();
@@ -178,8 +219,7 @@
           }
 
           button.addEventListener("click", () => {
-            selectedHole = i;
-            renderHoles();
+            selectHole(i);
           });
 
           cell.append(button);
@@ -204,6 +244,7 @@
 
     selectedHole = index;
     selectedNine = Math.floor(index / 9);
+    saveDraft();
     renderHoles();
     updateScoreboard();
   }
@@ -269,6 +310,7 @@
     $("scoreboardBackNine").hidden = holeCount === 9;
     $("scoreboardPrevious").disabled = selectedHole === 0;
     $("scoreboardNext").disabled = selectedHole === holeCount - 1;
+    renderCourseSnapshot();
   }
 
   function adjustScore(change) {
@@ -327,6 +369,12 @@
         : "—";
   }
 
+  // GALLASPY V2.31 ROUND HISTORY REFRESH
+  window.addEventListener("gallaspy:rounds-changed", () => {
+    updateStats();
+    renderHistory();
+  });
+
   function renderHistory() {
     history.replaceChildren();
     const rounds = getRounds().slice().reverse();
@@ -367,13 +415,15 @@
       remove.textContent = "DELETE";
       remove.setAttribute("aria-label", `Delete round at ${round.course}`);
       remove.addEventListener("click", () => {
-        if (!confirm(`Delete your round at ${round.course}?`)) return;
-        const stored = getRounds();
-        const index = stored.findIndex(r => r.id === round.id);
-        if (index < 0) return;
-        stored.splice(index, 1);
+        if (!confirm(`Delete your personal scorecard at ${round.course} from this device? This updates your local statistics and cannot be undone. Official club records and synchronized copies are not deleted.`)) return;
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+          const stored = rawRounds();
+          const matches = stored.filter(r => r?.id === round.id);
+          if (!round.id || matches.length !== 1 || matches[0].course !== round.course ||
+              matches[0].date !== round.date || JSON.stringify(matches[0].scores) !== JSON.stringify(round.scores)) {
+            throw new Error("Round changed or could not be uniquely identified.");
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(stored.filter(r => r?.id !== round.id)));
           window.dispatchEvent(new Event("gallaspy:rounds-changed"));
           updateStats();
           renderHistory();
@@ -469,6 +519,7 @@
   }
 
   function resetForm() {
+    invalidateSnapshot();
     course.value = "";
     date.value = new Date().toLocaleDateString("en-CA");
     holeCount = 18;
@@ -483,6 +534,7 @@
 
   const draft = readJSON(DRAFT_KEY, null);
   if (draft && typeof draft === "object") {
+    draftId = typeof draft.id === "string" && draft.id ? draft.id : newRoundId();
     holeCount = draft.holeCount === 9 ? 9 : 18;
     roundLength.value = String(holeCount);
     course.value = typeof draft.course === "string" ? draft.course : "";
@@ -496,6 +548,10 @@
         strokes[i] = Number.isInteger(n) && n >= 1 && n <= 20 ? n : null;
       });
     }
+    selectedHole=Number.isInteger(draft.selectedHole)&&draft.selectedHole>=0&&draft.selectedHole<holeCount?draft.selectedHole:0;
+    selectedNine=Math.floor(selectedHole/9);
+    const snap=draft.courseSnapshot;
+    if(snap && typeof snap.owner==='string' && typeof snap.teeName==='string' && snap.courseName===course.value && Array.isArray(snap.holes) && snap.holes.length===holeCount && snap.holes.every((h,j)=>h&&h.number===j+1&&h.par===pars[j]&&Number.isInteger(h.yards)&&h.yards>0)) courseSnapshot=snap;
   } else {
     date.value = new Date().toLocaleDateString("en-CA");
   }
@@ -508,6 +564,9 @@
     const next = Number(roundLength.value);
     if (![9, 18].includes(next)) return;
 
+    if (next===holeCount) return;
+    if (strokes.some(Number.isInteger)) { roundLength.value=String(holeCount); message.textContent="Round length cannot change after scoring begins."; return; }
+    invalidateSnapshot();
     holeCount = next;
     selectedHole = 0;
     selectedNine = 0;
@@ -515,7 +574,13 @@
     saveDraft();
   });
 
-  course.addEventListener("input", saveDraft);
+  course.addEventListener("input", () => {
+    if(courseSnapshot && course.value!==courseSnapshot.courseName) {
+      if(strokes.some(Number.isInteger)) { course.value=courseSnapshot.courseName; message.textContent="Course cannot change after scoring begins."; return; }
+      invalidateSnapshot(); renderCourseSnapshot();
+    }
+    saveDraft();
+  });
   date.addEventListener("change", saveDraft);
 
   const continueButton = $("playContinueScorecard");
@@ -537,6 +602,9 @@
 
   function openScorecard() {
     form.hidden = false;
+    void refreshSnapshotOwner();
+    const mode=form.querySelector('.gg-round-mode');
+    if(mode && mode.getAttribute('aria-pressed')==='false') mode.click();
     if (launch) launch.hidden = true;
 
     const content = document.getElementById("nativeContent");
@@ -603,23 +671,34 @@
       return;
     }
 
-    const rounds = getRounds();
     const total = strokes.slice(0, holeCount)
       .reduce((a, b) => a + b, 0);
 
-    rounds.push({
-      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+    draftId ||= newRoundId();
+    const record = {
+      id: draftId,
       course: name,
       date: date.value,
       pars: pars.slice(0, holeCount),
       scores: strokes.slice(0, holeCount),
       holeCount,
       total
-    });
+    };
 
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(rounds));
-      window.dispatchEvent(new Event("gallaspy:rounds-changed"));
+      const rounds = rawRounds();
+      const previous = rounds.filter(r => r?.id === record.id);
+      if (previous.length) {
+        if (previous.length !== 1 || JSON.stringify(previous[0]) !== JSON.stringify(record)) {
+          throw new Error("Round ID conflict. Your draft has been retained.");
+        }
+      } else {
+        // Persist the ID before committing history, allowing a safe retry after interruption.
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ id: draftId, course: name, date: date.value,
+          holeCount, pars: record.pars, strokes: record.scores, selectedHole, courseSnapshot }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...rounds, record]));
+      }
+      // V3.20 completion event is dispatched after the draft is cleared.
     } catch {
       message.textContent = "Unable to save. Check device storage.";
       return;
@@ -632,8 +711,110 @@
     form.hidden = true;
     if (launch) launch.hidden = false;
     updateLaunch();
+    window.dispatchEvent(new CustomEvent("gallaspy:rounds-changed", {detail:{completedRoundId:record.id}}));
     start.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 
+  // V3.10: authenticated course selection, independent of the legacy cloud scorecard bridge.
+  (() => {
+    const api = "https://thegallaspy.com/api/v1/courses";
+    const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
+    const panel = el("section");
+    panel.className = "gg-v310-course-selector";
+    const title = el("h4", "COURSE INTELLIGENCE");
+    const search = el("input"); search.type = "search"; search.placeholder = "Search golf courses"; search.maxLength = 100; search.setAttribute("aria-label", "Search golf courses");
+    const find = el("button", "Find course"); find.type = "button";
+    const status = el("p", "Select a course to load its published scorecard, or enter details manually."); status.setAttribute("role", "status");
+    const results = el("div");
+    const layoutSelect = el("select"); layoutSelect.setAttribute("aria-label", "Course layout"); layoutSelect.hidden = true;
+    const teeSelect = el("select"); teeSelect.setAttribute("aria-label", "Tee set"); teeSelect.hidden = true;
+    const length = el("select"); length.setAttribute("aria-label", "Number of holes"); length.hidden = true;
+    const preview = el("p");
+    const apply = el("button", "Use this scorecard →"); apply.type = "button"; apply.hidden = true;
+    panel.append(title, search, find, status, results, layoutSelect, teeSelect, length, preview, apply);
+    form.querySelector(".gallaspy-round-details")?.before(panel);
+    let version = 0, selected = null, payload = null;
+    const option = (select, value, label) => { const n = el("option", label); n.value = value; select.append(n); };
+    const resetSelections = () => { layoutSelect.hidden = teeSelect.hidden = length.hidden = apply.hidden = true; preview.textContent = ""; payload = null; };
+    async function request(params) {
+      const token = await window.gallaspyAuth?.getCheckoutAccessToken?.();
+      if (!token) throw new Error("Sign in to My Gallaspy to search the course directory.");
+      const reply = await fetch(api + "?" + new URLSearchParams(params), { headers: { Authorization: "Bearer " + token }, cache: "no-store" });
+      const data = await reply.json();
+      if (!reply.ok || data.success !== true) throw new Error(data.error?.message || "Course data unavailable.");
+      return { data, token };
+    }
+    async function chooseCourse(c) {
+      const id = ++version; selected = c; resetSelections(); results.replaceChildren(); status.textContent = "Loading layouts…";
+      try {
+        const {data} = await request({ course_id: c.id }); if (id !== version || form.hidden) return;
+        layoutSelect.replaceChildren(); option(layoutSelect, "", "Choose layout");
+        for (const l of data.layouts || []) if (l.available) option(layoutSelect, l.id, `${l.layout_name} · ${l.hole_count} holes`);
+        if (layoutSelect.options.length < 2) { status.textContent = "No scorecard available yet. Use manual round details."; return; }
+        layoutSelect.hidden = false; status.textContent = c.name;
+        if (layoutSelect.options.length === 2) { layoutSelect.selectedIndex = 1; await chooseLayout(); }
+      } catch(e) { if(id === version) status.textContent = e.message || "Unable to load layouts."; }
+    }
+    async function chooseLayout() {
+      const id = ++version, layoutId = layoutSelect.value; teeSelect.hidden = length.hidden = apply.hidden = true; preview.textContent = ""; payload = null;
+      if (!layoutId || !selected) return;
+      status.textContent = "Loading tee sets…";
+      try {
+        const {data,token} = await request({course_id:selected.id,layout_id:layoutId}); if(id !== version || form.hidden) return;
+        payload = {data,token}; teeSelect.replaceChildren(); option(teeSelect,"","Choose tees");
+        for(const t of data.tees || []) if(t.complete && Array.isArray(t.holes) && [9,18].includes(t.holes.length)) option(teeSelect,t.id,`${t.name} · ${t.total_yards} yd`);
+        if(teeSelect.options.length < 2) { status.textContent = "No complete tee scorecard yet. Use manual round details."; return; }
+        teeSelect.hidden = false; status.textContent = data.provisional ? "Provisional scorecard · personal scoring only" : "Published course scorecard · personal scoring only";
+      } catch(e) { if(id === version) status.textContent = e.message || "Unable to load tees."; }
+    }
+    layoutSelect.addEventListener("change", () => void chooseLayout());
+    function showPreview() {
+      const t = payload?.data?.tees?.find(t => t.id === teeSelect.value);
+      apply.hidden = !t; preview.textContent = ""; if(!t) return;
+      const count = Number(length.value); const rows = t.holes.slice(0,count);
+      preview.textContent = `${t.name} · ${rows.length} holes · Par ${rows.reduce((n,h)=>n+h.par,0)} · ${rows.reduce((n,h)=>n+h.yards,0).toLocaleString()} yd`;
+      const ratings = (t.ratings || []).map(r=>`${r.rating_category} ${r.course_rating}/${r.slope_rating}`);
+      if(count===18 && ratings.length) preview.textContent += " · Rating/slope " + ratings.join(" · ");
+    }
+    teeSelect.addEventListener("change", () => {
+      const t=payload?.data?.tees?.find(t=>t.id===teeSelect.value); length.replaceChildren();
+      if(t) { if(t.holes.length===18) option(length,"18","18 holes"); option(length,"9",t.holes.length===18?"Front 9":"9 holes"); }
+      length.hidden=!t; showPreview();
+    });
+    length.addEventListener("change",showPreview);
+    async function runSearch() {
+      const q=search.value.trim(); if(q.length<2){status.textContent="Enter at least two characters.";return;}
+      const id=++version; selected=null; resetSelections(); results.replaceChildren(); status.textContent="Searching…";
+      try {
+        const {data}=await request({q}); if(id!==version||form.hidden)return;
+        for(const c of data.courses || []) { const b=el("button",[c.name,c.city,c.state].filter(Boolean).join(" · ")); b.type="button"; b.addEventListener("click",()=>void chooseCourse(c)); results.append(b); }
+        status.textContent=results.children.length?"Choose your course.":"No matching courses. Try a shorter name or enter details manually.";
+      } catch(e){if(id===version)status.textContent=e.message||"Course search unavailable.";}
+    }
+    find.addEventListener("click",()=>void runSearch()); search.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();void runSearch();}});
+    apply.addEventListener("click", async () => {
+      const snap=payload; const t=snap?.data?.tees?.find(t=>t.id===teeSelect.value); const count=Number(length.value);
+      if(!t||![9,18].includes(count)||t.holes.length<count)return;
+      if(strokes.some(Number.isInteger)){status.textContent="Course selection cannot change after scoring begins.";return;}
+      const rows=t.holes.slice(0,count); if(!validPars(rows.map(h=>h.par),count)||!rows.every((h,i)=>h.number===i+1&&Number.isInteger(h.yards)&&h.yards>0)){status.textContent="Incomplete tee data. Use manual details.";return;}
+      const id=version;
+      try { if(await window.gallaspyAuth?.getCheckoutAccessToken?.()!==snap.token) throw new Error("Session changed. Search for your course again."); }
+      catch(e){status.textContent=e.message;return;}
+      if(id!==version||form.hidden||strokes.some(Number.isInteger)||teeSelect.value!==t.id||Number(length.value)!==count)return;
+      const owner = tokenOwner(snap.token);
+      if (!owner) { status.textContent="Sign in again to save course data."; return; }
+      course.value=snap.data.course.name; holeCount=count; roundLength.value=String(count); selectedHole=selectedNine=0;
+      courseSnapshot={owner, courseName:course.value, teeName:t.name, provisional:snap.data.provisional===true, holes:rows.map(h=>({number:h.number,par:h.par,yards:h.yards,hcp:Number.isInteger(h.hcp)?h.hcp:null}))};
+      snapshotVisible=true;
+      pars.fill(4); rows.forEach((h,i)=>{pars[i]=h.par;}); renderHoles(); saveDraft(); updateScoreboard();
+      status.textContent=`Loaded ${t.name} tees · ${count} holes. Tee data stored with your personal draft when device storage succeeds.`;
+      panel.dataset.applied="true"; preview.textContent += " · Ready to score";
+      course.dispatchEvent(new Event("input",{bubbles:true}));
+    });
+    new MutationObserver(()=>{if(form.hidden){++version; resetSelections(); results.replaceChildren(); search.value=""; status.textContent="Choose a course or enter details manually."; delete panel.dataset.applied;}}).observe(form,{attributes:true,attributeFilter:["hidden"]});
+  })();
+
+  document.addEventListener('visibilitychange',()=>{if(!form.hidden) void refreshSnapshotOwner();});
+  window.addEventListener('online',()=>{if(!form.hidden) void refreshSnapshotOwner();});
   updateLaunch();
 })();

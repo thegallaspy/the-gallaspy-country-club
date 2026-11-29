@@ -1,0 +1,38 @@
+/* V2.11 — distinct signature event identities; preserve every official mark, registration route and date. */
+#nativeContent #nativeEventScreen:not([hidden]){background:var(--gg-midnight)!important;color:var(--gg-white)!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-inner{display:grid;gap:20px}
+#nativeContent #nativeEventScreen .gallaspy-hub-back{min-height:44px;color:var(--gg-white)!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-hero{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-top:3px solid var(--gg-red)!important;border-radius:12px!important;padding:20px!important;box-shadow:none!important}
+#nativeContent #nativeEventScreen:has([data-gallaspy-hub-view=cup][aria-pressed=true]) .gallaspy-hub-hero{background:var(--gg-forest)!important;border-color:#39755F!important;border-top-color:var(--gg-white)!important}
+#nativeContent #nativeEventScreen:has([data-gallaspy-hub-view=gala][aria-pressed=true]) .gallaspy-hub-hero{border-top-color:var(--gg-gold)!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-hero h1{font-size:clamp(30px,9vw,44px)!important;line-height:1.05;letter-spacing:-.045em}
+#nativeContent #nativeEventScreen .gallaspy-hub-overline{font:700 10px var(--gg-mono);letter-spacing:.12em;color:var(--gg-white)!important}
+#nativeContent #nativeEventScreen #gallaspyHubDate{font:700 11px/1.5 var(--gg-mono);letter-spacing:.04em;color:var(--gg-white)!important}
+#nativeContent #nativeEventScreen #gallaspyHubMark{object-fit:contain}
+#nativeContent #nativeEventScreen .gallaspy-hub-tabs{display:flex!important;overflow-x:auto;gap:8px;background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-radius:8px!important;padding:4px!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-tabs button{min-height:44px;flex:0 0 auto;white-space:nowrap;padding-inline:12px;border-radius:6px!important;background:transparent!important;color:#C1CDDC!important;border:0!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-tabs button[aria-pressed=true]{background:var(--gg-white)!important;color:var(--gg-navy)!important;border-bottom:3px solid var(--gg-red)!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-panel:not([hidden]){background:var(--gg-white)!important;border:1px solid var(--gg-line)!important;color:var(--gg-navy)!important;border-radius:10px!important;padding:20px!important;box-shadow:none!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-panel h2{font-size:clamp(24px,7vw,32px)!important;color:var(--gg-navy)!important;letter-spacing:-.035em;line-height:1.12}
+#nativeContent #nativeEventScreen .gallaspy-hub-panel .gallaspy-hub-eyebrow{font:700 10px var(--gg-mono);letter-spacing:.1em;color:var(--gg-forest)!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-panel p{color:var(--gg-slate)!important;font-size:14px;line-height:1.6}
+#nativeContent #nativeEventScreen .gallaspy-hub-card{background:var(--gg-paper)!important;border:1px solid var(--gg-line)!important;border-radius:8px!important;color:var(--gg-navy)!important;box-shadow:none!important;min-height:72px}
+#nativeContent #nativeEventScreen .gallaspy-hub-actions{gap:12px!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-actions button{background:var(--gg-forest)!important;color:var(--gg-white)!important;border:1px solid var(--gg-forest)!important;border-radius:6px!important;min-height:48px}
+#nativeContent #nativeEventScreen .gallaspy-hub-actions button:not(:first-child){background:var(--gg-white)!important;color:var(--gg-navy)!important;border-color:var(--gg-line)!important}
+#nativeContent #nativeEventScreen .gallaspy-cup-metrics{gap:12px!important}
+#nativeContent #nativeEventScreen .gallaspy-cup-metrics span{background:var(--gg-paper)!important;border:1px solid var(--gg-line)!important;border-radius:8px!important;color:var(--gg-slate)!important}
+#nativeContent #nativeEventScreen .gallaspy-cup-metrics strong{font:800 32px var(--gg-mono)!important;color:var(--gg-forest)!important}
+#nativeContent #nativeEventScreen .gallaspy-hub-note{background:var(--gg-paper)!important;border-left:3px solid var(--gg-gold);padding:12px!important;border-radius:4px}
+#nativeContent #nativeHomeScreen .gallaspy-event-entry>article{border-radius:10px!important;padding:16px!important;margin-bottom:16px!important;box-shadow:none!important}
+#nativeContent #nativeHomeScreen .gallaspy-event-entry>.gallaspy-event-feature{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-top:3px solid var(--gg-red)!important}
+#nativeContent #nativeHomeScreen .gallaspy-event-entry>.gallaspy-cup-feature{background:var(--gg-forest)!important;border:1px solid #39755F!important}
+#nativeContent #nativeHomeScreen .gallaspy-event-entry>.gallaspy-gala-feature{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-top:3px solid var(--gg-gold)!important}
+#nativeContent #nativeHomeScreen .gallaspy-event-entry>article :is(.gallaspy-signature-event-title,.gallaspy-signature-cup-heading,.gallaspy-signature-event-detail,.gallaspy-signature-event-subtitle,.gallaspy-signature-cup-tagline,.gallaspy-signature-team strong){color:var(--gg-white)!important}
+#nativeContent #nativeHomeScreen .gallaspy-event-entry .gallaspy-event-direct-actions button{min-height:44px!important;border-radius:6px!important;color:var(--gg-white)!important;padding:8px!important}
+#nativeContent #nativeHomeScreen .gallaspy-event-entry .gallaspy-event-direct-actions button:first-child{background:var(--gg-white)!important;color:var(--gg-navy)!important}
+/* Schedule V2 moved these panels onto light operational surfaces. */
+#nativeContent #nativePlayScreen :is(#playClubRounds,#playGolfCalendar):not([hidden]) > :is(h3,p){color:var(--gg-navy)!important}
+#nativeContent #nativePlayScreen #playClubRounds :is(.rounds-message,.rounds-section-title){color:var(--gg-navy)!important}
+.native-club-route[open]{background:var(--gg-paper)!important;color:var(--gg-navy)!important;font-family:var(--gg-font)}.native-club-route[open] :is(input,textarea,select){border-radius:6px!important;min-height:44px;font-size:16px}.native-club-route[open] button:not(:disabled){min-height:44px;border-radius:6px!important}
+@media(prefers-reduced-motion:reduce){#nativeContent #nativeEventScreen *{transition:none!important;animation:none!important}}

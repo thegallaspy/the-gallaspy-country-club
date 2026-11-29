@@ -1,0 +1,47 @@
+/* Release candidate: scoped accessibility and Player HQ polish. */
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-footer {
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:10px!important;
+}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-footer>div {
+  min-width:0;display:grid;grid-template-rows:auto 1fr;align-content:start;gap:6px;
+}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-footer span {
+  min-height:2.6em;line-height:1.3;overflow-wrap:anywhere;
+}
+#nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-footer strong {
+  font-variant-numeric:tabular-nums;white-space:normal!important;overflow-wrap:anywhere;
+}
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport:not([hidden]) {
+  background:#f7f9fa!important;color:#14243a!important;border-color:#dce3e8!important;
+}
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport>h3,
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport>.intro-label,
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport .my-passport-stats :is(strong,span) {
+  color:#14243a!important;
+}
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport>p:not(.intro-label),
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport .passport-empty {
+  color:#475569!important;
+}
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport .my-passport-stats>div {
+  min-width:0;background:#eaf0f3!important;border-color:#cbd5df!important;
+}
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport :is(.passport-course,.passport-badge) {
+  background:#eaf0f3!important;border-color:#cbd5df!important;opacity:1!important;
+}
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport :is(.passport-course,.passport-badge) strong {color:#14243a!important;}
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport :is(.passport-course,.passport-badge) span {color:#475569!important;}
+#nativeContent #nativeMyGallaspyScreen #myGolfPassport .gg18-passport .gg18-note {color:#c1cddd!important;}
+#nativeContent .gg317-grip {display:grid;gap:8px;margin:0;}
+#nativeContent .gg317-grip strong {font-size:1.25rem;color:#fff;font-variant-numeric:tabular-nums;}
+#nativeContent .gg317-grip progress {width:100%;height:12px;accent-color:#a8dbc5;}
+#nativeContent .gg317-grip small {color:#c1cddd;line-height:1.45;}
+#nativeContent :is(.play-dashboard-nav,.my-v2-navigation) .ng4-icon svg {
+  color:inherit!important;stroke:currentColor!important;
+}
+#nativeContent :is(.play-dashboard-nav,.my-v2-navigation) .ng4-icon svg [stroke]:not([stroke="none"]) {stroke:currentColor!important;}
+#nativeContent :is(.play-dashboard-nav,.my-v2-navigation) .ng4-icon {color:#f3d574!important;}
+@media(max-width:350px){
+  #nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-footer {grid-template-columns:repeat(2,minmax(0,1fr));}
+  #nativeContent #nativeMyGallaspyScreen #myGolfPassport .my-passport-stats {grid-template-columns:repeat(2,minmax(0,1fr));}
+}

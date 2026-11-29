@@ -579,6 +579,128 @@
 <link rel="stylesheet" href="./screens/gallaspy-experience.css">
   <link rel="stylesheet" href="./screens/gallaspy-clubhouse-2027.css">
   <link rel="stylesheet" href="./screens/members-locker.css">
+  <link rel="stylesheet" href="./screens/gallaspy-nextgen.css">
+  <link rel="stylesheet" href="./screens/gallaspy-r6.css">
+  <link rel="stylesheet" href="./styles/digital-tokens.css">
+  <link rel="stylesheet" href="./screens/gallaspy-digital.css">
+  <link rel="stylesheet" href="./screens/gallaspy-pulse.css">
+  <link rel="stylesheet" href="./screens/gallaspy-command.css">
+  <link rel="stylesheet" href="./screens/gallaspy-identity.css">
+  <link rel="stylesheet" href="./screens/gallaspy-proshop.css">
+  <link rel="stylesheet" href="./screens/gallaspy-golftech.css">
+  <link rel="stylesheet" href="./screens/gallaspy-social.css">
+  <link rel="stylesheet" href="./screens/gallaspy-performance.css">
+  <link rel="stylesheet" href="./screens/gallaspy-wallet.css">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <link rel="stylesheet" href="./styles/gallaspy-v2-tokens.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-foundation.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-home.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-schedule.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-oncourse.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-caddie.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-tracer.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-community.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-shop.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-profile.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-events.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-polish.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-signature.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-range.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-social-golf.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-flagship.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-player-hq.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-tournament.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-clubhouse.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v2-flight.css">
+
+<link rel="stylesheet" href="./screens/gallaspy-v226.css">
+<link rel="stylesheet" href="./screens/gallaspy-v227-cloud.css">
+<link rel="stylesheet" href="./screens/gallaspy-v228.css">
+<link rel="stylesheet" href="./screens/gallaspy-v229.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v230.css">
+<link rel="stylesheet" href="./screens/gallaspy-v231.css">
+<link rel="stylesheet" href="./screens/gallaspy-v301.css">
+<link rel="stylesheet" href="./screens/gallaspy-v302.css">
+<link rel="stylesheet" href="./screens/gallaspy-v303.css">
+<link rel="stylesheet" href="./screens/gallaspy-v310.css">
+<link rel="stylesheet" href="./screens/gallaspy-v315-annuals.css">
+<link rel="stylesheet" href="./screens/gallaspy-v317-polish.css">
+<link rel="stylesheet" href="./screens/gallaspy-v318-clubhouse.css">
+<link rel="stylesheet" href="./screens/gallaspy-v319-schedule.css">
+<link rel="stylesheet" href="./screens/gallaspy-v320-scorecard.css">
+<link rel="stylesheet" href="./screens/gallaspy-v322-onboarding.css">
+<link rel="stylesheet" href="./screens/gallaspy-v324-shop.css">
+<link rel="stylesheet" href="./screens/gallaspy-v3242-shop.css">
+<style> #foursomeHostForm label[hidden],#foursomeHostForm button[hidden]{display:none!important}.gg313-wizard{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}.gg313-wizard p{flex:1 0 100%;color:#F3D574;font-size:12px;font-weight:800;letter-spacing:.08em}.gg313-wizard button{min-height:44px} </style>
+<link rel="stylesheet" href="./screens/gallaspy-v316-season.css">
+<link rel="stylesheet" href="./screens/gallaspy-v325-journey.css">
 </head>
 
 <body>
@@ -983,6 +1105,7 @@
               <button type="button" id="communityAllPosts" aria-pressed="true">Latest</button>
               <button type="button" id="communityPhotoPosts" aria-pressed="false">Photos</button>
               <button type="button" id="communityVideoPosts" aria-pressed="false">Videos</button>
+              <button type="button" id="communityRoundPosts" aria-pressed="false">Rounds</button>
               <button type="button" id="communityRefreshPosts">Refresh</button>
             </div>
             <div id="communityFeed" aria-live="polite">
@@ -1608,8 +1731,9 @@
         <section class="native-shop-member-entry" aria-label="Private member access">
           <p class="intro-label">PRIVATE COLLECTIONS</p>
           <h3>MEMBERS LOCKER.</h3>
-          <p>Private access for approved Falcon Society members. Your personal locker code is required.</p>
+          <p>Exclusive access for all active official Gallaspy members. Apparel, golf accessories and club merchandise.</p>
           <button type="button" data-shop-exclusive="members">ENTER MEMBERS LOCKER →</button>
+          <button type="button" data-shop-exclusive="falcon-society">FALCON SOCIETY COLLECTION →</button>
         </section>
 
         <div id="nativeShopMemberCollections">
@@ -2186,24 +2310,7 @@
       }
     }
 
-    function openClubRoute(route) {
-      if (!navigator.onLine) {
-        updateConnectionState();
-        return;
-      }
-
-      const url = WEB_ORIGIN + route;
-      const browser = window.Capacitor?.Plugins?.Browser;
-
-      if (browser && window.Capacitor?.isNativePlatform?.()) {
-        browser.open({ url }).catch((error) => {
-          console.error("Unable to open club feature:", error);
-          window.open(url, "_blank", "noopener,noreferrer");
-        });
-      } else {
-        window.open(url, "_blank", "noopener,noreferrer");
-      }
-    }
+    function openClubRoute(route) { console.warn("Native route is not initialized:", route); }
 
     // Native Home/Rounds handlers are installed by screens/rounds.js.
     window.openClubRoute = openClubRoute;
@@ -2224,6 +2331,7 @@
   <script src="./screens/community-photos.js"></script>
   <script src="./screens/community.js"></script>
   <script src="./screens/ai-caddie.js"></script>
+  <script src="./screens/gallaspy-v313-workflow.js"></script>
   <script src="./screens/foursomes.js"></script>
   <script src="./screens/golf-calendar.js"></script>
   <script src="./screens/weather.js"></script>
@@ -2254,5 +2362,100 @@
   <script src="./screens/shot-tracer-preview.js"></script>
   <script src="./screens/shot-tracer-studio.js"></script>
   <script src="./screens/shot-tracer-auto-research.js"></script>
+  <script src="./screens/gallaspy-nextgen.js"></script>
+  <script src="./screens/gallaspy-pulse.js"></script>
+  <script src="./screens/gallaspy-command.js"></script>
+  <script src="./screens/gallaspy-identity.js"></script>
+  <script src="./screens/gallaspy-proshop.js"></script>
+  <script src="./screens/native-club-routes.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <script src="./screens/gallaspy-v2-foundation.js"></script>
+  <script src="./screens/gallaspy-v2-home.js"></script>
+  <script src="./screens/gallaspy-v2-schedule.js"></script>
+  <script src="./screens/gallaspy-v2-oncourse.js"></script>
+  <script src="./screens/gallaspy-v2-caddie.js"></script>
+  <script src="./screens/gallaspy-v2-tracer.js"></script>
+  <script src="./screens/gallaspy-v2-community.js"></script>
+  <script src="./screens/gallaspy-v312-carry.js"></script>
+  <script src="./screens/gallaspy-v2-polish.js"></script>
+  <script src="./screens/gallaspy-v2-signature.js"></script>
+  <script src="./screens/gallaspy-v2-range.js"></script>
+  <script src="./screens/gallaspy-v2-social-golf.js"></script>
+  <script src="./screens/gallaspy-v2-flagship.js"></script>
+  <script src="./screens/gallaspy-v2-player-hq.js"></script>
+  <script src="./screens/gallaspy-v2-tournament.js"></script>
+  <script src="./screens/gallaspy-v2-clubhouse.js"></script>
+  <script src="./screens/gallaspy-v2-flight-model.js"></script>
+  <script src="./screens/gallaspy-v2-flight-pdf.js"></script>
+  <script src="./screens/gallaspy-v2-flight.js"></script>
+
+<script src="./screens/gallaspy-v226.js"></script>
+<script src="./screens/gallaspy-v227-cloud.js"></script>
+<script src="./screens/gallaspy-v228.js"></script>
+<script src="./screens/gallaspy-v229.js"></script>
+  <script src="./screens/gallaspy-v230.js"></script>
+<script src="./screens/gallaspy-v231.js"></script>
+<script src="./screens/gallaspy-v301.js"></script>
+<script src="./screens/gallaspy-v302.js"></script>
+<script src="./screens/gallaspy-v303.js"></script>
+<script src="./screens/gallaspy-v315-annuals.js"></script>
+<script src="./screens/gallaspy-v317-polish.js"></script>
+<script src="./screens/gallaspy-v318-clubhouse.js"></script>
+<script src="./screens/gallaspy-v319-schedule.js"></script>
+<script src="./screens/gallaspy-v320-scorecard.js"></script>
+<script src="./screens/gallaspy-v322-onboarding.js"></script>
+<script src="./screens/gallaspy-v316-season.js"></script>
+<script src="./screens/gallaspy-v323-tournament.js"></script>
+<script src="./screens/gallaspy-v325-journey.js"></script>
 </body>
 </html>

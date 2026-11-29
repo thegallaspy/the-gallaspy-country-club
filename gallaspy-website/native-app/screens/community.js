@@ -37,14 +37,17 @@
   const allPostsButton = document.getElementById("communityAllPosts");
   const photoPostsButton = document.getElementById("communityPhotoPosts");
   const videoPostsButton = document.getElementById("communityVideoPosts");
+  const roundPostsButton = document.getElementById("communityRoundPosts");
   function setMediaFilter(value) {
     if (loading || posting) return;
     mediaFilter = value;
+    roundPostsButton?.setAttribute("aria-pressed",String(value === "rounds"));
     allPostsButton?.setAttribute("aria-pressed", String(value === "all"));
     photoPostsButton?.setAttribute("aria-pressed", String(value === "photos"));
     videoPostsButton?.setAttribute("aria-pressed", String(value === "videos"));
     void loadPosts();
   }
+  roundPostsButton?.addEventListener("click",()=>setMediaFilter("rounds"));
   allPostsButton?.addEventListener("click",()=>setMediaFilter("all"));
   photoPostsButton?.addEventListener("click",()=>setMediaFilter("photos"));
   videoPostsButton?.addEventListener("click",()=>setMediaFilter("videos"));
@@ -637,8 +640,8 @@
         } catch { /* Posts remain readable even if engagement is unavailable. */ }
         let videos = {}, videoAvailable = true;
         try { const ids = posts.map(post=>post.id).filter(Boolean); const result = await request(`${VIDEO_API}?post_ids=${encodeURIComponent(ids.join(","))}`); videos = result.videos || {}; } catch { videoAvailable = false; /* Existing text and photo posts still work. */ }
-        const visible = mediaFilter === "videos" ? posts.filter(post=>videos[post.id]) : mediaFilter === "photos" ? posts.filter(post=>Array.isArray(post.photos) && post.photos.length) : posts;
-        if (!visible.length && !result.next_cursor && !feed.querySelector("article")) feed.append(message(mediaFilter === "videos" ? (videoAvailable ? "No matching video posts." : "Video feed temporarily unavailable.") : "No matching course photos."));
+        const visible = mediaFilter === "rounds" ? posts.filter(window.gallaspyWorkflow.isRecap) : mediaFilter === "videos" ? posts.filter(post=>videos[post.id]) : mediaFilter === "photos" ? posts.filter(post=>Array.isArray(post.photos) && post.photos.length) : posts;
+        if (!visible.length && !result.next_cursor && !feed.querySelector("article")) feed.append(message(mediaFilter === "videos" ? (videoAvailable ? "No matching video posts." : "Video feed temporarily unavailable.") : mediaFilter === "rounds" ? "No matching round recaps." : "No matching course photos."));
         visible.forEach(post => feed.append(renderPost({...post,engagement:counts.get(post.id),video_url:videos[post.id]})));
       }
       if (typeof result.next_cursor === "string") {

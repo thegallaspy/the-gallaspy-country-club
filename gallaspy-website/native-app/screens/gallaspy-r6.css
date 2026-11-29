@@ -1,0 +1,29 @@
+/* R6: compact, calm, action-first clubhouse. */
+#nativeContent #nativeHomeScreen .course-home-grid{gap:8px!important}
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile:nth-child(n){position:relative;display:grid!important;grid-template-columns:28px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;align-items:center!important;gap:3px 8px!important;min-height:76px!important;padding:10px 20px 10px 10px!important;background:#fff!important;border:1px solid #dce5df!important;border-radius:12px!important;text-align:left;transition:background .18s,transform .18s}
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile:nth-child(2n){background:#f0f6f2!important}
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile[data-home-community]{grid-column:1/-1!important;background:#edf4ef!important;min-height:64px!important}
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile strong{font-size:12px!important;line-height:1.2!important;overflow-wrap:anywhere}
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile small{font-size:11px!important;line-height:1.25!important}
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile .course-home-tile-icon{width:26px!important;height:26px!important;grid-row:1/3!important}
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile::after{right:7px!important;top:50%!important;transform:translateY(-50%);color:#126344!important}
+#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile:active{transform:scale(.97);background:#e4efe7!important}
+#nativeContent #nativeHomeScreen .home-community-section{background:white!important;border:1px solid #dce5df!important;padding:12px!important;margin-block:10px!important}
+#nativeContent #nativeHomeScreen .ng4-community-preview{background:transparent!important;padding:4px 0!important;margin:0!important;border:0!important}
+#nativeContent #nativeHomeScreen .home-community-card>button{min-height:44px!important;margin-top:8px!important}
+#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"]{background:white!important;border:1px solid #dce5df!important;border-radius:12px!important;padding:12px!important}
+#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"] .home-club-card{padding:4px 0!important;margin:0!important;min-height:0!important}
+#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"] .home-club-card h3{font-size:18px!important;margin:6px 0!important}
+#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"] .home-club-card p{font-size:12px!important;margin:5px 0!important;line-height:1.4!important}
+#nativeContent #nativeHomeScreen [aria-labelledby="homeRoundsTitle"] .home-club-card button{background:#126344!important;color:white!important;border-radius:9px!important;min-height:44px!important;padding:8px 12px!important;margin-top:7px!important}
+#nativeContent #nativeHomeScreen .ng4-quick button{min-height:72px!important;padding:9px!important;gap:3px!important}
+#nativeContent #nativeMyGallaspyScreen #myMembershipSection,#nativeContent #nativeMyGallaspyScreen #myMembershipSection .my-membership-benefits{padding:12px!important;border-radius:12px!important;margin-block:8px!important;box-shadow:none!important}
+#nativeContent #nativeMyGallaspyScreen #myMembershipSection .my-membership-benefits{border:0!important;padding-inline:0!important}
+#nativeContent #nativeMyGallaspyScreen #myMembershipSection .membership-benefit-group{padding:8px 0!important;border:0!important;margin:0!important}
+#nativeContent #nativeMyGallaspyScreen .ng6-disclosure{border-block:1px solid #dce5df;margin-block:10px;padding:0}
+#nativeContent #nativeMyGallaspyScreen .ng6-disclosure summary{display:list-item;cursor:pointer;color:#126344;font-weight:750;font-size:13px;padding:14px 0;min-height:44px;box-sizing:border-box}
+#nativeContent #nativeMyGallaspyScreen .ng6-disclosure[open]>.membership-benefit-group{animation:ng4-rise .22s ease-out}
+#nativeContent #nativeMyGallaspyScreen .membership-benefit-note{font-size:12px!important;padding:9px!important}
+#nativeContent #nativeMyGallaspyScreen .my-membership-details>div{padding:8px 0!important;min-height:0!important}
+#nativeContent #nativeMyGallaspyScreen #myMembershipSection .my-action{margin-block:10px!important;min-height:44px!important}
+@media(prefers-reduced-motion:reduce){#nativeContent #nativeHomeScreen .course-home-grid>.course-home-tile,#nativeContent #nativeMyGallaspyScreen .ng6-disclosure[open]>.membership-benefit-group{animation:none!important;transition:none!important;transform:none!important}}

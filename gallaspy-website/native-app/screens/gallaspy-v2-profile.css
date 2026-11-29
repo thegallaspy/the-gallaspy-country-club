@@ -1,0 +1,40 @@
+/* V2.10 — personal player identity. No changes to identity, balance, access, consent or membership logic. */
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]>.my-heading{padding:4px 0 24px!important;margin:0!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-dashboard-title h2{font-size:clamp(30px,9vw,44px)!important;line-height:1;letter-spacing:-.045em}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myOpenSettings{color:var(--gg-white)!important;background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-radius:6px!important;min-height:44px}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-top:3px solid var(--gg-red)!important;border-radius:12px!important;padding:20px!important;box-shadow:none!important;margin-bottom:24px!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-eyebrow{font:700 10px var(--gg-mono);letter-spacing:.09em;color:#B5E5CA!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-details h3{font-size:clamp(19px,6vw,28px)!important;color:var(--gg-white)!important;line-height:1.15;letter-spacing:-.03em}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-footer{gap:12px;border-color:var(--gg-dark-line)!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-footer strong{font:800 15px/1.3 var(--gg-mono)!important;color:var(--gg-white)!important;overflow-wrap:anywhere}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-note{color:#C1CDDC!important;line-height:1.5!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards{background:var(--gg-forest)!important;border:1px solid #39755F!important;border-radius:10px!important;padding:16px!important;margin-bottom:24px!important;box-shadow:none!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards .ng3-point-balance{font:800 36px/1.1 var(--gg-mono)!important;color:var(--gg-white)!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .ng3-profile-rewards button{background:var(--gg-white)!important;color:var(--gg-navy)!important;border-radius:6px!important;min-height:44px}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:10px!important;padding:16px!important;margin-bottom:24px!important;box-shadow:none!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance h3{color:var(--gg-navy)!important;font-size:24px!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-empty{color:var(--gg-slate)!important;font-size:12px;line-height:1.5}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-stats{gap:8px!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-stats>div{background:var(--gg-paper)!important;border:1px solid var(--gg-line)!important;border-radius:6px!important;padding:12px 4px!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-stats>div strong{font:800 24px/1.2 var(--gg-mono)!important;color:var(--gg-navy)!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myGolfPerformance .my-stats>div span{color:var(--gg-slate)!important;font-size:9px!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open){gap:12px!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button:not([data-my-view=overview]){background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:10px!important;min-height:76px!important;padding:12px!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button:not([data-my-view=overview]) :is(span,strong){color:var(--gg-navy)!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button small{color:var(--gg-slate)!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button .ng4-icon{color:var(--gg-forest)!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myRoundShortcuts button{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-radius:8px!important;min-height:64px!important}
+#nativeContent #nativeMyGallaspyScreen :is(#myClubPoints,#myMembershipSection):not([hidden]){background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-radius:12px!important;padding:16px!important}
+#nativeContent #myClubPoints .my-points-stats>div:first-child{background:var(--gg-forest)!important;border-color:#39755F!important;border-radius:8px!important}
+#nativeContent #myClubPoints .my-points-stats>div:not(:first-child){background:var(--gg-white)!important;color:var(--gg-navy)!important;border-color:var(--gg-line)!important;border-radius:8px!important}
+#nativeContent #myClubPoints .my-points-stats>div:not(:first-child) :is(span,strong){color:var(--gg-navy)!important}
+#nativeContent #myClubPoints .my-points-stats strong{font:800 28px/1.2 var(--gg-mono)!important}
+#nativeContent #myClubPoints .my-points-wallet{border-radius:10px!important;border-top:3px solid var(--gg-red)!important}
+#nativeContent #myClubPoints .my-wallet-earning-row b{font-family:var(--gg-mono);font-variant-numeric:tabular-nums}
+#nativeContent #myMembershipSection :is(.my-membership-details,.my-membership-benefits){background:var(--gg-white)!important;border-radius:10px!important;border:1px solid var(--gg-line)!important}
+#nativeContent #myMembershipSection .membership-price{background:var(--gg-midnight)!important;border:1px solid var(--gg-gold)!important;border-radius:8px!important}
+#nativeContent #myMembershipSection .membership-price strong{font-variant-numeric:tabular-nums;font-family:var(--gg-mono)}
+#nativeContent #myMembershipSection #myMembership:not(:disabled){background:var(--gg-forest)!important;color:var(--gg-white)!important;min-height:48px;border-radius:6px!important}
+#nativeContent #nativeMyGallaspyScreen :is(#myGolfPassport,#mySettingsPanel):not([hidden]){background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:10px!important;padding:16px!important;box-shadow:none!important}
+#nativeContent #nativeMyGallaspyScreen :is(#myGolfPassport,#mySettingsPanel) :is(h3,label,p){color:var(--gg-navy)!important}
+@media(prefers-reduced-motion:reduce){#nativeContent #nativeMyGallaspyScreen *{animation:none!important;transition:none!important}}

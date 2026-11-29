@@ -16,10 +16,7 @@
   entry.innerHTML = `
     <p class="gallaspy-event-kicker">SIGNATURE EVENTS</p>
 
-    <button type="button"
-      class="gallaspy-event-feature"
-      data-gallaspy-hub-view="overview"
-      aria-label="Explore The Gallaspy Championship and Summer Festival">
+    <article class="gallaspy-event-feature" aria-label="The Gallaspy Championship and Summer Festival">
       <img class="gallaspy-signature-event-logo"
         src="./assets/gallaspy-events/the-gallaspy-championship.png"
         alt="Official The Gallaspy Championship logo"
@@ -31,15 +28,16 @@
       <span class="gallaspy-signature-event-detail">
         JUNE 21, 2027 · METRO ATLANTA
       </span>
-      <span class="gallaspy-signature-event-action">
-        EXPLORE THE EVENT <span aria-hidden="true">↗</span>
-      </span>
-    </button>
+      <div class="gallaspy-event-direct-actions">
+        <button type="button" data-gallaspy-web-route="/invitational/register">REGISTER ↗</button>
+        <button type="button" data-gallaspy-web-route="/invitational/sponsors#sponsor-application">BECOME A SPONSOR ↗</button>
+        <button type="button" data-gallaspy-web-route="/invitational/sponsors#vendor-application">BECOME A VENDOR ↗</button>
+        <button type="button" data-gallaspy-hub-view="visitors">VISITOR INFO ↗</button>
+        <button type="button" data-gallaspy-hub-view="overview">EVENT DETAILS ↗</button>
+      </div>
+    </article>
 
-    <button type="button"
-      class="gallaspy-cup-feature"
-      data-gallaspy-hub-view="cup"
-      aria-label="Explore The Gallaspy Cup team match play competition">
+    <article class="gallaspy-cup-feature" aria-label="The Gallaspy Cup team match play competition">
       <img class="gallaspy-signature-cup-logo"
         src="./assets/gallaspy-events/the-gallaspy-cup.png"
         alt="Official The Gallaspy Cup logo"
@@ -64,15 +62,21 @@
       <span class="gallaspy-signature-event-detail">
         OCTOBER 23, 2027 · TEAM MATCH PLAY
       </span>
-      <span class="gallaspy-signature-event-action">
-        EXPLORE THE CUP <span aria-hidden="true">↗</span>
-      </span>
-    </button>
-    <button type="button" class="gallaspy-gala-feature" data-gallaspy-hub-view="gala">
+      <div class="gallaspy-event-direct-actions">
+        <button type="button" data-gallaspy-web-route="/gallaspy-cup">MATCH FORMAT &amp; DETAILS ↗</button>
+        <button type="button" data-gallaspy-hub-view="cup">TEAM INFORMATION ↗</button>
+      </div>
+    </article>
+    <article class="gallaspy-gala-feature">
+      <img class="gallaspy-signature-event-logo" src="./assets/gallaspy-events/night-at-the-nest.png" alt="Official Night at the Nest logo" loading="lazy" />
       <span class="gallaspy-signature-cup-heading">NIGHT AT THE NEST</span>
       <span class="gallaspy-signature-event-detail">DECEMBER 11, 2027 · END-OF-YEAR GALA</span>
-      <span class="gallaspy-signature-event-action">EXPLORE THE GALA <span aria-hidden="true">↗</span></span>
-    </button>
+      <div class="gallaspy-event-direct-actions">
+        <button type="button" data-gallaspy-web-route="/night-at-the-nest#gala-inquiry">RSVP INQUIRY ↗</button>
+        <button type="button" data-gallaspy-web-route="/night-at-the-nest#gala-inquiry">TABLE SPONSORSHIP ↗</button>
+        <button type="button" data-gallaspy-hub-view="gala">GALA DETAILS ↗</button>
+      </div>
+    </article>
   `;
 
   grid.insertAdjacentElement("afterend", entry);
@@ -96,10 +100,11 @@
             OFFICIAL GALLASPY EVENTS
           </span>
           <img
-            src="./assets/gallaspy-events/falcon-G.png"
-            alt="The Gallaspy Falcon G"
-            width="66"
-            height="66"
+            id="gallaspyHubMark"
+            src="./assets/gallaspy-events/the-gallaspy-championship.png"
+            alt="Official The Gallaspy Championship logo"
+            width="150"
+            height="74"
           />
         </div>
 
@@ -310,7 +315,7 @@
 
         <div class="gallaspy-hub-actions">
           <button type="button"
-            data-gallaspy-web-route="/invitational/sponsors">
+            data-gallaspy-web-route="/invitational/sponsors#vendor-application">
             ASK ABOUT VENDOR OPPORTUNITIES →
           </button>
         </div>
@@ -402,10 +407,14 @@
     "/invitational/schedule",
     "/invitational/faq",
     "/invitational/sponsors",
+    "/invitational/sponsors#sponsor-application",
+    "/invitational/sponsors#vendor-application",
+    "/night-at-the-nest#gala-inquiry",
     "/contact", "/calendar", "/gallaspy-cup", "/night-at-the-nest"
   ]);
 
   const heading = screen.querySelector("#gallaspyHubTitle");
+  const mark = screen.querySelector("#gallaspyHubMark");
   const subtitle = screen.querySelector("#gallaspyHubSubtitle");
   const date = screen.querySelector("#gallaspyHubDate");
   const feedback = screen.querySelector("#gallaspyHubFeedback");
@@ -414,6 +423,9 @@
     const view = views.has(target) ? target : "overview";
     const cup = view === "cup";
     const gala = view === "gala";
+    mark.src = "./assets/gallaspy-events/" + (cup ? "the-gallaspy-cup.png" : gala ? "night-at-the-nest.png" : "the-gallaspy-championship.png");
+    mark.alt = cup ? "Official The Gallaspy Cup logo" : gala ? "Official Night at the Nest logo" : "Official The Gallaspy Championship logo";
+    mark.dataset.mark = cup ? "cup" : gala ? "gala" : "championship";
 
     heading.textContent = cup
       ? "THE GALLASPY CUP™"
@@ -466,9 +478,9 @@
       window.showNativeScreen("home");
     });
 
-  screen.querySelectorAll(
+  [entry, screen].flatMap(container => Array.from(container.querySelectorAll(
     "[data-gallaspy-web-route]"
-  ).forEach(button => {
+  ))).forEach(button => {
     button.addEventListener("click", () => {
       const route = button.dataset.gallaspyWebRoute;
 

@@ -7,6 +7,7 @@
   if (!play || !nav) return;
 
   const panels = {
+    playWeather: [document.getElementById("playWeather")],
     playClubRounds: [
       document.getElementById("playClubRounds")
     ],
@@ -36,6 +37,7 @@
   const weather = document.getElementById("playWeather");
 
   const featureNames = {
+    playWeather: "PLAYING CONDITIONS",
     playClubRounds: "GALLASPY ROUNDS",
     playFoursomes: "GOLF PARTNERS",
     playGolfCalendar: "GOLF CALENDAR",
@@ -68,7 +70,7 @@
     nav.hidden = insideFeature;
     featureHeader.hidden = !insideFeature;
     if (heading) heading.hidden = insideFeature;
-    if (weather) weather.hidden = insideFeature;
+    if (weather) weather.hidden = active !== "playWeather";
 
     pageTitle.textContent = insideFeature
       ? featureNames[active] || "PLAY"

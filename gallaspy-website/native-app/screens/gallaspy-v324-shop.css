@@ -1,0 +1,21 @@
+/* V3.24 shop: three equally sized collection destinations. */
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories {
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button[data-shop-landing-category] {
+  grid-column:auto!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;min-width:0!important;width:100%!important;min-height:44px!important;height:auto!important;padding:8px!important;gap:8px!important;text-align:center!important;box-sizing:border-box!important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button[data-shop-landing-category] img {
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:1!important;object-fit:contain!important;border-radius:8px!important;margin:0!important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories .gg-collection-copy {
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;text-align:center!important;padding:2px 0 4px!important;min-width:0!important;width:100%!important;flex:1;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories .gg-collection-copy strong {font-size:1rem!important;line-height:1.25!important;overflow-wrap:anywhere!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories .gg-collection-copy small {font-size:.75rem!important;line-height:1.25!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories .gh-collection-badge,#nativeContent #nativeShopScreen[data-proshop-ready] .gg20-saved {display:none!important;}
+#membersLockerDialog .gg324-locker-categories {grid-column:1/-1;display:grid;gap:10px;min-width:0;}
+#membersLockerDialog .gg324-locker-categories h3 {margin:8px 0 0;font-size:1.125rem;}
+#membersLockerDialog .gg324-locker-categories button {display:block;width:100%;text-align:left;margin:0;padding:14px;white-space:normal;}
+#membersLockerDialog .gg324-locker-categories button[aria-pressed=true] {outline:2px solid #b69b54;outline-offset:2px;}
+#membersLockerDialog .gg324-locker-detail {padding:12px;background:#edf3ef;color:#18253a;border-radius:8px;line-height:1.5;}

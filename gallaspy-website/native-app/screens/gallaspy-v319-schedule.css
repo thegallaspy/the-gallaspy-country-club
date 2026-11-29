@@ -1,0 +1,21 @@
+#nativeContent #ggScheduleHub .gg319-next {display:grid;gap:9px;padding:16px;background:linear-gradient(145deg,#17233B,#111A2E);border:1px solid #475569;border-radius:16px;color:#fff;font-variant-numeric:tabular-nums;}
+#nativeContent #ggScheduleHub .gg319-next h3 {font-size:1.25rem;line-height:1.25;color:#fff;margin:0;overflow-wrap:anywhere;}
+#nativeContent #ggScheduleHub .gg319-next p {color:#CBD5E1;margin:0;line-height:1.45;}
+.gg319-kicker {color:#F3D574!important;font-weight:800;letter-spacing:.08em;font-size:.75rem;line-height:1.4;}
+#nativeContent #ggScheduleHub .gg319-next button,.gg319-plan button {min-height:48px;border:1px solid #39755F;background:#13523B;color:#fff;border-radius:10px;font-size:1rem;font-weight:750;padding:12px;white-space:normal;}
+.gg319-plan {box-sizing:border-box;position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:calc(18px + env(safe-area-inset-top)) 18px calc(18px + env(safe-area-inset-bottom));background:#080E1A;color:#fff;overflow:auto;font:1rem/1.5 system-ui;font-variant-numeric:tabular-nums;}
+.gg319-plan[open] {display:flex;flex-direction:column;gap:12px;}
+.gg319-plan::backdrop {background:#080E1A;}
+.gg319-plan h2,.gg319-plan h3,.gg319-plan p {margin:0;overflow-wrap:anywhere;color:#fff;}
+.gg319-plan h2 {font-size:2rem;line-height:1.2;}
+.gg319-plan h3 {font-size:1.35rem;}
+.gg319-plan p,.gg319-plan-panel {color:#CBD5E1;}
+.gg319-plan-panel {padding:14px;border:1px solid #475569;background:#131D31;border-radius:12px;}
+.gg319-plan button:first-child {align-self:flex-start;background:#131D31;border-color:#475569;}
+#nativeContent #playFoursomes .foursome-tabs {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+#nativeContent #playFoursomes .foursome-tabs button {min-width:0;min-height:48px!important;white-space:normal!important;line-height:1.25;padding:8px!important;}
+#nativeContent #playFoursomes .foursome-card {overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
+#nativeContent #playFoursomes .foursome-card button {min-height:44px!important;white-space:normal!important;}
+#nativeContent #foursomeHostForm .gg313-wizard {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+#nativeContent #foursomeHostForm .gg313-wizard p {grid-column:1/-1;}
+#nativeContent #foursomeHostForm .gg313-wizard button {min-height:48px!important;}

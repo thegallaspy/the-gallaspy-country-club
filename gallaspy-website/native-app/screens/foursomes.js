@@ -86,6 +86,20 @@
 
   const profileFields = $("foursomePlayerProfile");
   let returnToHost = false;
+  let publishingRound=false,step=0;
+  const groups=[['foursomeCourse'],['foursomeDate','foursomeTime'],['foursomePlayersNeeded','foursomeStyle']];
+  const wizard=document.createElement('div');wizard.className='gg313-wizard';
+  const caption=document.createElement('p');caption.setAttribute('aria-live','polite');
+  const previous=document.createElement('button');previous.type='button';previous.textContent='← Back';
+  const next=document.createElement('button');next.type='button';next.textContent='Continue →';
+  wizard.append(caption,previous,next);hostForm.querySelector('.play-fields').before(wizard);
+  const publishButton=hostForm.querySelector('button[type="submit"]');
+  function showStep(n){step=n;caption.textContent=`STEP ${n+1} / 3 · ${['COURSE','DATE & TEE TIME','OPEN SPOTS & FORMAT'][n]}`;for(const [j,ids] of groups.entries())for(const id of ids)$(id).closest('label').hidden=j!==n;previous.hidden=n===0;next.hidden=n===2;publishButton.hidden=n!==2;}
+  previous.addEventListener('click',()=>{if(!publishingRound)showStep(Math.max(0,step-1));});
+  next.addEventListener('click',()=>{if(groups[step].every(id=>$(id).reportValidity())){showStep(Math.min(2,step+1));$(groups[step][0]).focus();}});
+  showStep(0);
+  hostForm.addEventListener('keydown',event=>{if(event.key==='Enter'&&step!==2&&event.target.matches('input')){event.preventDefault();next.click();}});
+
 
   window.addEventListener("gallaspy:auth-changed", event => {
     if (!returnToHost || !event.detail?.signedIn) return;
@@ -100,6 +114,9 @@
 
     const submitButton = hostForm.querySelector('button[type="submit"]');
 
+    if(publishingRound)return;
+    if(step!==2){next.click();return;}
+    for(const [j,ids] of groups.entries())for(const id of ids)if(!$(id).checkValidity()){showStep(j);$(id).reportValidity();return;}
     if (!hostForm.reportValidity()) return;
 
     if (!window.gallaspyAuth?.foursomeRequest) {
@@ -113,6 +130,7 @@
     const style = $("foursomeStyle").value;
     const maxPlayers = Number($("foursomePlayersNeeded").value) + 1;
 
+    publishingRound=true;previous.disabled=true;next.disabled=true;
     submitButton.disabled = true;
     submitButton.textContent = "CREATING ROUND...";
 
@@ -154,7 +172,7 @@
 
       profileFields.hidden = true;
       profileFields.disabled = true;
-      const result = await auth.foursomeRequest("", "POST", {
+      const result = await window.gallaspyWorkflow.publish(auth, {
         course_name: course,
         round_date: date,
         tee_time: time,
@@ -162,7 +180,8 @@
         max_players: maxPlayers
       });
 
-      hostForm.reset();
+      hostForm.reset();showStep(0);
+      window.dispatchEvent(new Event("gallaspy:round-schedule-changed"));
 
       if (message) {
         message.textContent = "Your round has been created successfully.";
@@ -175,7 +194,7 @@
 
       if (message) {
         message.textContent =
-          "Round published. Manage your round and join requests in MY ROUNDS.";
+          result.reused ? "This tee time is already published. Manage it in MY ROUNDS." : "Round published. Manage your round and join requests in MY ROUNDS.";
         if (result.foursome?.id) {
           const url = new URL("https://thegallaspy.com/host-a-round");
           url.searchParams.set("round", result.foursome.id);
@@ -206,6 +225,7 @@
           error.message || "Unable to create your round.";
       }
     } finally {
+      publishingRound=false;previous.disabled=false;next.disabled=false;
       submitButton.disabled = false;
       submitButton.textContent = "HOST A ROUND →";
     }
@@ -385,6 +405,7 @@
               );
 
               button.textContent = "AWAITING HOST APPROVAL";
+              window.dispatchEvent(new Event("gallaspy:round-schedule-changed"));
               if (message) {
                 message.textContent = "Your request has been sent to the host.";
               }
@@ -601,7 +622,7 @@
         // The server endpoint must be deployed and
         // verified BEFORE this client flag is enabled.
         const cancellationEnabled =
-          window.GALLASPY_ENABLE_ROUND_CANCEL === true;
+          window.GALLASPY_ENABLE_ROUND_CANCEL !== false;
 
         const mayCancel =
           roundStatus === "open" ||
@@ -658,6 +679,8 @@
                     "Round cancelled. Please notify the " +
                     "other golfers directly.";
                 }
+                await window.loadGallaspyGolfCalendar?.();
+                await loadFoursomes();
               } catch (error) {
                 cancelButton.disabled = false;
                 cancelButton.textContent =
@@ -711,7 +734,7 @@
           element("p", "TEE TIME: " + formatTime(round.tee_time)),
           element(
             "span",
-            "REQUEST: " + String(request.status).toUpperCase(),
+            round.status === "cancelled" ? "ROUND CANCELLED" : "REQUEST: " + String(request.status).toUpperCase(),
             "foursome-spots"
           )
         );

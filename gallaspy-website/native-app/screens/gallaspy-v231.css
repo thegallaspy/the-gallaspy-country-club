@@ -1,0 +1,178 @@
+
+/* THE GALLASPY V2.31 */
+
+/* BACK NAVIGATION */
+
+#nativeContent #nativeMyGallaspyScreen
+#myDashboardNavigation.my-v3-detail-open
+button[data-my-view="overview"] {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  width: fit-content !important;
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  background: #101D33 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #38465B !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  box-shadow: none !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+#myDashboardNavigation.my-v3-detail-open
+button[data-my-view="overview"]::before,
+#nativeContent #nativeMyGallaspyScreen
+#myDashboardNavigation.my-v3-detail-open
+button[data-my-view="overview"]::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* PRO SHOP — BALANCED COLLECTIONS */
+
+@media (max-width:600px) {
+
+  #nativeContent #nativeShopScreen[data-proshop-ready]
+  .shop-landing-categories
+  button[data-shop-landing-category="headwear"] {
+    grid-column: 1 / -1 !important;
+    display: grid !important;
+    grid-template-columns:
+      minmax(0, 42%) minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 16px !important;
+    text-align: left !important;
+  }
+
+  #nativeContent #nativeShopScreen[data-proshop-ready]
+  .shop-landing-categories
+  button[data-shop-landing-category="headwear"] img {
+    width: 100% !important;
+    object-fit: contain !important;
+  }
+
+  #nativeContent #nativeShopScreen
+  button[data-shop-landing-category="headwear"]
+  .gg-collection-copy {
+    min-width: 0 !important;
+    align-content: center !important;
+  }
+}
+
+/* PLAYER HQ — COMPACT JOURNEY GRID */
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myDashboardNavigation:not(.my-v3-detail-open)
+button:not([data-my-view="overview"]) {
+  min-height: 96px !important;
+  padding: 14px !important;
+  gap: 6px !important;
+  border-radius: 10px !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready]
+#myDashboardNavigation:not(.my-v3-detail-open)
+button.gg228-flight {
+  min-height: 90px !important;
+  background: #101D33 !important;
+  border: 1px solid #C5A059 !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+#myDashboardNavigation button .gg229-meta {
+  max-width: 100% !important;
+  white-space: normal !important;
+  line-height: 1.3 !important;
+}
+
+/* TELEMETRY CONTRAST */
+
+#nativeContent #nativeMyGallaspyScreen
+#myGolfPerformance .gg21-hero {
+  background: transparent !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+#myGolfPerformance .gg230-duplicate-title {
+  display: none !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+#myGolfPerformance .gg230-readable-title {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+#myGolfPerformance .gg230-readable-copy {
+  color: #C1CDDC !important;
+  -webkit-text-fill-color: #C1CDDC !important;
+  opacity: 1 !important;
+}
+
+/* CLUB POINTS */
+
+#nativeContent #nativeMyGallaspyScreen
+#myClubPoints .gg231-refresh {
+  min-height: 44px !important;
+  width: fit-content !important;
+  padding: 10px 14px !important;
+  color: #B5E5CA !important;
+  background: transparent !important;
+  border: 1px solid #39755F !important;
+  border-radius: 8px !important;
+  font-size: 13px !important;
+}
+
+/* PERSONAL ROUND MANAGEMENT */
+
+#nativeContent #nativeMyGallaspyScreen
+#myRecentRounds .my-round {
+  display: grid !important;
+  grid-template-columns: minmax(0,1fr) auto !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 14px !important;
+  border-radius: 10px !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+#myRecentRounds .gg231-round-actions {
+  grid-column: 1 / -1;
+  display: flex !important;
+  justify-content: flex-end !important;
+  border-top: 1px solid #D9E2EA;
+  padding-top: 6px;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+#myRecentRounds .gg231-delete-round,
+#nativeContent #nativePlayScreen
+.play-delete {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 44px !important;
+  width: auto !important;
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  border: 1px solid #E5A1A1 !important;
+  background: #FFF1F1 !important;
+  color: #A61B1B !important;
+  -webkit-text-fill-color: #A61B1B !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+#nativeContent #nativeMyGallaspyScreen
+#myRecentRounds .gg231-delete-round::after,
+#nativeContent #nativeMyGallaspyScreen
+#myRecentRounds .gg231-delete-round::before {
+  display: none !important;
+  content: none !important;
+}
+

@@ -1,0 +1,37 @@
+/* V2.09: editorial storefront and high-contrast checkout; no catalog or payment changes. */
+#nativeContent #nativeShopScreen[data-proshop-ready]> .my-heading{padding:4px 0 24px!important;margin:0!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-heading-row h2{font-size:clamp(34px,10vw,48px)!important;letter-spacing:-.05em;line-height:1}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-bag-trigger{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-radius:8px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-bag-count:not([hidden]){background:var(--gg-red)!important;color:white!important;border:1px solid var(--gg-midnight)!important;font-variant-numeric:tabular-nums}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing:not([hidden]){gap:24px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial{background:var(--gg-white)!important;border:1px solid var(--gg-line)!important;border-radius:12px!important;padding:20px!important;gap:16px;box-shadow:none!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial p{font:700 10px var(--gg-mono);letter-spacing:.12em;color:var(--gg-forest)!important;border-left:3px solid var(--gg-red);padding-left:8px}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial h3{font-size:clamp(30px,9vw,44px)!important;letter-spacing:-.045em;line-height:1;color:var(--gg-navy)!important;margin:0!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial img{background:#F1F3F5!important;object-fit:contain;height:clamp(180px,52vw,260px);border-radius:8px;box-sizing:border-box;padding:12px}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial button{background:var(--gg-forest)!important;color:var(--gg-white)!important;border-radius:6px!important;min-height:48px}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories{gap:12px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:8px!important;padding:12px!important;min-height:100px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button img{background:#F1F3F5!important;border-radius:6px}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-filters{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-radius:8px!important;padding:4px!important;gap:4px}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-filters button{min-height:44px;border-radius:6px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-filters button[aria-pressed=true]{background:var(--gg-white)!important;color:var(--gg-navy)!important;border-bottom:3px solid var(--gg-red)!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-color-filter{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-radius:8px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-grid{gap:12px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product{border-radius:10px!important;border:1px solid var(--gg-line)!important;box-shadow:none!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product .native-shop-cutout{background:#F1F3F5!important;aspect-ratio:4/5!important;padding:12px!important;object-fit:contain!important;box-sizing:border-box}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product-info h4{font-size:14px!important;line-height:1.35;color:var(--gg-navy)!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-product-info strong{font:800 16px var(--gg-mono)!important;color:var(--gg-forest)!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] :is(.native-shop-detail,.native-shop-bag):not([hidden]){background:var(--gg-white)!important;border:1px solid var(--gg-line)!important;border-radius:10px!important;padding:16px!important;color:var(--gg-navy)!important;box-shadow:none!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] #nativeShopDetailImage{background:#F1F3F5!important;border-radius:8px;object-fit:contain}
+#nativeContent #nativeShopScreen[data-proshop-ready] :is(#nativeShopDetailPrice,#nativeShopBagSubtotal){font:800 24px var(--gg-mono)!important;color:var(--gg-forest)!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] :is(#nativeShopAddToBag,#nativeShopCheckout):not(:disabled){background:var(--gg-forest)!important;color:var(--gg-white)!important;border-radius:6px!important;min-height:48px}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry{background:var(--gg-smoked)!important;border:1px solid var(--gg-dark-line)!important;border-top:3px solid var(--gg-red)!important;border-radius:10px!important;margin:24px 0 0!important;padding:20px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry button{background:var(--gg-danger-ink)!important;color:var(--gg-white)!important;border-radius:6px!important}
+#nativeContent #nativeCheckoutScreen:not([hidden]){background:var(--gg-paper)!important;color:var(--gg-navy)!important;padding:12px!important;border-radius:10px}
+#nativeContent #nativeCheckoutScreen .my-heading{background:transparent!important;color:var(--gg-navy)!important;padding:12px!important}
+#nativeContent #nativeCheckoutScreen .my-heading :is(h2,p){color:var(--gg-navy)!important}
+#nativeContent #nativeCheckoutScreen .my-panel{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:10px!important;padding:16px!important;box-shadow:none!important;margin-bottom:16px!important}
+#nativeContent #nativeCheckoutScreen .my-panel :is(h3,p,label){color:var(--gg-navy)!important}
+#nativeContent #nativeCheckoutScreen .my-panel input{background:var(--gg-paper)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:6px!important;min-height:48px;font-size:16px}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutPay:not(:disabled){background:var(--gg-forest)!important;color:var(--gg-white)!important;min-height:48px;border-radius:6px!important}
+@media(prefers-reduced-motion:reduce){#nativeContent :is(#nativeShopScreen,#nativeCheckoutScreen) *{transition:none!important;animation:none!important}}
