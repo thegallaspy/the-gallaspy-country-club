@@ -1,0 +1,20 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "8MF3YN222X.com.thegallaspy.app"
+        ],
+        "components": [
+          {
+            "/": "/host-a-round",
+            "?": {
+              "round": "*"
+            },
+            "comment": "Open invited Gallaspy rounds in the iOS app"
+          }
+        ]
+      }
+    ]
+  }
+}
