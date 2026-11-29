@@ -290,6 +290,19 @@
   const filterStyle = $("foursomeSearchStyle");
   const filterDate = $("foursomeSearchDate");
   const filterCount = $("foursomeFilterCount");
+  let pendingInvitedRound = null;
+  window.gallaspyOpenRoundInvite = function (roundId) {
+    if (typeof roundId !== "string" || !/^[0-9a-f]{8}-[0-9a-f-]{27,40}$/i.test(roundId)) return false;
+    pendingInvitedRound = roundId.toLowerCase();
+    window.openGallaspyPlayFeature?.("playFoursomes");
+    showPanel("find");
+    if (filterCourse) filterCourse.value = "";
+    if (filterStyle) filterStyle.value = "";
+    if (filterDate) filterDate.value = "";
+    void loadFoursomes();
+    return true;
+  };
+
   function applyFilters() {
     const cards = [...(listings?.querySelectorAll("[data-round-course]") || [])];
     let visible = 0;
@@ -350,6 +363,7 @@
 
       for (const round of rounds) {
         const card = element("article", undefined, "foursome-card");
+        card.dataset.roundId = String(round.id || "").toLowerCase();
         card.dataset.roundCourse = String(round.course_name || "").toLowerCase();
         card.dataset.roundStyle = String(round.playing_style || "");
         card.dataset.roundDate = String(round.round_date || "");
@@ -425,6 +439,20 @@
         listings.append(card);
       }
       applyFilters();
+      if (pendingInvitedRound) {
+        const id = pendingInvitedRound;
+        pendingInvitedRound = null;
+        const match = [...listings.querySelectorAll("[data-round-id]")]
+          .find(card => card.dataset.roundId === id);
+        if (match) {
+          match.setAttribute("tabindex", "-1");
+          match.focus({ preventScroll: true });
+          match.scrollIntoView({ behavior: "smooth", block: "center" });
+          if (message) message.textContent = "Your invited round is ready to review.";
+        } else if (message) {
+          message.textContent = "That round is not currently available. It may be full, cancelled, or restricted.";
+        }
+      }
     } catch (error) {
       listings.replaceChildren(
         element(
