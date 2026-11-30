@@ -174,3 +174,33 @@ body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-body{bord
 .gg18-range .gg18-samples:empty{display:none!important}
 .gg18-range .gg18-note:empty{display:none!important}
 .gg18-range .gg18-button{min-height:44px!important}
+
+/* Final Caddie decision module: override legacy panel text specificity, including Sunlight. */
+#nativeContent #nativeAiCaddieScreen .caddie-panel .gg-strategy{background:#0b1526!important;border:1px solid #40536b!important;border-top:2px solid #d5b66a!important;padding:12px!important;gap:10px!important;margin:8px 0!important}
+#nativeContent #nativeAiCaddieScreen .caddie-panel .gg-strategy h3{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;font-size:20px!important;line-height:1.25!important}
+#nativeContent #nativeAiCaddieScreen .caddie-panel .gg-strategy .gg-r16-label{color:#e7c680!important}
+#nativeContent #nativeAiCaddieScreen .caddie-panel .gg-strategy :is(.gg-strategy-summary,.gg-strategy-answer){color:#dbe5f0!important;line-height:1.5!important}
+#nativeContent #nativeAiCaddieScreen .gg-strategy-choices button{min-width:0;white-space:normal;min-height:48px!important}
+#nativeContent #nativeAiCaddieScreen .gg-strategy-compare{background:#142338!important;padding:12px!important}
+#nativeContent #nativeAiCaddieScreen .gg-strategy-compare strong{color:#a8dbc5!important}
+#nativeContent #nativeAiCaddieScreen .caddie-screen{gap:12px!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen .caddie-response:not([hidden]){background:#142338!important;border-color:#40536b!important;border-left-color:#76b59c!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen .caddie-response .intro-label{color:#a8dbc5!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen #caddieAnswer{color:#f5f8fc!important}
+/* Product imagery stays neutral; information and selection surfaces match the navy catalog. */
+#nativeContent #nativeShopScreen #nativeShopDetail :is(.gg20-variants,.gg20-kit,.gg20-spec){background:#142338!important;color:#f5f8fc!important;border:1px solid #40536b!important;padding:12px!important;gap:10px!important;margin:12px 0!important}
+#nativeContent #nativeShopScreen #nativeShopDetail :is(.gg20-variants,.gg20-kit,.gg20-spec) :is(h3,p,label,strong){color:#f5f8fc!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-kicker{color:#e7c680!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-note{color:#c9d6e4!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-button{background:#20334a!important;color:#fff!important;border-color:#52647a!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-button[aria-pressed=true]{background:#175b45!important;border-color:#76b59c!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-kit-card{background:#0b1526!important;color:#fff!important;border-color:#40536b!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-kit-card select{background:#142338!important;color:#fff!important;border-color:#52647a!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-kit-card button{background:#175b45!important}
+#membersLockerDialog .gg324-locker-detail{background:#20334a!important;color:#f5f8fc!important}
+#membersLockerDialog{max-height:calc(100dvh - 48px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important}
+#nativeContent #communityTimelineView .gg335-feed-heading #communityRefreshPosts{width:auto!important;min-width:44px!important;max-width:100%;padding:8px 12px!important;font-size:12px!important;white-space:nowrap}
+#nativeContent #communityTimelineView .gg335-feed-heading .community-feed-heading{min-width:0;overflow-wrap:anywhere}
+.tabbar .tabs .tab[data-route='/play']:is(.active,[aria-current=page]){box-shadow:inset 0 -3px #e7c680!important}
+.tabbar .tabs .tab:not([data-route='/play']):is(.active,[aria-current=page])::after{background:#e7c680!important}
+.tabbar .tabs .tab{min-width:0;min-height:52px}
