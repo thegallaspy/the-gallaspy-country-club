@@ -1,0 +1,33 @@
+/* V3.30 iPhone presentation refinement. No changes to payment, membership or round authorization. */
+#nativeContent #nativeHomeScreen [data-ng2-page="today"]:not([hidden]){gap:18px!important}
+#nativeContent #nativeHomeScreen .gg-home-section{gap:10px!important}
+#nativeContent #nativeHomeScreen .gg-home-section-head h2{font-size:24px!important;line-height:1.16!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick{gap:10px!important}
+#nativeContent #nativeHomeScreen #ggHomePlay .ng4-quick button{min-height:104px!important;padding:14px!important}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-championship{padding:16px!important;gap:10px!important}
+#nativeContent #nativeHomeScreen #ggHomeCompete .ng3-event-actions button{min-height:46px!important}
+#nativeContent #nativeCommunityScreen .gg330-club-updates{padding:16px;margin:14px 0 20px;border:1px solid #36536b;border-radius:14px;background:#13233b;color:#fff}
+#nativeContent #nativeCommunityScreen .gg330-club-updates h3{margin:0 0 10px;font-size:20px;letter-spacing:-.03em;color:#fff}
+#nativeContent #nativeCommunityScreen .gg330-club-updates .gg-activity-rows{color:#c9d6e4}
+#nativeContent #nativeCommunityScreen .gg330-club-updates button{background:#175b45!important;color:#fff!important;min-height:44px;border:1px solid #39755f!important;border-radius:9px!important}
+#nativeContent #nativePlayScreen .gg-schedule-hub:not([hidden]){gap:16px!important;padding-block:0 18px!important}
+#nativeContent #nativePlayScreen .gg-schedule-list{gap:10px!important}
+#nativeContent #nativePlayScreen .gg-schedule-entry{min-height:88px!important;padding:12px!important;border-radius:14px!important;gap:10px!important}
+#nativeContent #nativePlayScreen .gg-schedule-entry[data-gg-schedule-action=host]{min-height:104px!important}
+#nativeContent #nativePlayScreen .gg-schedule-entry .gg-schedule-copy strong{font-size:16px!important;line-height:1.2!important}
+#nativeContent #nativePlayScreen .gg-schedule-entry .gg-schedule-copy small{font-size:12px!important;line-height:1.45!important}
+#nativeContent #nativePlayScreen .gg319-next[hidden]{display:none!important}
+#nativeContent #nativePlayScreen .gg330-sunlight{min-height:50px!important;padding:11px 14px!important;display:flex!important;align-items:center!important;border-radius:12px!important}
+#nativeContent #nativePlayScreen .gg330-sunlight::before{content:"DISPLAY";font-size:10px;font-weight:800;letter-spacing:.11em;color:#a8dbc5;margin-right:auto}
+#nativeContent #nativeMyGallaspyScreen :is(.my-dashboard-card,.my-dashboard-grid button,.gg19-panel,.gg-player-hq-card) svg{stroke:#a8dbc5!important}
+#nativeContent #nativeMyGallaspyScreen :is(.my-dashboard-card,.my-dashboard-grid button,.gg19-panel,.gg-player-hq-card) :is(.icon,.card-icon){color:#a8dbc5!important}
+#nativeContent #nativeShopScreen .native-shop-member-entry{border-top:3px solid #d7ac5c!important;border-radius:14px!important;padding:18px!important}
+#nativeContent #nativeShopScreen .native-shop-member-entry [data-shop-exclusive="members"]{background:#175b45!important;color:#fff!important;border-color:#39755f!important;border-radius:10px!important;min-height:48px!important}
+#nativeContent #nativeShopScreen .native-shop-member-entry [data-shop-exclusive="falcon-society"]{background:#1b2842!important;color:#e7c680!important;border:1px solid #947b46!important;border-radius:10px!important;min-height:48px!important}
+#nativeContent #nativeShopScreen .gg330-shop-note{font-size:12px;line-height:1.5;color:#c1cddd;margin:4px 0 14px}
+#nativeContent #nativeShopScreen .gg330-society-note{color:#e7c680;margin-top:16px}
+.tabbar .tabs{gap:2px!important}
+.tabbar .tab{min-width:0!important}
+.tabbar .tab[aria-current="page"]{box-shadow:inset 0 -3px #ed3b4b!important}
+@media(max-width:375px){#nativeContent #nativePlayScreen .gg-schedule-entry{padding:10px!important;gap:8px!important}#nativeContent #nativeHomeScreen .ng4-quick strong{font-size:15px!important}}
+@media(prefers-reduced-motion:reduce){#nativeContent .gg330-club-updates *{animation:none!important;transition:none!important}}
