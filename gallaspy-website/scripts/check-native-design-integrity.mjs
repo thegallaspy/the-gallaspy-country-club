@@ -32,7 +32,7 @@ const html=readFileSync(join(source,'index.html'),'utf8');
 assert.doesNotMatch(html,/PREVIEW · V3\.\d+/,'Customer-facing build stamp must not be visible');
 assert.doesNotMatch(html,/PAYMENT COMING SOON|PLANNED STATUS PROGRAM|GHIN HANDICAP · PLANNED|Phone verification is coming soon/i,'Development copy remains in native shell');
 assert.match(html,/gallaspyNativeDesignAlert/,'Missing legacy layout recovery');
-for(const asset of critical.slice(1))assert.ok(html.includes('./'+asset),'HTML missing '+asset);
+for(const asset of critical.filter(asset=>asset!=='index.html'))assert.ok(html.includes('./'+asset),'HTML missing '+asset);
 const foundation=readFileSync(join(source,'screens/gallaspy-v2-foundation.js'),'utf8');
 assert.ok(foundation.includes("gg-schedule-tab"),'Five-tab native navigation initializer missing');
 const guard=readFileSync(join(source,'screens/gallaspy-v332-design-integrity.js'),'utf8');
