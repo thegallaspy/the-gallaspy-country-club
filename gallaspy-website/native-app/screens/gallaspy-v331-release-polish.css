@@ -1,0 +1,48 @@
+/* V3.31: distinct apparel access paths; native only. */
+#nativeContent #nativeShopScreen .native-shop-member-entry{
+  border:1px solid #39755f!important;
+  border-top:3px solid #4b9878!important;
+  margin-bottom:14px!important;
+  background:linear-gradient(145deg,#132d32,#122139)!important;
+}
+#nativeContent #nativeShopScreen .native-shop-member-entry > h3{font-size:clamp(24px,6.5vw,32px)!important;line-height:1.15!important}
+#nativeContent #nativeShopScreen .native-shop-member-entry > .intro-label{color:#a8dbc5!important}
+#nativeContent #nativeShopScreen .native-shop-member-entry [data-shop-exclusive="members"]{
+  display:block;width:100%;min-height:50px!important;
+  background:#175b45!important;color:#fff!important;
+  border:1px solid #39755f!important;border-radius:10px!important;
+}
+#nativeContent #nativeShopScreen .gg331-society-access{
+  border:1px solid #927545;border-top:3px solid #d24045;
+  border-radius:14px;background:linear-gradient(145deg,#22233b,#111c32);
+  color:#fff;padding:18px;margin:0 0 24px;
+  display:grid;gap:12px;
+}
+#nativeContent #nativeShopScreen .gg331-society-access .intro-label{
+  margin:0;color:#e7c680!important;font-weight:800;letter-spacing:.12em;
+}
+#nativeContent #nativeShopScreen .gg331-society-access h3{
+  color:#fff!important;font-size:clamp(23px,6.5vw,30px)!important;
+  letter-spacing:-.03em;margin:0;line-height:1.15;
+}
+#nativeContent #nativeShopScreen .gg331-society-access .gg331-society-description{
+  color:#e7c680!important;font-size:14px;line-height:1.5;margin:0;
+}
+#nativeContent #nativeShopScreen .gg331-society-access [data-shop-exclusive="falcon-society"]{
+  display:block;width:100%;min-height:50px!important;
+  color:#fff!important;background:#ba292e!important;
+  border:1px solid #d74346!important;border-radius:10px!important;
+  font-weight:800;letter-spacing:.025em;
+}
+#nativeContent #nativePlayScreen .play-dashboard-nav > .gg330-sunlight{
+  min-height:48px!important;padding:12px 14px!important;
+  border-radius:12px!important;font-size:14px!important;
+  line-height:1.2!important;text-align:left!important;
+}
+#nativeContent #nativePlayScreen .play-dashboard-nav > .gg330-sunlight[aria-pressed="true"]{
+  background:#175b45!important;border-color:#39755f!important;color:#fff!important;
+}
+#nativeContent #nativePlayScreen .play-dashboard-nav > .gg330-sunlight:focus-visible,
+#nativeContent #nativeShopScreen .gg331-society-access button:focus-visible{
+  outline:2px solid #e7c680!important;outline-offset:3px;
+}

@@ -6,7 +6,11 @@
     "dev": "next dev --turbopack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:native": "node scripts/check-native-v330.mjs && node scripts/check-native-v331.mjs && node --check native-app/screens/gallaspy-v330-refinement.js && node --check native-app/screens/gallaspy-v331-release-polish.js && node scripts/check-native-design-integrity.mjs && node --check native-app/screens/gallaspy-v332-design-integrity.js",
+    "ios:personal-team": "node scripts/prepare-ios-personal-team.mjs",
+    "check:native:release": "node scripts/check-native-links.mjs && npm run check:native",
+    "check:ios-assets": "node scripts/check-native-design-integrity.mjs --ios"
   },
   "dependencies": {
     "@capacitor/app": "^7.1.2",

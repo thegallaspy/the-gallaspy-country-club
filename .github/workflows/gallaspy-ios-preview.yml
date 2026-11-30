@@ -1,0 +1,100 @@
+name: Gallaspy V3.30 iOS Preview Build
+
+on:
+  pull_request:
+    paths:
+      - 'gallaspy-website/native-app/**'
+      - 'gallaspy-website/ios/**'
+      - 'gallaspy-website/scripts/check-native-*.mjs'
+      - 'gallaspy-website/scripts/prepare-ios-personal-team.mjs'
+      - 'gallaspy-website/package.json'
+      - '.github/workflows/gallaspy-ios-preview.yml'
+  push:
+    branches:
+      - gallaspy/v330-iphone-ui-refinement
+      - gallaspy/v331-release-preview-polish
+      - gallaspy/v332-native-design-integrity
+    paths:
+      - 'gallaspy-website/native-app/**'
+      - 'gallaspy-website/ios/**'
+      - 'gallaspy-website/scripts/check-native-*.mjs'
+      - 'gallaspy-website/scripts/prepare-ios-personal-team.mjs'
+      - 'gallaspy-website/package.json'
+      - '.github/workflows/gallaspy-ios-preview.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  native-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: gallaspy-website
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Check navigation and V3.30 native UI wiring
+        run: npm run check:native:release
+
+  ios-simulator:
+    needs: native-smoke
+    runs-on: macos-15
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: gallaspy-website
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: gallaspy-website/package-lock.json
+      - name: Show selected Xcode
+        run: xcodebuild -version
+      - name: Install locked npm dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Synchronize native assets and pods
+        run: npx cap sync ios
+      - name: Verify V3.30 assets were copied
+        run: |
+          test -s ios/App/App/public/screens/gallaspy-v330-refinement.js
+          test -s ios/App/App/public/screens/gallaspy-v330-refinement.css
+          node --check ios/App/App/public/screens/gallaspy-v330-refinement.js
+          test -s ios/App/App/public/screens/gallaspy-v331-release-polish.js
+          test -s ios/App/App/public/screens/gallaspy-v331-release-polish.css
+          node --check ios/App/App/public/screens/gallaspy-v331-release-polish.js
+          npm run check:ios-assets
+      - name: Build unsigned iOS Simulator app
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -workspace ios/App/App.xcworkspace \
+            -scheme App \
+            -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' \
+            -jobs 1 \
+            -derivedDataPath "$RUNNER_TEMP/gallaspy-ios-preview" \
+            CODE_SIGNING_ALLOWED=NO \
+            build > "$RUNNER_TEMP/gallaspy-ios-preview.log" 2>&1 || {
+              grep -nE 'error:|BUILD FAILED|BUILD INTERRUPTED|PhaseScriptExecution failed' "$RUNNER_TEMP/gallaspy-ios-preview.log" | tail -50 || true
+              tail -75 "$RUNNER_TEMP/gallaspy-ios-preview.log"
+              exit 1
+            }
+          grep -F '** BUILD SUCCEEDED **' "$RUNNER_TEMP/gallaspy-ios-preview.log"
+      - name: Preserve build diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gallaspy-ios-preview-log
+          path: ${{ runner.temp }}/gallaspy-ios-preview.log
+          if-no-files-found: ignore
+          retention-days: 3

@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+/** Fail CI if the native source or Capacitor's iOS bundle is not the approved five-tab preview. */
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+const root=process.cwd();
+const source=join(root,'native-app');
+const target=join(root,'ios/App/App/public');
+const critical=[
+  'index.html',
+  'screens/gallaspy-v2-foundation.js',
+  'screens/gallaspy-v2-foundation.css',
+  'screens/gallaspy-v2-home.css',
+  'screens/gallaspy-v319-schedule.js',
+  'screens/gallaspy-v325-journey.js',
+  'screens/gallaspy-v330-refinement.js',
+  'screens/gallaspy-v330-refinement.css',
+  'screens/gallaspy-v331-release-polish.js',
+  'screens/gallaspy-v331-release-polish.css',
+  'screens/gallaspy-v332-design-integrity.js',
+  'screens/gallaspy-v332-design-integrity.css',
+];
+const html=readFileSync(join(source,'index.html'),'utf8');
+assert.match(html,/PREVIEW · V3\.32/,'Missing visible native version stamp');
+assert.match(html,/gallaspyNativeDesignAlert/,'Missing legacy layout recovery');
+for(const asset of critical.slice(1))assert.ok(html.includes('./'+asset),'HTML missing '+asset);
+const foundation=readFileSync(join(source,'screens/gallaspy-v2-foundation.js'),'utf8');
+assert.ok(foundation.includes("gg-schedule-tab"),'Five-tab native navigation initializer missing');
+const guard=readFileSync(join(source,'screens/gallaspy-v332-design-integrity.js'),'utf8');
+for(const value of ['clubhouse','schedule','play','pro shop','my gallaspy'])assert.ok(guard.includes(value),'Guard missing '+value);
+const verifyCopied=process.argv.includes('--ios');
+if(verifyCopied) {
+  assert.ok(existsSync(target),'Capacitor iOS assets not synced: run npx cap copy ios');
+  const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
+  for(const asset of critical){
+    const src=join(source,asset),dst=join(target,asset);
+    assert.ok(existsSync(dst),'iOS bundle missing '+asset);
+    assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');
+  }
+}
+console.log('PASS: V3.32 navy five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));

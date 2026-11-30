@@ -31,3 +31,8 @@
 .tabbar .tab[aria-current="page"]{box-shadow:inset 0 -3px #ed3b4b!important}
 @media(max-width:375px){#nativeContent #nativePlayScreen .gg-schedule-entry{padding:10px!important;gap:8px!important}#nativeContent #nativeHomeScreen .ng4-quick strong{font-size:15px!important}}
 @media(prefers-reduced-motion:reduce){#nativeContent .gg330-club-updates *{animation:none!important;transition:none!important}}
+
+/* Override the actual Player HQ navigation icon selector; older skins used dark forest on navy. */
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button .ng4-icon{color:#e7c680!important}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation:not(.my-v3-detail-open) button .ng4-icon svg{stroke:currentColor!important}
+#nativeContent #nativeMyGallaspyScreen .my-v2-navigation button:focus-visible{outline:2px solid #e7c680!important;outline-offset:2px}
