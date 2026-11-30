@@ -190,11 +190,18 @@
       message.textContent = "Preparing secure checkout...";
 
       try {
-        if (typeof window.openNativeCheckout !== "function") {
-          throw new Error("Native checkout is unavailable.");
+        const browser = window.Capacitor?.Plugins?.Browser;
+        if (window.Capacitor?.isNativePlatform?.() && !browser?.open) {
+          throw new Error("Secure checkout could not be opened.");
         }
-
-        await window.openNativeCheckout();
+        const token = await createCheckoutSession();
+        const url = new URL("https://thegallaspy.com/apparel/checkout");
+        url.searchParams.set("nativeCheckout", token);
+        if (window.Capacitor?.isNativePlatform?.()) {
+          await browser.open({ url: url.href });
+        } else {
+          window.location.assign(url.href);
+        }
         message.textContent = "";
       } catch (error) {
         console.error("Native checkout error:", error);

@@ -59,7 +59,23 @@
     if(p==='/invitational/rules')return info('Competition format','Summary · final tournament instructions will be provided by the committee.',['72 players · 18-hole individual stroke play','Gross championship: lowest actual score wins.','Net championship: eligible players with a recognized handicap; separate standings.','Gross tie: sudden-death playoff. Net tie: committee scorecard playoff.']);
     if(p==='/invitational/faq')return info('Championship FAQ','June 21, 2027 · Metro Atlanta',['Format: 18-hole individual stroke play.','Host course and final event information will be announced when confirmed.','For other questions, use the club inquiry form.']);
     if(p==='/my-gallaspy/benefits'){window.showNativeScreen?.('my-gallaspy');window.gallaspyMyDashboard?.showView('membership');return;}
-    if(p==='/membership')return info('Membership plans','Standard Membership',['$100 monthly, plus a one-time $250 initiation fee.','$1,000 annual prepaid; initiation fee waived.','Official membership requires verified payment. Secure in-app enrollment is not yet available.']);
+    if(p==='/membership'||p==='/membership/checkout'){
+      open('Standard Membership','Choose your membership plan. Official membership requires verified payment.');
+      for(const [plan,label,detail] of [['monthly','Monthly · $350 initial payment','$250 initiation fee plus $100 first month; $100 monthly thereafter.'],['annual','Annual · $1,000','$1,000 annual prepaid; initiation fee waived.']]){
+        content.append(el('p',detail));
+        const button=el('button',label);button.type='button';
+        button.onclick=async()=>{if(busy)return;busy=true;button.disabled=true;status.textContent='Opening secure membership checkout…';try{
+          const destination='https://thegallaspy.com/membership/checkout?plan='+plan;
+          if(window.Capacitor?.isNativePlatform?.()){
+            const browser=window.Capacitor?.Plugins?.Browser;if(!browser?.open)throw Error('Secure checkout could not be opened.');
+            await browser.open({url:destination});
+          }else window.location.assign(destination);
+          status.textContent='Complete enrollment in the secure checkout. Sign in using your My Gallaspy account if requested.';
+        }catch(e){status.textContent=e.message||'Unable to open checkout.';}finally{busy=false;button.disabled=false;}};
+        content.append(button);
+      }
+      return;
+    }
     if(p==='/invitational/register'){open('Championship priority registration','Championship I · June 21, 2027 · Metro Atlanta');const box=el('div');content.append(box);window.gallaspyTournamentUI.priority(box);return;}
     if(p.startsWith('/apparel/')){window.showNativeScreen?.('shop');return;}
     info('Not yet available in the app','This feature requires an in-app connection before it can be opened.',[]);
