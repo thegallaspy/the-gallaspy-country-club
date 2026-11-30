@@ -14,9 +14,12 @@
     const forecast=el('small','gg325-forecast','');
     q('span:nth-child(2)',weather)?.append(forecast);
 
+    let pocketDetail;
     if (score && typeof window.gallaspyPocket?.open === 'function') {
       const link=el('button','gg325-pocket','Caddie’s Pocket');
       link.type='button';
+      pocketDetail=el('small','gg325-pocket-detail','Course guide');
+      link.append(pocketDetail);
       link.addEventListener('click',()=>window.gallaspyPocket.open(window.gallaspyNextRound?.()?.course || ''));
       score.after(link);
       nav.classList.add('gg325-has-pocket');
@@ -31,6 +34,7 @@
     }
     function render(){
       const d=read(), next=window.gallaspyNextRound?.();
+      set(pocketDetail,next?.course || 'Course guide');
       set(title,d?'Resume round':'Start round');set(description,d?'Continue your saved scorecard':'Open your personal scorecard');
       set(meta,d?((d.course||'Course not selected')+' · Hole '+(Number.isInteger(d.selectedHole)?Math.min(d.holeCount,Math.max(1,d.selectedHole+1)):1)):next?.course||'Choose your course and round length');
       if(sun)toggle.setAttribute('aria-checked',String(sun.getAttribute('aria-pressed')==='true'));
@@ -69,8 +73,42 @@
     const pulse=q('#ggHomePlay .gg-club-activity'), official=$('homeNextRoundName'), status=$('homeNextRoundStatus');
     if(pulse&&official&&status){
       const item=el('p','gg325-pulse-live');pulse.append(item);q('.gg-activity-rows',pulse)?.classList.add('gg325-hide');q('.gg318-pulse-summary',pulse)?.classList.add('gg325-hide');
-      const update=()=>{const state=status.textContent.trim();set(item,state?official.textContent.trim()+' · '+state:'Check the latest club announcements and round registration.');const section=official.closest('[aria-labelledby="homeRoundsTitle"]');if(section&&state)section.classList.add('gg325-hide');else section?.classList.remove('gg325-hide');};
-      const action=q('button',pulse);if(action)pulse.append(action);watch(official,update);watch(status,update);update();
+      const section=official.closest('[aria-labelledby="homeRoundsTitle"]');
+      const roundAction=q('.home-club-card button',section);
+      const roundDetails=$('homeNextRoundDetails');
+      const dialog=el('dialog','gg319-plan');
+      const detailTitle=el('h2','','Featured club round');
+      detailTitle.id='gg325RoundDetailsTitle';
+      dialog.setAttribute('aria-labelledby',detailTitle.id);
+      const dateAndVenue=el('p','');
+      const roundStatus=el('p','gg319-kicker');
+      const close=el('button','','Close');
+      const register=el('button','','');
+      const details=el('button','gg325-round-details','View round details →');
+      for(const button of [close,register,details])button.type='button';
+      close.addEventListener('click',()=>dialog.close());
+      register.addEventListener('click',()=>{dialog.close();roundAction?.click();});
+      details.addEventListener('click',()=>{
+        set(detailTitle,official.textContent.trim());
+        set(dateAndVenue,roundDetails?.textContent.trim()||'');
+        set(roundStatus,status.textContent.trim());
+        const label=roundAction?.textContent.trim()||'';
+        register.hidden=!/^(Register for round|Join waitlist)\b/i.test(label);
+        set(register,label);
+        if(!dialog.open)dialog.showModal();
+      });
+      dialog.append(close,detailTitle,dateAndVenue,roundStatus,register);
+      document.body.append(dialog);
+      pulse.append(details);
+      const allRounds=q('button:not(.gg325-round-details)',pulse);
+      if(allRounds){allRounds.classList.add('gg325-all-rounds');pulse.append(allRounds);}
+      const update=()=>{
+        const state=status.textContent.trim();
+        set(item,state?official.textContent.trim()+' · '+state:'Check the latest club announcements and round registration.');
+        details.hidden=!state;
+        section?.classList.toggle('gg325-hide',Boolean(state));
+      };
+      watch(official,update);watch(status,update);update();
     }
     const filters=q('.gallaspy-community-media-filters'),refresh=$('communityRefreshPosts');
     if(filters&&refresh){filters.after(refresh);refresh.classList.add('gg325-feed-refresh');}
