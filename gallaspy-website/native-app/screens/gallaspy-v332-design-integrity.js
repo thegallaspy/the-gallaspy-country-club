@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   // Native preview integrity check. Never replace user data or navigate to the website.
-  const expected = 'V3.33';
+  const expected = 'V3.35';
   const app = document.querySelector('.app');
   const banner = document.getElementById('gallaspyNativeDesignAlert');
   if (!app || !banner) return;
