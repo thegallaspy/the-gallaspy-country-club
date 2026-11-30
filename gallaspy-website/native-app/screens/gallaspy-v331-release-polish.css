@@ -129,3 +129,48 @@ body.gg-sunlight .gg18-range :is(input,textarea)::placeholder{color:#526171!impo
 #nativeContent #nativeMyGallaspyScreen .my-v2-navigation button{min-height:56px!important;overflow-wrap:anywhere}
 #nativeContent #ggScheduleHub .gg-schedule-entry{background:linear-gradient(145deg,#17243b,#111a2e)!important;border-color:#40536b!important}
 #nativeContent #ggScheduleHub .gg-schedule-entry[data-gg-schedule-action="host"]{background:linear-gradient(145deg,#174b3d,#132b32)!important;border-color:#39755f!important}
+
+/* Final retail checkout: a single dark canvas, compact sections and clear field hierarchy. */
+#nativeContent #nativeCheckoutScreen{background:transparent!important;color:#f5f8fc!important;border:0!important;box-shadow:none!important;padding:0 0 24px!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutForm{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid;gap:12px}
+#nativeContent #nativeCheckoutScreen .my-heading h2{color:#fff!important}
+#nativeContent #nativeCheckoutScreen .my-heading>p:last-child{color:#c9d6e4!important}
+#nativeContent #nativeCheckoutScreen .my-panel{background:#142338!important;border:1px solid #40536b!important;border-radius:14px!important;padding:14px!important;margin:0!important;box-shadow:none!important}
+#nativeContent #nativeCheckoutScreen>.my-panel:has(#nativeCheckoutBack){background:transparent!important;border:0!important;padding:0!important;margin:0 0 12px!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutBack{width:auto!important;min-height:44px!important;background:transparent!important;color:#fff!important;border:1px solid #40536b!important;padding:8px 12px!important}
+#nativeContent #nativeCheckoutScreen .my-panel h3{color:#fff!important;font-size:19px!important;line-height:1.25!important;margin:4px 0 12px!important}
+#nativeContent #nativeCheckoutScreen .intro-label{color:#e7c680!important;letter-spacing:.12em!important}
+#nativeContent #nativeCheckoutForm label{color:#dbe5f0!important;margin:12px 0 6px!important}
+#nativeContent #nativeCheckoutForm input{background:#0b1526!important;color:#fff!important;border:1px solid #52647a!important;border-radius:8px!important;min-height:44px!important;font-size:16px!important}
+#nativeContent #nativeCheckoutForm input:focus{outline:2px solid #e7c680!important;outline-offset:2px}
+#nativeContent #nativeCheckoutScreen :is(.native-checkout-order-item,.native-checkout-order-total){color:#f5f8fc!important;border-color:#40536b!important;padding:12px 0!important;gap:10px!important}
+#nativeContent #nativeCheckoutScreen .native-checkout-order-item span{min-width:0;overflow-wrap:anywhere}
+#nativeContent #nativeCheckoutScreen .native-checkout-order-total strong{color:#e7c680!important}
+#nativeContent #nativeCheckoutScreen .my-panel>p:not(.intro-label){color:#c9d6e4!important;font-size:13px!important;line-height:1.5!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutMessage{color:#ffb3b3!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutPay:disabled{background:#33445a!important;color:#dbe5f0!important;opacity:1!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutPay:not(:disabled){background:#175b45!important;color:#fff!important}
+/* Rules are a high-contrast reading tool; sunlight mode retains the original light palette. */
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen #playGolfRules{background:#142338!important;border:1px solid #40536b!important;color:#f5f8fc!important;padding:12px!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen #playGolfRules :is(label,#gallaspyRulesStatus,.gallaspy-rules-disclaimer){color:#c9d6e4!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen #gallaspyRulesSearch{background:#0b1526!important;color:#fff!important;border-color:#52647a!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen #gallaspyRulesSearch::placeholder{color:#b5c3d5!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rules-categories button{background:#20334a!important;color:#fff!important;border-color:#52647a!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rules-categories button[aria-pressed=true]{background:#175b45!important;border-color:#76b59c!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-card{background:#0b1526!important;border-color:#40536b!important;border-left-color:#76b59c!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-card summary strong{color:#fff!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-card :is(summary span,.gallaspy-rule-body p){color:#c9d6e4!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-card .gallaspy-rule-reference{color:#e7c680!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-body{border-color:#40536b!important}
+.app>.topbar{min-height:56px!important;padding:8px 16px!important;gap:8px}
+.app>.topbar .identity{gap:8px;flex:1;min-width:0}
+.app>.topbar .falcon{width:36px!important;height:36px!important}
+.app>.topbar .club-name{font-size:13px!important;white-space:normal!important;line-height:1.25!important}
+.app>.topbar .eyebrow{font-size:9px!important;letter-spacing:.1em!important;margin-bottom:4px!important}
+.app>.topbar .ng4-profile-shortcut{flex-shrink:0;min-height:44px!important}
+#nativeContent #communityTimelineView .gg335-feed-heading{margin:12px 0 8px}
+#nativeContent #communityTimelineView .gg325-pulse-live{margin:6px 0 10px!important;font-size:14px!important;line-height:1.4!important}
+#nativeContent #communityTimelineView .gg330-club-updates button{min-height:44px!important;padding:8px 12px!important;font-size:14px!important}
+.gg18-range .gg18-samples:empty{display:none!important}
+.gg18-range .gg18-note:empty{display:none!important}
+.gg18-range .gg18-button{min-height:44px!important}
