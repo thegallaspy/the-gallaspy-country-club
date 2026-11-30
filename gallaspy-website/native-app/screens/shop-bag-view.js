@@ -91,26 +91,30 @@
       const total = document.createElement("p");
       total.textContent = money(price * item.quantity);
 
-      const quantity = document.createElement("select");
+      const quantity = document.createElement("div");
+      quantity.className = "gg335-quantity";
+      quantity.setAttribute("role", "group");
       quantity.setAttribute("aria-label", "Quantity for " + product.name);
-
-      for (let number = 1; number <= 10; number++) {
-        const option = document.createElement("option");
-        option.value = String(number);
-        option.textContent = String(number);
-        quantity.append(option);
-      }
-
-      quantity.value = String(item.quantity);
-      quantity.onchange = () => {
-        const updated = window.gallaspyShopBag.updateQuantity(
-          item.slug, item.size, Number(quantity.value)
-        );
-        if (!updated) {
-          message.textContent = "Unable to update quantity.";
+      const count = document.createElement("span");
+      count.textContent = String(item.quantity);
+      count.setAttribute("aria-label", "Quantity " + item.quantity);
+      function step(delta, label, symbol) {
+        const control = document.createElement("button");
+        control.type = "button";
+        control.textContent = symbol;
+        control.setAttribute("aria-label", label + " " + product.name);
+        const next = item.quantity + delta;
+        control.disabled = next < 1 || next > 10;
+        control.onclick = () => {
+          if (control.disabled) return;
+          if (!window.gallaspyShopBag.updateQuantity(item.slug, item.size, next)) {
+            message.textContent = "Unable to update quantity.";
+          }
           renderBag();
-        }
-      };
+        };
+        return control;
+      }
+      quantity.append(step(-1, "Decrease quantity for", "−"), count, step(1, "Increase quantity for", "+"));
 
       const remove = document.createElement("button");
       remove.type = "button";
