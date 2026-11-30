@@ -12,6 +12,7 @@ on:
   push:
     branches:
       - gallaspy/v330-iphone-ui-refinement
+      - gallaspy/v331-release-preview-polish
     paths:
       - 'gallaspy-website/native-app/**'
       - 'gallaspy-website/ios/**'
@@ -67,6 +68,9 @@ jobs:
           test -s ios/App/App/public/screens/gallaspy-v330-refinement.js
           test -s ios/App/App/public/screens/gallaspy-v330-refinement.css
           node --check ios/App/App/public/screens/gallaspy-v330-refinement.js
+          test -s ios/App/App/public/screens/gallaspy-v331-release-polish.js
+          test -s ios/App/App/public/screens/gallaspy-v331-release-polish.css
+          node --check ios/App/App/public/screens/gallaspy-v331-release-polish.js
       - name: Build unsigned iOS Simulator app
         run: |
           set -o pipefail
