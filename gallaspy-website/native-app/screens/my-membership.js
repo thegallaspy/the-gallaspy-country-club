@@ -96,7 +96,7 @@
 
     if (!auth?.getUser || !auth?.getMembership) {
       display({
-        text: "Membership verification is not available yet.",
+        text: "Membership verification is currently unavailable.",
         membershipStatus: "UNAVAILABLE"
       });
       return;
@@ -123,7 +123,7 @@
 
       if (!result.membership_found || !result.membership) {
         display({
-          text: "You have a Gallaspy app account. Standard Membership is separate: $100 per month with a $250 initiation fee, or $1,000 annually with initiation waived. Enrollment is being prepared.",
+          text: "You have a Gallaspy app account. Standard Membership is separate: $100 per month with a $250 initiation fee, or $1,000 annually with initiation waived.",
           membershipStatus: "APP ACCOUNT",
           benefitsText: "Discover what it means to belong to The Gallaspy."
         });
