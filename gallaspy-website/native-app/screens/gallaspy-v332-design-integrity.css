@@ -1,0 +1,21 @@
+/* V3.32 native preview identity: no website style changes. */
+.topbar .gg-preview-version{
+  display:inline-block;margin-top:5px;color:#e7c680;
+  font:700 9px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.08em;
+}
+.gg-native-integrity-alert[hidden]{display:none!important}
+.gg-native-integrity-alert:not([hidden]){
+  position:fixed;z-index:10000;inset:env(safe-area-inset-top,0px) 0 0;
+  display:flex;flex-direction:column;align-items:flex-start;
+  justify-content:center;gap:16px;
+  background:#08101e;color:#fff;padding:clamp(20px,7vw,36px);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+}
+.gg-native-integrity-alert strong{font-size:25px;line-height:1.15;letter-spacing:-.03em}
+.gg-native-integrity-alert p{font-size:15px;line-height:1.55;color:#c1cddd}
+.gg-native-integrity-alert button{
+  background:#175b45;color:#fff;border:1px solid #39755f;
+  min-height:48px;padding:10px 22px;border-radius:12px;font:700 15px/1.2 inherit;
+}
+.gg-native-integrity-alert button:focus-visible{outline:2px solid #e7c680;outline-offset:3px}
