@@ -6,7 +6,9 @@
     "dev": "next dev --turbopack",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "check:native": "node scripts/check-native-links.mjs && node scripts/check-native-v330.mjs && node --check native-app/screens/gallaspy-v330-refinement.js",
+    "ios:personal-team": "node scripts/prepare-ios-personal-team.mjs"
   },
   "dependencies": {
     "@capacitor/app": "^7.1.2",
