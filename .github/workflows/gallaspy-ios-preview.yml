@@ -38,7 +38,7 @@ jobs:
         with:
           node-version: '22'
       - name: Check navigation and V3.30 native UI wiring
-        run: npm run check:native
+        run: npm run check:native:release
 
   ios-simulator:
     needs: native-smoke
