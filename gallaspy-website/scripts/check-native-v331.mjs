@@ -50,3 +50,12 @@ assert.ok(sunlight.classList.values.has('gg330-sunlight'));
 vm.runInNewContext(source,context,{filename:'gallaspy-v331-release-polish.js'});
 assert.equal(locker.inserted,separate,'Initialization must be idempotent');
 console.log('PASS: V3.31 native shop gates and Sunlight Mode preserve existing controls');
+
+const styles=read('native-app/screens/gallaspy-v331-release-polish.css');
+for(const selector of ['#nativeCheckoutForm input','#nativeCheckoutPay:disabled','#gallaspyRulesSearch','.gallaspy-rule-card summary strong','.gg335-feed-heading','.gg18-samples:empty','.app>.topbar']){
+  assert.ok(styles.includes(selector),'Missing final screenshot refinement: '+selector);
+}
+for(const id of ['nativeCheckoutForm','nativeCheckoutPay','gallaspyRulesSearch','communityRefreshPosts','communityTimelineView']){
+  assert.ok(html.includes('id="'+id+'"') || (id==='gallaspyRulesSearch' && read('native-app/screens/golf-rules.js').includes(id)), 'Missing existing UI control: '+id);
+}
+console.log('PASS: final interface selectors and original checkout/feed/rules controls retained');
