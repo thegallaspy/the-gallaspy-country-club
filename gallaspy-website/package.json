@@ -7,8 +7,9 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint .",
-    "check:native": "node scripts/check-native-links.mjs && node scripts/check-native-v330.mjs && node --check native-app/screens/gallaspy-v330-refinement.js",
-    "ios:personal-team": "node scripts/prepare-ios-personal-team.mjs"
+    "check:native": "node scripts/check-native-v330.mjs && node --check native-app/screens/gallaspy-v330-refinement.js",
+    "ios:personal-team": "node scripts/prepare-ios-personal-team.mjs",
+    "check:native:release": "node scripts/check-native-links.mjs && npm run check:native"
   },
   "dependencies": {
     "@capacitor/app": "^7.1.2",
