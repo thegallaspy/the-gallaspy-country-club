@@ -8,6 +8,13 @@ const root=process.cwd();
 const source=join(root,'native-app');
 const target=join(root,'ios/App/App/public');
 const critical=[
+  'screens/gallaspy-events.js',
+  'screens/gallaspy-v2-tournament.js',
+  'screens/gallaspy-v2-flagship.js',
+  'screens/gallaspy-v316-season.js',
+  'screens/gallaspy-v323-tournament.js',
+  'screens/my-membership.js',
+  'screens/native-club-routes.js',
   'index.html',
   'screens/gallaspy-v2-foundation.js',
   'screens/gallaspy-v2-foundation.css',
@@ -23,6 +30,7 @@ const critical=[
 ];
 const html=readFileSync(join(source,'index.html'),'utf8');
 assert.doesNotMatch(html,/PREVIEW · V3\.\d+/,'Customer-facing build stamp must not be visible');
+assert.doesNotMatch(html,/PAYMENT COMING SOON|PLANNED STATUS PROGRAM|GHIN HANDICAP · PLANNED|Phone verification is coming soon/i,'Development copy remains in native shell');
 assert.match(html,/gallaspyNativeDesignAlert/,'Missing legacy layout recovery');
 for(const asset of critical.slice(1))assert.ok(html.includes('./'+asset),'HTML missing '+asset);
 const foundation=readFileSync(join(source,'screens/gallaspy-v2-foundation.js'),'utf8');
