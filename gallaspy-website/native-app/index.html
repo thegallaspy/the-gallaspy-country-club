@@ -703,6 +703,7 @@
 <link rel="stylesheet" href="./screens/gallaspy-v325-journey.css">
   <link rel="stylesheet" href="./screens/gallaspy-v330-refinement.css">
   <link rel="stylesheet" href="./screens/gallaspy-v331-release-polish.css">
+  <link rel="stylesheet" href="./screens/gallaspy-v332-design-integrity.css">
 </head>
 
 <body>
@@ -847,6 +848,12 @@
 
   <div class="offline-banner">Offline · Some features unavailable</div>
 
+  <aside id="gallaspyNativeDesignAlert" class="gg-native-integrity-alert" hidden>
+    <strong>Native design could not finish loading.</strong>
+    <p>This installation did not initialize the five-tab Clubhouse layout. Preview <span data-native-version>V3.32</span> requires a fresh, completed Xcode installation.</p>
+    <button type="button" data-native-retry>Retry loading</button>
+  </aside>
+
   <div class="app" hidden>
     <div class="status-safe"></div>
 
@@ -861,6 +868,7 @@
         <div class="identity-copy">
           <p class="eyebrow">The Digital Clubhouse</p>
           <p class="club-name">The Gallaspy Golf Club</p>
+          <span class="gg-preview-version" aria-label="Native preview build V3.32">PREVIEW · V3.32</span>
         </div>
       </div>
 
@@ -2462,5 +2470,6 @@
 <script src="./screens/gallaspy-v328-deeplinks.js"></script>
   <script src="./screens/gallaspy-v330-refinement.js"></script>
   <script src="./screens/gallaspy-v331-release-polish.js"></script>
+  <script src="./screens/gallaspy-v332-design-integrity.js"></script>
 </body>
 </html>

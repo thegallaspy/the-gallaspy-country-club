@@ -13,6 +13,7 @@ on:
     branches:
       - gallaspy/v330-iphone-ui-refinement
       - gallaspy/v331-release-preview-polish
+      - gallaspy/v332-native-design-integrity
     paths:
       - 'gallaspy-website/native-app/**'
       - 'gallaspy-website/ios/**'
@@ -71,6 +72,7 @@ jobs:
           test -s ios/App/App/public/screens/gallaspy-v331-release-polish.js
           test -s ios/App/App/public/screens/gallaspy-v331-release-polish.css
           node --check ios/App/App/public/screens/gallaspy-v331-release-polish.js
+          npm run check:ios-assets
       - name: Build unsigned iOS Simulator app
         run: |
           set -o pipefail
