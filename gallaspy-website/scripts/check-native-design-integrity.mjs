@@ -43,6 +43,9 @@ assert.ok(shop.includes('await createCheckoutSession()'),'Pro Shop checkout sess
 assert.ok(shop.includes('https://thegallaspy.com/apparel/checkout'),'Pro Shop secure destination missing');
 const routes=readFileSync(join(source,'screens/native-club-routes.js'),'utf8');
 assert.ok(routes.includes('https://thegallaspy.com/membership/checkout?plan='),'Membership checkout destination missing');
+assert.ok(shop.includes('gg335-quantity'),'Bag quantity controls missing');
+const polish=readFileSync(join(source,'screens/gallaspy-v331-release-polish.css'),'utf8');
+for(const selector of ['.community-composer','#caddieStatus','.gg18-range','.gg335-quantity','#membersLockerDialog'])assert.ok(polish.includes(selector),'Missing final polish '+selector);
 const verifyCopied=process.argv.includes('--ios');
 if(verifyCopied) {
   assert.ok(existsSync(target),'Capacitor iOS assets not synced: run npx cap copy ios');
@@ -53,4 +56,4 @@ if(verifyCopied) {
     assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');
   }
 }
-console.log('PASS: V3.33 navy five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
+console.log('PASS: V3.35 navy five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
