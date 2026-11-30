@@ -149,8 +149,6 @@
           The Gallaspy brings championship competition,
           golf culture, businesses, and the community
           together in one summer event.
-          Follow confirmed announcements as the
-          inaugural event takes shape.
         </p>
 
         <div class="gallaspy-hub-card-grid">
@@ -248,11 +246,7 @@
           </button>
         </div>
 
-        <p class="gallaspy-hub-note">
-          Individual player dashboards, official pairings,
-          and live scoring will appear here once the
-          connected championship systems are verified.
-        </p>
+        
       </section>
 
       <section class="gallaspy-hub-panel"
@@ -261,7 +255,7 @@
         <h2>SUMMER AT THE GALLASPY.</h2>
 
         <p>
-          The event is being developed for golfers
+          The festival welcomes golfers
           and non-golfers, with space for community
           connection, businesses, and festival experiences.
         </p>
@@ -329,7 +323,7 @@
         <p>
           Join the community around golf, competition,
           and summer celebration.
-          The inaugural event is planned for
+          The inaugural event is scheduled for
           June 21, 2027 in metro Atlanta.
         </p>
 

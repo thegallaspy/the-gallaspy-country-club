@@ -8,6 +8,13 @@ const root=process.cwd();
 const source=join(root,'native-app');
 const target=join(root,'ios/App/App/public');
 const critical=[
+  'screens/gallaspy-events.js',
+  'screens/gallaspy-v2-tournament.js',
+  'screens/gallaspy-v2-flagship.js',
+  'screens/gallaspy-v316-season.js',
+  'screens/gallaspy-v323-tournament.js',
+  'screens/my-membership.js',
+  'screens/native-club-routes.js',
   'index.html',
   'screens/gallaspy-v2-foundation.js',
   'screens/gallaspy-v2-foundation.css',
@@ -22,9 +29,10 @@ const critical=[
   'screens/gallaspy-v332-design-integrity.css',
 ];
 const html=readFileSync(join(source,'index.html'),'utf8');
-assert.match(html,/PREVIEW · V3\.32/,'Missing visible native version stamp');
+assert.doesNotMatch(html,/PREVIEW · V3\.\d+/,'Customer-facing build stamp must not be visible');
+assert.doesNotMatch(html,/PAYMENT COMING SOON|PLANNED STATUS PROGRAM|GHIN HANDICAP · PLANNED|Phone verification is coming soon/i,'Development copy remains in native shell');
 assert.match(html,/gallaspyNativeDesignAlert/,'Missing legacy layout recovery');
-for(const asset of critical.slice(1))assert.ok(html.includes('./'+asset),'HTML missing '+asset);
+for(const asset of critical.filter(asset=>asset!=='index.html'))assert.ok(html.includes('./'+asset),'HTML missing '+asset);
 const foundation=readFileSync(join(source,'screens/gallaspy-v2-foundation.js'),'utf8');
 assert.ok(foundation.includes("gg-schedule-tab"),'Five-tab native navigation initializer missing');
 const guard=readFileSync(join(source,'screens/gallaspy-v332-design-integrity.js'),'utf8');
@@ -39,4 +47,4 @@ if(verifyCopied) {
     assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');
   }
 }
-console.log('PASS: V3.32 navy five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
+console.log('PASS: V3.33 navy five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
