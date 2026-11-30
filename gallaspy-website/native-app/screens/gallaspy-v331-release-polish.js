@@ -29,6 +29,41 @@
       if (lockerLabel) lockerLabel.textContent = 'STANDARD MEMBERS';
     }
 
+
+    // Keep the existing search and refresh controls, but place them in a single feed toolbar.
+    const feed = document.getElementById('communityTimelineView');
+    const refresh = document.getElementById('communityRefreshPosts');
+    const heading = feed?.querySelector('.community-feed-heading');
+    if (heading && refresh && !feed.querySelector('.gg335-feed-heading')) {
+      const row = document.createElement('div');
+      row.className = 'gg335-feed-heading';
+      heading.before(row);
+      row.append(heading, refresh);
+      refresh.setAttribute('aria-label','Refresh club feed');
+    }
+    // Move the original Falcon-only copy with its original access button.
+    const falconCopy = locker?.querySelector('.gg325-falcon-copy');
+    if (falconCopy) {
+      const target = shop.querySelector('.gg331-society-description');
+      if (target) falconCopy.remove();
+      else shop.querySelector('.gg331-society-access')?.prepend(falconCopy);
+    }
+    // Mark the shared dialog for presentation only, never for access authorization.
+    const dialog = document.getElementById('membersLockerDialog');
+    if (dialog) {
+      const update = () => { dialog.dataset.ggCollection = /FALCON SOCIETY/i.test(dialog.querySelector('h2')?.textContent || '') ? 'falcon' : 'members'; };
+      const title = dialog.querySelector('h2');
+      if (title) new MutationObserver(update).observe(title,{childList:true,subtree:true,characterData:true});
+      update();
+    }
+    // Preserve dynamic progress data; collapse only genuinely empty progress panels.
+    const panels = document.querySelectorAll('#nativePlayScreen [data-play-panel="progress"]');
+    for (const panel of panels) {
+      const update = () => { panel.classList.toggle('gg335-empty-progress', !panel.textContent.trim() && !panel.querySelector('button,input,select,canvas,svg,img')); };
+      new MutationObserver(update).observe(panel,{childList:true,subtree:true,characterData:true});
+      update();
+    }
+
     // Clarify the active playing display toggle without altering its existing behavior.
     const sunlight = document.querySelector('#nativePlayScreen .gg325-sunlight');
     if (sunlight) {

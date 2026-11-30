@@ -46,3 +46,161 @@
 #nativeContent #nativeShopScreen .gg331-society-access button:focus-visible{
   outline:2px solid #e7c680!important;outline-offset:3px;
 }
+
+/* V3.35: native final polish; preserve white editorial cards and sunlight mode. */
+#nativeContent #nativeCommunityScreen .gg330-club-updates{padding:12px!important;margin:8px 0 12px!important}
+#nativeContent #nativeCommunityScreen .gg330-club-updates h3{font-size:17px!important;margin-bottom:6px!important}
+#nativeContent #communityTimelineView .gg325-feed-refresh,
+#nativeContent #communityTimelineView #communityRefreshPosts{width:auto!important;min-width:44px!important;min-height:44px!important;padding:8px 14px!important;align-self:flex-end!important;flex:0 0 auto!important}
+#nativeContent #nativeCommunityScreen .community-composer:not([hidden]){
+ background:#142338!important;color:#fff!important;border-color:#40536b!important;padding:12px!important;border-radius:12px!important;gap:8px!important
+}
+#nativeContent #nativeCommunityScreen .community-composer :is(h3,label,p){color:#dbe5f0!important}
+#nativeContent #nativeCommunityScreen .community-composer #communityPostBody{
+ background:#0b1526!important;color:#fff!important;border:1px solid #52647a!important;min-height:80px!important;font-size:16px!important
+}
+#nativeContent #nativeCommunityScreen .community-composer #communityPostBody::placeholder{color:#b5c3d5!important}
+#nativeContent #nativeCommunityScreen .community-composer .gallaspy-photo-choose{background:#20334a!important;color:#fff!important;border-color:#52647a!important;min-height:44px!important;padding:8px 12px!important}
+#nativeContent #nativeCommunityScreen #communityPostStatus[data-gg-state=error]{color:#ffb3b3!important}
+#nativeContent #nativeCommunityScreen #communityPostStatus[data-gg-state=success]{color:#a8dbc5!important}
+#nativeContent #nativeCommunityScreen #communityPostStatus[data-gg-state=working]{color:#fff!important}
+#nativeContent #nativeCommunityScreen .ng-compose-toggle{box-shadow:none!important;min-height:44px!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen .caddie-panel{
+ background:#142338!important;color:#fff!important;border-color:#40536b!important;padding:14px!important
+}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen .caddie-panel :is(h2,h3,h4,label,.intro-label,summary){color:#f5f8fc!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen .caddie-panel :is(input,select,textarea){background:#0b1526!important;color:#fff!important;border-color:#52647a!important;font-size:16px}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen .caddie-panel :is(input,textarea)::placeholder{color:#b5c3d5!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen #caddieStatus{color:#c9d6e4!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen #caddieStatus[data-gg-state=notice]{color:#ffb3b3!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen #caddieStatus[data-gg-state=success]{color:#a8dbc5!important}
+#nativeContent #nativePlayScreen #playRoundHistory:empty{display:none!important}
+body:not(.gg-sunlight) .gg18-range :is(input,select){background:#142338!important;color:#fff!important;border-color:#52647a!important}
+.gg18-range{border-radius:14px!important;padding:16px!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-bag:not([hidden]){background:#142338!important;color:#fff!important;border-color:#40536b!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-bag :is(h2,h3,strong,p,label){color:#f5f8fc!important}
+#nativeContent #nativeShopScreen[data-proshop-ready] #nativeShopBagSubtotal{color:#e7c680!important}
+#nativeContent #nativeShopScreen .native-shop-bag-item{background:#0b1526!important;color:#fff!important;border:1px solid #40536b!important;border-radius:12px!important;padding:12px!important}
+#nativeContent #nativeShopScreen .gg335-quantity{display:flex;align-items:center;gap:8px;margin:8px 0}
+#nativeContent #nativeShopScreen .gg335-quantity button{min-width:44px!important;min-height:44px!important;width:auto!important;background:#20334a!important;color:#fff!important;border:1px solid #52647a!important;border-radius:8px!important}
+#nativeContent #nativeShopScreen .gg335-quantity button:disabled{opacity:.5}
+#nativeContent #nativeShopScreen #nativeShopCheckout{min-height:48px!important;background:#175b45!important;color:#fff!important;border-radius:10px!important}
+#nativeContent #nativeShopScreen #nativeShopCheckout:disabled{opacity:.55}
+#nativeContent #nativeShopScreen #nativeShopBagMessage{color:#dbe5f0!important}
+#membersLockerDialog{background:#142338!important;color:#fff!important;border:1px solid #52647a!important;border-radius:14px!important}
+#membersLockerDialog :is(h2,h3,label,p,[role=status]){color:#f5f8fc!important}
+#membersLockerDialog form input{background:#0b1526!important;color:#fff!important;border-color:#52647a!important}
+#membersLockerDialog article{background:#20334a!important;color:#fff!important;border-color:#52647a!important}
+#membersLockerDialog button{background:#175b45!important;color:#fff!important}
+@media(prefers-reduced-motion:reduce){#nativeContent .gg335-quantity *,#membersLockerDialog *{transition:none!important;animation:none!important}}
+
+/* Screenshot-driven layout: distinct editorial, social, practice and retail surfaces. */
+#nativeContent #communityTimelineView .gg335-feed-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0}
+#nativeContent #communityTimelineView .gg335-feed-heading .community-feed-heading{margin:0!important;font-size:20px!important}
+#nativeContent #communityTimelineView .gg335-feed-heading #communityRefreshPosts{display:grid!important;place-items:center;width:44px!important;height:44px!important;min-height:44px!important;padding:8px!important;margin:0!important;background:#142338!important;color:#fff!important;border:1px solid #40536b!important;border-radius:10px!important;box-shadow:none!important}
+#nativeContent #communityTimelineView .gg335-feed-heading #communityRefreshPosts svg{width:20px;height:20px;stroke:currentColor}
+#nativeContent #communityTimelineView .gg330-club-updates .gg-activity-rows{margin:4px 0 8px!important;gap:6px!important;font-size:14px!important;line-height:1.4!important}
+#nativeContent #communityTimelineView .community-composer :is(#communityPhotoInfo,#communityVideoInfo){font-size:12px!important;line-height:1.45!important;margin:4px 0 8px!important;color:#c9d6e4!important}
+#nativeContent #communityTimelineView .community-composer #communityPublishButton{min-height:44px!important}
+#nativeContent #nativePlayScreen .gg335-empty-progress{display:none!important}
+#nativeContent #nativePlayScreen #playRoundHistory{background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important}
+#nativeContent #nativePlayScreen #playRoundHistory>p{background:transparent!important;color:#dbe5f0!important;margin:0!important;padding:12px!important;border:0!important;box-shadow:none!important}
+#nativeContent #nativePlayScreen .play-dashboard-nav{gap:10px!important}
+#nativeContent #nativePlayScreen .play-dashboard-nav>button{min-width:0;overflow-wrap:anywhere}
+#nativeContent #nativePlayScreen .gg18-launch{padding:12px!important;min-height:64px!important}
+.gg18-range .gg18-button:last-child{background:transparent!important;border-color:#52647a!important}
+.gg18-range :is(input,textarea)::placeholder{color:#b5c3d5!important}
+body.gg-sunlight .gg18-range :is(input,textarea)::placeholder{color:#526171!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rules-categories{gap:6px!important;margin:10px 0!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rules-categories button{min-height:44px!important;padding:8px 10px!important;font-size:11px!important;border-radius:8px!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card summary{padding:12px!important}
+#nativeContent #nativePlayScreen #playGolfRules #gallaspyRulesResults{gap:8px!important}
+#nativeContent #nativeShopScreen .native-shop-bag-drawer{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+#nativeContent #nativeShopScreen .native-shop-bag-drawer:not(:has(#nativeShopBag:not([hidden]))){display:none!important}
+#nativeContent #nativeShopScreen .native-shop-bag-item img{border-radius:8px!important;object-fit:contain!important;background:#eef2f4!important}
+#nativeContent #nativeShopScreen .native-shop-bag-summary{border-color:#40536b!important}
+#nativeContent #nativeShopScreen .native-shop-bag-summary span{color:#dbe5f0!important}
+#nativeContent #nativeShopScreen .native-shop-bag-item>div{min-width:0;overflow-wrap:anywhere}
+#membersLockerDialog[data-gg-collection="falcon"] form button{background:#a92330!important;border-color:#d24045!important}
+#membersLockerDialog[data-gg-collection="falcon"]{border-top:3px solid #d24045!important}
+#membersLockerDialog[data-gg-collection="members"]{border-top:3px solid #39755f!important}
+#nativeContent #nativeMyGallaspyScreen .gg21-section{padding:14px!important;gap:10px!important;border-radius:14px!important}
+#nativeContent #nativeMyGallaspyScreen .gg21-cell{padding:10px!important;border-radius:10px!important}
+#nativeContent #nativeMyGallaspyScreen .my-v2-navigation button{min-height:56px!important;overflow-wrap:anywhere}
+#nativeContent #ggScheduleHub .gg-schedule-entry{background:linear-gradient(145deg,#17243b,#111a2e)!important;border-color:#40536b!important}
+#nativeContent #ggScheduleHub .gg-schedule-entry[data-gg-schedule-action="host"]{background:linear-gradient(145deg,#174b3d,#132b32)!important;border-color:#39755f!important}
+
+/* Final retail checkout: a single dark canvas, compact sections and clear field hierarchy. */
+#nativeContent #nativeCheckoutScreen{background:transparent!important;color:#f5f8fc!important;border:0!important;box-shadow:none!important;padding:0 0 24px!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutForm{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;display:grid;gap:12px}
+#nativeContent #nativeCheckoutScreen .my-heading h2{color:#fff!important}
+#nativeContent #nativeCheckoutScreen .my-heading>p:last-child{color:#c9d6e4!important}
+#nativeContent #nativeCheckoutScreen .my-panel{background:#142338!important;border:1px solid #40536b!important;border-radius:14px!important;padding:14px!important;margin:0!important;box-shadow:none!important}
+#nativeContent #nativeCheckoutScreen>.my-panel:has(#nativeCheckoutBack){background:transparent!important;border:0!important;padding:0!important;margin:0 0 12px!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutBack{width:auto!important;min-height:44px!important;background:transparent!important;color:#fff!important;border:1px solid #40536b!important;padding:8px 12px!important}
+#nativeContent #nativeCheckoutScreen .my-panel h3{color:#fff!important;font-size:19px!important;line-height:1.25!important;margin:4px 0 12px!important}
+#nativeContent #nativeCheckoutScreen .intro-label{color:#e7c680!important;letter-spacing:.12em!important}
+#nativeContent #nativeCheckoutForm label{color:#dbe5f0!important;margin:12px 0 6px!important}
+#nativeContent #nativeCheckoutForm input{background:#0b1526!important;color:#fff!important;border:1px solid #52647a!important;border-radius:8px!important;min-height:44px!important;font-size:16px!important}
+#nativeContent #nativeCheckoutForm input:focus{outline:2px solid #e7c680!important;outline-offset:2px}
+#nativeContent #nativeCheckoutScreen :is(.native-checkout-order-item,.native-checkout-order-total){color:#f5f8fc!important;border-color:#40536b!important;padding:12px 0!important;gap:10px!important}
+#nativeContent #nativeCheckoutScreen .native-checkout-order-item span{min-width:0;overflow-wrap:anywhere}
+#nativeContent #nativeCheckoutScreen .native-checkout-order-total strong{color:#e7c680!important}
+#nativeContent #nativeCheckoutScreen .my-panel>p:not(.intro-label){color:#c9d6e4!important;font-size:13px!important;line-height:1.5!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutMessage{color:#ffb3b3!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutPay:disabled{background:#33445a!important;color:#dbe5f0!important;opacity:1!important}
+#nativeContent #nativeCheckoutScreen #nativeCheckoutPay:not(:disabled){background:#175b45!important;color:#fff!important}
+/* Rules are a high-contrast reading tool; sunlight mode retains the original light palette. */
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen #playGolfRules{background:#142338!important;border:1px solid #40536b!important;color:#f5f8fc!important;padding:12px!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen #playGolfRules :is(label,#gallaspyRulesStatus,.gallaspy-rules-disclaimer){color:#c9d6e4!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen #gallaspyRulesSearch{background:#0b1526!important;color:#fff!important;border-color:#52647a!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen #gallaspyRulesSearch::placeholder{color:#b5c3d5!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rules-categories button{background:#20334a!important;color:#fff!important;border-color:#52647a!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rules-categories button[aria-pressed=true]{background:#175b45!important;border-color:#76b59c!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-card{background:#0b1526!important;border-color:#40536b!important;border-left-color:#76b59c!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-card summary strong{color:#fff!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-card :is(summary span,.gallaspy-rule-body p){color:#c9d6e4!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-card .gallaspy-rule-reference{color:#e7c680!important}
+body:not(.gg-sunlight) #nativeContent #nativePlayScreen .gallaspy-rule-body{border-color:#40536b!important}
+.app>.topbar{min-height:56px!important;padding:8px 16px!important;gap:8px}
+.app>.topbar .identity{gap:8px;flex:1;min-width:0}
+.app>.topbar .falcon{width:36px!important;height:36px!important}
+.app>.topbar .club-name{font-size:13px!important;white-space:normal!important;line-height:1.25!important}
+.app>.topbar .eyebrow{font-size:9px!important;letter-spacing:.1em!important;margin-bottom:4px!important}
+.app>.topbar .ng4-profile-shortcut{flex-shrink:0;min-height:44px!important}
+#nativeContent #communityTimelineView .gg335-feed-heading{margin:12px 0 8px}
+#nativeContent #communityTimelineView .gg325-pulse-live{margin:6px 0 10px!important;font-size:14px!important;line-height:1.4!important}
+#nativeContent #communityTimelineView .gg330-club-updates button{min-height:44px!important;padding:8px 12px!important;font-size:14px!important}
+.gg18-range .gg18-samples:empty{display:none!important}
+.gg18-range .gg18-note:empty{display:none!important}
+.gg18-range .gg18-button{min-height:44px!important}
+
+/* Final Caddie decision module: override legacy panel text specificity, including Sunlight. */
+#nativeContent #nativeAiCaddieScreen .caddie-panel .gg-strategy{background:#0b1526!important;border:1px solid #40536b!important;border-top:2px solid #d5b66a!important;padding:12px!important;gap:10px!important;margin:8px 0!important}
+#nativeContent #nativeAiCaddieScreen .caddie-panel .gg-strategy h3{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important;font-size:20px!important;line-height:1.25!important}
+#nativeContent #nativeAiCaddieScreen .caddie-panel .gg-strategy .gg-r16-label{color:#e7c680!important}
+#nativeContent #nativeAiCaddieScreen .caddie-panel .gg-strategy :is(.gg-strategy-summary,.gg-strategy-answer){color:#dbe5f0!important;line-height:1.5!important}
+#nativeContent #nativeAiCaddieScreen .gg-strategy-choices button{min-width:0;white-space:normal;min-height:48px!important}
+#nativeContent #nativeAiCaddieScreen .gg-strategy-compare{background:#142338!important;padding:12px!important}
+#nativeContent #nativeAiCaddieScreen .gg-strategy-compare strong{color:#a8dbc5!important}
+#nativeContent #nativeAiCaddieScreen .caddie-screen{gap:12px!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen .caddie-response:not([hidden]){background:#142338!important;border-color:#40536b!important;border-left-color:#76b59c!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen .caddie-response .intro-label{color:#a8dbc5!important}
+body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen #caddieAnswer{color:#f5f8fc!important}
+/* Product imagery stays neutral; information and selection surfaces match the navy catalog. */
+#nativeContent #nativeShopScreen #nativeShopDetail :is(.gg20-variants,.gg20-kit,.gg20-spec){background:#142338!important;color:#f5f8fc!important;border:1px solid #40536b!important;padding:12px!important;gap:10px!important;margin:12px 0!important}
+#nativeContent #nativeShopScreen #nativeShopDetail :is(.gg20-variants,.gg20-kit,.gg20-spec) :is(h3,p,label,strong){color:#f5f8fc!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-kicker{color:#e7c680!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-note{color:#c9d6e4!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-button{background:#20334a!important;color:#fff!important;border-color:#52647a!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-button[aria-pressed=true]{background:#175b45!important;border-color:#76b59c!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-kit-card{background:#0b1526!important;color:#fff!important;border-color:#40536b!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-kit-card select{background:#142338!important;color:#fff!important;border-color:#52647a!important}
+#nativeContent #nativeShopScreen #nativeShopDetail .gg20-kit-card button{background:#175b45!important}
+#membersLockerDialog .gg324-locker-detail{background:#20334a!important;color:#f5f8fc!important}
+#membersLockerDialog{max-height:calc(100dvh - 48px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important;overflow-y:auto!important}
+#nativeContent #communityTimelineView .gg335-feed-heading #communityRefreshPosts{width:auto!important;min-width:44px!important;max-width:100%;padding:8px 12px!important;font-size:12px!important;white-space:nowrap}
+#nativeContent #communityTimelineView .gg335-feed-heading .community-feed-heading{min-width:0;overflow-wrap:anywhere}
+.tabbar .tabs .tab[data-route='/play']:is(.active,[aria-current=page]){box-shadow:inset 0 -3px #e7c680!important}
+.tabbar .tabs .tab:not([data-route='/play']):is(.active,[aria-current=page])::after{background:#e7c680!important}
+.tabbar .tabs .tab{min-width:0;min-height:52px}

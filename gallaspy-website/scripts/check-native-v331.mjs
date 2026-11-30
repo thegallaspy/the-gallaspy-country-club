@@ -34,6 +34,7 @@ const document={
   readyState:'complete',
   getElementById:id=>id==='nativeShopScreen'?shop:null,
   querySelector:sel=>sel==='#nativePlayScreen .gg325-sunlight'?sunlight:null,
+  querySelectorAll:()=>[],
   createElement:()=>node(),
 };
 const source=read('native-app/screens/gallaspy-v331-release-polish.js');
@@ -49,3 +50,19 @@ assert.ok(sunlight.classList.values.has('gg330-sunlight'));
 vm.runInNewContext(source,context,{filename:'gallaspy-v331-release-polish.js'});
 assert.equal(locker.inserted,separate,'Initialization must be idempotent');
 console.log('PASS: V3.31 native shop gates and Sunlight Mode preserve existing controls');
+
+const styles=read('native-app/screens/gallaspy-v331-release-polish.css');
+for(const selector of ['#nativeCheckoutForm input','#nativeCheckoutPay:disabled','#gallaspyRulesSearch','.gallaspy-rule-card summary strong','.gg335-feed-heading','.gg18-samples:empty','.app>.topbar']){
+  assert.ok(styles.includes(selector),'Missing final screenshot refinement: '+selector);
+}
+for(const id of ['nativeCheckoutForm','nativeCheckoutPay','gallaspyRulesSearch','communityRefreshPosts','communityTimelineView']){
+  assert.ok(html.includes('id="'+id+'"') || (id==='gallaspyRulesSearch' && read('native-app/screens/golf-rules.js').includes(id)), 'Missing existing UI control: '+id);
+}
+console.log('PASS: final interface selectors and original checkout/feed/rules controls retained');
+
+for(const selector of ['.caddie-panel .gg-strategy h3','.gg-strategy-compare strong','#nativeShopDetail .gg20-button[aria-pressed=true]','#membersLockerDialog .gg324-locker-detail']){
+  assert.ok(styles.includes(selector),'Missing final contrast refinement: '+selector);
+}
+const strategy=read('native-app/screens/gallaspy-v2-signature.js');
+assert.ok(strategy.includes('Choose your line') && strategy.includes('Smart play') && strategy.includes('Aggressive line'),'Preserve both original strategy options');
+console.log('PASS: Caddie decision module and product selection presentation retained');

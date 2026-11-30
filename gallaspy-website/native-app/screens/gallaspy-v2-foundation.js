@@ -28,15 +28,16 @@
     playTab.addEventListener('click',()=>{if(calendar&&!calendar.hidden)play?.querySelector('.gallaspy-play-back')?.click();sync();});
   }
   const setCurrent=(el,current)=>{if(!el)return;el.classList.toggle('active',current);if(current)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current');};
-  const result=$('scoreboardHoleResult');
+  const result=$('scoreboardHoleResult'),caddie=$('nativeAiCaddieScreen');
   function sync(){
     const scheduleOpen=Boolean(play&&!play.hidden&&calendar&&!calendar.hidden);
     if(schedule){setCurrent(schedule,scheduleOpen);if(scheduleOpen)setCurrent(playTab,false);else if(play&&!play.hidden)setCurrent(playTab,true);}
+    if(caddie&&!caddie.hidden){for(const tab of tabs?.querySelectorAll('.tab')||[])setCurrent(tab,tab===playTab);}
     document.body.classList.toggle('gg-on-course',Boolean(play&&!play.hidden&&scorecard&&!scorecard.hidden));
     if(result){const s=Number($('scoreboardSelectedScore')?.textContent),p=Number($('scoreboardSelectedPar')?.textContent);if(s>0&&p>0)result.dataset.ggScore=s<p?'under':s===p?'par':'over';else delete result.dataset.ggScore;}
   }
   const visibilityObserver=new MutationObserver(sync);
-  for(const el of [play,calendar,scorecard])if(el)visibilityObserver.observe(el,{attributes:true,attributeFilter:['hidden']});
+  for(const el of [play,calendar,scorecard,caddie])if(el)visibilityObserver.observe(el,{attributes:true,attributeFilter:['hidden']});
   if(result)new MutationObserver(sync).observe(result,{childList:true,characterData:true,subtree:true});
   const distance=$('caddieDistance');
   if(distance){
@@ -47,7 +48,7 @@
     const applyMode=()=>{document.body.classList.toggle('gg-sunlight',sunlight);mode.setAttribute('aria-pressed',String(sunlight));mode.textContent=sunlight?'SUNLIGHT MODE ON':'SUNLIGHT MODE OFF';};
     mode.addEventListener('click',()=>{sunlight=!sunlight;try{localStorage.setItem('gallaspy-sunlight-mode',String(sunlight));}catch{}applyMode();});
     const refresh=()=>{const value=distance.valueAsNumber;n.textContent=Number.isFinite(value)&&value>=1&&value<=600?String(Math.round(value)):'—';};
-    hud.append(make('span','gg-hud-label','TARGET DISTANCE / MANUAL'),reading,make('p','gg-hud-note','Enter your measured distance below. Live GPS pin positions are not connected.'),mode);
+    hud.append(make('span','gg-hud-label','TARGET DISTANCE / MANUAL'),reading,make('p','gg-hud-note','Enter your measured distance below.'),mode);
     distance.closest('.caddie-panel')?.before(hud);distance.addEventListener('input',refresh);distance.addEventListener('change',refresh);refresh();applyMode();
   }
   sync();
