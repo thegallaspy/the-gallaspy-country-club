@@ -15,6 +15,7 @@ const critical=[
   'screens/gallaspy-v323-tournament.js',
   'screens/my-membership.js',
   'screens/native-club-routes.js',
+  'screens/shop-bag-view.js',
   'index.html',
   'screens/gallaspy-v2-foundation.js',
   'screens/gallaspy-v2-foundation.css',
@@ -37,6 +38,11 @@ const foundation=readFileSync(join(source,'screens/gallaspy-v2-foundation.js'),'
 assert.ok(foundation.includes("gg-schedule-tab"),'Five-tab native navigation initializer missing');
 const guard=readFileSync(join(source,'screens/gallaspy-v332-design-integrity.js'),'utf8');
 for(const value of ['clubhouse','schedule','play','pro shop','my gallaspy'])assert.ok(guard.includes(value),'Guard missing '+value);
+const shop=readFileSync(join(source,'screens/shop-bag-view.js'),'utf8');
+assert.ok(shop.includes('await createCheckoutSession()'),'Pro Shop checkout session not connected');
+assert.ok(shop.includes('https://thegallaspy.com/apparel/checkout'),'Pro Shop secure destination missing');
+const routes=readFileSync(join(source,'screens/native-club-routes.js'),'utf8');
+assert.ok(routes.includes('https://thegallaspy.com/membership/checkout?plan='),'Membership checkout destination missing');
 const verifyCopied=process.argv.includes('--ios');
 if(verifyCopied) {
   assert.ok(existsSync(target),'Capacitor iOS assets not synced: run npx cap copy ios');
