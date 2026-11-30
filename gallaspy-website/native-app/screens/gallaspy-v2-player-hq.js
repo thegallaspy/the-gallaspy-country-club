@@ -20,7 +20,9 @@
   const overview=$('myGolfPerformance'),season=$('mySeasonStats'),year=$('myGolfYear'),passport=$('myGolfPassport');
   if(!overview)return;
   const hero=el('section','gg21-hero'),heroStats=el('div','gg21-grid');
-  hero.append(el('small','gg21-kicker','THE GALLASPY / PLAYER HQ'),el('h3','','Your golf. Your legacy.'),heroStats,btn('Explore season analytics →',()=>window.gallaspyMyDashboard?.showView('golf')));
+  const analytics=btn('Explore season analytics →',()=>window.gallaspyMyDashboard?.showView('golf'));
+  analytics.hidden=true;
+  hero.append(el('small','gg21-kicker','THE GALLASPY / PLAYER HQ'),el('h3','','Your golf. Your legacy.'),heroStats,analytics);
   overview.prepend(hero);
   const metrics=(box,items)=>{box.replaceChildren();for(const [name,value] of items){const cell=el('div','gg21-cell');cell.append(el('small','',name),el('strong','',String(value??'—')));box.append(cell);}};
   const graph=el('section','gg21-section'),graphBody=el('div','gg21-graph-body');
@@ -35,6 +37,7 @@
   badges.append(el('small','gg21-kicker','PERSONAL TROPHY CASE'),el('h3','','Performance milestones'),el('p','gg21-note','Based on personal scorecards, not verified tournament results or rewards eligibility.'),badgeGrid);passport?.append(badges);
   const equipment=el('section','gg21-section'),equipmentList=el('div','gg21-equipment');equipment.append(el('small','gg21-kicker','BAG INTELLIGENCE'),el('h3','','Recorded club usage'),el('p','gg21-note','Recorded GPS shot locations and calibrated carry. Counts are not total swings.'),equipmentList);q('.gg-bag')?.append(equipment);
   function render(){const records=rounds(),s=summarize(records),selected=summarize(records,year?.value||'all');
+    analytics.hidden = !records.length;
     const eighteen = records.filter(r => r.scores.length === 18);
 
     const average18 = eighteen.length

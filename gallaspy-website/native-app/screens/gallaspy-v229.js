@@ -267,7 +267,7 @@
       metadata(
         find("my bag"),
         supportedClubs
-          ? `${calibrated} of ${supportedClubs} carry distances set`
+          ? `${calibrated} of ${supportedClubs} carries set`
           : `${calibrated} CLUBS SET`
       );
 

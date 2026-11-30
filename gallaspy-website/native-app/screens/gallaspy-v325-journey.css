@@ -1,12 +1,25 @@
 /* V3.25: scope visual refinements to existing native surfaces. */
 #nativeContent .gg325-hide {display:none!important}
 #nativeContent .gg325-forecast {grid-column:1/-1;display:block;color:#c7d2e1!important;font-size:.82rem!important;line-height:1.45;text-align:left;white-space:normal}
-#nativeContent .gg325-sunlight {min-height:44px;width:100%;color:#f3d574!important;background:#14243a!important;border:1px solid #aa955b!important;border-radius:12px;padding:10px 14px}
-#nativeContent .gg325-sunlight[aria-pressed=true] {background:#15553f!important;color:#fff!important}
-#nativeContent #nativePlayScreen .play-dashboard-nav>.gg325-sunlight {grid-column:1/-1!important}
+#nativeContent #nativePlayScreen .play-heading .gg325-sunlight {
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;
+  background:transparent;color:#d7e1ee;border:0;text-align:left;
+}
+#nativeContent .gg325-sunlight::after {
+  content:"";width:38px;height:22px;border:1px solid #8290a4;border-radius:20px;
+  background:radial-gradient(circle at 10px center,#fff 5px,transparent 6px),#223149;
+  flex:none;
+}
+#nativeContent .gg325-sunlight[aria-checked=true]::after {
+  background:radial-gradient(circle at 27px center,#fff 5px,transparent 6px),#15553f;
+  border-color:#76b697;
+}
 #nativeContent #nativePlayScreen .play-dashboard-nav>[data-play-target="playScorecardLaunch"] {order:-3!important}
-#nativeContent #nativePlayScreen .play-dashboard-nav>.gg229-course-planner {order:-2!important}
-#nativeContent #nativePlayScreen .play-dashboard-nav>.gg325-sunlight {order:-1!important}
+#nativeContent #nativePlayScreen .play-dashboard-nav>.gg325-pocket {
+  order:-2!important;grid-column:1/-1!important;min-height:44px!important;
+}
+#nativeContent #nativePlayScreen .gg325-has-pocket>.gg229-course-planner,
+#nativeContent #ggScheduleHub .gg319-next[hidden] {display:none!important}
 #nativeContent .gg325-event-status {display:block;color:#f3d574!important;font-size:.85rem;line-height:1.4;margin:4px 0}
 #nativeContent .gg325-pulse-live {color:#d7e1ee!important;line-height:1.5}
 #nativeContent #nativeShopScreen button.gg325-standard {background:#14543e!important;color:#fff!important;border-color:#609680!important}
@@ -24,3 +37,27 @@
 #nativeContent #communityTimelineView .gallaspy-post-menu>summary {color:#d6e8df!important;min-height:44px;min-width:44px}
 #nativeContent :is(.gallaspy-play-page-header,.play-feature,.gg316-portal-body,.gg315-directory) {scroll-margin-top:16px}
 @media (max-width:350px) {#nativeContent #nativeShopScreen .shop-landing-categories {grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry {border-top-color:#609680!important}
+#nativeContent #nativeShopScreen .native-shop-member-entry .gg325-falcon-heading {border-top:1px solid #405269;margin-top:20px;padding-top:16px}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-footer {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.25rem),1fr));align-items:stretch;
+}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-footer > div {display:flex;flex-direction:column;justify-content:space-between;min-width:0;gap:6px}
+#nativeContent #nativeMyGallaspyScreen #myDashboardNavigation :is(.ng4-icon,svg) {color:#f3d574!important}
+
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry button[data-shop-exclusive="members"].gg325-standard {
+  background:#14543e!important;border:1px solid #609680!important;color:#fff!important;
+}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myDashboardNavigation button :is(.ng4-icon,svg) {
+  color:#f3d574!important;stroke:currentColor!important;
+}
+#nativeContent #nativePlayScreen .ng2-weather-launch .gg325-forecast {
+  font-size:.76rem!important;font-weight:500!important;letter-spacing:normal!important;color:#c7d2e1!important;
+}
+#nativeContent #nativePlayScreen .play-dashboard-nav>.gg325-pocket {
+  min-height:54px!important;padding-block:10px!important;
+}
+#nativeContent #nativePlayScreen .gg325-pocket-detail {display:block;font-weight:500;letter-spacing:normal}
+#nativeContent .gg325-round-details[hidden],.gg319-plan button[hidden],#nativeContent .gg21-hero button[hidden] {display:none!important}
+#nativeContent .gg-club-activity .gg325-all-rounds {background:transparent!important;color:#d7e1ee!important;border:1px solid #405269!important}
