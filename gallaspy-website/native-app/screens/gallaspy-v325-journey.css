@@ -1,12 +1,25 @@
 /* V3.25: scope visual refinements to existing native surfaces. */
 #nativeContent .gg325-hide {display:none!important}
 #nativeContent .gg325-forecast {grid-column:1/-1;display:block;color:#c7d2e1!important;font-size:.82rem!important;line-height:1.45;text-align:left;white-space:normal}
-#nativeContent .gg325-sunlight {min-height:44px;width:100%;color:#f3d574!important;background:#14243a!important;border:1px solid #aa955b!important;border-radius:12px;padding:10px 14px}
-#nativeContent .gg325-sunlight[aria-pressed=true] {background:#15553f!important;color:#fff!important}
-#nativeContent #nativePlayScreen .play-dashboard-nav>.gg325-sunlight {grid-column:1/-1!important}
+#nativeContent #nativePlayScreen .play-heading .gg325-sunlight {
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;
+  background:transparent;color:#d7e1ee;border:0;text-align:left;
+}
+#nativeContent .gg325-sunlight::after {
+  content:"";width:38px;height:22px;border:1px solid #8290a4;border-radius:20px;
+  background:radial-gradient(circle at 10px center,#fff 5px,transparent 6px),#223149;
+  flex:none;
+}
+#nativeContent .gg325-sunlight[aria-checked=true]::after {
+  background:radial-gradient(circle at 27px center,#fff 5px,transparent 6px),#15553f;
+  border-color:#76b697;
+}
 #nativeContent #nativePlayScreen .play-dashboard-nav>[data-play-target="playScorecardLaunch"] {order:-3!important}
-#nativeContent #nativePlayScreen .play-dashboard-nav>.gg229-course-planner {order:-2!important}
-#nativeContent #nativePlayScreen .play-dashboard-nav>.gg325-sunlight {order:-1!important}
+#nativeContent #nativePlayScreen .play-dashboard-nav>.gg325-pocket {
+  order:-2!important;grid-column:1/-1!important;min-height:44px!important;
+}
+#nativeContent #nativePlayScreen .gg325-has-pocket>.gg229-course-planner,
+#nativeContent #ggScheduleHub .gg319-next[hidden] {display:none!important}
 #nativeContent .gg325-event-status {display:block;color:#f3d574!important;font-size:.85rem;line-height:1.4;margin:4px 0}
 #nativeContent .gg325-pulse-live {color:#d7e1ee!important;line-height:1.5}
 #nativeContent #nativeShopScreen button.gg325-standard {background:#14543e!important;color:#fff!important;border-color:#609680!important}
