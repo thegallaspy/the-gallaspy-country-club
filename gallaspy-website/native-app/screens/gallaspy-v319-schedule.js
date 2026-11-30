@@ -9,9 +9,10 @@
     if(!hub||!list||hub.dataset.gg319)return;
     hub.dataset.gg319='true';
     const card=el('section','gg319-next');
-    const state=el('small','gg319-kicker','YOUR NEXT ROUND'), name=el('h3','','Plan your next round'), detail=el('p','','Find an open group or host your own.');
+    const state=el('small','gg319-kicker'), name=el('h3'), detail=el('p');
+    card.hidden=true;
     let selected=null;
-    const action=btn('Find a round →',()=>selected?openPlan(selected):q('[data-gg-schedule-action=find]',hub)?.click());
+    const action=btn('Open Game Plan →',()=>openPlan(selected));
     card.append(state,name,detail,action);
     const heading=q('.gg-schedule-heading',hub);heading?.after(card);
     const dialog=el('dialog','gg319-plan');
@@ -50,11 +51,13 @@
     window.gallaspyNextRound=()=>selected?{...selected}:null;
     function refresh(){
       selected=[...list.querySelectorAll('.golf-calendar-card')].map(read).find(r=>r.course&&['HOSTING','CONFIRMED'].includes(r.status))||null;
-      name.textContent=selected?.course||'Plan your next round';
-      detail.textContent=selected?[selected.date.replace(/,?\s+\d{4}$/, ''),selected.time.replace(/^TEE TIME\s*·\s*/i,'')].filter(Boolean).join(' · '):'Find an open group or host your own.';
-      state.textContent=selected?'YOUR NEXT ROUND · '+selected.status:'YOUR NEXT ROUND';
+      card.hidden=!selected;
+      if(selected){
+        name.textContent=selected.course;
+        detail.textContent=[selected.date.replace(/,?\s+\d{4}$/, ''),selected.time.replace(/^TEE TIME\s*·\s*/i,'')].filter(Boolean).join(' · ');
+        state.textContent='YOUR NEXT ROUND · '+selected.status;
+      }
       window.dispatchEvent(new Event('gallaspy:next-round-changed'));
-      action.textContent=selected?'Open Game Plan →':'Find a round →';
     }
     new MutationObserver(refresh).observe(list,{childList:true,subtree:true,characterData:true});refresh();
     // The existing Clubhouse button uses the same calendar source; route it to this exact record.
