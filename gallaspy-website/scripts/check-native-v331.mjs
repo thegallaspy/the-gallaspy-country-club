@@ -34,6 +34,7 @@ const document={
   readyState:'complete',
   getElementById:id=>id==='nativeShopScreen'?shop:null,
   querySelector:sel=>sel==='#nativePlayScreen .gg325-sunlight'?sunlight:null,
+  querySelectorAll:()=>[],
   createElement:()=>node(),
 };
 const source=read('native-app/screens/gallaspy-v331-release-polish.js');
