@@ -7,28 +7,43 @@
   const watch=(n,fn,opts={childList:true,subtree:true,characterData:true})=>{if(n)new MutationObserver(fn).observe(n,opts);};
   function init(){
     const nav=q('#nativePlayScreen .play-dashboard-nav'), score=q('[data-play-target="playScorecardLaunch"]',nav);
-    const pocket=q('.gg229-course-planner',nav), picker=q('select',pocket);
     const title=q('span:not(.ng4-icon)',score), description=q('small',score), meta=q('.gg-course-preview',score);
     const sun=q('#playScorecard .gg-round-mode');
-    const weather=q('.ng2-weather-launch',nav), forecast=el('small','gg325-forecast');
-    if(weather)weather.append(forecast);
-    const toggle=el('button','gg325-sunlight','Sunlight Mode');toggle.type='button';
-    if(score&&sun){score.after(toggle);toggle.onclick=()=>{sun.click();render();};}
-    if(pocket&&score)score.after(pocket);
-    if(pocket&&toggle) pocket.after(toggle);
-    let previousCourse='';
+    const weather=q('#nativePlayScreen .ng2-weather-launch');
+    const weatherTitle=q('span:nth-child(2) strong',weather);
+    const forecast=el('small','gg325-forecast','');
+    q('span:nth-child(2)',weather)?.append(forecast);
+
+    if (score && typeof window.gallaspyPocket?.open === 'function') {
+      const link=el('button','gg325-pocket','Caddie’s Pocket');
+      link.type='button';
+      link.addEventListener('click',()=>window.gallaspyPocket.open(window.gallaspyNextRound?.()?.course || ''));
+      score.after(link);
+      nav.classList.add('gg325-has-pocket');
+    }
+
+    const toggle=el('button','gg325-sunlight','High-contrast scorecard');
+    toggle.type='button';
+    toggle.setAttribute('role','switch');
+    if(sun){
+      q('#nativePlayScreen .play-heading')?.append(toggle);
+      toggle.addEventListener('click',()=>sun.click());
+    }
     function render(){
       const d=read(), next=window.gallaspyNextRound?.();
       set(title,d?'Resume round':'Start round');set(description,d?'Continue your saved scorecard':'Open your personal scorecard');
       set(meta,d?((d.course||'Course not selected')+' · Hole '+(Number.isInteger(d.selectedHole)?Math.min(d.holeCount,Math.max(1,d.selectedHole+1)):1)):next?.course||'Choose your course and round length');
-      if(picker&&next?.course&&(previousCourse!==next.course||![...picker.options].some(o=>o.value===next.course))){
-        if(![...picker.options].some(o=>o.value===next.course)){const o=el('option','',next.course);o.value=next.course;picker.append(o);}
-        picker.value=next.course;previousCourse=next.course;pocket.hidden=false;
-      }else if(!next)previousCourse='';
-      if(sun){const on=sun.getAttribute('aria-pressed')==='true';toggle.setAttribute('aria-pressed',String(on));set(toggle,'Sunlight Mode · '+(on?'On':'Off'));}
+      if(sun)toggle.setAttribute('aria-checked',String(sun.getAttribute('aria-pressed')==='true'));
       const loc=$('weatherLocation'), time=loc?.dataset.forecastTime;
-      const display=time&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(time)?time.slice(0,10)+' · '+time.slice(11,16)+' local':'Forecast time unavailable';
-      set(forecast,(next?.course?'Next round: '+next.course+' · ':'')+'Regional forecast: '+(loc?.textContent||'Location unavailable')+' · '+display+' · Not a course/tee-time forecast');
+      const match=/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/.exec(time||'');
+      const date=match&&new Date(match[1]+'T12:00:00Z');
+      const hour=match&&Number(match[2]);
+      const display=date&&Number.isFinite(date.getTime())&&hour<24
+        ? new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(date)
+          + ', '+(hour%12||12)+':'+match[3]+(hour<12?' AM':' PM')+' local'
+        : 'Forecast time unavailable';
+      set(weatherTitle,'Area forecast');
+      set(forecast,[loc?.textContent.trim(),display].filter(Boolean).join(' · '));
     }
     function start(next){
       const d=read();
@@ -43,7 +58,7 @@
     for(const event of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:next-round-changed','gallaspy:auth-changed'])window.addEventListener(event,render);
     watch($('nativePlayScreen'),render,{attributes:true,attributeFilter:['hidden']});watch(nav,render,{attributes:true,attributeFilter:['hidden']});
     watch($('weatherLocation'),render,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-forecast-time']});
-    watch(meta,render);watch(picker,render);render();
+    watch(meta,render);watch(sun,render,{attributes:true,attributeFilter:['aria-pressed']});render();
     const compete=$('ggHomeCompete');
     for(const b of compete?.querySelectorAll('button')||[]){
       if(/^Explore all club events/i.test(b.textContent.trim()))set(b,'View signature events →');
