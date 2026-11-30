@@ -93,3 +93,39 @@ body:not(.gg-sunlight) .gg18-range :is(input,select){background:#142338!importan
 #membersLockerDialog article{background:#20334a!important;color:#fff!important;border-color:#52647a!important}
 #membersLockerDialog button{background:#175b45!important;color:#fff!important}
 @media(prefers-reduced-motion:reduce){#nativeContent .gg335-quantity *,#membersLockerDialog *{transition:none!important;animation:none!important}}
+
+/* Screenshot-driven layout: distinct editorial, social, practice and retail surfaces. */
+#nativeContent #communityTimelineView .gg335-feed-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0}
+#nativeContent #communityTimelineView .gg335-feed-heading .community-feed-heading{margin:0!important;font-size:20px!important}
+#nativeContent #communityTimelineView .gg335-feed-heading #communityRefreshPosts{display:grid!important;place-items:center;width:44px!important;height:44px!important;min-height:44px!important;padding:8px!important;margin:0!important;background:#142338!important;color:#fff!important;border:1px solid #40536b!important;border-radius:10px!important;box-shadow:none!important}
+#nativeContent #communityTimelineView .gg335-feed-heading #communityRefreshPosts svg{width:20px;height:20px;stroke:currentColor}
+#nativeContent #communityTimelineView .gg330-club-updates .gg-activity-rows{margin:4px 0 8px!important;gap:6px!important;font-size:14px!important;line-height:1.4!important}
+#nativeContent #communityTimelineView .community-composer :is(#communityPhotoInfo,#communityVideoInfo){font-size:12px!important;line-height:1.45!important;margin:4px 0 8px!important;color:#c9d6e4!important}
+#nativeContent #communityTimelineView .community-composer #communityPublishButton{min-height:44px!important}
+#nativeContent #nativePlayScreen .gg335-empty-progress{display:none!important}
+#nativeContent #nativePlayScreen #playRoundHistory{background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important}
+#nativeContent #nativePlayScreen #playRoundHistory>p{background:transparent!important;color:#dbe5f0!important;margin:0!important;padding:12px!important;border:0!important;box-shadow:none!important}
+#nativeContent #nativePlayScreen .play-dashboard-nav{gap:10px!important}
+#nativeContent #nativePlayScreen .play-dashboard-nav>button{min-width:0;overflow-wrap:anywhere}
+#nativeContent #nativePlayScreen .gg18-launch{padding:12px!important;min-height:64px!important}
+.gg18-range .gg18-button:last-child{background:transparent!important;border-color:#52647a!important}
+.gg18-range :is(input,textarea)::placeholder{color:#b5c3d5!important}
+body.gg-sunlight .gg18-range :is(input,textarea)::placeholder{color:#526171!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rules-categories{gap:6px!important;margin:10px 0!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rules-categories button{min-height:44px!important;padding:8px 10px!important;font-size:11px!important;border-radius:8px!important}
+#nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card summary{padding:12px!important}
+#nativeContent #nativePlayScreen #playGolfRules #gallaspyRulesResults{gap:8px!important}
+#nativeContent #nativeShopScreen .native-shop-bag-drawer{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+#nativeContent #nativeShopScreen .native-shop-bag-drawer:not(:has(#nativeShopBag:not([hidden]))){display:none!important}
+#nativeContent #nativeShopScreen .native-shop-bag-item img{border-radius:8px!important;object-fit:contain!important;background:#eef2f4!important}
+#nativeContent #nativeShopScreen .native-shop-bag-summary{border-color:#40536b!important}
+#nativeContent #nativeShopScreen .native-shop-bag-summary span{color:#dbe5f0!important}
+#nativeContent #nativeShopScreen .native-shop-bag-item>div{min-width:0;overflow-wrap:anywhere}
+#membersLockerDialog[data-gg-collection="falcon"] form button{background:#a92330!important;border-color:#d24045!important}
+#membersLockerDialog[data-gg-collection="falcon"]{border-top:3px solid #d24045!important}
+#membersLockerDialog[data-gg-collection="members"]{border-top:3px solid #39755f!important}
+#nativeContent #nativeMyGallaspyScreen .gg21-section{padding:14px!important;gap:10px!important;border-radius:14px!important}
+#nativeContent #nativeMyGallaspyScreen .gg21-cell{padding:10px!important;border-radius:10px!important}
+#nativeContent #nativeMyGallaspyScreen .my-v2-navigation button{min-height:56px!important;overflow-wrap:anywhere}
+#nativeContent #ggScheduleHub .gg-schedule-entry{background:linear-gradient(145deg,#17243b,#111a2e)!important;border-color:#40536b!important}
+#nativeContent #ggScheduleHub .gg-schedule-entry[data-gg-schedule-action="host"]{background:linear-gradient(145deg,#174b3d,#132b32)!important;border-color:#39755f!important}
