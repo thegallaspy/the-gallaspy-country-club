@@ -59,3 +59,10 @@ for(const id of ['nativeCheckoutForm','nativeCheckoutPay','gallaspyRulesSearch',
   assert.ok(html.includes('id="'+id+'"') || (id==='gallaspyRulesSearch' && read('native-app/screens/golf-rules.js').includes(id)), 'Missing existing UI control: '+id);
 }
 console.log('PASS: final interface selectors and original checkout/feed/rules controls retained');
+
+for(const selector of ['.caddie-panel .gg-strategy h3','.gg-strategy-compare strong','#nativeShopDetail .gg20-button[aria-pressed=true]','#membersLockerDialog .gg324-locker-detail']){
+  assert.ok(styles.includes(selector),'Missing final contrast refinement: '+selector);
+}
+const strategy=read('native-app/screens/gallaspy-v2-signature.js');
+assert.ok(strategy.includes('Choose your line') && strategy.includes('Smart play') && strategy.includes('Aggressive line'),'Preserve both original strategy options');
+console.log('PASS: Caddie decision module and product selection presentation retained');
