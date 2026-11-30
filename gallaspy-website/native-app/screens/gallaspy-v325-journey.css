@@ -37,3 +37,11 @@
 #nativeContent #communityTimelineView .gallaspy-post-menu>summary {color:#d6e8df!important;min-height:44px;min-width:44px}
 #nativeContent :is(.gallaspy-play-page-header,.play-feature,.gg316-portal-body,.gg315-directory) {scroll-margin-top:16px}
 @media (max-width:350px) {#nativeContent #nativeShopScreen .shop-landing-categories {grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry {border-top-color:#609680!important}
+#nativeContent #nativeShopScreen .native-shop-member-entry .gg325-falcon-heading {border-top:1px solid #405269;margin-top:20px;padding-top:16px}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-footer {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,6.25rem),1fr));align-items:stretch;
+}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-footer > div {display:flex;flex-direction:column;justify-content:space-between;min-width:0;gap:6px}
+#nativeContent #nativeMyGallaspyScreen #myDashboardNavigation :is(.ng4-icon,svg) {color:#f3d574!important}
