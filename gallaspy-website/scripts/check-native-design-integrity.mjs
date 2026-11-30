@@ -22,7 +22,7 @@ const critical=[
   'screens/gallaspy-v332-design-integrity.css',
 ];
 const html=readFileSync(join(source,'index.html'),'utf8');
-assert.match(html,/PREVIEW · V3\.32/,'Missing visible native version stamp');
+assert.doesNotMatch(html,/PREVIEW · V3\.\d+/,'Customer-facing build stamp must not be visible');
 assert.match(html,/gallaspyNativeDesignAlert/,'Missing legacy layout recovery');
 for(const asset of critical.slice(1))assert.ok(html.includes('./'+asset),'HTML missing '+asset);
 const foundation=readFileSync(join(source,'screens/gallaspy-v2-foundation.js'),'utf8');
@@ -39,4 +39,4 @@ if(verifyCopied) {
     assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');
   }
 }
-console.log('PASS: V3.32 navy five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
+console.log('PASS: V3.33 navy five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
