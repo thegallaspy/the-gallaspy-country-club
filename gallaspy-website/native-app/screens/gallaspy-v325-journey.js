@@ -77,7 +77,6 @@
     const shop=$('nativeShopScreen');
     for(const b of shop?.querySelectorAll('[data-shop-exclusive]')||[]){if(b.dataset.shopExclusive==='members'){set(b,'Enter Members Locker →');b.classList.add('gg325-standard');}else if(b.dataset.shopExclusive==='falcon-society'){set(b,'Falcon Society Collection →');b.classList.add('gg325-falcon');}}
     const cards=q('.shop-landing-categories',shop);if(cards)for(const b of cards.querySelectorAll('button[data-shop-landing-category]')){const arrow=q('.gg-collection-tag',b);set(arrow,'→');if(arrow)arrow.setAttribute('aria-hidden','true');}
-    const entry=q('.native-shop-member-entry',shop);if(entry){const copy=q('p:not(.intro-label)',entry);set(copy,'For active official Gallaspy members. Membership is verified securely.');const falcon=q('[data-shop-exclusive="falcon-society"]',entry);if(falcon&&!q('.gg325-falcon-copy',entry))falcon.before(el('p','gg325-falcon-copy','Approved Falcon Society members only. Personal passcode required.'));}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
