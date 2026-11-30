@@ -45,3 +45,19 @@
 }
 #nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myPlayerIdentity .my-identity-footer > div {display:flex;flex-direction:column;justify-content:space-between;min-width:0;gap:6px}
 #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation :is(.ng4-icon,svg) {color:#f3d574!important}
+
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry button[data-shop-exclusive="members"].gg325-standard {
+  background:#14543e!important;border:1px solid #609680!important;color:#fff!important;
+}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] #myDashboardNavigation button :is(.ng4-icon,svg) {
+  color:#f3d574!important;stroke:currentColor!important;
+}
+#nativeContent #nativePlayScreen .ng2-weather-launch .gg325-forecast {
+  font-size:.76rem!important;font-weight:500!important;letter-spacing:normal!important;color:#c7d2e1!important;
+}
+#nativeContent #nativePlayScreen .play-dashboard-nav>.gg325-pocket {
+  min-height:54px!important;padding-block:10px!important;
+}
+#nativeContent #nativePlayScreen .gg325-pocket-detail {display:block;font-weight:500;letter-spacing:normal}
+#nativeContent .gg325-round-details[hidden],.gg319-plan button[hidden],#nativeContent .gg21-hero button[hidden] {display:none!important}
+#nativeContent .gg-club-activity .gg325-all-rounds {background:transparent!important;color:#d7e1ee!important;border:1px solid #405269!important}
