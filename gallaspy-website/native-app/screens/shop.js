@@ -36,7 +36,11 @@
   document.querySelectorAll("[data-shop-exclusive]").forEach(button=>button.addEventListener("click",()=>{
     clear(); if(!dialog.open) dialog.showModal();
     if(button.dataset.shopExclusive === "members") void openStandard();
-    else {dialog.querySelector("h2").textContent="FALCON SOCIETY COLLECTION.";dialog.querySelector("p").textContent="FALCON SOCIETY · PRIVATE ACCESS";}
+    else {
+      dialog.querySelector("h2").textContent="FALCON SOCIETY COLLECTION.";
+      dialog.querySelector("p").textContent="FALCON SOCIETY · PRIVATE ACCESS";
+      void checkFalconAccess();
+    }
   }));
   document.addEventListener("visibilitychange",()=>{if(document.hidden&&dialog.open)dialog.close();});
   document.addEventListener("click",event=>{if(dialog.open&&event.target.closest("#gallaspyHeaderSignOut,#myAuthSignOut,.tab"))dialog.close();},true);
@@ -54,7 +58,7 @@
     dialog.querySelector("h2").textContent="MEMBERS LOCKER.";
     dialog.querySelector("p").textContent="OFFICIAL MEMBERS · PRIVATE ACCESS";
     const controller=new AbortController();active=controller;
-    status.textContent="Verifying your paid membership…";
+    status.textContent="Verifying your club privileges…";
     try{
       const token=await window.gallaspyAuth?.getCheckoutAccessToken?.();
       if(controller.signal.aborted)return;
@@ -64,14 +68,48 @@
       if(controller.signal.aborted)return;
       if(!response.ok||data.access!==true)throw Error(data.error||"Membership access could not be verified.");
       
-      status.textContent="Membership verified · Members Locker unlocked.";
+      status.textContent=data.founder===true
+        ? "Founder verified · Members Locker unlocked."
+        : "Membership verified · Members Locker unlocked.";
       status.style.overflowWrap="anywhere";
       renderStandardCategories(controller);
     }catch(error){if(!controller.signal.aborted){status.textContent=error.message||"Unable to verify membership.";}}
   }
+  async function checkFalconAccess() {
+    form.hidden=true;
+    const controller=new AbortController();
+    active=controller;
+    status.textContent="Verifying your club privileges…";
+
+    try {
+      const result=await window.gallaspyAuth.getMembership();
+
+      if (controller.signal.aborted ||
+          active!==controller || !dialog.open) return;
+
+      if (result.success===true && result.access?.is_founder===true) {
+        await unlockFalcon("");
+        return;
+      }
+
+      form.hidden=false;
+      status.textContent="Enter your personal Falcon Society passcode.";
+    } catch {
+      if (controller.signal.aborted || active!==controller) return;
+      form.hidden=false;
+      status.textContent="Sign in or enter your authorized locker code.";
+    }
+  }
+
   form.onsubmit=async event=>{
     event.preventDefault();
-    const code=input.value.trim(); input.value="";
+    const code=input.value.trim();
+    input.value="";
+    await unlockFalcon(code);
+  };
+
+  async function unlockFalcon(code) {
+    active?.abort();
     const controller=new AbortController(); active=controller;
     form.querySelector("button").disabled=true; status.textContent="Verifying your access…";
     try {
@@ -81,7 +119,9 @@
         method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
         body:JSON.stringify({code,...body}),cache:"no-store",signal:controller.signal
       });
+      if(controller.signal.aborted || active!==controller || !dialog.open)return;
       const response=await request({}), data=await response.json();
+      if(controller.signal.aborted || active!==controller || !dialog.open)return;
       if(!response.ok)throw Error(data.error||"Access denied.");
       for(const item of data.products){
         const photo=await request({image:item.id});
@@ -97,7 +137,11 @@
       }
       if(controller.signal.aborted)return;
       form.hidden=true;status.textContent=grid.children.length?"Collection unlocked. Purchasing is not yet available.":"No collection items are currently available.";
-    }catch(error){if(!controller.signal.aborted){status.textContent=error.message||"Unable to unlock the collection.";grid.replaceChildren();}}
+    }catch(error){if(!controller.signal.aborted && active===controller){
+      status.textContent=error.message||"Unable to unlock the collection.";
+      grid.replaceChildren();
+      form.hidden=false;
+    }}
     finally{if(!controller.signal.aborted)form.querySelector("button").disabled=false;}
   };
 })();

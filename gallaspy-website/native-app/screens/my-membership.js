@@ -26,9 +26,32 @@
     founderNumber = "—",
     billing = null,
     verified = false,
+    isFounder = false,
     benefitsText = "Sign in to check your membership benefits."
   }) {
     message.textContent = text;
+
+    $("myMembershipSection")?.classList.toggle(
+      "my-founder-account", isFounder === true
+    );
+
+    $("myPlayerIdentity")?.classList.toggle(
+      "my-founder-account", isFounder === true
+    );
+
+    const heading = $("nativeMyGallaspyScreen")
+      ?.querySelector(".my-heading .intro-label");
+
+    if (heading) heading.textContent = isFounder
+      ? "THE GALLASPY / FOUNDER HQ"
+      : "THE GALLASPY / PLAYER HQ";
+
+    const eyebrow = $("myPlayerIdentity")
+      ?.querySelector(".my-identity-eyebrow");
+
+    if (eyebrow) eyebrow.textContent = isFounder
+      ? "OFFICIAL FOUNDER CREDENTIAL"
+      : "GALLASPY PLAYER ID";
     status.textContent = membershipStatus;
     $("myMembershipSection")?.classList.toggle(
       "my-app-account-only", membershipStatus === "APP ACCOUNT"
@@ -38,7 +61,13 @@
     founder.textContent = founderNumber;
     membershipDestination = verified ? "/my-gallaspy/benefits" : "/membership";
     const action = $("myMembership");
-    if (action) action.textContent = verified ? "VIEW MEMBER BENEFITS →" : "EXPLORE MEMBERSHIP PLANS →";
+    if (action) action.textContent = isFounder
+      ? "VIEW EXCLUSIVE COLLECTIONS →"
+      : verified
+        ? "VIEW MEMBER BENEFITS →"
+        : "EXPLORE MEMBERSHIP PLANS →";
+
+    if (isFounder) membershipDestination = "/apparel";
 
     const validBilling =
       billing &&
@@ -123,6 +152,22 @@
       const result = await auth.getMembership();
 
       if (version !== requestVersion) return;
+
+      if (result.success !== true) {
+        throw Error("Membership verification unavailable.");
+      }
+
+      if (result.access?.is_founder === true) {
+        display({
+          text: "Your founding leadership of The Gallaspy Golf Club is verified.",
+          membershipStatus: "FOUNDING PRESIDENT",
+          membershipType: "FOUNDER",
+          verified: true,
+          isFounder: true,
+          benefitsText: "Founder access includes the Members Locker and Falcon Society Collection."
+        });
+        return;
+      }
 
       if (!result.membership_found || !result.membership) {
         display({

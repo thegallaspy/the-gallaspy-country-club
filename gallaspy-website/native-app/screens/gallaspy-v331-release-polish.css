@@ -498,3 +498,40 @@ body #nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card summary
     transition: none !important;
   }
 }
+
+/* V3.42 founder credential and Player HQ */
+
+#nativeContent #myPlayerIdentity.my-founder-account {
+  border-color: #d9b76b !important;
+  background-color: #142137 !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(217,183,107,.4),
+    0 12px 35px rgba(0,0,0,.24) !important;
+}
+
+#myPlayerIdentity.my-founder-account .my-identity-eyebrow,
+#myPlayerIdentity.my-founder-account .gg-holo-tier {
+  color: #e7c680 !important;
+}
+
+#myPlayerIdentity.my-founder-account .gg-holo-flip {
+  border-color: #b99b55 !important;
+  color: #e7c680 !important;
+}
+
+#nativeContent #myDashboardNavigation button .ng4-icon {
+  color: #b3e6d1 !important;
+  background: rgba(45,110,86,.19) !important;
+}
+
+#nativeContent #myDashboardNavigation button .ng4-icon svg {
+  color: inherit !important;
+  stroke: currentColor !important;
+}
+
+#nativeContent #myDashboardNavigation .gg229-meta {
+  max-width: 100%;
+  box-sizing: border-box;
+  font-size: 10px !important;
+  line-height: 1.35 !important;
+}

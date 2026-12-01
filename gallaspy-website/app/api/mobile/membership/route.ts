@@ -182,9 +182,50 @@ export async function GET(request: NextRequest) {
 
     const officialMember = falcon || standardActive;
 
+    const serviceKey =
+      process.env.SUPABASE_SERVICE_ROLE_KEY ||
+      process.env.SUPABASE_SECRET_KEY;
+
+    let founderVerified = false;
+    const suspended = membership?.membership_status === "suspended";
+
+    if (serviceKey &&
+        user.email_confirmed_at &&
+        user.is_anonymous !== true &&
+        !suspended) {
+
+      const server = createClient(url, serviceKey, {
+        auth: {
+          persistSession: false,
+          autoRefreshToken: false
+        }
+      });
+
+      const { data: role, error: roleError } = await server
+        .from("gallaspy_admin_users")
+        .select("role")
+        .eq("user_id", user.id)
+        .eq("role", "owner")
+        .maybeSingle();
+
+      if (!roleError) {
+        founderVerified = role?.role === "owner";
+      }
+    }
+
+    const access = {
+      is_founder: founderVerified,
+      founder_title: founderVerified ? "FOUNDING PRESIDENT" : null,
+      can_access_members_locker:
+        !suspended && (officialMember || founderVerified),
+      can_access_falcon_collection:
+        !suspended && (falcon || founderVerified)
+    };
+
     return respond({
       success: true,
       membership_found: Boolean(membership),
+      access,
       membership: membership
         ? {
             status: membership.membership_status,

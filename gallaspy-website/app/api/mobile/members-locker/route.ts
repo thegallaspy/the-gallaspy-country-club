@@ -1,4 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
+import { NextRequest } from "next/server";
+import { GET as membershipStatus } from "../membership/route";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
@@ -28,7 +30,7 @@ const products = [
   file: `falcon-society-${id}-${color}.png`,
 })));
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   try {
     const token = request.headers.get("authorization")?.match(/^Bearer (.+)$/i)?.[1];
     if (!token) return reply({error:"Sign in to My Gallaspy first."}, 401);
@@ -39,12 +41,30 @@ export async function POST(request: Request) {
     const {data:{user}, error} = await db.auth.getUser(token);
     if (error || !user) return reply({error:"Sign in to My Gallaspy first."}, 401);
     const body = await request.json();
-    const code = typeof body.code === "string" ? body.code.trim() : "";
-    if (!/^[a-fA-F0-9]{32}$/.test(code)) return reply({error:"Enter your personal locker code."}, 400);
-    const digest = createHash("sha256").update(code.toLowerCase()).digest("hex");
-    const result = await db.rpc("verify_members_locker_code", {p_user:user.id,p_digest:digest});
-    if (result.error) return reply({error:"Members Locker temporarily unavailable."}, 503);
-    if (result.data !== true) return reply({error:"Access denied. Check your code or contact the club."}, 403);
+    const checked = await membershipStatus(request);
+
+    if (!checked.ok) {
+      return reply({error:"Unable to verify collection access."}, checked.status);
+    }
+
+    const record = await checked.json();
+
+    if (
+      record.success !== true ||
+      record.access?.can_access_falcon_collection !== true
+    ) {
+      return reply({error:"Verified Falcon Society or founder access is required."}, 403);
+    }
+
+    if (record.access.is_founder !== true) {
+      const code = typeof body.code === "string" ? body.code.trim() : "";
+      if (!/^[a-fA-F0-9]{32}$/.test(code)) return reply({error:"Enter your personal locker code."}, 400);
+      const digest = createHash("sha256").update(code.toLowerCase()).digest("hex");
+      const result = await db.rpc("verify_members_locker_code", {p_user:user.id,p_digest:digest});
+      if (result.error) return reply({error:"Members Locker temporarily unavailable."}, 503);
+      if (result.data !== true) return reply({error:"Access denied. Check your code or contact the club."}, 403);
+    }
+
     if (body.image !== undefined) {
       const product = products.find(p => p.id === body.image);
       if (!product) return reply({error:"Not found."}, 404);
