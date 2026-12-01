@@ -100,12 +100,17 @@ export async function POST(request: NextRequest) {
     let { data: attempt, error: lookupError } = await lookup();
     if (lookupError) return respond({ error: "Checkout recovery unavailable." }, 503);
     if (body.action === "status") {
-      if (!attempt) return respond({ error: "Attempt not found." }, 404);
+      if (!attempt) return respond({ success: true, environment: "sandbox", paymentEnabled: false, attemptId: id, status: "not_found", resetAllowed: false });
       const { data: confirmation, error: confirmationError } = await db.from("championship_sandbox_confirmations")
         .select("confirmation_number,confirmed_at").eq("attempt_id", id).maybeSingle();
       if (confirmationError) return respond({ error: "Confirmation unavailable." }, 503);
       return respond({ success: true, environment: "sandbox", paymentEnabled: false, attemptId: id,
-        status: confirmation ? "sandbox_confirmed" : attempt.payment_state,
+        status: confirmation ? "sandbox_confirmed" :
+          attempt.payment_state === "reserved" && attempt.reservation_expires_at &&
+          Date.parse(attempt.reservation_expires_at) <= Date.now() ? "expired" : attempt.payment_state,
+        resetAllowed: !confirmation && (["expired", "failed_verified"].includes(attempt.payment_state) ||
+          (attempt.payment_state === "reserved" && Boolean(attempt.reservation_expires_at) &&
+           Date.parse(attempt.reservation_expires_at) <= Date.now())),
         reservationExpiresAt: attempt.reservation_expires_at,
         confirmationNumber: confirmation?.confirmation_number ?? null });
     }
