@@ -1783,70 +1783,13 @@
           </button>
         </section>
 
-        <form id="nativeCheckoutForm" novalidate>
+        <form id="nativeCheckoutForm">
           <section class="my-panel">
-            <p class="intro-label">STEP 01</p>
-            <h3>CONTACT INFORMATION.</h3>
-
-            <label for="checkoutFirstName">First name</label>
-            <input id="checkoutFirstName" name="firstName"
-                   autocomplete="given-name" required>
-
-            <label for="checkoutLastName">Last name</label>
-            <input id="checkoutLastName" name="lastName"
-                   autocomplete="family-name" required>
-
-            <label for="checkoutEmail">Email address</label>
-            <input id="checkoutEmail" name="email" type="email"
-                   autocomplete="email" required>
-
-            <label for="checkoutPhone">Phone number</label>
-            <input id="checkoutPhone" name="phone" type="tel"
-                   autocomplete="tel">
-          </section>
-
-          <section class="my-panel">
-            <p class="intro-label">STEP 02</p>
-            <h3>SHIPPING ADDRESS.</h3>
-
-            <label for="checkoutAddress1">Street address</label>
-            <input id="checkoutAddress1" name="address1"
-                   autocomplete="address-line1" required>
-
-            <label for="checkoutAddress2">Apartment, suite, etc.</label>
-            <input id="checkoutAddress2" name="address2"
-                   autocomplete="address-line2">
-
-            <label for="checkoutCity">City</label>
-            <input id="checkoutCity" name="city"
-                   autocomplete="address-level2" required>
-
-            <label for="checkoutState">State</label>
-            <input id="checkoutState" name="state"
-                   autocomplete="address-level1" required>
-
-            <label for="checkoutPostalCode">ZIP code</label>
-            <input id="checkoutPostalCode" name="postalCode"
-                   autocomplete="postal-code" required>
-          </section>
-
-          <section class="my-panel">
-            <p class="intro-label">STEP 03</p>
-            <h3>ORDER REVIEW.</h3>
-            <div id="nativeCheckoutOrderSummary"></div>
-            <p>Shipping and any applicable taxes will be
-               confirmed before payment.</p>
-          </section>
-
-          <section class="my-panel">
-            <p class="intro-label">STEP 04</p>
-            <h3>SECURE PAYMENT.</h3>
-            <p>Payment is currently unavailable. No payment will be collected.</p>
-            <button type="button" id="nativeCheckoutPay" disabled>
-              PAYMENT UNAVAILABLE
-            </button>
-            <p id="nativeCheckoutMessage"
-               role="status" aria-live="polite"></p>
+            <p class="intro-label">ORDER REVIEW</p>
+            <h3>SECURE CHECKOUT.</h3>
+            <p>Review your bag, enter shipping information and complete your purchase in secure checkout.</p>
+            <button type="submit" id="nativeCheckoutPay">CONTINUE TO SECURE CHECKOUT →</button>
+            <p id="nativeCheckoutMessage" role="status" aria-live="polite"></p>
           </section>
         </form>
       </div>
