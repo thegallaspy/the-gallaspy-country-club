@@ -156,7 +156,7 @@
         verified: approved,
         billing: falcon ? null : membership.billing,
         membershipStatus: membershipLabel,
-        benefitsText: approved ? (falcon ? "Falcon Society membership verified. Founder privileges apply." : "Standard Membership verified. Eligible benefits are available.") : "No active membership verified. Benefits are unavailable.",
+        benefitsText: approved ? (falcon ? "Falcon Society membership verified. Exclusive Falcon Society privileges are available." : "Standard Membership verified. Eligible benefits are available.") : "Your MyGallaspy account gives you access to the golfing experience. Become an official member to enjoy exclusive club privileges, benefits and opportunities.",
         membershipNumber: approved
           ? membership.membership_number || "—"
           : "—",
