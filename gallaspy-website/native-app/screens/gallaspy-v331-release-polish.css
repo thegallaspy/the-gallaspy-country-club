@@ -919,3 +919,20 @@ body #nativeContent #communityTimelineView .gg335-feed-heading {margin:4px 0!imp
 body #nativeContent #communityTimelineView .gg330-club-updates {margin:6px 0!important;padding:8px 10px!important}
 body #nativeContent #communityTimelineView .ng-compose-toggle {margin-block:4px!important;min-height:44px!important}
 @media(prefers-reduced-motion:reduce){body #nativeContent *{scroll-behavior:auto!important}}
+
+/* V3.44: primary scheduling actions and compact Feed tools. */
+body #nativeContent #ggScheduleHub .gg-schedule-list .gg-secondary-schedule-shortcut {display:none!important}
+body #nativeContent #ggScheduleHub .gg-schedule-list {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+body #nativeContent #ggScheduleHub .gg-schedule-list [data-gg-schedule-action=host] {grid-column:1/-1;min-height:76px!important}
+body #nativeContent #ggScheduleHub .gg-schedule-list [data-gg-schedule-action=club] {grid-column:1/-1;min-height:48px!important}
+body #nativeContent #ggScheduleHub .gg-schedule-list [data-gg-schedule-action=invites] {min-height:88px!important}
+body #nativeContent #ggScheduleHub .gg-schedule-list .gg-schedule-arrow {color:#e7c680!important}
+body #nativeContent #communityTimelineView .gg301-feed-title .gg-redundant-feed-title {display:none!important}
+body #nativeContent #communityTimelineView .gg301-feed-title {margin:4px 0!important;display:flex!important;justify-content:flex-end!important;gap:8px!important}
+body #nativeContent #communityTimelineView .gg301-search-toggle {min-height:44px!important}
+body #nativeContent #communityTimelineView .gg325-feed-refresh {min-height:44px!important}
+body #nativeContent #nativeMyGallaspyScreen #myGolfPerformance.gg-first-use .gg21-grid[hidden],
+body #nativeContent #nativeMyGallaspyScreen #myGolfPerformance.gg-first-use .gg21-button[hidden],
+body #nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .gg-holo-back button[hidden] {display:none!important}
+body #nativeContent #nativePlayScreen #foursomeListings .gg-no-filter-matches {padding:12px;border:1px solid #b8c8d4;border-radius:10px;margin:8px 0}
+@media(max-width:340px){body #nativeContent #ggScheduleHub .gg-schedule-list{grid-template-columns:minmax(0,1fr)!important}}
