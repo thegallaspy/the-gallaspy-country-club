@@ -451,3 +451,50 @@ body #nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card summary
     scroll-behavior: auto !important;
   }
 }
+/* V3.41 B1: Clubhouse typography refinement */
+
+#nativeContent #nativeHomeScreen .course-home-tile strong {
+  font-size: 12px !important;
+  line-height: 1.3 !important;
+  overflow-wrap: break-word;
+}
+
+#nativeContent #nativeHomeScreen .course-home-tile small {
+  font-size: 12px !important;
+  line-height: 1.45 !important;
+}
+
+#nativeContent #nativeHomeScreen .home-section-title {
+  line-height: 1.15 !important;
+  text-wrap: balance;
+}
+
+#nativeContent #nativeHomeScreen .home-club-card h3 {
+  line-height: 1.2 !important;
+}
+
+#nativeContent #nativeHomeScreen .home-club-card p:not(.home-club-card-label),
+#nativeContent #nativeHomeScreen .home-data-note {
+  font-size: 13px !important;
+  line-height: 1.5 !important;
+}
+
+#nativeContent #nativeHomeScreen .home-section-link {
+  min-height: 44px;
+}
+
+#nativeContent #nativeHomeScreen .home-stat {
+  min-width: 0;
+}
+
+#nativeContent #nativeHomeScreen .home-stat strong {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nativeContent #nativeHomeScreen .home-rotating-falcon,
+  #nativeContent #nativeHomeScreen .gd-pulse-falcon {
+    animation: none !important;
+    transition: none !important;
+  }
+}
