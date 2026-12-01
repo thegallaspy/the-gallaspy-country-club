@@ -17,21 +17,28 @@
   const identityHandicap = document.getElementById("myIdentityHandicap");
   const identityInitials = document.getElementById("myIdentityInitials");
 
+  let playerStatus = "SIGN IN TO VERIFY YOUR PLAYER PROFILE";
+  function renderIdentityStatus() {
+    if (identityStatus) identityStatus.textContent = document.getElementById("myMembershipSection")?.classList.contains("my-founder-account") ? "FOUNDING PRESIDENT" : playerStatus;
+  }
+  window.addEventListener("gallaspy:club-access-updated", renderIdentityStatus);
+
   function updateIdentity({
     name: playerName = "GALLASPY GOLFER",
-    status = "APP ACCOUNT",
+    status = "GALLASPY GOLFER",
     golfId = "NOT ASSIGNED",
     handicap = "—"
   } = {}) {
     if (identityName) identityName.textContent = playerName;
-    if (identityStatus) identityStatus.textContent = status;
+    playerStatus = status;
+    renderIdentityStatus();
     if (identityGolfId) identityGolfId.textContent = golfId;
     if (identityHandicap) identityHandicap.textContent = handicap;
 
     if (identityInitials) {
       const initials = playerName
         .trim()
-        .split(/\\s+/)
+        .split(/\s+/)
         .slice(0, 2)
         .map(part => part.charAt(0))
         .join("")
@@ -59,6 +66,7 @@
 
   function clearProfile() {
     requestVersion++;
+    document.getElementById("myMembershipSection")?.classList.remove("my-founder-account");
     window.gallaspyVerifiedPlayerName = null;
     window.dispatchEvent(new Event("gallaspy:verified-player-updated"));
     updateIdentity({
@@ -96,7 +104,7 @@
         name.textContent = "PLAYER RECORD NOT FOUND.";
         updateIdentity({
           name: localDisplayName(),
-          status: "APP ACCOUNT — PLAYER RECORD NOT LINKED"
+          status: "PLAYER PROFILE NOT LINKED"
         });
         message.textContent =
           "Your email is authenticated, but no Gallaspy player record is linked to it.";
@@ -170,7 +178,7 @@
       if (!window.gallaspyVerifiedPlayerName) {
         updateIdentity({
           name: localDisplayName(),
-          status: identityStatus?.textContent ||
+          status: playerStatus ||
             "APP ACCOUNT"
         });
       }
