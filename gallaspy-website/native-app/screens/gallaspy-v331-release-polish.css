@@ -535,3 +535,116 @@ body #nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card summary
   font-size: 10px !important;
   line-height: 1.35 !important;
 }
+
+
+/* V3.42 D1: Native Championship player registration */
+
+dialog.gg342-championship-registration {
+  background: #10263f !important;
+  color: #fff !important;
+  border: 1px solid #52647a;
+  border-radius: 18px;
+  box-sizing: border-box;
+}
+
+.gg342-championship-registration [hidden] {
+  display: none !important;
+}
+
+.gg342-entry-summary {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 8px;
+  padding: 16px 0;
+  border-block: 1px solid #52647a;
+  margin: 18px 0;
+}
+
+.gg342-entry-summary div {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.gg342-entry-summary small,
+.gg342-entry-row small {
+  color: #e7c680 !important;
+  font-size: 10px;
+  letter-spacing: .06em;
+}
+
+.gg342-entry-summary strong {
+  color: #fff;
+  font-size: 20px;
+}
+
+.gg342-player-form {
+  display: grid;
+  gap: 14px;
+}
+
+.gg342-player-form label {
+  display: grid;
+  gap: 6px;
+  color: #fff !important;
+  font-size: 13px;
+}
+
+.gg342-player-form input,
+.gg342-player-form select {
+  display: block;
+  box-sizing: border-box;
+  min-height: 48px;
+  width: 100%;
+  min-width: 0;
+  font-size: 16px !important;
+  color: #10263f !important;
+  background: #fff !important;
+  border: 1px solid #c9d2db;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.gg342-entry-review {
+  display: grid;
+  gap: 14px;
+}
+
+.gg342-entry-row {
+  display: grid;
+  gap: 5px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #52647a;
+  overflow-wrap: anywhere;
+}
+
+.gg342-entry-row strong {
+  color: #fff !important;
+}
+
+.gg342-registration-agreements {
+  padding: 16px;
+  background: #1b334c;
+  color: #fff;
+  border-radius: 10px;
+}
+
+.gg342-payment-notice {
+  padding: 12px;
+  border-left: 3px solid #d9ba77;
+  color: #f4e0b7 !important;
+  line-height: 1.5;
+}
+
+.gg342-championship-registration
+.native-route-content button {
+  min-height: 48px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.gg342-championship-registration
+.native-route-content button:disabled {
+  opacity: .55;
+}

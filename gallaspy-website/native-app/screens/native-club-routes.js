@@ -12,7 +12,16 @@
   dialog.querySelector('.native-route-back').onclick=close;
   dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});
   dialog.addEventListener('close',()=>{generation++;busy=false;content.replaceChildren();});
-  function open(name,detail){generation++;title.textContent=name;description.textContent=detail;status.textContent='';content.replaceChildren();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;}
+  function open(name,detail){dialog.classList.remove('gg342-championship-registration');generation++;title.textContent=name;description.textContent=detail;status.textContent='';content.replaceChildren();if(!dialog.open)dialog.showModal();dialog.scrollTop=0;}
+  window.addEventListener('gallaspy:auth-changed',()=>{
+    if(dialog.classList.contains('gg342-championship-registration')){
+      generation++;
+      busy=false;
+      if(dialog.open)dialog.close();
+      content.replaceChildren();
+      status.textContent='';
+    }
+  });
   function info(name,detail,lines){open(name,detail);for(const line of lines)content.append(el('p',line));}
   async function post(path,data){
     const url='https://thegallaspy.com'+path;
@@ -39,6 +48,210 @@
   function contact(interest){form(interest,'Send your inquiry directly to The Gallaspy Golf Club.','/api/contact',contactFields,{interest});}
   function sponsor(vendor){const packages=[['presenting','Presenting'],['championship','Championship'],['official_event','Official event'],['hole','Hole'],['junior_falcon','Junior Falcon'],['custom','Custom']];form(vendor?'Become a vendor':'Become a sponsor','Championship I & Summer Festival · June 21, 2027 · Metro Atlanta. Inquiries are subject to approval.','/api/invitational/sponsors',[field('companyName','Business name'),field('contactName','Contact name'),field('email','Email','email',true,254),field('phone','Phone','tel',true,32),field('website','Website','url',false,300),field('industry','Industry','text',true,100),...(vendor?[]:[field('sponsorshipInterest','Sponsorship interest',packages)]),field('estimatedBudget','Estimated budget','text',true,100),field('partnershipType','Partnership type','text',true,100),field('proposedActivation','Proposed activation','textarea',false,1500),field('message','Additional information','textarea',false,3000),field('preferredContactMethod','Contact preference',[['email','Email'],['phone','Phone']])],vendor?{sponsorshipInterest:'marketplace_vendor'}:{},true);}
   function round(id){form('Register for a Gallaspy Round','Submit your registration for the selected round. Green fees are separate. Registration is subject to availability.','/api/rounds/register',[field('firstName','First name'),field('lastName','Last name'),field('email','Email','email',true,254),field('phone','Phone','tel',true,32),field('city','City','text',false),field('state','State','text',false),field('ghinNumber','GHIN number','text',false),field('handicapIndex','Handicap index','text',false),field('notes','Notes','textarea',false,1500)],{eventId:id});}
+
+  // V3.42 D1 — Native Championship registration preparation.
+  // No payment or registration request is submitted in this stage.
+
+  function championshipRegistration() {
+    open(
+      'CHAMPIONSHIP I.',
+      'June 21, 2027 · Greater Atlanta, Georgia'
+    );
+
+    const current = generation;
+
+    dialog.classList.add('gg342-championship-registration');
+
+    const summary = el('section');
+    summary.className = 'gg342-entry-summary';
+
+    for (const [label,value] of [
+      ['INDIVIDUAL ENTRY','$200'],
+      ['PLAYER FIELD','72'],
+      ['FORMAT','18 Holes']
+    ]) {
+      const item=el('div');
+      item.append(el('small',label),el('strong',value));
+      summary.append(item);
+    }
+
+    content.append(summary);
+
+    const playerForm=el('form');
+    playerForm.className='gg342-player-form';
+
+    playerForm.append(
+      el('h3','01 / Player information'),
+      el('p','Individual stroke play · Gross & Net')
+    );
+
+    const definitions=[
+      ['firstName','First name','text','given-name',80],
+      ['lastName','Last name','text','family-name',80],
+      ['email','Email address','email','email',254],
+      ['phone','Phone number','tel','tel',32],
+      ['city','City','text','address-level2',100],
+      ['state','State','text','address-level1',80]
+    ];
+
+    for(const [name,label,type,autocomplete,max] of definitions){
+      const wrapper=el('label',label);
+      const input=el('input');
+
+      input.name=name;
+      input.type=type;
+      input.autocomplete=autocomplete;
+      input.maxLength=max;
+      input.required=true;
+
+      wrapper.append(input);
+      playerForm.append(wrapper);
+    }
+
+    const sizeLabel=el('label','Polo size');
+    const size=el('select');
+    size.name='shirtSize';
+    size.required=true;
+
+    for(const value of ['','S','M','L','XL','2XL','3XL']){
+      const option=el('option',value||'Select your size');
+      option.value=value;
+      size.append(option);
+    }
+
+    sizeLabel.append(size);
+    playerForm.append(sizeLabel);
+
+    const next=el('button','REVIEW YOUR ENTRY →');
+    next.type='submit';
+
+    playerForm.append(next);
+    content.append(playerForm);
+
+    const review=el('section');
+    review.className='gg342-entry-review';
+    review.hidden=true;
+    content.append(review);
+
+    playerForm.onsubmit=event=>{
+      event.preventDefault();
+
+      if(current!==generation||busy)return;
+
+      const player=Object.fromEntries(new FormData(playerForm));
+
+      for(const key of Object.keys(player)){
+        player[key]=String(player[key]).trim();
+      }
+
+      if(Object.values(player).some(value=>!value)){
+        status.textContent='Complete all required player information.';
+        return;
+      }
+
+      status.textContent='';
+      playerForm.hidden=true;
+      review.hidden=false;
+      review.replaceChildren();
+
+      review.append(el('h3','02 / Review your entry'));
+
+      const fields=[
+        ['PLAYER',player.firstName+' '+player.lastName],
+        ['EMAIL',player.email],
+        ['PHONE',player.phone],
+        ['LOCATION',player.city+', '+player.state],
+        ['POLO SIZE',player.shirtSize],
+        ['REGISTRATION','Individual player'],
+        ['ENTRY FEE','$200.00']
+      ];
+
+      for(const [label,value] of fields){
+        const row=el('div');
+        row.className='gg342-entry-row';
+        row.append(el('small',label),el('strong',value));
+        review.append(row);
+      }
+
+      const agreements=el('section');
+      agreements.className='gg342-registration-agreements';
+
+      agreements.append(
+        el('h3','03 / Tournament agreements'),
+        el('p','The following official documents must be reviewed and accepted before payment.')
+      );
+
+      for(const documentName of [
+        'Participant Terms',
+        'Refund & Cancellation Policy',
+        'Liability Waiver',
+        'Official Tournament Rules'
+      ]){
+        agreements.append(el('p',documentName));
+      }
+
+      review.append(agreements);
+
+      const notice=el(
+        'p',
+        'Native payment is not yet enabled. This entry has not been submitted, paid or reserved.'
+      );
+      notice.className='gg342-payment-notice';
+
+      const edit=el('button','← EDIT PLAYER INFORMATION');
+      edit.type='button';
+
+      edit.onclick=()=>{
+        if(current!==generation)return;
+        review.replaceChildren();
+        review.hidden=true;
+        playerForm.hidden=false;
+        status.textContent='';
+        playerForm.querySelector('input')?.focus();
+      };
+
+      const pay=el('button','NATIVE PAYMENT NOT YET AVAILABLE');
+      pay.type='button';
+      pay.disabled=true;
+
+      // Preserve the existing working registration option
+      // until native transaction processing is verified.
+      const existing=el('button','USE EXISTING SECURE REGISTRATION');
+      existing.type='button';
+
+      existing.onclick=async()=>{
+        if(busy||current!==generation)return;
+
+        busy=true;
+        existing.disabled=true;
+
+        try{
+          const url='https://thegallaspy.com/invitational/checkout';
+
+          if(window.Capacitor?.isNativePlatform?.()){
+            const browser=window.Capacitor?.Plugins?.Browser;
+
+            if(!browser?.open)throw Error('Secure checkout unavailable.');
+
+            await browser.open({url});
+          }else{
+            window.location.assign(url);
+          }
+
+          status.textContent='Complete your registration in the existing secure checkout.';
+        }catch{
+          status.textContent='Unable to open secure registration.';
+        }finally{
+          busy=false;
+          existing.disabled=false;
+        }
+      };
+
+      review.append(notice,edit,pay,existing);
+      dialog.scrollTop=0;
+    };
+  }
+
   window.openClubRoute=function(route){
     if(busy)return;
     let url;try{url=new URL(route,'https://thegallaspy.com');if(url.origin!=='https://thegallaspy.com')throw Error();}catch{info('Unavailable','This destination cannot be opened in the app.',[]);return;}
@@ -83,34 +296,10 @@
       }
       return;
     }
-    if (p === '/invitational/register') {
-      open('Championship registration', 'Championship I · June 21, 2027 · Metro Atlanta');
-      const button = el('button', 'Continue to player registration →');
-      button.type = 'button';
-      button.onclick = async () => {
-        if (busy) return;
-        busy = true;
-        button.disabled = true;
-        status.textContent = '';
-        try {
-          const url = 'https://thegallaspy.com/invitational/register';
-          if (window.Capacitor?.isNativePlatform?.()) {
-            const browser = window.Capacitor?.Plugins?.Browser;
-            if (!browser?.open) throw new Error('Browser unavailable.');
-            await browser.open({ url });
-          } else {
-            window.location.assign(url);
-          }
-        } catch {
-          status.textContent = 'Unable to open player registration. Please try again.';
-        } finally {
-          busy = false;
-          button.disabled = false;
-        }
-      };
-      content.append(button);
-      return;
-    }
+    if (
+      p === '/invitational/register' ||
+      p === '/invitational/checkout'
+    ) return championshipRegistration();
     if(p.startsWith('/apparel/')){window.showNativeScreen?.('shop');return;}
     info('Not yet available in the app','This feature requires an in-app connection before it can be opened.',[]);
   };
