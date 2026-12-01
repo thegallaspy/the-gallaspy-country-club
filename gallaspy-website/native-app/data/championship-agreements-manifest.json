@@ -1,0 +1,46 @@
+{
+  "event": "THE GALLASPY CHAMPIONSHIP I",
+  "eventDate": "2027-06-21",
+  "currency": "USD",
+  "entryFeeCents": 20000,
+  "registrationQuantity": 1,
+  "documents": [
+    {
+      "id": "participant_terms",
+      "title": "Participant Terms & Conditions",
+      "sourcePath": "app/invitational/terms/page.tsx",
+      "officialPath": "/invitational/terms",
+      "sourceHash": "72acd918799a58618c708b623e043f41ce12030ba1d095c264c2b60bdae5cfae",
+      "acceptanceField": "acceptedTerms",
+      "required": true
+    },
+    {
+      "id": "refund_policy",
+      "title": "Refund & Cancellation Policy",
+      "sourcePath": "app/invitational/refund-policy/page.tsx",
+      "officialPath": "/invitational/refund-policy",
+      "sourceHash": "b05322f0864c4bd9254f484fb3bb72ea34365a1e8c8b795f60aac37c2ba4fa33",
+      "acceptanceField": "acceptedRefund",
+      "required": true
+    },
+    {
+      "id": "liability_waiver",
+      "title": "Liability Waiver",
+      "sourcePath": "app/invitational/waiver/page.tsx",
+      "officialPath": "/invitational/waiver",
+      "sourceHash": "9b7880d039a103a8afbfbc481987a62ba08992ba7ad28ddbb77f494fdf579e91",
+      "acceptanceField": "acceptedWaiver",
+      "required": true
+    },
+    {
+      "id": "tournament_rules",
+      "title": "Official Tournament Rules",
+      "sourcePath": "app/invitational/rules/page.tsx",
+      "officialPath": "/invitational/rules",
+      "sourceHash": "54a1e61aa27463ad2e788b6243827475f3a67f1e53283e2f4f5258448f855c7a",
+      "acceptanceField": "acceptedRules",
+      "required": true
+    }
+  ],
+  "paymentEnabled": false
+}

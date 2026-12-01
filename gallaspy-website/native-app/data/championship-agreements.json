@@ -1,0 +1,349 @@
+{
+  "event": "THE GALLASPY CHAMPIONSHIP I",
+  "eventDate": "2027-06-21",
+  "paymentEnabled": false,
+  "documents": [
+    {
+      "id": "participant_terms",
+      "title": "Participant Terms & Conditions",
+      "officialPath": "/invitational/terms",
+      "sourceHash": "72acd918799a58618c708b623e043f41ce12030ba1d095c264c2b60bdae5cfae",
+      "acceptanceField": "acceptedTerms",
+      "lastUpdated": "August 30, 2026",
+      "sections": [
+        {
+          "number": "01",
+          "title": "Agreement to Terms",
+          "text": "By completing a paid registration for THE GALLASPY CHAMPIONSHIP, the participant acknowledges that they have reviewed and agreed to these Participant Terms & Conditions, together with any applicable tournament rules, refund and cancellation policy, liability waiver, and other policies presented during registration."
+        },
+        {
+          "number": "02",
+          "title": "Event Organizer",
+          "text": "THE GALLASPY CHAMPIONSHIP is organized by The Gallaspy Development Group, LLC. References to “The Gallaspy,” “the championship,” “we,” “us,” or “the organizer” in these terms refer to The Gallaspy Development Group, LLC as applicable to the administration of the event."
+        },
+        {
+          "number": "03",
+          "title": "Registration",
+          "text": "Submission of an interest form or placement on a priority list does not constitute paid registration and does not guarantee a position in the tournament. A tournament position is secured only after official registration has opened, all required registration information has been submitted, payment has been successfully completed, and the registration has been accepted by the organizer."
+        },
+        {
+          "number": "04",
+          "title": "Field & Tournament Format",
+          "text": "The inaugural Gallaspy Championship is planned as an 18-hole individual stroke-play championship with a field of 72 players. Each participant competes individually and is responsible for completing and returning their own score in accordance with the Official Tournament Rules. The organizer reserves the right to adjust the field size, groupings, starting assignments, tournament procedures, or other operational details when reasonably necessary for the administration of the event."
+        },
+        {
+          "number": "05",
+          "title": "Registration Fees",
+          "text": "Registration fees and any benefits included with registration are displayed during the official player checkout. Participants are responsible for providing accurate registration and payment information. A registration is not considered complete until the applicable payment has been successfully processed."
+        },
+        {
+          "number": "06",
+          "title": "Cancellation & Refund Policy",
+          "text": "Registration cancellations submitted on or before April 22, 2027 are eligible for a refund of the applicable registration fee in accordance with the official Refund & Cancellation Policy. Beginning April 23, 2027, registration fees are non-refundable, except where otherwise expressly stated in the official policy."
+        },
+        {
+          "number": "07",
+          "title": "Player Substitutions",
+          "text": "When a registered participant is unable to attend after the refund deadline, the organizer may permit an eligible substitute player to assume that participant's position. Substitutions must be requested and approved in accordance with the tournament's published substitution procedures and deadlines. Registrations may not be resold or transferred for profit."
+        },
+        {
+          "number": "08",
+          "title": "No-Shows",
+          "text": "Participants who fail to attend the event without completing an approved cancellation or substitution are considered no-shows. No-shows are not entitled to a refund, credit, or transfer unless otherwise determined by the organizer."
+        },
+        {
+          "number": "09",
+          "title": "Weather, Delay & Rescheduling",
+          "text": "Golf events may be affected by weather, course conditions, safety considerations, or circumstances outside the organizer's reasonable control. The organizer and host facility may delay, modify, shorten, suspend, postpone, or reschedule tournament activities when reasonably necessary. If the championship is rescheduled, registrations will ordinarily transfer to the rescheduled date subject to the official Refund & Cancellation Policy and any applicable host-facility requirements."
+        },
+        {
+          "number": "10",
+          "title": "Event Cancellation",
+          "text": "If THE GALLASPY CHAMPIONSHIP is cancelled by the organizer and is not rescheduled, registered participants will be notified regarding the applicable refund or other remedy in accordance with the official Refund & Cancellation Policy. Any refund obligations may be subject to amounts actually refundable to the organizer by third-party vendors where permitted by applicable law and clearly disclosed."
+        },
+        {
+          "number": "11",
+          "title": "Tournament Rules & Conduct",
+          "text": "Participants must comply with the official tournament rules, instructions of tournament officials, applicable host-course rules, golf-cart rules, safety requirements, and standards of appropriate conduct. The organizer may remove or disqualify a participant for conduct that is unsafe, disruptive, abusive, dishonest, destructive, or materially inconsistent with tournament or host-facility rules."
+        },
+        {
+          "number": "12",
+          "title": "Championship Eligibility & Awards",
+          "text": "Every registered participant who satisfies the applicable tournament requirements is eligible to compete in the Gross Championship. The golfer recording the lowest actual gross score over 18 holes is recognized as THE GALLASPY CHAMPION, subject to the Official Tournament Rules and resolution of any applicable tie. The Net Championship is a separate competition. Eligibility for the Net Championship requires a current GHIN or other handicap recognized by the Tournament Committee. Handicap information is subject to verification, and submission of a handicap during registration does not by itself establish Net Championship eligibility. The terms governing prizes, contests, awards, and any announced prize amounts will be established in the Official Tournament Rules and Prize & Awards Policy. Participants are responsible for determining whether accepting a particular prize could affect their eligibility or status under rules applicable to them. Prize eligibility may be subject to verification before an award is issued."
+        },
+        {
+          "number": "13",
+          "title": "Liability Waiver",
+          "text": "Participation in the championship is subject to the event's Liability Waiver and Assumption of Risk. Participants will be required to acknowledge the applicable waiver as part of official paid registration before participating in the event."
+        },
+        {
+          "number": "14",
+          "title": "Photography & Media",
+          "text": "The event may be photographed, filmed, or otherwise recorded. Applicable permissions regarding the organizer's use of a participant's image, likeness, or recorded appearance will be presented as part of the registration process and/or event media policy."
+        },
+        {
+          "number": "15",
+          "title": "Personal Property",
+          "text": "Participants are responsible for their golf equipment, vehicles, electronics, valuables, and other personal property brought to the event. Participants should follow all host-facility procedures regarding storage, parking, golf bags, and personal belongings."
+        },
+        {
+          "number": "16",
+          "title": "Event Changes",
+          "text": "Tournament details may change as planning is finalized. The organizer may make reasonable changes to schedules, starting assignments, contests, amenities, participant benefits, event programming, and operational procedures. Material changes affecting registered participants will be communicated using the contact information provided during registration when reasonably practicable."
+        },
+        {
+          "number": "17",
+          "title": "Accuracy of Information",
+          "text": "Participants are responsible for providing accurate names, contact information, apparel sizing, handicap information when submitted, and other requested information. The organizer is not responsible for errors resulting from inaccurate information submitted by a participant."
+        },
+        {
+          "number": "18",
+          "title": "Electronic Communications",
+          "text": "By registering, participants consent to receive transactional communications reasonably necessary to administer their registration and participation, including confirmations, event updates, schedule information, safety notices, and material changes affecting the championship."
+        },
+        {
+          "number": "19",
+          "title": "Policy Updates",
+          "text": "These terms may be updated as tournament details are finalized. Material changes applicable to an existing paid registration will be handled and communicated in accordance with applicable law and the terms presented to the participant at the time of registration."
+        },
+        {
+          "number": "20",
+          "title": "Contact",
+          "text": "Questions regarding registration or these Participant Terms & Conditions may be directed to: The Gallaspy Development Group, LLC THE GALLASPY CHAMPIONSHIP info@thegallaspy.com"
+        }
+      ],
+      "reviewRequired": true,
+      "notices": [],
+      "contentHash": "5f7790a00f24078e36d2cbde4097014040bd91857aac999e5711fcb5e0f4cb0a"
+    },
+    {
+      "id": "refund_policy",
+      "title": "Refund & Cancellation Policy",
+      "officialPath": "/invitational/refund-policy",
+      "sourceHash": "b05322f0864c4bd9254f484fb3bb72ea34365a1e8c8b795f60aac37c2ba4fa33",
+      "acceptanceField": "acceptedRefund",
+      "lastUpdated": "August 18, 2026",
+      "sections": [
+        {
+          "number": "01",
+          "title": "Scope of Policy",
+          "text": "This Refund & Cancellation Policy applies to paid player registrations for the 2027 Gallaspy Championship administered by The Gallaspy Development Group, LLC. Sponsorships, vendor payments, merchandise purchases, and other transactions may be governed by separate agreements or policies."
+        },
+        {
+          "number": "02",
+          "title": "Refund Deadline",
+          "text": "A participant who cancels their paid registration on or before April 22, 2027 may request a refund of the applicable registration fee. Refund requests must be submitted through the official contact method provided by THE GALLASPY CHAMPIONSHIP and must include sufficient information to identify the registration."
+        },
+        {
+          "number": "03",
+          "title": "No Refunds Beginning April 23",
+          "text": "Beginning April 23, 2027, player registration fees are non-refundable except where otherwise expressly stated in this policy or required by applicable law. This includes cancellations resulting from scheduling conflicts, travel changes, illness, work obligations, personal circumstances, failure to attend, or other participant-initiated reasons."
+        },
+        {
+          "number": "04",
+          "title": "Player Substitutions",
+          "text": "After the refund deadline, a registered participant who cannot attend may request to transfer their tournament position to an eligible substitute player. All substitutions are subject to organizer approval, tournament eligibility requirements, submission of required participant information, and any published substitution deadline. Registrations may not be resold or transferred for profit."
+        },
+        {
+          "number": "05",
+          "title": "No-Shows",
+          "text": "Participants who fail to attend the championship without completing an approved cancellation or player substitution will be treated as no-shows. No-shows are not eligible for a refund, credit, transfer, or future event credit unless otherwise determined by the organizer."
+        },
+        {
+          "number": "06",
+          "title": "Processing of Approved Refunds",
+          "text": "Approved refunds will ordinarily be returned to the original method of payment. Processing times may vary depending on the payment processor, financial institution, and payment method used for the original transaction. Unless otherwise stated at checkout, refunds apply to the registration amount eligible for refund under this policy."
+        },
+        {
+          "number": "07",
+          "title": "Weather & Course Conditions",
+          "text": "Golf events are subject to weather, course conditions, lightning, storms, extreme temperatures, and other circumstances that may affect play. Weather conditions that delay, suspend, shorten, or modify play do not automatically create a right to a participant refund. Decisions concerning whether play can safely continue may be made by the host facility, tournament officials, or other appropriate personnel."
+        },
+        {
+          "number": "08",
+          "title": "Event Postponement or Rescheduling",
+          "text": "If the championship is postponed or rescheduled, paid registrations will ordinarily transfer to the rescheduled event date. The organizer will communicate the applicable procedures to registered participants following a postponement or rescheduling. Any additional refund rights associated with a rescheduled event will be determined based on the circumstances, applicable agreements, and applicable law."
+        },
+        {
+          "number": "09",
+          "title": "Organizer Cancellation",
+          "text": "If The Gallaspy Development Group, LLC cancels the championship and the event is not rescheduled, registered participants will be notified regarding the applicable refund or other remedy. The organizer will administer cancellation-related refunds in accordance with applicable law, contractual obligations, and the circumstances giving rise to the cancellation."
+        },
+        {
+          "number": "10",
+          "title": "Third-Party Costs",
+          "text": "Certain event costs may be paid to third parties in advance, including host-facility expenses, food and beverage commitments, merchandise, equipment, insurance, and event-production expenses. Nothing in this section eliminates any refund right that cannot legally be waived. Any non-refundable component of a participant transaction will be clearly disclosed before payment where applicable."
+        },
+        {
+          "number": "11",
+          "title": "Chargebacks & Payment Disputes",
+          "text": "Participants are encouraged to contact THE GALLASPY CHAMPIONSHIP before initiating a payment dispute so that registration, cancellation, or refund concerns can be reviewed. Filing a payment dispute does not alter the terms of this policy or create an independent right to a refund."
+        },
+        {
+          "number": "12",
+          "title": "Tournament Changes",
+          "text": "Reasonable changes to tee assignments, starting procedures, contests, schedules, amenities, player benefits, food service, tournament programming, or other event details do not automatically create a right to a refund. Material changes will be communicated to registered participants when reasonably practicable."
+        },
+        {
+          "number": "13",
+          "title": "How to Request a Refund or Substitution",
+          "text": "Refund and substitution requests should be submitted to: The Gallaspy Development Group, LLC THE GALLASPY CHAMPIONSHIP info@thegallaspy.com Requests should include the registered participant's full name, email address, and sufficient information to identify the registration."
+        },
+        {
+          "number": "14",
+          "title": "Policy Acceptance",
+          "text": "By completing paid registration, the participant acknowledges that they have reviewed and accepted the Refund & Cancellation Policy presented at the time of registration. The version of the policy accepted at checkout will govern the applicable registration to the extent required by law."
+        }
+      ],
+      "reviewRequired": true,
+      "notices": [
+        "This policy is provided for event administration and should be reviewed for compliance with applicable law before paid registration opens."
+      ],
+      "contentHash": "8439126296ea628d130ffc9e11b1bcb8196625f453a18371be8756dbc1c63c06"
+    },
+    {
+      "id": "liability_waiver",
+      "title": "Liability Waiver",
+      "officialPath": "/invitational/waiver",
+      "sourceHash": "9b7880d039a103a8afbfbc481987a62ba08992ba7ad28ddbb77f494fdf579e91",
+      "acceptanceField": "acceptedWaiver",
+      "lastUpdated": "August 18, 2026",
+      "sections": [
+        {
+          "number": "01",
+          "title": "Acknowledgment of Participation",
+          "text": "I understand that participation in THE GALLASPY CHAMPIONSHIP is voluntary and involves participation in golf, use of a golf course and related facilities, movement throughout the property, and potentially the use or operation of a golf cart. I voluntarily choose to participate with knowledge that these activities may involve risks of injury, property damage, or other loss."
+        },
+        {
+          "number": "02",
+          "title": "Assumption of Inherent Risks",
+          "text": "I understand that risks associated with participation may include, without limitation, being struck by a golf ball, golf club, golf cart, equipment, or other object; slips, trips, and falls; uneven terrain; wet or slippery surfaces; natural hazards; trees, roots, water features, bunkers, and course conditions; weather and lightning; heat or cold exposure; physical exertion; collision with people or objects; and risks associated with golf-cart use. I knowingly and voluntarily assume the ordinary and inherent risks associated with participating in the event, to the extent permitted by applicable law."
+        },
+        {
+          "number": "03",
+          "title": "Golf Cart Use",
+          "text": "If I operate or ride in a golf cart, I agree to follow all applicable host-facility rules, posted instructions, tournament instructions, and reasonable safety requirements. I will operate any golf cart responsibly, remain aware of terrain and surrounding conditions, and refrain from reckless or unsafe conduct."
+        },
+        {
+          "number": "04",
+          "title": "Physical Condition",
+          "text": "I am responsible for determining whether I am physically able to participate safely in the championship. I understand that golf may involve walking, standing, swinging, lifting, exposure to outdoor conditions, and other physical activity. I am responsible for taking appropriate precautions based on my own condition and abilities."
+        },
+        {
+          "number": "05",
+          "title": "Weather & Environmental Conditions",
+          "text": "I understand that the event takes place outdoors and may involve exposure to heat, humidity, rain, wind, lightning risk, insects, wildlife, natural terrain, and changing course conditions. I agree to follow instructions issued by the host facility, tournament officials, or emergency personnel concerning weather, lightning, evacuation, shelter, suspension of play, or other safety matters."
+        },
+        {
+          "number": "06",
+          "title": "Participant Conduct",
+          "text": "I agree to act responsibly and in a manner that does not unreasonably endanger myself, other participants, spectators, staff, volunteers, host-facility personnel, or property. I understand that unsafe, disruptive, abusive, destructive, or materially inappropriate conduct may result in removal from the event without refund where permitted under the applicable tournament policies."
+        },
+        {
+          "number": "07",
+          "title": "Personal Property",
+          "text": "I am responsible for my own golf clubs, equipment, electronics, vehicle, valuables, clothing, and other personal property brought to the event. To the extent permitted by applicable law, I understand that The Gallaspy Development Group, LLC is not responsible for ordinary loss, theft, or damage to personal property that is not caused by conduct for which liability cannot legally be waived."
+        },
+        {
+          "number": "08",
+          "title": "Emergency Assistance",
+          "text": "If I experience an illness, injury, or medical emergency during the event, I authorize tournament personnel to seek or facilitate reasonable emergency assistance when circumstances appear to require it. I understand that the organizer does not guarantee the availability of any particular medical provider or level of medical service."
+        },
+        {
+          "number": "09",
+          "title": "Release of Claims",
+          "text": "To the fullest extent permitted by applicable law, I agree to release and hold harmless The Gallaspy Development Group, LLC and its members, managers, employees, volunteers, representatives, and event personnel from claims arising from the ordinary and inherent risks of voluntary participation in the championship. This provision is not intended to release any person or entity from liability that cannot lawfully be waived or released."
+        },
+        {
+          "number": "10",
+          "title": "Host Facility & Other Parties",
+          "text": "I understand that the host golf facility and certain vendors, sponsors, contractors, or service providers may maintain separate rules, waivers, releases, or conditions applicable to their facilities, equipment, services, or activities. Acceptance of this waiver does not replace any separate agreement that I may be required to accept from another party."
+        },
+        {
+          "number": "11",
+          "title": "Compliance With Instructions",
+          "text": "I agree to comply with reasonable instructions from tournament officials, host-course personnel, security personnel, medical personnel, and other authorized event representatives relating to safety, course operations, golf-cart use, weather, or event administration."
+        },
+        {
+          "number": "12",
+          "title": "Alcohol & Impairment",
+          "text": "I understand that if alcoholic beverages are available through an authorized provider at or in connection with the event, I am responsible for my own conduct and consumption. I agree not to operate a vehicle or golf cart while impaired and understand that unsafe or impaired conduct may result in removal from the event."
+        },
+        {
+          "number": "13",
+          "title": "Indemnification for Participant Conduct",
+          "text": "To the extent permitted by applicable law, I agree to be responsible for losses or damage caused by my own intentional, reckless, or unlawful conduct during the event. Nothing in this section is intended to impose obligations that are prohibited or unenforceable under applicable law."
+        },
+        {
+          "number": "14",
+          "title": "Severability",
+          "text": "If any provision of this waiver is determined to be invalid or unenforceable, the remaining provisions will continue in effect to the extent permitted by law."
+        },
+        {
+          "number": "15",
+          "title": "Electronic Acceptance",
+          "text": "I understand that electronic acceptance of this waiver during the registration process is intended to have the same effect as a handwritten acknowledgment to the extent permitted by applicable law. The organizer may retain a record of my acceptance, including the date, time, registration information, and version of the waiver presented."
+        },
+        {
+          "number": "16",
+          "title": "Acknowledgment",
+          "text": "By accepting this waiver, I confirm that I have had an opportunity to read it, understand its general purpose, voluntarily choose to participate, and agree to the provisions presented to me. I understand that this document affects legal rights and that I may seek independent legal advice before accepting it."
+        }
+      ],
+      "reviewRequired": true,
+      "notices": [
+        "This draft is intended for event-planning purposes. Because liability waivers are governed by applicable law and their enforceability can depend on specific wording and circumstances, final language should be reviewed by qualified Georgia counsel before paid registration opens."
+      ],
+      "contentHash": "a6b6f30dfbdc475da66e6e792d4cd7a05e8d90b9c0e6c8a1eab02e6b891adfd0"
+    },
+    {
+      "id": "tournament_rules",
+      "title": "Official Tournament Rules",
+      "officialPath": "/invitational/rules",
+      "sourceHash": "54a1e61aa27463ad2e788b6243827475f3a67f1e53283e2f4f5258448f855c7a",
+      "acceptanceField": "acceptedRules",
+      "lastUpdated": null,
+      "sections": [
+        {
+          "title": "Competition overview",
+          "text": "Date: June 21, 2027\nField: 72 Players\nFormat: 18-Hole Individual Stroke Play\nStart: 10:00 AM Shotgun"
+        },
+        {
+          "number": "01",
+          "title": "THE GALLASPY CHAMPIONSHIP",
+          "text": "Every player competes in the 18-hole Gross Championship. The golfer returning the lowest actual 18-hole score is the Gallaspy Champion."
+        },
+        {
+          "number": "02",
+          "title": "The Net Championship",
+          "text": "Players with an active GHIN or other tournament-recognized handicap are also eligible for the Net Championship. Net standings are calculated separately from the Gross Championship."
+        },
+        {
+          "number": "03",
+          "title": "Gross Championship Tie",
+          "text": "A tie for the lowest gross score will be decided by a sudden-death playoff on holes designated by the Tournament Committee."
+        },
+        {
+          "number": "04",
+          "title": "Net Championship Tie",
+          "text": "A tie for the Net Championship will be decided by a scorecard playoff using the procedure established by the Tournament Committee."
+        },
+        {
+          "title": "Championship Hierarchy",
+          "text": "Championship Hierarchy\n\nOne Gallaspy Champion.\n\nTHE GALLASPY CHAMPION\n\nLowest Gross 18-Hole Score.\n\nThe golfer who records the lowest actual score over 18 holes is the Gallaspy Champion. This is the champion whose name is placed on the permanent championship trophy.\n\nNet Championship\n\nLowest Handicap-Adjusted Score\n\nThe Net Championship is a separate award. Winning the Net Championship does not make a player the Gallaspy Championship Champion unless that player also records the lowest gross score."
+        },
+        {
+          "title": "Handicap + Max Score",
+          "text": "Gross Competition\n\nHole Out. Every Hole.\n\nPlayers competing for the Gallaspy Championship must complete every hole and return an actual gross score. There is no maximum-score substitution for the Gross Championship.\n\nNet Competition\n\nHandicap Eligibility.\n\nAn active GHIN or other handicap recognized by the Tournament Committee is required for Net Championship eligibility. Tournament handicap procedures and any applicable net maximum-score procedure will be published before competition."
+        },
+        {
+          "title": "General Rules",
+          "text": "Tournament Administration\n\nPlay The Championship.\n\nRules of Play\n\nCompetition will be conducted under the Rules of Golf, applicable host-course local rules, and any tournament-specific conditions issued by the Gallaspy Championship Tournament Committee.\n\nScorecards\n\nPlayers are responsible for the accuracy and timely return of their scorecards in accordance with tournament procedures communicated at the player meeting.\n\nStarting Procedure\n\nThe 72-player field is planned as 18 foursomes using a 10:00 AM shotgun start. Players must report to their assigned starting holes according to the published tournament-day schedule.\n\nOn-Course Competitions\n\nClosest-to-the-Pin and Hole-in-One Challenge opportunities may be conducted alongside championship play. Any sponsor activations will be governed by separate published rules and must not interfere with the integrity of the stroke-play competition.\n\nTournament Committee\n\nFinal local rules, tees, handicap procedures, scorecard playoff procedure, playoff holes, and other competition conditions will be confirmed before the event once the host course and tournament setup are finalized."
+        }
+      ],
+      "reviewRequired": true,
+      "notices": [],
+      "contentHash": "23e0d6e8128dd179502433c9f9a7e7038827de06f7062ae58963aa7fd0b856fb"
+    }
+  ]
+}
