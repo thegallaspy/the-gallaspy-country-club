@@ -1,5 +1,6 @@
 import UIKit
 import Capacitor
+import SquareInAppPaymentsSDK
 
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -46,4 +47,42 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         return ApplicationDelegateProxy.shared.application(application, continue: userActivity, restorationHandler: restorationHandler)
     }
 
+}
+
+
+/* V3.42 C1: Native payment bridge foundation.
+   Card entry and payment submission remain disabled
+   until verified transaction handlers are connected. */
+
+@objc(GallaspyPaymentPlugin)
+public class GallaspyPaymentPlugin: CAPPlugin, CAPBridgedPlugin {
+
+    public let identifier = "GallaspyPaymentPlugin"
+    public let jsName = "GallaspyPayment"
+
+    public let pluginMethods: [CAPPluginMethod] = [
+        CAPPluginMethod(
+            name: "getCapabilities",
+            returnType: CAPPluginReturnPromise
+        )
+    ]
+
+    @objc public func getCapabilities(_ call: CAPPluginCall) {
+        call.resolve([
+            "bridgeAvailable": true,
+            "platform": "ios",
+            "cardEntryEnabled": false,
+            "paymentEnabled": false
+        ])
+    }
+}
+
+@objc(GallaspyPaymentBridgeController)
+class GallaspyPaymentBridgeController: CAPBridgeViewController {
+
+    override func capacitorDidLoad() {
+        bridge?.registerPluginInstance(
+            GallaspyPaymentPlugin()
+        )
+    }
 }
