@@ -83,12 +83,10 @@
       if (!response.ok) throw new Error("Schedule request failed");
       const data = await response.json();
       if (data.success !== true || !Array.isArray(data.rounds)) throw new Error("Invalid schedule");
-      const today = new Date().toISOString().slice(0, 10);
-      const upcoming = data.rounds.filter(round => {
-        if (!round || ["COMPLETED", "CANCELLED"].includes(round.status)) return false;
-        // Ignore definitely past ISO dates. Unknown/TBD dates remain eligible.
-        return !(typeof round.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(round.date) && round.date < today);
-      });
+      const now = new Date();
+      const upcoming = data.rounds.filter(round =>
+        round && !window.gallaspyIsArchivedRound(round, now)
+      );
       upcoming.sort((a, b) => {
         const aDate = /^\d{4}-\d{2}-\d{2}$/.test(a.date || "") ? a.date : "9999-12-31";
         const bDate = /^\d{4}-\d{2}-\d{2}$/.test(b.date || "") ? b.date : "9999-12-31";

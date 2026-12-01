@@ -23,7 +23,14 @@
   const field=(name,label,type='text',required=true,max=160)=>({name,label,type,required,max});
   function form(name,detail,endpoint,fields,extra={},consent=false){
     open(name,detail);const current=generation;const form=el('form');let completed=false;const key=globalThis.crypto?.randomUUID?.();
-    for(const f of fields){const label=el('label',f.label);const input=el(f.type==='textarea'?'textarea':Array.isArray(f.type)?'select':'input');input.name=f.name;input.required=f.required;input.maxLength=f.max;if(Array.isArray(f.type)){for(const [value,label] of f.type){const option=el('option',label);option.value=value;input.append(option);}}else if(f.type!=='textarea')input.type=f.type;label.append(input);form.append(label);}
+    for(const f of fields){const label=el('label',f.label);
+      if (consent && f.required) {
+        const required = el('span', ' · Required');
+        required.className = 'native-route-required';
+        required.setAttribute('aria-hidden', 'true');
+        label.append(required);
+      }
+      const input=el(f.type==='textarea'?'textarea':Array.isArray(f.type)?'select':'input');input.name=f.name;input.required=f.required;input.maxLength=f.max;if(Array.isArray(f.type)){for(const [value,label] of f.type){const option=el('option',label);option.value=value;input.append(option);}}else if(f.type!=='textarea')input.type=f.type;label.append(input);form.append(label);}
     if(consent){const label=el('label','I agree to be contacted about this inquiry.');const input=el('input');input.type='checkbox';input.name='contactConsent';input.required=true;label.className='native-route-consent';label.prepend(input);form.append(label);}
     const submit=el('button','Submit');submit.type='submit';form.append(submit);content.append(form);
     form.onsubmit=async e=>{e.preventDefault();if(busy||completed)return;busy=true;submit.disabled=true;status.textContent='Submitting…';try{const data=Object.fromEntries(new FormData(form));if(consent){if(!key)throw Error('Unable to create a secure reference.');data.submissionKey=key;data.contactConsent=true;}const result=await post(endpoint,{...data,...extra});if(current!==generation)return;if(!result.ok||result.data?.success!==true)throw Error(result.data?.error||'Submission was not confirmed.');completed=true;form.replaceChildren();status.textContent=result.data.message||'Your submission has been received.';}catch(error){if(current===generation)status.textContent=(error.message||'Unable to submit')+'. If the request may have reached us, contact the club before retrying.';}finally{if(current===generation){busy=false;submit.disabled=completed;}}};
@@ -76,7 +83,34 @@
       }
       return;
     }
-    if(p==='/invitational/register'){open('Championship priority registration','Championship I · June 21, 2027 · Metro Atlanta');const box=el('div');content.append(box);window.gallaspyTournamentUI.priority(box);return;}
+    if (p === '/invitational/register') {
+      open('Championship registration', 'Championship I · June 21, 2027 · Metro Atlanta');
+      const button = el('button', 'Continue to player registration →');
+      button.type = 'button';
+      button.onclick = async () => {
+        if (busy) return;
+        busy = true;
+        button.disabled = true;
+        status.textContent = '';
+        try {
+          const url = 'https://thegallaspy.com/invitational/register';
+          if (window.Capacitor?.isNativePlatform?.()) {
+            const browser = window.Capacitor?.Plugins?.Browser;
+            if (!browser?.open) throw new Error('Browser unavailable.');
+            await browser.open({ url });
+          } else {
+            window.location.assign(url);
+          }
+        } catch {
+          status.textContent = 'Unable to open player registration. Please try again.';
+        } finally {
+          busy = false;
+          button.disabled = false;
+        }
+      };
+      content.append(button);
+      return;
+    }
     if(p.startsWith('/apparel/')){window.showNativeScreen?.('shop');return;}
     info('Not yet available in the app','This feature requires an in-app connection before it can be opened.',[]);
   };

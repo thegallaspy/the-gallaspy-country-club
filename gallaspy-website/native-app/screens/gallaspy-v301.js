@@ -76,7 +76,8 @@
       const toggle = make('button','gg301-search-toggle'); toggle.type = 'button';
       toggle.setAttribute('aria-label','Find golfers'); toggle.setAttribute('aria-expanded','false');
       const icon = discovery.querySelector('button[type="submit"] svg');
-      if (icon) toggle.append(icon.cloneNode(true)); else toggle.textContent = 'Search';
+      if (icon) toggle.append(icon.cloneNode(true));
+      toggle.append(document.createTextNode('Find golfers'));
       feedTitle.before(titleRow); titleRow.append(feedTitle,toggle);
       discovery.hidden = true;
       toggle.addEventListener('click', () => {

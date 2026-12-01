@@ -132,7 +132,7 @@
     const first = panels[target].find(Boolean);
     if (first) {
       requestAnimationFrame(() => {
-        scrollWithinContent(first);
+        scrollWithinContent(target === "playShotTracer" ? featureHeader : first);
       });
     }
 
@@ -169,7 +169,7 @@
 
     if (active) {
       const first = panels[active][0];
-      if (first) scrollWithinContent(first);
+      if (first) scrollWithinContent(active === "playShotTracer" ? featureHeader : first);
     }
   });
 

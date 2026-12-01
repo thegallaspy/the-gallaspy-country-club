@@ -204,3 +204,224 @@ body:not(.gg-sunlight) #nativeContent #nativeAiCaddieScreen #caddieAnswer{color:
 .tabbar .tabs .tab[data-route='/play']:is(.active,[aria-current=page]){box-shadow:inset 0 -3px #e7c680!important}
 .tabbar .tabs .tab:not([data-route='/play']):is(.active,[aria-current=page])::after{background:#e7c680!important}
 .tabbar .tabs .tab{min-width:0;min-height:52px}
+
+/* iPhone device review fixes */
+body .app .tabbar .tabs > button.tab:is(.active,[aria-current="page"])::after {
+  background: #e7c680 !important;
+}
+body .app .tabbar .tabs > button.tab[data-route="/play"],
+body .app .tabbar .tabs > button.tab[data-route="/play"]:is(.active,[aria-current="page"]) {
+  background: #14543e !important;
+  border: 1px solid #39755f !important;
+  border-radius: 10px !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+body .app .tabbar .tabs > button.tab[data-route="/play"]::after {
+  bottom: 2px;
+}
+#nativeContent #foursomeBrowse .play-fields > label {
+  min-width: 0;
+  color: #175b45 !important;
+}
+#nativeContent #foursomeBrowse .play-fields :is(input, select) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
+}
+#nativeContent #foursomeBrowse .play-fields input[type="date"] {
+  display: block;
+  -webkit-appearance: none;
+  appearance: none;
+}
+#nativeContent #foursomeHostForm .gg313-wizard p {
+  color: #175b45 !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry {
+  border-top-color: #4b9878 !important;
+  margin-bottom: 14px !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .native-shop-member-entry button[data-shop-exclusive="members"] {
+  background: #175b45 !important;
+  border-color: #39755f !important;
+}
+#nativeContent #nativeMyGallaspyScreen[data-identity-ready] .my-v2-navigation :is(.ng4-icon, svg) {
+  color: #a8dbc5 !important;
+}
+.native-club-route[open] {
+  background: linear-gradient(to bottom,
+    #0b111d 0 env(safe-area-inset-top, 0px),
+    var(--gg-paper, #f5f6f7) env(safe-area-inset-top, 0px) 100%
+  ) !important;
+}
+
+/* Play feature navigation and round hosting */
+#nativeContent #nativePlayScreen .play-dashboard-nav[hidden] {
+  display: none !important;
+}
+#nativeContent #nativePlayScreen #playShotTracer > :is(h3, p) {
+  display: none;
+}
+#nativeContent #foursomeHostForm .gallaspy-host-intro p {
+  margin: 8px 0;
+  line-height: 1.45;
+}
+
+.native-club-route[open] form :is(input, select, textarea, button):focus-visible {
+  outline: 2px solid #175b45;
+  outline-offset: 2px;
+}
+
+/* Membership summary on iPhone */
+#nativeContent #myMembershipSection.my-app-account-only .my-membership-details {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+#nativeContent #myMembershipSection.my-app-account-only .my-membership-details > div:not(:has(#myMembershipStatus)) {
+  display: none !important;
+}
+#nativeContent #myMembershipSection .my-membership-details > div {
+  box-sizing: border-box;
+  min-width: 0;
+  padding-inline: 12px !important;
+  overflow-wrap: anywhere;
+}
+
+/* Championship inquiry forms */
+.native-club-route[open] .native-route-required {
+  color: #175b45;
+  font-size: .85em;
+  font-weight: 650;
+}
+.native-club-route[open] form:has(.native-route-required)
+  label > :is(input:not([type="checkbox"]), select, textarea) {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 6px;
+}
+.native-club-route[open] form:has(.native-route-required) label > textarea {
+  min-height: 96px;
+}
+
+/* Compact Feed and scorecard display controls */
+#nativeContent #communityTimelineView .gg330-club-updates {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 8px;
+  padding: 8px 12px !important;
+}
+#nativeContent #communityTimelineView .gg330-club-updates h3 {
+  grid-column: 1 / -1;
+  margin: 0 !important;
+}
+#nativeContent #communityTimelineView .gg330-club-updates .gg325-pulse-live {
+  grid-column: 1;
+  grid-row: 2;
+  margin: 0 !important;
+}
+#nativeContent #communityTimelineView .gg330-club-updates button {
+  grid-column: 2;
+  grid-row: 2;
+  width: auto !important;
+  margin: 0 !important;
+}
+#nativeContent #communityTimelineView .gg301-search-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: auto !important;
+  padding-inline: 10px;
+  font-size: 12px;
+}
+#nativeContent #nativePlayScreen .play-dashboard-nav > button.gg330-sunlight {
+  min-height: 44px !important;
+  padding: 8px 12px !important;
+}
+#nativeContent #nativePlayScreen .play-dashboard-nav > button.gg330-sunlight::before,
+#nativeContent #nativePlayScreen .play-dashboard-nav > button.gg330-sunlight::after {
+  content: none !important;
+}
+
+/* First scorecard action in Player HQ */
+#nativeContent #myGolfPerformance .ng5-first-round[hidden] {
+  display: none !important;
+}
+
+/* iPhone Schedule, Feed and shopping review */
+#nativeContent .golf-calendar-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+#nativeContent .golf-calendar-empty-actions button,
+#nativeContent #foursomeHostForm .gg313-wizard button:last-child:not([hidden]) {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #39755f !important;
+  border-radius: 8px;
+  background: #175b45 !important;
+  color: #fff !important;
+}
+#nativeContent #foursomeHostForm .golf-host-step,
+#nativeContent #foursomeBrowse .golf-join-reward {
+  margin: 8px 0;
+  color: #175b45 !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+#nativeContent #nativeMyGallaspyScreen #myDashboardNavigation button :is(.ng4-icon, svg) {
+  color: #a8dbc5 !important;
+  stroke: currentColor !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial {
+  padding: 16px !important;
+  gap: 10px !important;
+}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial img {
+  height: clamp(128px, 39vw, 190px) !important;
+  object-fit: contain;
+}
+#nativeContent #communityTimelineView .golf-feed-event-status:not([hidden]) {
+  display: block;
+  margin-top: 2px;
+  color: #a8dbc5;
+  font-size: .85em;
+  font-weight: 700;
+}
+
+/* Rewards wallet actions */
+#nativeContent #myClubPoints .wallet-round-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+#nativeContent #myClubPoints .wallet-round-actions button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #39755f;
+  border-radius: 8px;
+  background: #175b45;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Golf Rules contrast on white cards */
+body #nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card {
+  background: #fff !important;
+  border-color: #cbd8d3 !important;
+  border-left-color: #175b45 !important;
+}
+body #nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card
+  :is(summary strong, summary span, .gallaspy-rule-body p) {
+  color: #10263f !important;
+}
+body #nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card .gallaspy-rule-reference,
+body #nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card summary::after {
+  color: #175b45 !important;
+}

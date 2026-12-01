@@ -54,10 +54,10 @@
 
     const description = document.createElement("p");
     description.textContent =
-      "Arrange a tee time with the course, then publish it here and invite golfers to join. Pay green fees directly to the course.";
+      "Book your tee time and pay green fees with the course. Post your round here to invite golfers.";
 
     const rewards = document.createElement("p");
-    rewards.textContent = "Earn 200 points when your approved round is completed and verified.";
+    rewards.textContent = "+200 Club Points after your approved round is completed and verified.";
 
     intro.append(heading, description, rewards);
     hostingForm.prepend(intro);
@@ -92,7 +92,11 @@
   const caption=document.createElement('p');caption.setAttribute('aria-live','polite');
   const previous=document.createElement('button');previous.type='button';previous.textContent='← Back';
   const next=document.createElement('button');next.type='button';next.textContent='Continue →';
-  wizard.append(caption,previous,next);hostForm.querySelector('.play-fields').before(wizard);
+  const hostFields = hostForm.querySelector('.play-fields');
+  caption.className = 'golf-host-step';
+  hostFields.before(caption);
+  wizard.append(previous,next);
+  hostFields.after(wizard);
   const publishButton=hostForm.querySelector('button[type="submit"]');
   function showStep(n){step=n;caption.textContent=`STEP ${n+1} / 3 · ${['COURSE','DATE & TEE TIME','OPEN SPOTS & FORMAT'][n]}`;for(const [j,ids] of groups.entries())for(const id of ids)$(id).closest('label').hidden=j!==n;previous.hidden=n===0;next.hidden=n===2;publishButton.hidden=n!==2;}
   previous.addEventListener('click',()=>{if(!publishingRound)showStep(Math.max(0,step-1));});
@@ -490,7 +494,7 @@
       myRounds.append(refresh);
 
       myRounds.append(
-        element("h4", "ROUNDS YOU'RE HOSTING")
+        element("h4", "HOSTING")
       );
 
       const hosting = Array.isArray(result.hosting)
@@ -730,7 +734,7 @@
       }
 
       myRounds.append(
-        element("h4", "ROUNDS YOU'VE REQUESTED")
+        element("h4", "REQUESTED")
       );
 
       const joined = Array.isArray(result.joined)

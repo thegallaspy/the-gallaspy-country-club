@@ -17,7 +17,9 @@
     WAITLIST: "Waitlist",
     INVITATION_ONLY: "Invitation Only",
     SOLD_OUT: "Sold Out",
-    COMPLETED: "Completed"
+    COMPLETED: "Completed",
+    CANCELLED: "Cancelled",
+    REGISTRATION_CLOSED: "Registration Closed"
   };
   let loading = false;
 
@@ -60,7 +62,25 @@
     return p;
   }
 
-  function cardFor(round) {
+  const roundDateFormat = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"
+  });
+
+  function isPastRound(round, now) {
+    const parts = Object.fromEntries(roundDateFormat.formatToParts(now)
+      .map(({ type, value }) => [type, value]));
+    const today = parts.year + "-" + parts.month + "-" + parts.day;
+    return /^\d{4}-\d{2}-\d{2}$/.test(round.date || "") && round.date < today;
+  }
+
+  const isArchived = (round, now = new Date()) =>
+    ["COMPLETED", "CANCELLED"].includes(round.status) || isPastRound(round, now);
+  window.gallaspyIsArchivedRound = isArchived;
+
+  function cardFor(round, now) {
+    const roundStatus = ["COMPLETED", "CANCELLED"].includes(round.status)
+      ? round.status
+      : isPastRound(round, now) ? "REGISTRATION_CLOSED" : round.status;
     const card = document.createElement("article");
     card.className = "round-card";
     const date = document.createElement("p");
@@ -75,16 +95,16 @@
     venue.textContent = (place.name || "Course to be announced") + (location ? " · " + location : "");
     const status = document.createElement("span");
     status.className = "round-card-status";
-    status.textContent = labels[round.status] || round.status || "";
+    status.textContent = labels[roundStatus] || roundStatus || "";
     card.append(date, title, venue, status);
-    if (["REGISTRATION_OPEN", "WAITLIST"].includes(round.status) &&
+    if (["REGISTRATION_OPEN", "WAITLIST"].includes(roundStatus) &&
         typeof round.registrationHref === "string" &&
         round.registrationHref.startsWith("/") &&
         !round.registrationHref.startsWith("//")) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "round-register";
-      button.textContent = round.status === "WAITLIST" ? "Join Waitlist" : "Register for Round";
+      button.textContent = roundStatus === "WAITLIST" ? "Join Waitlist" : "Register for Round";
       button.addEventListener("click", () => window.openClubRoute(round.registrationHref));
       card.append(button);
     }
@@ -101,18 +121,20 @@
       const payload = await response.json();
       if (payload.success !== true || !Array.isArray(payload.rounds)) throw new Error("Invalid API response");
       list.replaceChildren();
+      const now = new Date();
+      const rounds = payload.rounds.filter(Boolean);
       for (const [heading, items] of [
-        ["Upcoming Rounds", payload.rounds.filter((r) => r.status !== "COMPLETED")],
-        ["Completed Rounds", payload.rounds.filter((r) => r.status === "COMPLETED")]
+        ["Upcoming Rounds", rounds.filter(round => !isArchived(round, now))],
+        ["Round History", rounds.filter(round => isArchived(round, now))]
       ]) {
         if (!items.length) continue;
         const h = document.createElement("h3");
         h.className = "rounds-section-title";
         h.textContent = heading;
         list.append(h);
-        items.forEach((round) => list.append(cardFor(round)));
+        items.forEach((round) => list.append(cardFor(round, now)));
       }
-      if (!payload.rounds.length) list.append(message("No club rounds are listed yet."));
+      if (!rounds.length) list.append(message("No club rounds are listed yet."));
     } catch (error) {
       console.error("Unable to load Gallaspy rounds:", error);
       const retry = document.createElement("button");

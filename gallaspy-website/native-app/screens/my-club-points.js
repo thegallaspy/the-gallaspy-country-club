@@ -118,6 +118,32 @@
     ?.addEventListener("click", refreshPoints);
   refreshButton?.addEventListener("click", refreshPoints);
 
+  const wallet = document.querySelector("#myClubPoints .my-points-wallet");
+  const history = activity?.closest(".my-points-history");
+
+  if (wallet && history) {
+    history.before(wallet);
+
+    const actions = document.createElement("div");
+    actions.className = "wallet-round-actions";
+    for (const [route, label] of [
+      ["club", "Find a Gallaspy Round"],
+      ["host", "Host a round"]
+    ]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", () => {
+        document.querySelector(
+          `#ggScheduleHub [data-gg-schedule-action="${route}"]`
+        )?.click();
+      });
+      actions.append(button);
+    }
+    wallet.append(actions);
+  }
+
+
   reset("Sign in to view your Club Points.");
   refreshPoints();
 })();

@@ -22,6 +22,8 @@
   const hero=el('section','gg21-hero'),heroStats=el('div','gg21-grid');
   hero.append(el('small','gg21-kicker','THE GALLASPY / PLAYER HQ'),el('h3','','Your golf. Your legacy.'),heroStats,btn('Explore season analytics →',()=>window.gallaspyMyDashboard?.showView('golf')));
   overview.prepend(hero);
+  const firstScorecard = overview.querySelector(".ng5-first-round");
+  if (firstScorecard) heroStats.before(firstScorecard);
   const metrics=(box,items)=>{box.replaceChildren();for(const [name,value] of items){const cell=el('div','gg21-cell');cell.append(el('small','',name),el('strong','',String(value??'—')));box.append(cell);}};
   const graph=el('section','gg21-section'),graphBody=el('div','gg21-graph-body');
   graph.append(el('small','gg21-kicker','SEASON PERFORMANCE'),el('h3','','18-hole score trend'),graphBody);season?.after(graph);

@@ -152,7 +152,21 @@
       list.replaceChildren();
 
       if (!items.length) {
-        list.append(make("p", "No upcoming golf rounds yet. Find golfers or host a round to get started."));
+        const actions = make("div", undefined, "golf-calendar-empty-actions");
+        for (const [label, tabId] of [
+          ["Find a round", "foursomeFind"],
+          ["Host a round", "foursomeHost"]
+        ]) {
+          const button = make("button", label);
+          button.type = "button";
+          button.addEventListener("click", () => {
+            if (window.openGallaspyPlayFeature?.("playFoursomes")) {
+              document.getElementById(tabId)?.click();
+            }
+          });
+          actions.append(button);
+        }
+        list.append(make("p", "No upcoming rounds on your calendar."), actions);
       } else {
         for (const item of items) {
           list.append(renderRound(item));

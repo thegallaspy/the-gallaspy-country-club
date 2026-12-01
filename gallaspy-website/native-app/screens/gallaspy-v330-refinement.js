@@ -17,6 +17,8 @@
       activity.setAttribute('aria-label', 'Official club updates');
       const heading = activity.querySelector('h3');
       if (heading) heading.textContent = 'Club updates';
+      const roundsLink = activity.querySelector('button');
+      if (roundsLink) roundsLink.textContent = 'View rounds →';
       const tabs = feed.querySelector('.gg23-tabs');
       if (tabs) tabs.after(activity);
       else feed.prepend(activity);
@@ -47,13 +49,11 @@
     const locker = shop?.querySelector('.native-shop-member-entry');
     if (locker && !locker.dataset.gg330Locker) {
       locker.dataset.gg330Locker = 'true';
-      const standard = locker.querySelector('[data-shop-exclusive="members"]');
       const society = locker.querySelector('[data-shop-exclusive="falcon-society"]');
       const note = (text, cls) => {
         const p = document.createElement('p'); p.className = 'gg330-shop-note ' + (cls || ''); p.textContent = text; return p;
       };
-      if (standard) standard.before(note('Active Standard members · membership verified before access.'));
-      if (society) society.before(note('Falcon Society · separate approval and personal passcode required.', 'gg330-society-note'));
+      if (society) society.before(note('Separate approval and personal passcode required.', 'gg330-society-note'));
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});

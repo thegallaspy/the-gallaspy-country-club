@@ -30,6 +30,9 @@
   }) {
     message.textContent = text;
     status.textContent = membershipStatus;
+    $("myMembershipSection")?.classList.toggle(
+      "my-app-account-only", membershipStatus === "APP ACCOUNT"
+    );
     number.textContent = membershipNumber;
     type.textContent = membershipType;
     founder.textContent = founderNumber;
@@ -123,7 +126,7 @@
 
       if (!result.membership_found || !result.membership) {
         display({
-          text: "You have a Gallaspy app account. Standard Membership is separate: $100 per month with a $250 initiation fee, or $1,000 annually with initiation waived.",
+          text: "Your Gallaspy app account is active. Explore Standard Membership for club benefits.",
           membershipStatus: "APP ACCOUNT",
           benefitsText: "Discover what it means to belong to The Gallaspy."
         });
