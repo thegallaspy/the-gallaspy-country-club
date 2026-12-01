@@ -52,11 +52,10 @@
     if (eyebrow) eyebrow.textContent = isFounder
       ? "OFFICIAL FOUNDER CREDENTIAL"
       : "GALLASPY PLAYER ID";
-    const identityStatus = $("myIdentityStatus");
-    if (identityStatus && isFounder === true) identityStatus.textContent = "FOUNDING PRESIDENT";
+    window.dispatchEvent(new Event("gallaspy:club-access-updated"));
     status.textContent = membershipStatus;
     $("myMembershipSection")?.classList.toggle(
-      "my-app-account-only", membershipStatus === "APP ACCOUNT"
+      "my-app-account-only", membershipStatus === "GALLASPY GOLFER"
     );
     number.textContent = membershipNumber;
     type.textContent = membershipType;
@@ -152,6 +151,9 @@
       }
 
       const result = await auth.getMembership();
+      const currentUser = await auth.getUser();
+      if (version !== requestVersion) return;
+      if (currentUser.error || currentUser.data?.user?.id !== data.user.id) { signedOut(); return; }
 
       if (version !== requestVersion) return;
 
@@ -180,7 +182,7 @@
       if (!result.membership_found || !result.membership) {
         display({
           text: "Your Gallaspy app account is active. Explore Standard Membership for club benefits.",
-          membershipStatus: "APP ACCOUNT",
+          membershipStatus: "GALLASPY GOLFER",
           benefitsText: "Discover what it means to belong to The Gallaspy."
         });
         return;
