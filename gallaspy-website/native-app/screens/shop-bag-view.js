@@ -215,9 +215,12 @@
     return data.token;
   }
 
-  if (checkoutButton) {
-    checkoutButton.addEventListener("click", async () => {
-      if (checkoutButton.disabled || checkoutInProgress) return;
+  async function startSecureCheckout() {
+      if (!checkoutButton || checkoutInProgress) return;
+      if (!(window.gallaspyShopBag?.getBag() || []).length) {
+        message.textContent = "Your shopping bag is empty.";
+        return;
+      }
 
       checkoutInProgress = true;
       checkoutButton.disabled = true;
@@ -247,8 +250,10 @@
         checkoutInProgress = false;
         renderBag();
       }
-    });
   }
+
+  window.gallaspyStartSecureShopCheckout = startSecureCheckout;
+  if (checkoutButton) checkoutButton.addEventListener("click", startSecureCheckout);
 
   viewButton.addEventListener("click", async () => {
     if (!catalog.length) {
