@@ -3,122 +3,39 @@
 
   const screen = document.getElementById("nativeCheckoutScreen");
   const back = document.getElementById("nativeCheckoutBack");
-  const summary = document.getElementById("nativeCheckoutOrderSummary");
   const form = document.getElementById("nativeCheckoutForm");
+  const pay = document.getElementById("nativeCheckoutPay");
+  const message = document.getElementById("nativeCheckoutMessage");
 
-  if (!screen || !back || !summary || !form) return;
+  if (!screen || !back || !form || !pay || !message) return;
 
-  const money = amount => "$" + amount.toFixed(2);
-
-  let catalog = [];
-
-  async function loadCatalog() {
-    if (catalog.length) return;
-
-    const response = await fetch("./data/apparel-catalog.json");
-
-    if (!response.ok) {
-      throw new Error("Unable to load apparel information.");
-    }
-
-    const data = await response.json();
-
-    if (!Array.isArray(data.products)) {
-      throw new Error("Invalid apparel catalog.");
-    }
-
-    catalog = data.products;
-  }
-
+  // Legacy entry point delegates to the same server-validated checkout as the bag.
+  // Contact, shipping and payment are collected only in secure checkout.
+  let opening = false;
   async function openCheckout() {
-    await loadCatalog();
-
-    const bag = window.gallaspyShopBag?.getBag() || [];
-
-    if (!bag.length) {
-      throw new Error("Your shopping bag is empty.");
+    if (opening) return;
+    opening = true;
+    pay.disabled = true;
+    try {
+      window.showNativeScreen?.("shop");
+      const bag = document.getElementById("nativeShopBag");
+      const view = document.getElementById("nativeShopViewBag");
+      if (bag?.hidden && view) view.click();
+      if (typeof window.gallaspyStartSecureShopCheckout !== "function")
+        throw new Error("Unable to open secure checkout. Return to the shopping bag.");
+      await window.gallaspyStartSecureShopCheckout();
+    } catch (error) {
+      const bagMessage = document.getElementById("nativeShopBagMessage");
+      (bagMessage || message).textContent = error instanceof Error ? error.message : "Unable to open secure checkout.";
+    } finally {
+      opening = false;
+      pay.disabled = false;
     }
-
-    const rows = [];
-    let subtotal = 0;
-
-    for (const item of bag) {
-      const product = catalog.find(p => p.slug === item.slug);
-
-      const normalizedSize =
-        item.size === "OneSize" ? "One Size" : item.size;
-
-      const validSize =
-        product?.sizes?.includes(item.size) ||
-        product?.sizes?.includes(normalizedSize);
-
-      const quantity = Number(item.quantity);
-      const price = product
-        ? Number(String(product.price).replace(/[^0-9.]/g, ""))
-        : NaN;
-
-      if (
-        !product ||
-        !validSize ||
-        !Number.isInteger(quantity) ||
-        quantity < 1 ||
-        quantity > 10 ||
-        !Number.isFinite(price) ||
-        price < 0
-      ) {
-        throw new Error("Review the items in your shopping bag.");
-      }
-
-      subtotal += price * quantity;
-
-      rows.push({
-        name: product.name,
-        color: product.color,
-        size: normalizedSize,
-        quantity,
-        total: price * quantity
-      });
-    }
-
-    summary.replaceChildren();
-
-    for (const item of rows) {
-      const row = document.createElement("div");
-      row.className = "native-checkout-order-item";
-
-      const description = document.createElement("span");
-      description.textContent =
-        `${item.name} — ${item.color} / ${item.size} × ${item.quantity}`;
-
-      const amount = document.createElement("strong");
-      amount.textContent = money(item.total);
-
-      row.append(description, amount);
-      summary.append(row);
-    }
-
-    const total = document.createElement("div");
-    total.className = "native-checkout-order-total";
-
-    const label = document.createElement("strong");
-    label.textContent = "SUBTOTAL";
-
-    const value = document.createElement("strong");
-    value.textContent = money(subtotal);
-
-    total.append(label, value);
-    summary.append(total);
-
-    window.showNativeScreen?.("checkout");
   }
-
-  back.addEventListener("click", () => {
-    window.showNativeScreen?.("shop");
-  });
-
+  back.addEventListener("click", () => window.showNativeScreen?.("shop"));
   form.addEventListener("submit", event => {
     event.preventDefault();
+    void openCheckout();
   });
-
   window.openNativeCheckout = openCheckout;
 })();
