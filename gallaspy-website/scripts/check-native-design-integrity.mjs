@@ -16,6 +16,7 @@ const critical=[
   'screens/my-membership.js',
   'screens/native-club-routes.js',
   'screens/shop-bag-view.js',
+  'screens/checkout.js',
   'index.html',
   'screens/gallaspy-v2-foundation.js',
   'screens/gallaspy-v2-foundation.css',
@@ -46,6 +47,15 @@ assert.ok(routes.includes('https://thegallaspy.com/membership/checkout?plan='),'
 assert.ok(shop.includes('gg335-quantity'),'Bag quantity controls missing');
 const polish=readFileSync(join(source,'screens/gallaspy-v331-release-polish.css'),'utf8');
 for(const selector of ['.community-composer','#caddieStatus','.gg18-range','.gg335-quantity','#membersLockerDialog'])assert.ok(polish.includes(selector),'Missing final polish '+selector);
+// Public release must not expose unfinished payment forms or test checkout controls.
+const checkout=readFileSync(join(source,'screens/checkout.js'),'utf8');
+assert.doesNotMatch(html,/PAYMENT UNAVAILABLE|Payment is currently unavailable|PAYMENT NOT YET AVAILABLE|COMING SOON|PLANNED STATUS PROGRAM/i,'Public release placeholder');
+assert.doesNotMatch(routes,/NATIVE PAYMENT NOT YET AVAILABLE|FOUNDER · SANDBOX CHECKOUT|interface testing only|Not yet available in the app/i,'Experimental registration UI exposed');
+assert.ok(html.includes('type="submit" id="nativeCheckoutPay"'),'Secure checkout submit missing');
+assert.ok(checkout.includes('await window.gallaspyStartSecureShopCheckout()'),'Alternate checkout must use shared secure purchase flow');
+assert.ok(shop.includes('window.gallaspyStartSecureShopCheckout = startSecureCheckout'),'Shared checkout action missing');
+assert.ok(routes.includes('https://thegallaspy.com/invitational/checkout'),'Championship checkout destination missing');
+console.log('PASS: targeted public checkout placeholder and routing guards');
 const verifyCopied=process.argv.includes('--ios');
 if(verifyCopied) {
   assert.ok(existsSync(target),'Capacitor iOS assets not synced: run npx cap copy ios');
