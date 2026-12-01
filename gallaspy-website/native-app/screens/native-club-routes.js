@@ -195,6 +195,10 @@
       ];
 
       let reviewedDocuments=[];
+      let sandboxReady=false;
+      let sandboxAttempt=null;
+      let sandboxOwner=null;
+      let sandboxLocked=false;
 
       function updateAgreementStatus(){
         const accepted=agreementFields.filter(
@@ -204,6 +208,7 @@
         agreementStatus.textContent=
           accepted+' of 4 required agreements acknowledged. '+
           'Payment is not enabled in this build.';
+        sandboxPrepare.disabled=!sandboxReady||sandboxLocked||accepted!==4||busy;
       }
 
       async function loadAgreements(){
@@ -359,7 +364,7 @@
         }
       }
 
-      void loadAgreements();
+      // Load documents after the sandbox controls have been constructed.
 
       review.append(agreements);
 
@@ -373,7 +378,7 @@
       edit.type='button';
 
       edit.onclick=()=>{
-        if(current!==generation)return;
+        if(current!==generation||busy||sandboxLocked)return;
         acceptance.clear();
         reviewedDocuments=[];
         review.replaceChildren();
@@ -386,6 +391,88 @@
       const pay=el('button','NATIVE PAYMENT NOT YET AVAILABLE');
       pay.type='button';
       pay.disabled=true;
+
+      // Founder-only sandbox reservation; never sends card data.
+      const sandboxPanel=el('section');
+      sandboxPanel.className='gg342-agreement-panel';
+      sandboxPanel.hidden=true;
+      sandboxPanel.append(el('h4','FOUNDER · SANDBOX CHECKOUT'));
+      const sandboxNote=el('p','Test reservation only. No charge or official entry.');
+      const sandboxPrepare=el('button','RESERVE TEST ENTRY');
+      sandboxPrepare.type='button';
+      sandboxPrepare.disabled=true;
+      const sandboxRecover=el('button','RECOVER TEST ENTRY');
+      sandboxRecover.type='button';
+      sandboxRecover.disabled=true;
+      sandboxPanel.append(sandboxNote,sandboxPrepare,sandboxRecover);
+      const endpoint='https://thegallaspy.com/api/mobile/championship/sandbox';
+      const active=()=>current===generation&&dialog.open&&review.isConnected&&!review.hidden;
+      async function sandboxRequest(method,data){
+        const verified=await window.gallaspyAuth?.getUser();
+        const user=verified?.data?.user;
+        if(!user||verified.error||user.is_anonymous||!user.email_confirmed_at)throw Error('Verified account required.');
+        if(sandboxOwner&&sandboxOwner!==user.id)throw Error('Account changed.');
+        const token=await window.gallaspyAuth.getCheckoutAccessToken();
+        if(!token||!active())throw Error('Session unavailable.');
+        const again=await window.gallaspyAuth.getUser();
+        if(again.error||again.data?.user?.id!==user.id||!active())throw Error('Account changed.');
+        const response=await fetch(endpoint,{method,headers:{Authorization:'Bearer '+token,...(data?{'Content-Type':'application/json'}:{})},...(data?{body:JSON.stringify(data)}:{}),cache:'no-store',credentials:'omit'});
+        const result=await response.json();
+        if(!active())throw Error('Registration closed.');
+        if(result.environment!=='sandbox'||result.paymentEnabled!==false)throw Error('Sandbox response could not be verified.');
+        if(!response.ok&&method==='GET')throw Error('Sandbox unavailable.');
+        return {result,userId:user.id,ok:response.ok};
+      }
+      function showSandboxStatus(result){
+        const state=result.status;
+        if(result.attemptId!==sandboxAttempt)throw Error('Unexpected checkout reference.');
+        const messages={reserved:'Test entry reserved. No payment submitted.',processing:'Test payment processing. Recover status before retrying.',payment_verified:'Test payment verified. Confirmation pending.',reconciliation_required:'Test payment requires reconciliation.',expired:'Test reservation expired.',full:'Sandbox field is full.',prepared:'Test entry prepared.',failed_verified:'Test payment failed.'};
+        sandboxNote.textContent=state==='sandbox_confirmed'&&typeof result.confirmationNumber==='string'&&result.confirmationNumber.startsWith('TEST-GI-')?'Sandbox confirmation: '+result.confirmationNumber:(messages[state]||'Test status unavailable. Recover the original attempt.');
+      }
+      async function runSandbox(action){
+        if(!active()||busy||!sandboxReady)return;
+        if(action==='prepare'&&agreementFields.some(key=>acceptance.get(key)!==true))return;
+        if(!sandboxAttempt)return;
+        busy=true;
+        sandboxLocked=true;
+        edit.disabled=true;
+        sandboxPrepare.disabled=true;
+        sandboxRecover.disabled=true;
+        for(const input of agreements.querySelectorAll('input'))input.disabled=true;
+        sandboxNote.textContent='Checking sandbox transaction…';
+        try{
+          const data=action==='status'?{action,attemptId:sandboxAttempt}:{action,attemptId:sandboxAttempt,shirtSize:player.shirtSize,acceptances:Object.fromEntries(acceptance),documentHashes:Object.fromEntries(reviewedDocuments.map(doc=>[doc.id,doc.contentHash])),mediaConsent:acceptance.get('mediaConsent')===true};
+          const {result}=await sandboxRequest('POST',data);
+          if(active())showSandboxStatus(result);
+        }catch{
+          if(active())sandboxNote.textContent='Test outcome unavailable. Recover the original reference before retrying.';
+        }finally{
+          if(active()){busy=false;sandboxRecover.disabled=false;}
+        }
+      }
+      sandboxPrepare.onclick=()=>void runSandbox('prepare');
+      sandboxRecover.onclick=()=>void runSandbox('status');
+      async function checkSandbox(){
+        try{
+          const {result,userId}=await sandboxRequest('GET');
+          if(!active()||result.readiness!=='database_reachable'||result.amountCents!==20000||result.currency!=='USD')return;
+          sandboxOwner=userId;
+          const preferences=window.Capacitor?.Plugins?.Preferences;
+          if(!preferences||!globalThis.crypto?.randomUUID)return;
+          const key='gallaspy-championship-sandbox-attempt-v1:'+userId;
+          const saved=await preferences.get({key});
+          if(!active())return;
+          const valid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+          if(saved.value&&!valid.test(saved.value))return;
+          sandboxAttempt=saved.value||globalThis.crypto.randomUUID();
+          if(!saved.value)await preferences.set({key,value:sandboxAttempt});
+          if(!active())return;
+          sandboxReady=true;
+          sandboxPanel.hidden=false;
+          sandboxRecover.disabled=false;
+          updateAgreementStatus();
+        }catch{/* Public registration remains available. */}
+      }
 
       // Preserve the existing working registration option
       // until native transaction processing is verified.
@@ -411,16 +498,17 @@
             window.location.assign(url);
           }
 
-          status.textContent='Complete your registration in the existing secure checkout.';
+          if(current===generation)status.textContent='Complete your registration in the existing secure checkout.';
         }catch{
-          status.textContent='Unable to open secure registration.';
+          if(current===generation)status.textContent='Unable to open secure registration.';
         }finally{
-          busy=false;
-          existing.disabled=false;
+          if(current===generation){busy=false;existing.disabled=false;}
         }
       };
 
-      review.append(notice,edit,pay,existing);
+      review.append(notice,sandboxPanel,edit,pay,existing);
+      void loadAgreements();
+      void checkSandbox();
       dialog.scrollTop=0;
     };
   }
