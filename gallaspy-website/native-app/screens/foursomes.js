@@ -54,10 +54,10 @@
 
     const description = document.createElement("p");
     description.textContent =
-      "Book your tee time and pay green fees with the course. Post your round here to invite golfers.";
+      "Arrange your tee time and green fees with the course. Invite golfers here.";
 
     const rewards = document.createElement("p");
-    rewards.textContent = "+200 Club Points after your approved round is completed and verified.";
+    rewards.textContent = "+200 Club Points for hosting an approved round after verified completion.";
 
     intro.append(heading, description, rewards);
     hostingForm.prepend(intro);
@@ -294,6 +294,33 @@
   const filterStyle = $("foursomeSearchStyle");
   const filterDate = $("foursomeSearchDate");
   const filterCount = $("foursomeFilterCount");
+  // Keep native date/time inputs; the hint and icon are presentation only.
+  const dateControls = [];
+  for (const [id,hint] of [["foursomeSearchDate","Any date"],["foursomeDate","Select date"],["foursomeTime","Select time"]]) {
+    const input = $(id);
+    if (!input) continue;
+    const wrapper = document.createElement("span");
+    wrapper.className = "gg-date-control";
+    input.before(wrapper);
+    const label = document.createElement("span");
+    label.className = "gg-date-hint";
+    label.textContent = hint;
+    label.setAttribute("aria-hidden","true");
+    const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
+    svg.setAttribute("viewBox","0 0 24 24");
+    svg.setAttribute("aria-hidden","true");
+    const path = document.createElementNS(svg.namespaceURI,"path");
+    path.setAttribute("d",id==="foursomeTime"?"M12 6v6l4 2 M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20":"M4 5h16v16H4z M7 2v6 M17 2v6 M4 10h16");
+    path.setAttribute("stroke-width","1.8");
+    svg.append(path);
+    wrapper.append(input,label,svg);
+    const sync = () => {wrapper.dataset.filled = String(Boolean(input.value));};
+    input.addEventListener("input",sync);
+    input.addEventListener("change",sync);
+    input.form?.addEventListener("reset",()=>setTimeout(sync,0));
+    dateControls.push(sync);
+    sync();
+  }
   let pendingInvitedRound = null;
   window.gallaspyOpenRoundInvite = function (roundId) {
     if (typeof roundId !== "string" || !/^[0-9a-f]{8}-[0-9a-f-]{27,40}$/i.test(roundId)) return false;
@@ -303,6 +330,7 @@
     if (filterCourse) filterCourse.value = "";
     if (filterStyle) filterStyle.value = "";
     if (filterDate) filterDate.value = "";
+    dateControls.forEach(sync=>sync());
     void loadFoursomes();
     return true;
   };
@@ -317,7 +345,17 @@
       card.hidden = !matches;
       if (matches) visible++;
     }
-    if (filterCount) filterCount.textContent = cards.length ? `${visible} of ${cards.length} listed rounds${visible ? "" : " — no matches"}` : "";
+    if (filterCount) filterCount.textContent = cards.length ? `${visible} of ${cards.length} listed rounds` : "";
+    listings?.querySelector(".gg-no-filter-matches")?.remove();
+    if (cards.length && visible === 0) {
+      const empty = element("div", undefined, "gg-no-filter-matches");
+      const clear = element("button","CLEAR FILTERS");
+      clear.type = "button";
+      clear.addEventListener("click",()=> $("foursomeClearFilters")?.click());
+      empty.append(element("p","No rounds match your filters."),clear);
+      listings.append(empty);
+    }
+    dateControls.forEach(sync=>sync());
   }
   [filterCourse, filterStyle, filterDate].forEach(control => control?.addEventListener("input", applyFilters));
   $("foursomeClearFilters")?.addEventListener("click", () => {
@@ -347,18 +385,17 @@
       refresh.addEventListener("click", loadFoursomes);
       listings.append(refresh);
 
-      const rounds = Array.isArray(result.foursomes)
-        ? result.foursomes
-        : [];
+      if (!Array.isArray(result.foursomes)) throw Error("Invalid round list");
+      const rounds = result.foursomes;
 
       if (!rounds.length) {
         listings.append(
           element(
             "p",
-            "No upcoming rounds are available yet. Bring your crew together and host the first one."
+            "No upcoming rounds. Host a round to get your group together."
           ),
           makeEmptyAction(
-            "HOST THE FIRST ROUND →",
+            "HOST A ROUND →",
             tabs.host
           )
         );
@@ -461,7 +498,7 @@
       listings.replaceChildren(
         element(
           "p",
-          error.message || "Unable to load available rounds."
+          "Couldn’t load rounds. Check your connection and try again."
         )
       );
 
@@ -494,7 +531,7 @@
       myRounds.append(refresh);
 
       myRounds.append(
-        element("h4", "HOSTING")
+        element("h4", "ROUNDS YOU’RE HOSTING")
       );
 
       const hosting = Array.isArray(result.hosting)
@@ -734,7 +771,7 @@
       }
 
       myRounds.append(
-        element("h4", "REQUESTED")
+        element("h4", "CONFIRMED ROUNDS & JOIN REQUESTS")
       );
 
       const joined = Array.isArray(result.joined)
