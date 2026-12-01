@@ -43,9 +43,11 @@
 
   function localDisplayName() {
     try {
-      const profile = JSON.parse(
-        localStorage.getItem("gallaspy-player-profile-v1") || "{}"
-      );
+      const storage = window.gallaspyPersonalStorage;
+
+      const profile = storage?.available()
+        ? storage.readJSON("player-profile", {})
+        : {};
       return typeof profile.name === "string" && profile.name.trim()
         ? profile.name.trim()
         : "GALLASPY GOLFER";
@@ -161,6 +163,19 @@
         "Unable to retrieve your player record. Please try again later.";
     }
   }
+
+  window.addEventListener(
+    "gallaspy:personal-storage-changed",
+    () => {
+      if (!window.gallaspyVerifiedPlayerName) {
+        updateIdentity({
+          name: localDisplayName(),
+          status: identityStatus?.textContent ||
+            "APP ACCOUNT"
+        });
+      }
+    }
+  );
 
   window.addEventListener("gallaspy:profile-updated", () => {
     if (!window.gallaspyVerifiedPlayerName) {

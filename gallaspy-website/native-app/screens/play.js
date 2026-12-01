@@ -4,6 +4,20 @@
   const STORAGE_KEY = "gallaspy-golf-rounds-v1";
   const DRAFT_KEY = "gallaspy-golf-draft-v1";
   const $ = id => document.getElementById(id);
+  const golfStorage = window.gallaspyGolfStorage;
+
+  if (!golfStorage) {
+    throw new Error("Personal golf storage unavailable.");
+  }
+
+  function requireGolfer() {
+    if (golfStorage.available()) return true;
+
+    message.textContent =
+      "Sign in to access your personal scorecards.";
+
+    return false;
+  }
 
   const start = $("playStartScorecard");
   const form = $("playScorecard");
@@ -53,7 +67,7 @@
 
   function readJSON(key, fallback) {
     try {
-      const value = JSON.parse(localStorage.getItem(key));
+      const value = JSON.parse(golfStorage.getItem(key));
       return value ?? fallback;
     } catch {
       return fallback;
@@ -74,7 +88,7 @@
 
   // V3.06: never overwrite unreadable or filtered-out history.
   function rawRounds() {
-    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+    const raw = JSON.parse(golfStorage.getItem(STORAGE_KEY) ?? "[]");
     if (!Array.isArray(raw)) throw new Error("Invalid round history.");
     return raw;
   }
@@ -97,9 +111,10 @@
   }
 
   function saveDraft() {
+    if (!requireGolfer()) return;
     try {
       draftId ||= newRoundId();
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      golfStorage.setItem(DRAFT_KEY, JSON.stringify({
         id: draftId,
         course: course.value,
         date: date.value,
@@ -116,7 +131,7 @@
 
   function clearDraft() {
     try {
-      localStorage.removeItem(DRAFT_KEY);
+      golfStorage.removeItem(DRAFT_KEY);
       draftId = null;
       window.dispatchEvent(new Event("gallaspy:draft-changed"));
     } catch {}
@@ -163,7 +178,9 @@
     $("playTotalRelative").textContent =
       count ? formatRelative(totalStrokes - enteredPar) : "—";
 
-    save.disabled = !(front.complete && back.complete);
+    save.disabled =
+      !golfStorage.available() ||
+      !(front.complete && back.complete);
   }
 
   function renderHoles() {
@@ -240,6 +257,7 @@
   }
 
   function selectHole(index) {
+    if (!requireGolfer()) return;
     if (index < 0 || index >= holeCount) return;
 
     selectedHole = index;
@@ -314,6 +332,7 @@
   }
 
   function adjustScore(change) {
+    if (!requireGolfer()) return;
     const current = strokes[selectedHole];
 
     const next = current === null
@@ -423,7 +442,7 @@
               matches[0].date !== round.date || JSON.stringify(matches[0].scores) !== JSON.stringify(round.scores)) {
             throw new Error("Round changed or could not be uniquely identified.");
           }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(stored.filter(r => r?.id !== round.id)));
+          golfStorage.setItem(STORAGE_KEY, JSON.stringify(stored.filter(r => r?.id !== round.id)));
           window.dispatchEvent(new Event("gallaspy:rounds-changed"));
           updateStats();
           renderHistory();
@@ -532,33 +551,40 @@
     renderHoles();
   }
 
-  const draft = readJSON(DRAFT_KEY, null);
-  if (draft && typeof draft === "object") {
-    draftId = typeof draft.id === "string" && draft.id ? draft.id : newRoundId();
-    holeCount = draft.holeCount === 9 ? 9 : 18;
-    roundLength.value = String(holeCount);
-    course.value = typeof draft.course === "string" ? draft.course : "";
-    date.value = typeof draft.date === "string" ? draft.date : "";
-    if (validPars(draft.pars, holeCount)) {
-      draft.pars.forEach((n, i) => { pars[i] = n; });
+  function restoreAccountDraft() {
+    draftId = null;
+    resetForm();
+
+    const draft = readJSON(DRAFT_KEY, null);
+    if (draft && typeof draft === "object") {
+      draftId = typeof draft.id === "string" && draft.id ? draft.id : newRoundId();
+      holeCount = draft.holeCount === 9 ? 9 : 18;
+      roundLength.value = String(holeCount);
+      course.value = typeof draft.course === "string" ? draft.course : "";
+      date.value = typeof draft.date === "string" ? draft.date : "";
+      if (validPars(draft.pars, holeCount)) {
+        draft.pars.forEach((n, i) => { pars[i] = n; });
+      }
+      if (Array.isArray(draft.strokes) &&
+          draft.strokes.length === holeCount) {
+        draft.strokes.forEach((n, i) => {
+          strokes[i] = Number.isInteger(n) && n >= 1 && n <= 20 ? n : null;
+        });
+      }
+      selectedHole=Number.isInteger(draft.selectedHole)&&draft.selectedHole>=0&&draft.selectedHole<holeCount?draft.selectedHole:0;
+      selectedNine=Math.floor(selectedHole/9);
+      const snap=draft.courseSnapshot;
+      if(snap && typeof snap.owner==='string' && typeof snap.teeName==='string' && snap.courseName===course.value && Array.isArray(snap.holes) && snap.holes.length===holeCount && snap.holes.every((h,j)=>h&&h.number===j+1&&h.par===pars[j]&&Number.isInteger(h.yards)&&h.yards>0)) courseSnapshot=snap;
+    } else {
+      date.value = new Date().toLocaleDateString("en-CA");
     }
-    if (Array.isArray(draft.strokes) &&
-        draft.strokes.length === holeCount) {
-      draft.strokes.forEach((n, i) => {
-        strokes[i] = Number.isInteger(n) && n >= 1 && n <= 20 ? n : null;
-      });
-    }
-    selectedHole=Number.isInteger(draft.selectedHole)&&draft.selectedHole>=0&&draft.selectedHole<holeCount?draft.selectedHole:0;
-    selectedNine=Math.floor(selectedHole/9);
-    const snap=draft.courseSnapshot;
-    if(snap && typeof snap.owner==='string' && typeof snap.teeName==='string' && snap.courseName===course.value && Array.isArray(snap.holes) && snap.holes.length===holeCount && snap.holes.every((h,j)=>h&&h.number===j+1&&h.par===pars[j]&&Number.isInteger(h.yards)&&h.yards>0)) courseSnapshot=snap;
-  } else {
-    date.value = new Date().toLocaleDateString("en-CA");
+
+    renderHoles();
+    updateStats();
+    renderHistory();
   }
 
-  renderHoles();
-  updateStats();
-  renderHistory();
+  restoreAccountDraft();
 
   roundLength.addEventListener("change", () => {
     const next = Number(roundLength.value);
@@ -601,6 +627,7 @@
   }
 
   function openScorecard() {
+    if (!requireGolfer()) return;
     form.hidden = false;
     void refreshSnapshotOwner();
     const mode=form.querySelector('.gg-round-mode');
@@ -623,6 +650,7 @@
   }
 
   start.addEventListener("click", () => {
+    if (!requireGolfer()) return;
     if (hasDraft() &&
         !confirm("Start a new round? Your unfinished scorecard will be replaced.")) {
       return;
@@ -641,11 +669,14 @@
         updateLaunch();
         return;
       }
+      if (!requireGolfer()) return;
+      restoreAccountDraft();
       openScorecard();
     });
   }
 
   discard.addEventListener("click", () => {
+    if (!requireGolfer()) return;
     if (!confirm("Discard the unfinished scorecard?")) return;
     clearDraft();
     resetForm();
@@ -655,6 +686,7 @@
   });
 
   save.addEventListener("click", () => {
+    if (!requireGolfer()) return;
     const name = course.value.trim();
     if (!name) {
       message.textContent = "Enter the golf course name.";
@@ -694,9 +726,9 @@
         }
       } else {
         // Persist the ID before committing history, allowing a safe retry after interruption.
-        localStorage.setItem(DRAFT_KEY, JSON.stringify({ id: draftId, course: name, date: date.value,
+        golfStorage.setItem(DRAFT_KEY, JSON.stringify({ id: draftId, course: name, date: date.value,
           holeCount, pars: record.pars, strokes: record.scores, selectedHole, courseSnapshot }));
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...rounds, record]));
+        golfStorage.setItem(STORAGE_KEY, JSON.stringify([...rounds, record]));
       }
       // V3.20 completion event is dispatched after the draft is cleared.
     } catch {
@@ -816,5 +848,29 @@
 
   document.addEventListener('visibilitychange',()=>{if(!form.hidden) void refreshSnapshotOwner();});
   window.addEventListener('online',()=>{if(!form.hidden) void refreshSnapshotOwner();});
+  window.addEventListener(
+    "gallaspy:personal-storage-changed",
+    () => {
+      form.hidden = true;
+      if (launch) launch.hidden = false;
+
+      restoreAccountDraft();
+
+      start.disabled = !golfStorage.available();
+
+      if (continueButton) {
+        continueButton.disabled = !golfStorage.available();
+      }
+
+      updateLaunch();
+
+      window.dispatchEvent(
+        new Event("gallaspy:draft-changed")
+      );
+    }
+  );
+
+  start.disabled = !golfStorage.available();
+
   updateLaunch();
 })();

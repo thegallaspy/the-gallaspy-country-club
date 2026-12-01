@@ -22,7 +22,17 @@
   }
 
   function loadProfile() {
-    const profile = readJSON(PROFILE_KEY, {});
+    let profile = {};
+
+    try {
+      const storage = window.gallaspyPersonalStorage;
+
+      if (storage?.available()) {
+        profile = storage.readJSON("player-profile", {});
+      }
+    } catch {
+      profile = {};
+    }
     const name = typeof profile.name === "string"
       ? profile.name.trim()
       : "";
@@ -317,7 +327,15 @@
     }
 
     try {
-      localStorage.setItem(PROFILE_KEY, JSON.stringify({ name }));
+      const storage = window.gallaspyPersonalStorage;
+
+      if (!storage?.available()) {
+        $("myProfileMessage").textContent =
+          "Sign in to save your personal golfer profile.";
+        return;
+      }
+
+      storage.writeJSON("player-profile", { name });
       loadProfile();
 
       window.dispatchEvent(
@@ -325,7 +343,7 @@
           detail: { name }
         })
       );
-      $("myProfileMessage").textContent = "Profile saved on this device.";
+      $("myProfileMessage").textContent = "Profile saved for your account on this device.";
     } catch {
       $("myProfileMessage").textContent = "Unable to save profile.";
     }
@@ -349,6 +367,21 @@
       loadProfile();
       refresh();
     });
+
+  window.addEventListener(
+    "gallaspy:personal-storage-changed",
+    () => {
+      nameInput.value = "";
+      const message = $("myProfileMessage");
+      if (message) message.textContent = "";
+      loadProfile();
+    }
+  );
+
+  window.addEventListener(
+    "gallaspy:verified-player-updated",
+    loadProfile
+  );
 
   window.addEventListener("gallaspy:rounds-changed", refresh);
   year?.addEventListener("change", refresh);
