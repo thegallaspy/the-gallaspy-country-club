@@ -425,3 +425,29 @@ body #nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card .gallas
 body #nativeContent #nativePlayScreen #playGolfRules .gallaspy-rule-card summary::after {
   color: #175b45 !important;
 }
+
+
+/* V3.41 A2.1: accessible native interaction */
+
+#nativeContent :is(button, a, input, select, textarea, summary):focus-visible,
+.tabbar .tab:focus-visible,
+#gallaspyAuthScreen :is(button, input):focus-visible,
+#gallaspyWelcome button:focus-visible {
+  outline: 2px solid #b89146 !important;
+  outline-offset: 3px;
+}
+
+#nativeContent #communityPostBody {
+  font-size: 16px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #nativeHomeScreen .home-rotating-falcon,
+  #nativeHomeScreen .gd-pulse-falcon {
+    animation: none !important;
+    transition: none !important;
+  }
+  #nativeContent {
+    scroll-behavior: auto !important;
+  }
+}

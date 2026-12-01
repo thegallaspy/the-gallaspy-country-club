@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta
     name="viewport"
-    content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
   />
   <meta name="theme-color" content="#10263F" />
   <meta name="color-scheme" content="light dark" />
@@ -778,7 +778,7 @@
         <section class="my-panel my-auth-panel">
           <p class="intro-label">YOUR GALLASPY ACCOUNT</p>
           <h3>CREATE AN ACCOUNT OR SIGN IN.</h3>
-          <p>Use your email to access My Gallaspy. Accounts are available at no cost.</p>
+          <p>Your golf journey starts here. Sign in with your email address.</p>
 
           <div class="auth-method-selector" role="group"
                aria-label="Choose sign-in method">
@@ -845,7 +845,7 @@
     </div>
   </section>
 
-  <div class="offline-banner">Offline · Some features unavailable</div>
+  <div class="offline-banner" role="status">Offline · Some features unavailable</div>
 
   <aside id="gallaspyNativeDesignAlert" class="gg-native-integrity-alert" hidden>
     <strong>Native design could not finish loading.</strong>
@@ -957,7 +957,7 @@
                     data-home-community>
               <span class="course-home-tile-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H8l-4 3v-6A7.5 7.5 0 1 1 20 11.5Z"/><path d="M8 11h8M8 14h5"/></svg></span>
               <strong>COMMUNITY</strong>
-              <small>Connect and share · member feed</small>
+              <small>Connect with fellow golfers</small>
             </button>
           </div>
 
@@ -1074,7 +1074,7 @@
 
           <section class="community-composer" aria-label="Create community post">
             <h3>SHARE WITH THE CLUB</h3>
-            <textarea id="communityPostBody"
+            <textarea id="communityPostBody" aria-label="Share a community post"
                       maxlength="3000"
                       rows="4"
                       placeholder="What's happening in your golf world?"></textarea>
