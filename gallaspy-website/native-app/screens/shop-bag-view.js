@@ -11,6 +11,7 @@
   if (!viewButton || !bagSection || !itemsContainer) return;
 
   let catalog = [];
+  let checkoutInProgress = false;
 
   const countElement = document.getElementById("nativeShopBagCount");
 
@@ -52,7 +53,8 @@
     let subtotal = 0;
 
     if (checkoutButton) {
-      checkoutButton.disabled = items.length === 0;
+      checkoutButton.disabled =
+        checkoutInProgress || items.length === 0;
     }
 
     if (!items.length) {
@@ -64,7 +66,34 @@
     for (const item of items) {
       const product = catalog.find(p => p.slug === item.slug);
 
-      if (!product || !product.sizes?.includes(item.size)) {
+      const normalizedSize =
+        item.size === "OneSize" ? "One Size" : item.size;
+
+      const validSize =
+        product?.sizes?.includes(item.size) ||
+        product?.sizes?.includes(normalizedSize);
+
+      if (!product || !validSize) {
+        const unavailable = document.createElement("div");
+        unavailable.className = "native-shop-bag-item";
+
+        const notice = document.createElement("p");
+        notice.textContent =
+          "This item is no longer available in the selected size.";
+
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "REMOVE ITEM";
+        remove.onclick = () => {
+          window.gallaspyShopBag.updateQuantity(
+            item.slug, item.size, 0
+          );
+          renderBag();
+        };
+
+        unavailable.append(notice, remove);
+        itemsContainer.append(unavailable);
+        if (checkoutButton) checkoutButton.disabled = true;
         continue;
       }
 
@@ -86,7 +115,7 @@
       name.textContent = product.name;
 
       const variant = document.createElement("p");
-      variant.textContent = product.color + " · " + item.size;
+      variant.textContent = product.color + " · " + normalizedSize;
 
       const total = document.createElement("p");
       total.textContent = money(price * item.quantity);
@@ -188,8 +217,9 @@
 
   if (checkoutButton) {
     checkoutButton.addEventListener("click", async () => {
-      if (checkoutButton.disabled) return;
+      if (checkoutButton.disabled || checkoutInProgress) return;
 
+      checkoutInProgress = true;
       checkoutButton.disabled = true;
       message.textContent = "Preparing secure checkout...";
 
@@ -214,8 +244,8 @@
             ? error.message
             : "Unable to start checkout.";
       } finally {
-        checkoutButton.disabled =
-          (window.gallaspyShopBag?.getBag() || []).length === 0;
+        checkoutInProgress = false;
+        renderBag();
       }
     });
   }
