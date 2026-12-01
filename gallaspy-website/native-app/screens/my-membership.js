@@ -52,6 +52,8 @@
     if (eyebrow) eyebrow.textContent = isFounder
       ? "OFFICIAL FOUNDER CREDENTIAL"
       : "GALLASPY PLAYER ID";
+    const identityStatus = $("myIdentityStatus");
+    if (identityStatus && isFounder === true) identityStatus.textContent = "FOUNDING PRESIDENT";
     status.textContent = membershipStatus;
     $("myMembershipSection")?.classList.toggle(
       "my-app-account-only", membershipStatus === "APP ACCOUNT"
@@ -157,7 +159,13 @@
         throw Error("Membership verification unavailable.");
       }
 
-      if (result.access?.is_founder === true) {
+      // An older deployed API may omit the access contract entirely.
+      // Never mistake an unverified founder role for a verified nonmember.
+      if (typeof result.access?.is_founder !== "boolean") {
+        throw Error("Club access verification unavailable.");
+      }
+
+      if (result.access.is_founder === true) {
         display({
           text: "Your founding leadership of The Gallaspy Golf Club is verified.",
           membershipStatus: "FOUNDING PRESIDENT",
@@ -228,6 +236,10 @@
 
   $("myMembership")?.addEventListener("click", () => {
     // The website verifies membership independently. Never activate it client-side.
+    if (status.textContent === "FOUNDING PRESIDENT") {
+      window.showNativeScreen?.("shop");
+      return;
+    }
     window.openClubRoute?.(membershipDestination);
   });
 
