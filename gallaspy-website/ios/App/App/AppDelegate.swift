@@ -1,4 +1,5 @@
 import UIKit
+import WebKit
 import Capacitor
 import SquareInAppPaymentsSDK
 
@@ -201,5 +202,15 @@ class GallaspyPaymentBridgeController: CAPBridgeViewController {
         bridge?.registerPluginInstance(
             GallaspyPaymentPlugin()
         )
+
+        #if DEBUG
+        if #available(iOS 16.4, *) {
+            webView?.isInspectable = true
+        }
+        #else
+        if #available(iOS 16.4, *) {
+            webView?.isInspectable = false
+        }
+        #endif
     }
 }
