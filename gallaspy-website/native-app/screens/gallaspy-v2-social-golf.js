@@ -12,7 +12,7 @@
   const $=id=>document.getElementById(id),q=(s,r=document)=>r?.querySelector(s);
   const el=(t,c,v)=>{const x=document.createElement(t);if(c)x.className=c;if(v!==undefined)x.textContent=v;return x;};
   const btn=(v,fn)=>{const b=el('button','gg19-button',v);b.type='button';b.addEventListener('click',fn);return b;};
-  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};
+  const read=(k,d)=>{try{return JSON.parse(window.gallaspyGolfStorage.getItem(k))??d;}catch{return d;}},save=(k,v)=>{try{window.gallaspyGolfStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};
   const watch=(n,fn)=>{if(n)new MutationObserver(fn).observe(n,{childList:true,subtree:true,characterData:true});};
   const rounds=()=>{const r=read('gallaspy-golf-rounds-v1',[]);return Array.isArray(r)?r.filter(x=>x?.id&&normalize(x.course)&&Array.isArray(x.scores)&&[9,18].includes(x.scores.length)&&x.scores.every(s=>Number.isInteger(s)&&s>0)):[];};
   const score=$('playScorecard'),course=$('playCourseName'),length=$('playRoundLength');
@@ -24,6 +24,15 @@
     const draw=()=>{const id=read(KEY,null),g=eligible().find(r=>r.id===id),d=read('gallaspy-golf-draft-v1',null);result.replaceChildren();if(!g){result.append(el('p','gg19-note','Select a prior scorecard at this course and round length.'));return;}const m=matchup(d?.strokes||Array(g.scores.length).fill(null),g.scores);if(!m)return;result.append(el('small','gg19-kicker','PERSONAL GHOST · '+g.date),el('strong','',m.match===0?'All square':Math.abs(m.match)+(m.match>0?' up':' down')),el('p','gg19-note','Thru '+m.thru+' · '+(m.delta===0?'Even':m.delta>0?'+'+m.delta:m.delta)+' strokes vs. previous round'));};
     const refresh=()=>{const old=pick.value;pick.replaceChildren();const empty=el('option','','Choose a previous round');empty.value='';pick.append(empty);for(const r of eligible()){const o=el('option','',r.date+' · '+r.scores.reduce((a,b)=>a+b,0)+' strokes');o.value=r.id;pick.append(o);}pick.value=old||read(KEY,null)||'';draw();};
     box.append(el('p','gg19-note','Compare against your own recorded scorecard. Same course name and hole count; confirm the same layout and tees yourself.'),pick,btn('Start challenge',()=>{if(!eligible().some(r=>r.id===pick.value)){status.textContent='Choose a matching scorecard.';return;}status.textContent=save(KEY,pick.value)?'Personal challenge started.':'Could not save challenge.';draw();}),btn('End challenge',()=>{save(KEY,null);status.textContent='Challenge ended.';draw();}),result,status);q('.gg18-pace',score)?.after(box);
+    window.addEventListener(
+      'gallaspy:personal-storage-changed',
+      () => {
+        pick.value='';
+        status.textContent='';
+        box.open=false;
+        refresh();
+      }
+    );
     course.addEventListener('input',refresh);length.addEventListener('change',refresh);watch($('scoreboardCompleted'),draw);watch($('scoreboardSelectedScore'),draw);window.addEventListener('gallaspy:rounds-changed',()=>{if(!read('gallaspy-golf-draft-v1',null))save(KEY,null);refresh();});$('playDiscardDraft')?.addEventListener('click',()=>setTimeout(()=>{if(!read('gallaspy-golf-draft-v1',null)){save(KEY,null);refresh();}},0));refresh();
   }
   const passport=q('.gg18-passport');
@@ -33,7 +42,17 @@
     const KEY='gg-r19-notes',entries=()=>{const a=read(KEY,[]);return Array.isArray(a)?a:[];};
     const render=()=>{list.replaceChildren();for(const n of entries().filter(n=>n.course===select.value).slice().reverse()){const row=el('article','gg19-note-card');row.append(el('small','gg19-kicker',n.category+' · '+n.date.slice(0,10)),el('p','',n.note),btn('Delete note',()=>{if(confirm('Delete this personal note?')){save(KEY,entries().filter(x=>x.id!==n.id));render();}}));list.append(row);}if(!list.children.length)list.append(el('p','gg19-note','No personal notes for this course yet.'));};
     const refresh=()=>{const old=select.value;select.replaceChildren();const names=new Map(rounds().map(r=>[normalize(r.course),r.course.trim()]));for(const [k,v] of names){const o=el('option','',v);o.value=k;select.append(o);}if(names.has(old))select.value=old;if(!names.size){const o=el('option','','Complete a round to select a course');o.value='';select.append(o);}for(const field of [select,category,note,notebook.querySelector('button')])if(field)field.disabled=!names.size;render();if(!names.size)list.replaceChildren(el('p','gg19-note','Your course notes unlock after your first completed scorecard.'));};
-    select.addEventListener('change',render);notebook.append(el('small','gg19-kicker','COURSE INTEL / PRIVATE'),el('h3','','Course notebook'),el('p','gg19-note','Keep personal course observations. Not live or verified course conditions.'),select,category,note,btn('Save course note',()=>{const value=note.value.trim();if(!select.value||!value){status.textContent='Choose a played course and enter a note.';return;}if(save(KEY,[...entries(),{id:Date.now()+'-'+Math.random(),course:select.value,category:category.value,note:value,date:new Date().toISOString()}])){note.value='';status.textContent='Private note saved.';render();}else status.textContent='Unable to save note.';}),status,list);passport.after(notebook);window.addEventListener('gallaspy:rounds-changed',refresh);refresh();
+    select.addEventListener('change',render);notebook.append(el('small','gg19-kicker','COURSE INTEL / PRIVATE'),el('h3','','Course notebook'),el('p','gg19-note','Keep personal course observations. Not live or verified course conditions.'),select,category,note,btn('Save course note',()=>{const value=note.value.trim();if(!select.value||!value){status.textContent='Choose a played course and enter a note.';return;}if(save(KEY,[...entries(),{id:Date.now()+'-'+Math.random(),course:select.value,category:category.value,note:value,date:new Date().toISOString()}])){note.value='';status.textContent='Private note saved.';render();}else status.textContent='Unable to save note.';}),status,list);passport.after(notebook);
+    window.addEventListener(
+      'gallaspy:personal-storage-changed',
+      () => {
+        note.value='';
+        select.value='';
+        category.selectedIndex=0;
+        status.textContent='';
+        refresh();
+      }
+    );window.addEventListener('gallaspy:rounds-changed',refresh);refresh();
   }
   const bag=q('.gg-bag');
   if(bag){const panel=el('section','gg19-panel'),list=el('div','gg19-list');panel.append(el('small','gg19-kicker','PERFORMANCE / SESSION HISTORY'),el('h3','','Measured practice history'),list);bag.after(panel);

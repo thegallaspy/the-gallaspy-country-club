@@ -13,8 +13,8 @@
   const $=id=>document.getElementById(id),q=(s,r=document)=>r?.querySelector(s);
   const el=(tag,cls,copy)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(copy!==undefined)x.textContent=copy;return x;};
   const btn=(copy,fn)=>{const b=el('button','gg18-button',copy);b.type='button';b.addEventListener('click',fn);return b;};
-  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}};
-  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};
+  const read=(k,d)=>{try{return JSON.parse(window.gallaspyGolfStorage.getItem(k))??d;}catch{return d;}};
+  const save=(k,v)=>{try{window.gallaspyGolfStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};
   const watch=(n,fn)=>{if(n)new MutationObserver(fn).observe(n,{childList:true,subtree:true,characterData:true});};
   const rounds=()=>{const r=read('gallaspy-golf-rounds-v1',[]);return Array.isArray(r)?r.filter(x=>x&&typeof x.course==='string'&&x.course.trim()&&Array.isArray(x.scores)&&[9,18].includes(x.scores.length)&&x.scores.every(s=>Number.isInteger(s)&&s>0)):[];};
   const clubs=['DR','3W','5I','6I','7I','8I','9I','PW','56°'];
@@ -40,8 +40,23 @@
   const bag=q('.gg-bag'),my=$('myGolfPerformance');
   if(my){const passport=el('section','gg18-passport'),tags=el('div','gg18-tags'),wear=el('section','gg18-wear'),wearInfo=el('p','gg18-note');const reset=btn('Mark grips replaced',()=>{if(confirm('Reset your grip maintenance count from today?')){save('gg-r18-grips',{date:Date.now(),ids:rounds().map(r=>r.id).filter(Boolean)});render();}});passport.append(el('small','gg18-kicker','YOUR COURSE PASSPORT'),el('h3','','Digital bag tags'),tags);wear.append(el('small','gg18-kicker','EQUIPMENT CARE'),el('h3','','Grip maintenance'),wearInfo,reset);(bag||my).after(passport,wear);
     function render(){const all=rounds(),seen=new Map();for(const r of all){const name=r.course.trim(),key=name.toLowerCase().replace(/\s+/g,' ');if(!seen.has(key))seen.set(key,{name,count:0});seen.get(key).count++;}tags.replaceChildren();for(const data of seen.values()){const card=el('article','gg18-tag'),mark=el('img','');mark.src='./assets/gallaspy-events/crest.png';mark.alt='';card.append(mark,el('small','gg18-kicker','COURSE VISITED'),el('strong','',data.name),el('small','',data.count+' recorded round'+(data.count===1?'':'s')));tags.append(card);}if(!seen.size)tags.append(el('p','gg18-note','Complete your first scorecard to unlock a course tag on this device.'));const base=read('gg-r18-grips',null),prior=new Set(base?.ids||[]),count=all.filter(r=>!prior.has(r.id)).length;const stats=read('gg-r16-round-stats',{}),shots=all.flatMap(r=>Object.values(stats[r.id]||{})).reduce((n,s)=>n+(Array.isArray(s?.shots)?s.shots.length:0),0);wearInfo.textContent=count+' / 40 rounds · since '+(base?'your grip reset':'tracking began')+' · '+shots+' recorded GPS shot locations total. '+(count>=40?'Consider inspecting your grips for wear.':'Check grips regularly for comfort and traction.');}
-    window.addEventListener('gallaspy:rounds-changed',render);render();
+    window.addEventListener('gallaspy:rounds-changed',render);
+    window.addEventListener('gallaspy:personal-storage-changed',render);
+    render();
   }
+  window.addEventListener(
+    'gallaspy:personal-storage-changed',
+    () => {
+      sessionOwner = null;
+      samples.length = 0;
+      carry.value = '';
+      offline.value = '';
+      message.textContent = '';
+      if (range.open) range.close();
+      draw();
+    }
+  );
+
   const hero=q('#nativeHomeScreen .gd-pulse-hero'),forecast=q('#nativePlayScreen .ng2-weather-launch');
   function atmosphere(){const conditions=$('weatherConditions')?.textContent||'',hour=new Date().getHours();const state=/rain|drizzle|storm|mist|fog/i.test(conditions)?'mist':/loading|unavailable/i.test(conditions)||!conditions?'neutral':hour>=5&&hour<9?'morning':hour>=17&&hour<20?'twilight':'neutral';for(const x of [hero,forecast])if(x){x.classList.add('gg18-atmosphere');x.dataset.atmosphere=state;}}
   watch($('weatherConditions'),atmosphere);setInterval(atmosphere,60000);atmosphere();

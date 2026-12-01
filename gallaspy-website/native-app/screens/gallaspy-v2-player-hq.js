@@ -15,7 +15,7 @@
   const $=id=>document.getElementById(id),q=(s,r=document)=>r?.querySelector(s);
   const el=(t,c,v)=>{const x=document.createElement(t);if(c)x.className=c;if(v!==undefined)x.textContent=v;return x;};
   const btn=(v,fn)=>{const b=el('button','gg21-button',v);b.type='button';b.addEventListener('click',fn);return b;};
-  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}};
+  const read=(k,d)=>{try{return JSON.parse(window.gallaspyGolfStorage.getItem(k))??d;}catch{return d;}};
   const rounds=()=>{const a=read('gallaspy-golf-rounds-v1',[]);return Array.isArray(a)?a.filter(valid):[];};
   const overview=$('myGolfPerformance'),season=$('mySeasonStats'),year=$('myGolfYear'),passport=$('myGolfPassport');
   if(!overview)return;
@@ -65,5 +65,6 @@
   const syncView=()=>{const golf=$('myRecentRounds')?.closest('.my-panel');for(const selector of ['.gg-bag','.gg18-passport','.gg18-wear','.gg19-panel'])for(const node of document.querySelectorAll('#nativeMyGallaspyScreen '+selector))if(!node.closest('#myGolfPerformance,#myGolfPassport')&&!golf?.contains(node))node.hidden=overview.hidden;};
   new MutationObserver(syncView).observe(overview,{attributes:true,attributeFilter:['hidden']});syncView();
   const rack=q('.gg-club-rack');if(rack)new MutationObserver(render).observe(rack,{childList:true});
-  year?.addEventListener('change',render);window.addEventListener('gallaspy:rounds-changed',render);window.addEventListener('gallaspy:practice-changed',render);window.addEventListener('pageshow',render);document.querySelector('[data-route="/my-gallaspy"]')?.addEventListener('click',render);render();
+  year?.addEventListener('change',render);window.addEventListener('gallaspy:rounds-changed',render);
+  window.addEventListener('gallaspy:personal-storage-changed',render);window.addEventListener('gallaspy:practice-changed',render);window.addEventListener('pageshow',render);document.querySelector('[data-route="/my-gallaspy"]')?.addEventListener('click',render);render();
 })();

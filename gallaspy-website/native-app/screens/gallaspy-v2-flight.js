@@ -4,7 +4,7 @@
   const M=window.GallaspyFlightModel,P=window.GallaspyPocketPDF;if(!M||!P||document.body.dataset.gg24)return;document.body.dataset.gg24='true';
   const $=id=>document.getElementById(id),q=(s,r=document)=>r?.querySelector(s),el=(t,c,v)=>{const n=document.createElement(t);if(c)n.className=c;if(v!==undefined)n.textContent=v;return n;};
   const btn=(v,fn)=>{const b=el('button','gg24-button',v);b.type='button';b.addEventListener('click',fn);return b;};
-  const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d;}catch{return d;}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};
+  const read=(k,d)=>{try{return JSON.parse(window.gallaspyGolfStorage.getItem(k))??d;}catch{return d;}},save=(k,v)=>{try{window.gallaspyGolfStorage.setItem(k,JSON.stringify(v));return true;}catch{return false;}};
   const rounds=()=>read('gallaspy-golf-rounds-v1',[]),bag=()=>window.gallaspyCarry.bag(),yearNow=()=>new Date().getFullYear();
   const open=d=>{if(!d.open)d.showModal();},status=()=>{const p=el('p','gg24-note');p.setAttribute('role','status');return p;};
   async function share(file,feedback){try{if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:file.name});feedback.textContent='Share completed.';}else{const u=URL.createObjectURL(file),a=el('a','');a.href=u;a.download=file.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);feedback.textContent='Download requested. Open the saved file.';}}catch(e){if(e.name!=='AbortError')feedback.textContent='Unable to share. Try again.';}}
@@ -31,11 +31,24 @@
   const go=n=>{stage=Math.max(0,Math.min(4,stage+n));render();};
   top.append(btn('Close',()=>flight.close()),years);years.addEventListener('change',()=>{stage=0;render();});
   function selectYears(){const values=new Set([yearNow(),...(Array.isArray(rounds())?rounds():[]).filter(M.valid).map(r=>Number(String(r.date).slice(0,4))).filter(y=>Number.isInteger(y)&&y>=2000&&y<=yearNow())]);years.replaceChildren();for(const y of [...values].sort((a,b)=>b-a)){const o=el('option','',String(y));o.value=y;years.append(o);}}
-  const launchFlight=()=>{selectYears();const now=new Date();if(now.getMonth()===0&&M.season(rounds(),now.getFullYear()-1).rounds)years.value=String(now.getFullYear()-1);stage=0;render();open(flight);};
+  const launchFlight=()=>{
+    if(!window.gallaspyGolfStorage.available()){
+      alert('Sign in to view your personal Flight Log.');
+      return;
+    }
+    selectYears();const now=new Date();if(now.getMonth()===0&&M.season(rounds(),now.getFullYear()-1).rounds)years.value=String(now.getFullYear()-1);stage=0;render();open(flight);};
   async function imageFile(){const canvas=el('canvas','');canvas.width=1080;canvas.height=1920;const c=canvas.getContext('2d');c.fillStyle='#08101E';c.fillRect(0,0,1080,1920);c.strokeStyle='#C5A059';c.lineWidth=3;c.strokeRect(50,50,980,1820);c.fillStyle='#C5A059';c.font='bold 32px monospace';c.fillText('THE GALLASPY / '+report.year+' FLIGHT LOG',85,145,910);
     if(brand.complete&&brand.naturalWidth)c.drawImage(brand,85,200,150,150);c.fillStyle='white';c.font='bold 70px Arial';c.fillText(titles[stage],85,450,910);let y=540;for(const [k,v] of detail()){c.fillStyle='#B5E5CA';c.font='bold 28px monospace';c.fillText(k,85,y,910);c.fillStyle='white';c.font='bold 49px Arial';c.fillText(v,85,y+65,910);y+=160;}c.fillStyle='#C1CDDC';c.font='28px Arial';c.fillText('Personal records / PLAY. COMPETE. GATHER.',85,1820,910);const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw Error('Image unavailable');return new File([blob],'gallaspy-flight-'+report.year+'-'+(stage+1)+'.png',{type:'image/png'});}
-  const shareCard=async()=>{try{await share(await imageFile(),flightStatus);}catch{flightStatus.textContent='Unable to generate card.';}};
-  const community=async()=>{const body=$('communityPostBody'),photos=$('communityPhotoFiles');if(!body||!photos)return;if((body.value.trim()||photos.files?.length||$('communityVideoFile')?.files?.length)&&!confirm('Replace your current Community draft?'))return;try{const f=await imageFile();if(typeof DataTransfer!=='function')throw Error();const dt=new DataTransfer();dt.items.add(f);photos.files=dt.files;photos.dispatchEvent(new Event('change',{bubbles:true}));body.value='My '+report.year+' Gallaspy Flight Log · '+titles[stage];body.dispatchEvent(new Event('input',{bubbles:true}));flight.close();window.showNativeScreen?.('community');const toggle=q('.ng-compose-toggle');if(q('.community-composer')?.hidden)toggle?.click();body.focus();}catch{flightStatus.textContent='Unable to attach image. Save it and upload manually.';}};
+  const shareCard=async()=>{try{
+    const access=window.gallaspyGolfStorage.capture();
+    const file=await imageFile();
+    access.getItem('gallaspy-golf-rounds-v1');
+    await share(file,flightStatus);}catch{flightStatus.textContent='Unable to generate card.';}};
+  const community=async()=>{const body=$('communityPostBody'),photos=$('communityPhotoFiles');if(!body||!photos)return;if((body.value.trim()||photos.files?.length||$('communityVideoFile')?.files?.length)&&!confirm('Replace your current Community draft?'))return;try{
+    const access=window.gallaspyGolfStorage.capture();
+    const f=await imageFile();
+    access.getItem('gallaspy-golf-rounds-v1');
+    if(typeof DataTransfer!=='function')throw Error();const dt=new DataTransfer();dt.items.add(f);photos.files=dt.files;photos.dispatchEvent(new Event('change',{bubbles:true}));body.value='My '+report.year+' Gallaspy Flight Log · '+titles[stage];body.dispatchEvent(new Event('input',{bubbles:true}));flight.close();window.showNativeScreen?.('community');const toggle=q('.ng-compose-toggle');if(q('.community-composer')?.hidden)toggle?.click();body.focus();}catch{flightStatus.textContent='Unable to attach image. Save it and upload manually.';}};
   foot.append(btn('← Previous',()=>go(-1)),btn('Next →',()=>go(1)),btn('Share card',shareCard),btn('Share to Clubhouse',community));flight.append(top,progress,slide,foot,flightStatus);document.body.append(flight);
   let x0=null;slide.addEventListener('pointerdown',e=>{x0=e.clientX;});slide.addEventListener('pointerup',e=>{if(x0===null)return;const diff=e.clientX-x0;x0=null;if(Math.abs(diff)>40)go(diff<0?1:-1);else{const rect=slide.getBoundingClientRect();go(e.clientX<rect.left+rect.width/2?-1:1);}});flight.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
   const banner=btn('Your '+yearNow()+' Flight Log →',launchFlight);banner.classList.add('gg24-banner');$('myGolfPerformance')?.prepend(banner);
@@ -52,13 +65,44 @@
     const p=M.plan(h,bag());page.append(el('h3','','Caddie play call'),el('p','',p?p.club+' · '+p.carry+' yd saved carry estimate'+(p.remaining!==null?' · '+p.remaining+' yd nominal remaining':''):'Set a layup target and club carries in My Bag to generate a planning estimate.'));
     const note=el('textarea','');note.placeholder='Personal hole notes';note.maxLength=240;note.value=h.notes;note.setAttribute('aria-label','Personal hole notes');note.addEventListener('change',()=>{h.notes=note.value;storeBook();});page.append(note,el('p','gg24-note',h.source==='verified'?'Source provided as verified. Confirm course conditions.':'Personal entries · not verified course distances or slope.'));
   }
-  const launchPocket=(name='')=>{course.value=name||$('playCourseName')?.value||'';count.value=$('playRoundLength')?.value==='9'?'9':'18';loadBook(course.value,Number(count.value));pocketStatus.textContent='';open(pocket);};
+  const launchPocket=(name='')=>{
+    if(!window.gallaspyGolfStorage.available()){
+      alert('Sign in to access your personal yardage books.');
+      return;
+    }
+    course.value=name||$('playCourseName')?.value||'';count.value=$('playRoundLength')?.value==='9'?'9':'18';loadBook(course.value,Number(count.value));pocketStatus.textContent='';open(pocket);};
   course.addEventListener('change',()=>loadBook(course.value,Number(count.value)));count.addEventListener('change',()=>loadBook(course.value,Number(count.value)));
   const move=n=>{index=Math.max(0,Math.min(current.holeCount-1,index+n));drawBook();};
   let px=null;page.addEventListener('touchstart',e=>{if(!e.target.closest('input,textarea,button'))px=e.touches[0].clientX;},{passive:true});page.addEventListener('touchend',e=>{if(px===null)return;const dx=e.changedTouches[0].clientX-px;px=null;if(Math.abs(dx)>55)move(dx<0?1:-1);},{passive:true});
   bookTop.append(btn('Close',()=>pocket.close()),el('strong','','Caddie’s Pocket'));controls.append(btn('← Previous hole',()=>move(-1)),btn('Next hole →',()=>move(1)),btn('Save offline',storeBook),btn('Export 4 × 6 PDF',()=>{if(!storeBook())return;try{const pdf=P(current,bag(),M.plan);share(new File([pdf],'gallaspy-yardage-book.pdf',{type:'application/pdf'}),pocketStatus);}catch{pocketStatus.textContent='Unable to generate PDF.';}}));pocket.append(bookTop,course,count,page,controls,pocketStatus);document.body.append(pocket);
   $('playScorecardLaunch')?.append(btn('Generate Caddie’s Pocket →',()=>launchPocket()));
   const upcoming=q('#ggScheduleHub .gg-schedule-upcoming');if(upcoming){const picker=el('select','');picker.setAttribute('aria-label','Upcoming round course');const holder=el('div','gg24-schedule-picker');holder.append(picker,btn('Generate Caddie’s Pocket →',()=>launchPocket(picker.value)));upcoming.append(holder);const refresh=()=>{const names=[...new Set([...upcoming.querySelectorAll('.gg-content-row strong')].map(n=>n.textContent.trim()).filter(Boolean))],previous=picker.value;picker.replaceChildren();for(const name of names){const o=el('option','',name);o.value=name;picker.append(o);}if(names.includes(previous))picker.value=previous;holder.hidden=!names.length;};for(const rows of upcoming.querySelectorAll('.gg-activity-rows'))new MutationObserver(refresh).observe(rows,{childList:true,subtree:true});refresh();}
+  window.addEventListener(
+    'gallaspy:personal-storage-changed',
+    () => {
+      if(flight.open)flight.close();
+      if(pocket.open)pocket.close();
+
+      report=null;
+      stage=0;
+      index=0;
+      current=M.book('',18);
+
+      course.value='';
+      count.value='18';
+      slide.replaceChildren();
+      progress.replaceChildren();
+      page.replaceChildren();
+
+      flightStatus.textContent='';
+      pocketStatus.textContent='';
+
+      updateBanner();
+    }
+  );
+
   // A course-data provider can call this with normalized local geometry; no fabricated map.
-  window.gallaspyPocket={open:launchPocket,openCourseData(data){if(!data?.course||!Array.isArray(data.holes))return false;current=M.book(data.course,data.holeCount,data.holes.map(h=>({...h,source:'personal'})));course.value=current.course;count.value=String(current.holeCount);index=0;drawBook();open(pocket);return true;}};
+  window.gallaspyPocket={open:launchPocket,openCourseData(data){
+    if(!window.gallaspyGolfStorage.available())return false;
+    if(!data?.course||!Array.isArray(data.holes))return false;current=M.book(data.course,data.holeCount,data.holes.map(h=>({...h,source:'personal'})));course.value=current.course;count.value=String(current.holeCount);index=0;drawBook();open(pocket);return true;}};
 })();

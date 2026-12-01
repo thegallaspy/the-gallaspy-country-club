@@ -15,7 +15,7 @@
 
   function readJSON(key, fallback) {
     try {
-      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+      return JSON.parse(window.gallaspyGolfStorage.getItem(key)) ?? fallback;
     } catch {
       return fallback;
     }
@@ -160,7 +160,7 @@
 
           try {
             const raw = JSON.parse(
-              localStorage.getItem(ROUNDS_KEY) || "[]"
+              window.gallaspyGolfStorage.getItem(ROUNDS_KEY) || "[]"
             );
 
             if (!Array.isArray(raw)) {
@@ -194,7 +194,7 @@
               (_, index) => index !== matches[0].index
             );
 
-            localStorage.setItem(
+            window.gallaspyGolfStorage.setItem(
               ROUNDS_KEY,
               JSON.stringify(updated)
             );
@@ -384,6 +384,10 @@
   );
 
   window.addEventListener("gallaspy:rounds-changed", refresh);
+  window.addEventListener(
+    "gallaspy:personal-storage-changed",
+    refresh
+  );
   year?.addEventListener("change", refresh);
   loadProfile();
   refresh();

@@ -3,7 +3,7 @@
   const $=id=>document.getElementById(id), q=(s,r=document)=>r?.querySelector(s);
   const set=(n,t)=>{if(n&&n.textContent!==t)n.textContent=t;};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n;};
-  const read=()=>{try {const d=JSON.parse(localStorage.getItem('gallaspy-golf-draft-v1'));return d&&typeof d==='object'&&d.id&&[9,18].includes(d.holeCount)?d:null;}catch{return null;}};
+  const read=()=>{try {const d=JSON.parse(window.gallaspyGolfStorage.getItem('gallaspy-golf-draft-v1'));return d&&typeof d==='object'&&d.id&&[9,18].includes(d.holeCount)?d:null;}catch{return null;}};
   const watch=(n,fn,opts={childList:true,subtree:true,characterData:true})=>{if(n)new MutationObserver(fn).observe(n,opts);};
   function init(){
     const nav=q('#nativePlayScreen .play-dashboard-nav'), score=q('[data-play-target="playScorecardLaunch"]',nav);
@@ -40,7 +40,7 @@
     }
     window.gallaspyJourney={start};
     if(score)score.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();start(window.gallaspyNextRound?.());},true);
-    for(const event of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:next-round-changed','gallaspy:auth-changed'])window.addEventListener(event,render);
+    for(const event of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:next-round-changed','gallaspy:auth-changed','gallaspy:personal-storage-changed'])window.addEventListener(event,render);
     watch($('nativePlayScreen'),render,{attributes:true,attributeFilter:['hidden']});watch(nav,render,{attributes:true,attributeFilter:['hidden']});
     watch($('weatherLocation'),render,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-forecast-time']});
     watch(meta,render);watch(picker,render);render();

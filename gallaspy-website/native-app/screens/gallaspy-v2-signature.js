@@ -23,8 +23,8 @@
   const make=(tag,cls,copy)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(copy!==undefined)e.textContent=copy;return e;};
   const button=(copy,fn,cls='gg-signature-button')=>{const b=make('button',cls,copy);b.type='button';b.addEventListener('click',fn);return b;};
   const watch=(node,fn)=>{if(node)new MutationObserver(fn).observe(node,{childList:true,subtree:true,characterData:true});};
-  const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))??fallback;}catch{return fallback;}};
-  const save=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
+  const read=(key,fallback)=>{try{return JSON.parse(window.gallaspyGolfStorage.getItem(key))??fallback;}catch{return fallback;}};
+  const save=(key,value)=>{try{window.gallaspyGolfStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const card=$('myPlayerIdentity');
   if(card){
@@ -79,7 +79,18 @@
       if(state.format==='nassau'){const label=n=>n===0?'All square':n>0?'You '+n+' up':state.players[1]+' '+Math.abs(n)+' up';['Front 9','Back 9','Overall'].forEach((name,i)=>board.append(make('p','',name+' · '+label(result.nassau[i]))));if(Math.abs(result.nassau[2])>=2)board.append(make('p','gg-holo-note','Press opportunity: agree with your partner before starting another match.'));}
       board.append(make('small','gg-holo-note',result.completed+' consecutive holes scored'));
     }
-    watch(hole,draw);draw();window.addEventListener('gallaspy:rounds-changed',()=>{if(state){state=null;persist();draw();}});$('playDiscardDraft')?.addEventListener('click',()=>setTimeout(()=>{if(!read('gallaspy-golf-draft-v1',null)){state=null;persist();draw();}},0));
+    watch(hole,draw);draw();
+
+    window.addEventListener(
+      'gallaspy:personal-storage-changed',
+      () => {
+        state = read(KEY, null);
+        partners.value = '';
+        status.textContent = '';
+        section.open = false;
+        draw();
+      }
+    );window.addEventListener('gallaspy:rounds-changed',()=>{if(state){state=null;persist();draw();}});$('playDiscardDraft')?.addEventListener('click',()=>setTimeout(()=>{if(!read('gallaspy-golf-draft-v1',null)){state=null;persist();draw();}},0));
   }
   // 19th Hole uses existing composer controls and genuine video duration.
   const recap=q('.gg-recap');if(recap){const title=q('h2',recap);if(title)title.textContent='The 19th Hole';const line=make('p','gg-holo-note','Review your recap, then add a course photo or Shot Tracer clip in Community before publishing.');title?.after(line);}

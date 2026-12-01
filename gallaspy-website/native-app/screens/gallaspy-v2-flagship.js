@@ -11,10 +11,15 @@
   let products=[],current=null,signature='',queued=false;
   const safe=p=>p&&typeof p.slug==='string'&&typeof p.name==='string'&&typeof p.image==='string'&&p.image.startsWith('/images/')&&Array.isArray(p.sizes)&&['men','women','headwear'].includes(p.collection)&&['Navy','Forest Green','White'].includes(p.color);
   const variants=el('section','gg20-variants'),sizes=el('div','gg20-size-grid'),kit=el('section','gg20-kit'),saved=el('section','gg20-saved'),spec=el('section','gg20-spec'),feedback=el('p','gg20-note');feedback.setAttribute('role','status');
-  const read=()=>{try{const x=JSON.parse(localStorage.getItem('gg-r20-saved')||'[]');return Array.isArray(x)?x:[];}catch{return[];}};
-  const save=a=>{try{localStorage.setItem('gg-r20-saved',JSON.stringify(a));return true;}catch{return false;}};
+  const read=()=>{try{const x=JSON.parse(window.gallaspyGolfStorage.getItem('gg-r20-saved')||'[]');return Array.isArray(x)?x:[];}catch{return[];}};
+  const save=a=>{try{window.gallaspyGolfStorage.setItem('gg-r20-saved',JSON.stringify(a));return true;}catch{return false;}};
   function navigate(p){const category=q('[data-shop-category="'+p.collection+'"]');if(!category)return;category.click();color.value='all';color.dispatchEvent(new Event('change',{bubbles:true}));const card=[...grid.querySelectorAll('.native-shop-product')].find(c=>q('img',c)?.getAttribute('src')==='https://thegallaspy.com'+p.image&&q('h4',c)?.textContent===p.name);if(card)card.click();else feedback.textContent='Product unavailable in this collection.';}
-  const fav=btn('Save to wishlist',()=>{if(!current)return;const old=read(),has=old.includes(current.slug);if(save(has?old.filter(s=>s!==current.slug):[...old,current.slug])){renderSaved();paintFav();}else feedback.textContent='Unable to save wishlist.';});
+  const fav=btn('Save to wishlist',()=>{if(!current)return;
+    if(!window.gallaspyGolfStorage.available()){
+      feedback.textContent='Sign in to save your wishlist.';
+      return;
+    }
+    const old=read(),has=old.includes(current.slug);if(save(has?old.filter(s=>s!==current.slug):[...old,current.slug])){renderSaved();paintFav();}else feedback.textContent='Unable to save wishlist.';});
   function paintFav(){const has=current&&read().includes(current.slug);fav.textContent=has?'Saved ✓ · Remove':'Save to wishlist';fav.setAttribute('aria-pressed',String(!!has));}
   const swatches=el('div','gg20-swatches');
   variants.append(el('small','gg20-kicker','COLORWAYS'),swatches,el('small','gg20-kicker','SELECT SIZE'),sizes,feedback);
@@ -32,6 +37,15 @@
     kit.replaceChildren(el('small','gg20-kicker','THE COMPLETE KIT'),el('h3','','Style with'),el('p','gg20-note','Coordinate pieces from the public collection. Each item uses its listed price and size options.'));
     const list=el('div','gg20-kit-grid');for(const item of companions(products,p)){const card=el('article','gg20-kit-card');card.append(productImage(item),el('strong','',item.name),el('small','',item.color+' · '+item.price));const label=el('label','','Size');const select=el('select','');select.setAttribute('aria-label','Size for '+item.name);const placeholder=el('option','','Select size');placeholder.value='';select.append(placeholder);for(const v of item.sizes){const o=el('option','',v);o.value=v;select.append(o);}if(item.sizes.length===1)select.value=item.sizes[0];label.append(select);const message=el('p','gg20-note');message.setAttribute('role','status');card.append(label,btn('Add piece',()=>{if(!item.sizes.includes(select.value)){message.textContent='Choose your size.';return;}const ok=window.gallaspyShopBag?.addItem(item,select.value,1);message.textContent=ok?'Added to bag ✓':'Unable to add. Check bag limits.';}),message);list.append(card);}kit.append(list);if(!list.children.length)kit.append(el('p','gg20-note','No matching pieces in the current catalog.'));
   }
+  window.addEventListener(
+    'gallaspy:personal-storage-changed',
+    () => {
+      feedback.textContent='';
+      renderSaved();
+      paintFav();
+    }
+  );
+
   const schedule=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;render();});};
   new MutationObserver(()=>{if(detail.hidden){signature='';current=null;}else schedule();}).observe(detail,{attributes:true,attributeFilter:['hidden']});
   new MutationObserver(schedule).observe(image,{attributes:true,attributeFilter:['src']});

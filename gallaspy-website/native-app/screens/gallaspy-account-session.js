@@ -70,7 +70,11 @@
     "gg-r17-sidegame": "side-game",
     "gg-r18-pace": "round-pace",
     "gg-r18-grips": "grip-maintenance",
-    "gg-r24-pocket-books": "yardage-books"
+    "gg-r24-pocket-books": "yardage-books",
+    "gg-r19-ghost": "ghost-round",
+    "gg-r19-notes": "course-notebook",
+    "gg-r20-saved": "apparel-wishlist",
+    "gg-r22-watchlist": "event-watchlist"
   });
 
   function golfKey(name) {

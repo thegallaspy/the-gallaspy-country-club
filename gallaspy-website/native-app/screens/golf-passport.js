@@ -22,7 +22,7 @@
 
   function getRounds() {
     try {
-      const data = JSON.parse(localStorage.getItem(KEY) || "[]");
+      const data = JSON.parse(window.gallaspyGolfStorage.getItem(KEY) || "[]");
 
       if (!Array.isArray(data)) return [];
 
@@ -151,6 +151,10 @@
     ?.addEventListener("click", render);
 
   window.addEventListener("gallaspy:rounds-changed", render);
+  window.addEventListener(
+    "gallaspy:personal-storage-changed",
+    render
+  );
   window.addEventListener("pageshow", render);
 
   render();

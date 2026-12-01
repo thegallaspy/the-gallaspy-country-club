@@ -25,7 +25,7 @@
 
   function getLocalRounds() {
     let parsed;
-    try { parsed = JSON.parse(localStorage.getItem(ROUND_KEY) || "[]"); }
+    try { parsed = JSON.parse(window.gallaspyGolfStorage.getItem(ROUND_KEY) || "[]"); }
     catch { return []; }
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(round => {
@@ -119,6 +119,10 @@
   window.addEventListener("gallaspy:verified-player-updated", updateWelcome);
   window.addEventListener("gallaspy:auth-changed", updateWelcome);
   window.addEventListener("gallaspy:rounds-changed", updateSnapshot);
+  window.addEventListener(
+    "gallaspy:personal-storage-changed",
+    updateSnapshot
+  );
   window.addEventListener("online", loadNextRound);
   document.querySelector("[data-home]")?.addEventListener("click", refreshHome);
   refreshHome();

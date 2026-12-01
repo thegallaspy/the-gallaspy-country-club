@@ -16,7 +16,7 @@
 
   function read(key,fallback) {
     try {
-      return JSON.parse(localStorage.getItem(key)) ?? fallback;
+      return JSON.parse(window.gallaspyGolfStorage.getItem(key)) ?? fallback;
     } catch {
       return fallback;
     }
@@ -296,6 +296,10 @@
 
     window.addEventListener(
       "gallaspy:rounds-changed",refreshMetadata
+    );
+
+    window.addEventListener(
+      "gallaspy:personal-storage-changed",refreshMetadata
     );
 
     window.addEventListener(

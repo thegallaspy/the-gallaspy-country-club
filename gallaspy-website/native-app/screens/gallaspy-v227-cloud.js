@@ -12,7 +12,7 @@
 
   function read(key, fallback) {
     try {
-      return JSON.parse(localStorage.getItem(key))
+      return JSON.parse(window.gallaspyGolfStorage.getItem(key))
         ?? fallback;
     } catch {
       return fallback;
@@ -20,7 +20,7 @@
   }
 
   function write(key, value) {
-    localStorage.setItem(key, JSON.stringify(value));
+    window.gallaspyGolfStorage.setItem(key, JSON.stringify(value));
   }
 
   function uuid() {
@@ -286,6 +286,15 @@
         "import it into your current Gallaspy account?"
       )) return;
 
+      let access;
+
+      try {
+        access = window.gallaspyGolfStorage.capture();
+      } catch {
+        status.textContent = "Sign in to import scorecards.";
+        return;
+      }
+
       importing = true;
       refreshButton.disabled = true;
 
@@ -305,7 +314,9 @@
           );
         }
 
-        const storage = read(IMPORT_KEY, {});
+        const storage = JSON.parse(
+          access.getItem(IMPORT_KEY) || "{}"
+        );
         const key = expectedAccount + ":" + round.id;
 
         if (!storage[key]) {
@@ -315,12 +326,17 @@
             device_id: uuid()
           };
 
-          write(IMPORT_KEY, storage);
+          access.setItem(
+            IMPORT_KEY,
+            JSON.stringify(storage)
+          );
         }
 
         const identity = storage[key];
 
         status.textContent = "Importing scorecard…";
+
+        access.getItem(LOCAL_KEY);
 
         await request("/import", accessToken, {
           contract_version: 1,
@@ -368,7 +384,7 @@
     golf.prepend(panel);
 
     window.addEventListener(
-      "gallaspy:auth-changed",
+      "gallaspy:personal-storage-changed",
       () => {
         generation++;
         account = null;
