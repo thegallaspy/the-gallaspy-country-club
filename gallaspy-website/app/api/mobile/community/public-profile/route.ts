@@ -98,9 +98,10 @@ export async function GET(request: NextRequest) {
     const viewerId = authData.user.id;
     const admin = createClient(url, secret, options);
 
+    const access = await verifyCommunityAccount(request);
+    if (!access.allowed) return respond({success:false,error:access.error},access.status);
+
     if (search !== null) {
-      const access = await verifyCommunityAccount(request);
-      if (!access.allowed) return respond({success:false,error:access.error},access.status);
       const {data: blocked, error: blockError} = await admin
         .from("gallaspy_community_blocks").select("blocker_id,blocked_id")
         .or(`blocker_id.eq.${viewerId},blocked_id.eq.${viewerId}`);

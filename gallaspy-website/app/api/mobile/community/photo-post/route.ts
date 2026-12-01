@@ -1,3 +1,4 @@
+import { verifyCommunityAccount } from "@/lib/community/account-access";
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -133,6 +134,11 @@ async function clearFailedDraft(admin: SupabaseClient, userId: string, draftId: 
 }
 
 export async function POST(request: NextRequest) {
+  const communityAccess = await verifyCommunityAccount(request);
+  if (!communityAccess.allowed) {
+    return respond({success:false,error:communityAccess.error},communityAccess.status);
+  }
+
   let cleanup: { admin: SupabaseClient; userId: string; draftId: string; paths: string[] } | null = null;
   try {
     const { userId, member, admin } = await authenticatedClients(request);

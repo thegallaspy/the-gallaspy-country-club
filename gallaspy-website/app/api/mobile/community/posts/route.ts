@@ -1,3 +1,4 @@
+import { verifyCommunityAccount } from "@/lib/community/account-access";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -62,6 +63,11 @@ async function authenticateCommunityUser(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
+  const communityAccess = await verifyCommunityAccount(request);
+  if (!communityAccess.allowed) {
+    return respond({success:false,error:communityAccess.error},communityAccess.status);
+  }
+
   try {
     const user = await authenticateCommunityUser(request);
 
@@ -248,6 +254,11 @@ export async function GET(request: NextRequest) {
   }
 }
 export async function POST(request: NextRequest) {
+  const communityAccess = await verifyCommunityAccount(request);
+  if (!communityAccess.allowed) {
+    return respond({success:false,error:communityAccess.error},communityAccess.status);
+  }
+
   const user = await authenticateCommunityUser(request);
   if (!user) {
     return respond({ success: false, error: "Authentication required." }, 401);

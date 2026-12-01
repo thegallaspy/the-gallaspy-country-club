@@ -1,3 +1,4 @@
+import { verifyCommunityAccount } from "@/lib/community/account-access";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -63,6 +64,11 @@ async function visiblePost(ctx: Context, id: string) {
 }
 
 export async function GET(request: NextRequest) {
+  const communityAccess = await verifyCommunityAccount(request);
+  if (!communityAccess.allowed) {
+    return result({success:false,error:communityAccess.error},communityAccess.status);
+  }
+
   try {
     const ctx = await auth(request);
     if (!ctx) return result({success:false,error:"Authentication required."},401);
@@ -113,6 +119,11 @@ export async function GET(request: NextRequest) {
 
 type Action = { action?: unknown; post_id?: unknown; user_id?: unknown; body?: unknown; reason?: unknown };
 export async function POST(request: NextRequest) {
+  const communityAccess = await verifyCommunityAccount(request);
+  if (!communityAccess.allowed) {
+    return result({success:false,error:communityAccess.error},communityAccess.status);
+  }
+
   try {
     const ctx = await auth(request);
     if (!ctx) return result({success:false,error:"Authentication required."},401);
