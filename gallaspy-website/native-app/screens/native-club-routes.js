@@ -199,6 +199,8 @@
       let sandboxAttempt=null;
       let sandboxOwner=null;
       let sandboxLocked=false;
+      let resetAllowed=false;
+      let sandboxKey=null;
 
       function updateAgreementStatus(){
         const accepted=agreementFields.filter(
@@ -209,6 +211,7 @@
           accepted+' of 4 required agreements acknowledged. '+
           'Payment is not enabled in this build.';
         sandboxPrepare.disabled=!sandboxReady||sandboxLocked||accepted!==4||busy;
+        sandboxReset.disabled=!resetAllowed||busy;
       }
 
       async function loadAgreements(){
@@ -291,11 +294,11 @@
             );
 
             details.addEventListener('toggle',()=>{
-              if(details.open)checkbox.disabled=false;
+              if(details.open&&!sandboxLocked)checkbox.disabled=false;
             });
 
             checkbox.onchange=()=>{
-              if(current!==generation||
+              if(current!==generation||sandboxLocked||
                  !agreements.isConnected)return;
 
               acceptance.set(
@@ -333,7 +336,7 @@
           );
 
           mediaCheckbox.onchange=()=>{
-            if(current!==generation||
+            if(current!==generation||sandboxLocked||
                !agreements.isConnected)return;
 
             acceptance.set(
@@ -345,6 +348,7 @@
           mediaPanel.append(mediaLabel);
           agreements.append(mediaPanel);
 
+          if(sandboxLocked)for(const input of agreements.querySelectorAll('input'))input.disabled=true;
           updateAgreementStatus();
 
           agreements.append(el(
@@ -404,9 +408,11 @@
       const sandboxRecover=el('button','RECOVER TEST ENTRY');
       sandboxRecover.type='button';
       sandboxRecover.disabled=true;
-      sandboxPanel.append(sandboxNote,sandboxPrepare,sandboxRecover);
+      const sandboxReset=el('button','START NEW TEST ENTRY');
+      sandboxReset.type='button';sandboxReset.disabled=true;
+      sandboxPanel.append(sandboxNote,sandboxPrepare,sandboxRecover,sandboxReset);
       const endpoint='https://thegallaspy.com/api/mobile/championship/sandbox';
-      const active=()=>current===generation&&dialog.open&&review.isConnected&&!review.hidden;
+      const active=()=>current===generation&&dialog.open&&sandboxPanel.isConnected&&!review.hidden;
       async function sandboxRequest(method,data){
         const verified=await window.gallaspyAuth?.getUser();
         const user=verified?.data?.user;
@@ -426,7 +432,16 @@
       function showSandboxStatus(result){
         const state=result.status;
         if(result.attemptId!==sandboxAttempt)throw Error('Unexpected checkout reference.');
-        const messages={reserved:'Test entry reserved. No payment submitted.',processing:'Test payment processing. Recover status before retrying.',payment_verified:'Test payment verified. Confirmation pending.',reconciliation_required:'Test payment requires reconciliation.',expired:'Test reservation expired.',full:'Sandbox field is full.',prepared:'Test entry prepared.',failed_verified:'Test payment failed.'};
+        resetAllowed=result.resetAllowed===true&&['expired','failed_verified'].includes(state);
+        const messages={not_found:'No test entry found. Review agreements to prepare this reference.',reserved:'Test entry reserved. No payment submitted.',processing:'Test payment processing. Recover status before retrying.',payment_verified:'Test payment verified. Confirmation pending.',reconciliation_required:'Test payment requires reconciliation.',expired:'Test reservation expired.',full:'Sandbox field is full.',prepared:'Test entry prepared.',failed_verified:'Test payment failed.'};
+        if(state==='not_found'){
+          sandboxLocked=false;edit.disabled=false;
+          for(const input of agreements.querySelectorAll('input'))input.disabled=input.name!=='mediaConsent'&&!input.closest('section')?.querySelector('details')?.open;
+        }else{
+          sandboxLocked=true;edit.disabled=true;
+          for(const input of agreements.querySelectorAll('input'))input.disabled=true;
+        }
+        notice.textContent='Native payment is disabled. Sandbox activity is not an official entry.';
         sandboxNote.textContent=state==='sandbox_confirmed'&&typeof result.confirmationNumber==='string'&&result.confirmationNumber.startsWith('TEST-GI-')?'Sandbox confirmation: '+result.confirmationNumber:(messages[state]||'Test status unavailable. Recover the original attempt.');
       }
       async function runSandbox(action){
@@ -435,6 +450,7 @@
         if(!sandboxAttempt)return;
         busy=true;
         sandboxLocked=true;
+        resetAllowed=false;
         edit.disabled=true;
         sandboxPrepare.disabled=true;
         sandboxRecover.disabled=true;
@@ -447,11 +463,27 @@
         }catch{
           if(active())sandboxNote.textContent='Test outcome unavailable. Recover the original reference before retrying.';
         }finally{
-          if(active()){busy=false;sandboxRecover.disabled=false;}
+          if(active()){busy=false;sandboxRecover.disabled=false;updateAgreementStatus();}
         }
       }
       sandboxPrepare.onclick=()=>void runSandbox('prepare');
       sandboxRecover.onclick=()=>void runSandbox('status');
+      sandboxReset.onclick=async()=>{
+        if(!active()||busy||!resetAllowed||!sandboxKey)return;
+        busy=true;sandboxReset.disabled=true;sandboxRecover.disabled=true;
+        try{
+          const {result}=await sandboxRequest('POST',{action:'status',attemptId:sandboxAttempt});
+          if(!active()||result.attemptId!==sandboxAttempt||result.resetAllowed!==true||!['expired','failed_verified'].includes(result.status))throw Error('Reset not authorized.');
+          const nextId=globalThis.crypto.randomUUID();
+          await window.Capacitor.Plugins.Preferences.set({key:sandboxKey,value:nextId});
+          if(!active())return;
+          sandboxAttempt=nextId;resetAllowed=false;sandboxLocked=false;edit.disabled=false;
+          acceptance.clear();
+          for(const input of agreements.querySelectorAll('input')){input.checked=false;input.disabled=input.name!=='mediaConsent'&&!input.closest('section')?.querySelector('details')?.open;}
+          sandboxNote.textContent='New test reference created. Review and accept the agreements again.';
+        }catch{if(active()){resetAllowed=false;sandboxNote.textContent='Unable to reset safely. Recover the original test entry.';}}
+        finally{if(active()){busy=false;sandboxRecover.disabled=false;updateAgreementStatus();}}
+      };
       async function checkSandbox(){
         try{
           const {result,userId}=await sandboxRequest('GET');
@@ -460,6 +492,7 @@
           const preferences=window.Capacitor?.Plugins?.Preferences;
           if(!preferences||!globalThis.crypto?.randomUUID)return;
           const key='gallaspy-championship-sandbox-attempt-v1:'+userId;
+          sandboxKey=key;
           const saved=await preferences.get({key});
           if(!active())return;
           const valid=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -470,7 +503,8 @@
           sandboxReady=true;
           sandboxPanel.hidden=false;
           sandboxRecover.disabled=false;
-          updateAgreementStatus();
+          if(saved.value)await runSandbox('status');
+          if(active())updateAgreementStatus();
         }catch{/* Public registration remains available. */}
       }
 
