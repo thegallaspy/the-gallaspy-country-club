@@ -10,9 +10,9 @@
   // Move existing elements, keeping all established handlers, subscriptions and access checks.
   panel.querySelectorAll(':scope > .gd-pulse-label').forEach(el=>el.remove());
   const block=(id,label,title,...children)=>{const wrap=make('section','gg-home-section');wrap.id=id;const head=make('header','gg-home-section-head');const heading=make('h2','',title);heading.id=id+'-title';head.append(make('p','gg-home-kicker',label),heading);wrap.setAttribute('aria-labelledby',heading.id);wrap.append(head,...children);return wrap;};
-  const clubhouse=block('ggHomePlay','01 / PLAY','Your next round',quick,weather,round);
-  const competitions=block('ggHomeCompete','02 / COMPETE','The Gallaspy™',event);
-  const social=block('ggHomeGather','03 / GATHER','Around the Club',community,account);
+  const clubhouse=block('ggHomePlay','PLAY','Your next round',quick,weather,round);
+  const competitions=block('ggHomeCompete','COMPETE','The Gallaspy™',event);
+  const social=block('ggHomeGather','GATHER','Around the Club',community,account);
   // The existing Today tab remains the home destination; tools and events retain their separate real routes.
   panel.append(hero,clubhouse,competitions,social);
   const host=quick.querySelector('button:nth-child(2)');if(host){host.querySelector('strong').textContent='Host your own round';host.querySelector('small').textContent='+200 points after verified completion';}
