@@ -58,7 +58,7 @@ export default function CommunityPage() {
   }, []);
   return <main className="g616-interior g2-interior g2-community"><div className="g2-container">
     <header className="g2-interior-header"><p className="g2-eyebrow">MY GALLASPY / DIGITAL CLUBHOUSE</p><h1>THE COMMUNITY.</h1><p>Good rounds. Great company. Share the moments that make the game yours.</p></header>
-    {!ready ? <p className="g2-auth-panel" role="status">Checking your account…</p> : !session ? <div className="g2-auth-panel"><p>Sign in with an active Gallaspy Golf Club membership to enter the members-only community.</p><Link href="/my-gallaspy" className="g2-line-link">Enter My Gallaspy →</Link></div> : <Clubhouse key={`${session.userId}:${session.token}`} token={session.token} userId={session.userId}/>}
+    {!ready ? <p className="g2-auth-panel" role="status">Checking your account…</p> : !session ? <div className="g2-auth-panel"><p>Sign in to MyGallaspy to discover golfers, share your game and connect with the community.</p><Link href="/my-gallaspy" className="g2-line-link">Enter My Gallaspy →</Link></div> : <Clubhouse key={`${session.userId}:${session.token}`} token={session.token} userId={session.userId}/>}
   </div></main>;
 }
 

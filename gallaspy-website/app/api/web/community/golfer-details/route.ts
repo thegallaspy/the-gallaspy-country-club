@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { GET as membership } from "@/app/api/mobile/membership/route";
+import { verifyCommunityAccount } from "@/lib/community/account-access";
 
 export const dynamic = "force-dynamic";
 const uuid = /^[a-f\d]{8}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{4}-[a-f\d]{12}$/i;
@@ -17,10 +17,9 @@ async function context(request: NextRequest) {
   const auth = createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data,error} = await auth.auth.getUser(token);
   if (error || !data.user) return {error:reply({success:false,error:"Authentication required."},401)};
-  const verified = await membership(request);
-  if (!verified.ok) return {error:reply({success:false,error:"Membership verification unavailable."},verified.status)};
-  if ((await verified.json()).membership?.is_official_member !== true) return {error:reply({success:false,error:"Active club membership required."},403)};
-  return {viewer:data.user.id,admin:createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}})};
+  const access = await verifyCommunityAccount(request);
+  if (!access.allowed) return {error:reply({success:false,error:access.error},access.status)};
+  return {viewer:data.user.id,officialMember:access.officialMember,admin:createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}})};
 }
 
 export async function GET(request: NextRequest) {
@@ -29,6 +28,9 @@ export async function GET(request: NextRequest) {
     if (ctx.error) return ctx.error;
     const target = request.nextUrl.searchParams.get("user_id") ?? ctx.viewer;
     if (!uuid.test(target)) return reply({success:false,error:"Invalid golfer."},400);
+    // Preserve the existing member audience for shared optional details.
+    if (target !== ctx.viewer && !ctx.officialMember)
+      return reply({success:true,details:null});
     const {data,error} = await ctx.admin.rpc("gallaspy_read_golfer_details",{viewer:ctx.viewer,target});
     if (error) throw error;
     return reply({success:true,details:data?.[0] ?? null});

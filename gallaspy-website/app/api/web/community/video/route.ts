@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { GET as membership } from "@/app/api/mobile/membership/route";
+import { verifyCommunityAccount } from "@/lib/community/account-access";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,9 +21,8 @@ async function context(request:NextRequest) {
   const auth=createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data,error}=await auth.auth.getUser(token);
   if(error||!data.user)return {error:reply({success:false,error:"Authentication required."},401)};
-  const verified=await membership(request);
-  if(!verified.ok)return {error:reply({success:false,error:"Membership verification unavailable."},verified.status)};
-  if((await verified.json()).membership?.is_official_member!==true)return {error:reply({success:false,error:"Active club membership required."},403)};
+  const access=await verifyCommunityAccount(request);
+  if(!access.allowed)return {error:reply({success:false,error:access.error},access.status)};
   return {viewer:data.user.id,admin:createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}})};
 }
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { GET as membership } from "@/app/api/mobile/membership/route";
+import { verifyCommunityAccount } from "@/lib/community/account-access";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -99,9 +99,8 @@ export async function GET(request: NextRequest) {
     const admin = createClient(url, secret, options);
 
     if (search !== null) {
-      const verification = await membership(request);
-      if (!verification.ok) return respond({success:false,error:"Membership verification unavailable."},verification.status);
-      if ((await verification.json()).membership?.is_official_member !== true) return respond({success:false,error:"Active club membership required."},403);
+      const access = await verifyCommunityAccount(request);
+      if (!access.allowed) return respond({success:false,error:access.error},access.status);
       const {data: blocked, error: blockError} = await admin
         .from("gallaspy_community_blocks").select("blocker_id,blocked_id")
         .or(`blocker_id.eq.${viewerId},blocked_id.eq.${viewerId}`);

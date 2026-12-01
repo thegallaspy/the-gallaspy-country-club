@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { verifyCommunityAccount } from "@/lib/community/account-access";
 export const dynamic = "force-dynamic";
 const noStore = {"Cache-Control":"private, no-store"};
 async function proxy(request:NextRequest,context:{params:Promise<{endpoint:string[]}>}){
@@ -10,10 +11,8 @@ async function proxy(request:NextRequest,context:{params:Promise<{endpoint:strin
  if (!authorization?.startsWith("Bearer "))return NextResponse.json({success:false,error:"Sign in to My Gallaspy."},{status:401,headers:noStore});
  try{
    const origin="https://thegallaspy.com";
-   const member=await fetch(`${origin}/api/mobile/membership`,{headers:{Authorization:authorization},cache:"no-store"});
-   if(!member.ok)return NextResponse.json({success:false,error:"Unable to verify your club membership."},{status:member.status===401?401:503,headers:noStore});
-   const data=await member.json();
-   if(data?.membership?.is_official_member!==true)return NextResponse.json({success:false,error:"This community is available to active Gallaspy Golf Club members."},{status:403,headers:noStore});
+   const access=await verifyCommunityAccount(request);
+   if(!access.allowed)return NextResponse.json({success:false,error:access.error},{status:access.status,headers:noStore});
    const endpointUrl=new URL(`${origin}/api/mobile/community/${endpoint[0]}`);
    endpointUrl.search=request.nextUrl.search;
    if(endpoint[0]==="photo-post") {
