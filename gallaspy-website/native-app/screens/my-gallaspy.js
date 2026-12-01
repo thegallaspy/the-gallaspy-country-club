@@ -208,6 +208,65 @@
     });
   }
 
+
+  // GALLASPY V3.39 ACCOUNT RESOURCES
+  const accountSettings = $("mySettingsPanel");
+
+  if (accountSettings) {
+    const resources = document.createElement("section");
+    resources.className = "my-panel gg339-account-resources";
+    resources.setAttribute("aria-label", "Account and privacy resources");
+
+    const heading = document.createElement("h3");
+    heading.textContent = "ACCOUNT & PRIVACY";
+
+    const feedback = document.createElement("p");
+    feedback.setAttribute("role", "status");
+    feedback.setAttribute("aria-live", "polite");
+
+    resources.append(heading);
+
+    async function openResource(path) {
+      feedback.textContent = "";
+
+      const url = new URL(path, "https://thegallaspy.com");
+
+      if (url.origin !== "https://thegallaspy.com") return;
+
+      try {
+        if (window.Capacitor?.isNativePlatform?.()) {
+          const browser = window.Capacitor?.Plugins?.Browser;
+
+          if (!browser?.open) {
+            throw new Error("Unable to open this resource.");
+          }
+
+          await browser.open({ url: url.href });
+        } else {
+          window.location.assign(url.href);
+        }
+      } catch {
+        feedback.textContent =
+          "Unable to open this resource. Please try again.";
+      }
+    }
+
+    for (const [label, route] of [
+      ["Privacy policy", "/privacy"],
+      ["Terms and conditions", "/terms"],
+      ["Contact club support", "/contact"]
+    ]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label + " →";
+      button.addEventListener("click", () => openResource(route));
+      resources.append(button);
+    }
+
+    resources.append(feedback);
+    accountSettings.append(resources);
+  }
+
   const settingsPanel = $("mySettingsPanel");
   const dashboardContent = document.querySelector(".my-dashboard-content");
   const cloudProfile = $("myCloudProfile");
