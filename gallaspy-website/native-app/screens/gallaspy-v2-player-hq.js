@@ -20,7 +20,7 @@
   const overview=$('myGolfPerformance'),season=$('mySeasonStats'),year=$('myGolfYear'),passport=$('myGolfPassport');
   if(!overview)return;
   const hero=el('section','gg21-hero'),heroStats=el('div','gg21-grid');
-  hero.append(el('small','gg21-kicker','THE GALLASPY / PLAYER HQ'),el('h3','','Your golf. Your legacy.'),heroStats,btn('Explore season analytics →',()=>window.gallaspyMyDashboard?.showView('golf')));
+  const analytics=btn('Explore season analytics →',()=>window.gallaspyMyDashboard?.showView('golf'));hero.append(el('small','gg21-kicker','THE GALLASPY / PLAYER HQ'),el('h3','','Your golf. Your legacy.'),heroStats,analytics);
   overview.prepend(hero);
   const firstScorecard = overview.querySelector(".ng5-first-round");
   if (firstScorecard) heroStats.before(firstScorecard);
@@ -46,6 +46,7 @@
         ) / eighteen.length * 10) / 10
       : null;
 
+    heroStats.hidden=s.rounds===0;analytics.hidden=s.rounds===0;overview.classList.toggle("gg-first-use",s.rounds===0);
     metrics(heroStats,[
       ['Holes',s.holes],
       ['Courses',s.courses],
