@@ -189,6 +189,10 @@ export async function GET(request: NextRequest) {
     let founderVerified = false;
     const suspended = membership?.membership_status === "suspended";
 
+    if (!serviceKey && user.email_confirmed_at && user.is_anonymous !== true && !suspended) {
+      return respond({ success: false, error: "Club access verification unavailable." }, 503);
+    }
+
     if (serviceKey &&
         user.email_confirmed_at &&
         user.is_anonymous !== true &&
@@ -208,9 +212,11 @@ export async function GET(request: NextRequest) {
         .eq("role", "owner")
         .maybeSingle();
 
-      if (!roleError) {
-        founderVerified = role?.role === "owner";
+      if (roleError) {
+        console.error("Club role verification failed:", roleError.code);
+        return respond({ success: false, error: "Club access verification unavailable." }, 503);
       }
+      founderVerified = role?.role === "owner";
     }
 
     const access = {
