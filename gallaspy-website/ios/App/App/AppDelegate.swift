@@ -55,7 +55,12 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
    until verified transaction handlers are connected. */
 
 @objc(GallaspyPaymentPlugin)
-public class GallaspyPaymentPlugin: CAPPlugin, CAPBridgedPlugin {
+public class GallaspyPaymentPlugin: CAPPlugin, CAPBridgedPlugin,
+    SQIPCardEntryViewControllerDelegate {
+
+    private var pendingCall: CAPPluginCall?
+    private var paymentController: UINavigationController?
+    private var receivedSandboxToken = false
 
     public let identifier = "GallaspyPaymentPlugin"
     public let jsName = "GallaspyPayment"
@@ -64,14 +69,126 @@ public class GallaspyPaymentPlugin: CAPPlugin, CAPBridgedPlugin {
         CAPPluginMethod(
             name: "getCapabilities",
             returnType: CAPPluginReturnPromise
+        ),
+        CAPPluginMethod(
+            name: "testSandboxCardEntry",
+            returnType: CAPPluginReturnPromise
         )
     ]
+
+
+    // Development-only card-entry verification.
+    // Never sends a payment token or submits a charge.
+
+    @objc public func testSandboxCardEntry(_ call: CAPPluginCall) {
+        #if DEBUG
+
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self else {
+                call.reject("Payment interface unavailable.")
+                return
+            }
+
+            guard self.pendingCall == nil else {
+                call.reject("Another card entry session is active.")
+                return
+            }
+
+            guard let applicationID = call.getString("applicationId"),
+                  applicationID.hasPrefix("sandbox-sq0idb-"),
+                  applicationID.count > 20 else {
+                call.reject("A valid Square Sandbox application ID is required.")
+                return
+            }
+
+            guard let presenter = self.bridge?.viewController,
+                  presenter.viewIfLoaded?.window != nil,
+                  presenter.presentedViewController == nil else {
+                call.reject("Close the current screen before testing card entry.")
+                return
+            }
+
+            SQIPInAppPaymentsSDK.squareApplicationID = applicationID
+
+            let theme = SQIPTheme()
+            let entry = SQIPCardEntryViewController(theme: theme)
+
+            entry.delegate = self
+            entry.collectPostalCode = true
+
+            let navigation = UINavigationController(
+                rootViewController: entry
+            )
+
+            navigation.modalPresentationStyle = .fullScreen
+            navigation.isModalInPresentation = true
+
+            self.pendingCall = call
+            self.receivedSandboxToken = false
+            self.paymentController = navigation
+
+            presenter.present(navigation, animated: true)
+        }
+
+        #else
+
+        call.reject("Sandbox card entry is disabled in release builds.")
+
+        #endif
+    }
+
+    public func cardEntryViewController(
+        _ cardEntryViewController: SQIPCardEntryViewController,
+        didObtain cardDetails: SQIPCardDetails,
+        completionHandler: @escaping (Error?) -> Void
+    ) {
+        receivedSandboxToken = !cardDetails.nonce.isEmpty
+
+        // No token is retained, returned to JavaScript,
+        // logged or submitted to a payment endpoint.
+
+        completionHandler(
+            NSError(
+                domain: "GallaspySandbox",
+                code: 1,
+                userInfo: [
+                    NSLocalizedDescriptionKey:
+                    receivedSandboxToken
+                    ? "Sandbox token received. No payment was submitted. Close this test to continue."
+                    : "Token verification unsuccessful."
+                ]
+            )
+        )
+    }
+
+    public func cardEntryViewController(
+        _ cardEntryViewController: SQIPCardEntryViewController,
+        didCompleteWith status: SQIPCardEntryCompletionStatus
+    ) {
+        let call = pendingCall
+        let received = receivedSandboxToken
+
+        pendingCall = nil
+        receivedSandboxToken = false
+
+        let controller = paymentController
+        paymentController = nil
+
+        controller?.dismiss(animated: true)
+
+        call?.resolve([
+            "sandboxTest": true,
+            "tokenizationVerified": received,
+            "paymentSubmitted": false
+        ])
+    }
 
     @objc public func getCapabilities(_ call: CAPPluginCall) {
         call.resolve([
             "bridgeAvailable": true,
             "platform": "ios",
             "cardEntryEnabled": false,
+            "sandboxCardEntryAvailable": _isDebugAssertConfiguration(),
             "paymentEnabled": false
         ])
     }
