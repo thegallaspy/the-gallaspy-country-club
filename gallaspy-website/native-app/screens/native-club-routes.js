@@ -113,7 +113,7 @@
     size.name='shirtSize';
     size.required=true;
 
-    for(const value of ['','S','M','L','XL','2XL','3XL']){
+    for(const value of ["", "Small", "Medium", "Large", "XL", "2XL", "3XL"]){
       const option=el('option',value||'Select your size');
       option.value=value;
       size.append(option);
@@ -186,6 +186,7 @@
       agreements.append(agreementStatus);
 
       const acceptance=new Map();
+      const acknowledgmentText={"acceptedTerms": "I have read and agree to the Participant Terms & Conditions.", "acceptedRefund": "I have read and agree to the Refund & Cancellation Policy, including the April 22, 2027 refund deadline.", "acceptedWaiver": "I have read and voluntarily agree to the Liability Waiver & Assumption of Risk.", "acceptedRules": "I have read and agree to comply with the Official Tournament Rules."};
       const agreementFields=[
         'acceptedTerms',
         'acceptedRefund',
@@ -281,7 +282,7 @@
 
             label.append(
               checkbox,
-              el('span','I have reviewed and accept this agreement.')
+              el('span',acknowledgmentText[doc.acceptanceField])
             );
 
             details.addEventListener('toggle',()=>{
@@ -303,6 +304,41 @@
             panel.append(details,label);
             agreements.append(panel);
           }
+
+          const mediaPanel=el('section');
+          mediaPanel.className='gg342-agreement-panel';
+
+          mediaPanel.append(
+            el('h4','Photography & video'),
+            el('p','Optional authorization. Not required to register.')
+          );
+
+          const mediaLabel=el('label');
+          mediaLabel.className='gg342-agreement-consent';
+
+          const mediaCheckbox=el('input');
+          mediaCheckbox.type='checkbox';
+          mediaCheckbox.name='mediaConsent';
+          mediaCheckbox.checked=false;
+          mediaCheckbox.required=false;
+
+          mediaLabel.append(
+            mediaCheckbox,
+            el('span',"I authorize The Gallaspy Development Group, LLC to use photographs or video of me from the event for reasonable promotional and archival purposes.")
+          );
+
+          mediaCheckbox.onchange=()=>{
+            if(current!==generation||
+               !agreements.isConnected)return;
+
+            acceptance.set(
+              'mediaConsent',
+              mediaCheckbox.checked
+            );
+          };
+
+          mediaPanel.append(mediaLabel);
+          agreements.append(mediaPanel);
 
           updateAgreementStatus();
 
@@ -338,6 +374,8 @@
 
       edit.onclick=()=>{
         if(current!==generation)return;
+        acceptance.clear();
+        reviewedDocuments=[];
         review.replaceChildren();
         review.hidden=true;
         playerForm.hidden=false;

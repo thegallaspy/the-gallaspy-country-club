@@ -201,6 +201,33 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // V3.42 D3 — Verify the completed Square transaction.
+
+    const paymentVerified =
+      payment.amount_money?.amount === PLAYER_PRICE_CENTS &&
+      payment.amount_money?.currency === "USD" &&
+      payment.location_id === locationId &&
+      payment.reference_id === registrationReference;
+
+    if (!paymentVerified) {
+      console.error(
+        "Championship payment verification mismatch.",
+        { paymentId: payment.id }
+      );
+
+      return NextResponse.json(
+        {
+          error:
+            "Your payment requires verification. Do not submit another payment. Contact The Gallaspy with your payment reference.",
+          paymentSucceeded: true,
+          requiresReconciliation: true,
+          paymentId: payment.id,
+          receiptUrl: payment.receipt_url || null,
+        },
+        { status: 409 }
+      );
+    }
+
     const policiesAcceptedAt =
       new Date().toISOString();
 
@@ -309,7 +336,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "Unable to process payment. Please try again.",
+          "We could not verify the outcome of this payment. Do not submit another payment until the original transaction has been checked.",
+        requiresReconciliation: true,
       },
       { status: 500 }
     );
