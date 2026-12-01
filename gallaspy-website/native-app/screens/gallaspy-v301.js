@@ -79,6 +79,8 @@
       if (icon) toggle.append(icon.cloneNode(true));
       toggle.append(document.createTextNode('Find golfers'));
       feedTitle.before(titleRow); titleRow.append(feedTitle,toggle);
+      // The selected FEED segment already names this destination.
+      feedTitle.classList.add('gg-redundant-feed-title');
       discovery.hidden = true;
       toggle.addEventListener('click', () => {
         discovery.hidden = !discovery.hidden;
