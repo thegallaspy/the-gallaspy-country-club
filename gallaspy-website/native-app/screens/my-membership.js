@@ -62,7 +62,7 @@
     founder.textContent = founderNumber;
     membershipDestination = verified ? "/my-gallaspy/benefits" : "/membership";
     const action = $("myMembership");
-    if (action) action.textContent = isFounder
+    if (action) action.textContent = membershipStatus === "COULDN’T LOAD MEMBERSHIP" ? "TRY AGAIN" : isFounder
       ? "VIEW EXCLUSIVE COLLECTIONS →"
       : verified
         ? "VIEW MEMBER BENEFITS →"
@@ -129,8 +129,8 @@
 
     if (!auth?.getUser || !auth?.getMembership) {
       display({
-        text: "Membership verification is currently unavailable.",
-        membershipStatus: "UNAVAILABLE"
+        text: "Couldn’t load membership. Try again.",
+        membershipStatus: "COULDN’T LOAD MEMBERSHIP"
       });
       return;
     }
@@ -181,9 +181,9 @@
 
       if (!result.membership_found || !result.membership) {
         display({
-          text: "Your Gallaspy app account is active. Explore Standard Membership for club benefits.",
+          text: "Your Gallaspy Player ID is active. Explore membership for priority registration and eligible apparel discounts.",
           membershipStatus: "GALLASPY GOLFER",
-          benefitsText: "Discover what it means to belong to The Gallaspy."
+          benefitsText: "Official members receive priority registration and discounts on eligible apparel."
         });
         return;
       }
@@ -230,14 +230,15 @@
       if (version !== requestVersion) return;
 
       display({
-        text: "Unable to verify membership right now. Please try again later.",
-        membershipStatus: "UNAVAILABLE"
+        text: "Couldn’t load membership. Check your connection and try again.",
+        membershipStatus: "COULDN’T LOAD MEMBERSHIP"
       });
     }
   }
 
   $("myMembership")?.addEventListener("click", () => {
     // The website verifies membership independently. Never activate it client-side.
+    if (status.textContent === "COULDN’T LOAD MEMBERSHIP") { void refresh(); return; }
     if (status.textContent === "FOUNDING PRESIDENT") {
       window.showNativeScreen?.("shop");
       return;
