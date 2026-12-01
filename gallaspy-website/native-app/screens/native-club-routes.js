@@ -181,14 +181,149 @@
         el('p','The following official documents must be reviewed and accepted before payment.')
       );
 
-      for(const documentName of [
-        'Participant Terms',
-        'Refund & Cancellation Policy',
-        'Liability Waiver',
-        'Official Tournament Rules'
-      ]){
-        agreements.append(el('p',documentName));
+      const agreementStatus=el('p','Loading official tournament documents…');
+      agreementStatus.setAttribute('role','status');
+      agreements.append(agreementStatus);
+
+      const acceptance=new Map();
+      const agreementFields=[
+        'acceptedTerms',
+        'acceptedRefund',
+        'acceptedWaiver',
+        'acceptedRules'
+      ];
+
+      let reviewedDocuments=[];
+
+      function updateAgreementStatus(){
+        const accepted=agreementFields.filter(
+          key=>acceptance.get(key)===true
+        ).length;
+
+        agreementStatus.textContent=
+          accepted+' of 4 required agreements acknowledged. '+
+          'Payment is not enabled in this build.';
       }
+
+      async function loadAgreements(){
+        try{
+          const response=await fetch(
+            './data/championship-agreements.json',
+            {cache:'no-store'}
+          );
+
+          if(!response.ok)throw Error('Documents unavailable.');
+
+          const data=await response.json();
+
+          if(current!==generation||
+             !dialog.open||
+             !agreements.isConnected)return;
+
+          if(!Array.isArray(data.documents)||
+             data.documents.length!==4||
+             agreementFields.some(key=>
+               data.documents.filter(
+                 doc=>doc.acceptanceField===key
+               ).length!==1
+             )){
+            throw Error('Invalid tournament agreement configuration.');
+          }
+
+          for(const doc of data.documents){
+            if(!Array.isArray(doc.sections)||
+               !doc.sections.length||
+               !/^[a-f0-9]{64}$/.test(doc.contentHash||'')){
+              throw Error('Incomplete tournament agreement.');
+            }
+          }
+
+          reviewedDocuments=data.documents;
+
+          for(const doc of reviewedDocuments){
+            const panel=el('section');
+            panel.className='gg342-agreement-panel';
+
+            const details=el('details');
+            const heading=el('summary',doc.title);
+
+            details.append(heading);
+
+            details.append(el(
+              'p',
+              doc.lastUpdated
+                ? 'Last updated: '+doc.lastUpdated
+                : 'Tournament rules · Current bundled revision'
+            ));
+
+            for(const section of doc.sections){
+              details.append(
+                el('h4',
+                  (section.number?section.number+' / ':'')+
+                  section.title
+                ),
+                el('p',section.text)
+              );
+            }
+
+            for(const notice of doc.notices||[]){
+              const note=el('p',notice);
+              note.className='gg342-payment-notice';
+              details.append(note);
+            }
+
+            const label=el('label');
+            label.className='gg342-agreement-consent';
+
+            const checkbox=el('input');
+            checkbox.type='checkbox';
+            checkbox.disabled=true;
+
+            label.append(
+              checkbox,
+              el('span','I have reviewed and accept this agreement.')
+            );
+
+            details.addEventListener('toggle',()=>{
+              if(details.open)checkbox.disabled=false;
+            });
+
+            checkbox.onchange=()=>{
+              if(current!==generation||
+                 !agreements.isConnected)return;
+
+              acceptance.set(
+                doc.acceptanceField,
+                checkbox.checked
+              );
+
+              updateAgreementStatus();
+            };
+
+            panel.append(details,label);
+            agreements.append(panel);
+          }
+
+          updateAgreementStatus();
+
+          agreements.append(el(
+            'p',
+            'These acknowledgments are for interface testing only. '+
+            'No acceptance or registration has been submitted.'
+          ));
+
+        }catch(error){
+          if(current!==generation||
+             !agreements.isConnected)return;
+
+          acceptance.clear();
+          reviewedDocuments=[];
+          agreementStatus.textContent=
+            error.message||'Unable to load tournament documents.';
+        }
+      }
+
+      void loadAgreements();
 
       review.append(agreements);
 

@@ -648,3 +648,61 @@ dialog.gg342-championship-registration {
 .native-route-content button:disabled {
   opacity: .55;
 }
+
+
+/* V3.42 D2: Native tournament agreement reader */
+
+.gg342-agreement-panel {
+  background: #10263f;
+  border: 1px solid #53677b;
+  border-radius: 10px;
+  padding: 14px;
+  margin: 12px 0;
+}
+
+.gg342-agreement-panel summary {
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.5;
+  padding: 8px 0;
+  cursor: pointer;
+}
+
+.gg342-agreement-panel details h4 {
+  font-size: 15px;
+  color: #e7c680 !important;
+  margin: 18px 0 8px;
+}
+
+.gg342-agreement-panel details p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: #e3ebf3 !important;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.gg342-agreement-consent {
+  display: flex !important;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+  color: #fff !important;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #53677b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.gg342-agreement-consent input[type=checkbox] {
+  appearance: auto !important;
+  -webkit-appearance: checkbox !important;
+  width: 22px !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  flex: 0 0 22px;
+  accent-color: #268263;
+  margin: 0;
+}
