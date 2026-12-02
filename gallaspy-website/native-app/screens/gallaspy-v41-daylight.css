@@ -938,3 +938,15 @@ body dialog.gg56-briefing::backdrop{background:#0b122199;backdrop-filter:blur(5p
 .gg56-game-hud{padding:9px 12px;border:1px solid #d4af37;border-radius:14px;background:#0b1221;color:#fff!important;font:700 12px/1.4 'JetBrains Mono',monospace;margin:8px 0}
 .gg56-game-hud[hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.gg56-briefing[open]{animation:gg56-enter .22s ease-out}.gg56-briefing button{transition:scale .18s cubic-bezier(.2,.8,.2,1.2)}.gg56-briefing button:active{scale:.97}@keyframes gg56-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
+
+/* Flagship photographic surfaces: keep existing control and route ownership. */
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-gps{background:linear-gradient(0deg,#071b17ed,transparent 80%),url('../assets/3d/gps-green-topdown.png') center/cover no-repeat,#164533!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-gps .gg43-green-art{visibility:hidden!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-score-tile{background:linear-gradient(0deg,#052a1cee 5%,transparent 75%),url('../assets/3d/resume-round-tee.png') center/cover no-repeat,#164533!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-tech:has(.gg43-flight-art){background:linear-gradient(0deg,#0b1221ed 10%,transparent 80%),url('../assets/3d/shot-tracer-fairway.png') center/cover no-repeat,#152b37!important}
+html body[data-gg41][data-gg4] #nativeContent .gg41-slider::-webkit-slider-thumb{background:url('../assets/3d/golf-ball-slider-thumb.png') center/contain no-repeat,radial-gradient(circle at 30% 25%,white,#cbd5db)!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>button{min-height:152px!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions>[data-gg-schedule-action=host]{height:50px!important;min-height:50px!important;max-height:50px!important;border-radius:25px!important;padding:4px 8px!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions>[data-gg-schedule-action=host] svg{width:18px!important;height:18px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg54-gps-art{background:linear-gradient(90deg,#081b18ee,transparent 85%),url('../assets/3d/gps-green-topdown.png') center/cover no-repeat,#143d2c!important}
