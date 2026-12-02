@@ -958,3 +958,28 @@ body #nativeContent #communityTimelineView .gg-community-kicker {color:#ff8a89!i
 body #nativeContent #communityTimelineView .gg301-feed-title {margin-block:4px!important}
 body #nativeContent #communityTimelineView .gg301-search-toggle {justify-content:center!important;min-height:44px!important}
 body .app #nativeContent {scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
+
+/* Release acceptance: native shell and compact editorial Feed. */
+body .app>.topbar :is(.club-name,.eyebrow){font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif!important}
+body .app>.topbar .eyebrow{font-weight:700!important;letter-spacing:.045em!important}
+body .app>.topbar .club-name{font-weight:750!important;font-size:13px!important}
+body .app>.tabbar .tabs>.tab{border-radius:8px!important;box-shadow:none!important}
+body .app>.tabbar .tabs>.tab:is(.active,[aria-current=page]){background:#243d54!important;box-shadow:inset 0 -3px #e7c680!important}
+body .app>.tabbar .tabs>.tab:not(.active):not([aria-current=page]){background:transparent!important;box-shadow:none!important;border-color:transparent!important}
+body #nativeContent .gallaspy-play-page-header{position:relative!important;inset:auto!important;padding-top:12px!important;margin-top:0!important;scroll-margin-top:12px}
+body #nativeContent .gallaspy-play-page-title{font-size:clamp(23px,6vw,32px)!important;line-height:1.2!important;letter-spacing:-.035em!important}
+body #nativeContent #playToggleRounds[hidden],body #nativeContent #communityTimelineView .gg301-feed-title[hidden],body #nativeContent #myDashboardNavigation .gg229-meta[hidden]{display:none!important}
+body #nativeContent #communityTimelineView .gg-final-feed-tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-block:6px}
+body #nativeContent #communityTimelineView .gg-final-feed-tools button{width:100%!important;min-width:0!important;min-height:44px!important;margin:0!important;padding:8px!important;font-size:13px!important;white-space:normal!important}
+body #nativeContent #communityTimelineView .gg330-club-updates{padding:8px 10px!important;gap:4px 8px!important;margin-block:6px!important}
+body #nativeContent #communityTimelineView .gg330-club-updates h3{font-size:13px!important;line-height:1.25!important}
+body #nativeContent #communityTimelineView .gg330-club-updates button{min-height:44px!important;font-size:12px!important}
+body #nativeContent #communityTimelineView .gg-community-kicker{display:none!important}
+body #nativeContent #communityTimelineView .gg335-feed-heading{margin-block:8px!important}
+body #nativeContent #communityTimelineView .gg335-feed-heading .community-feed-heading{font-size:18px!important}
+body #nativeContent #playClubRounds .round-card{padding:14px!important;gap:8px!important;margin-block:8px!important;box-shadow:none!important}
+body #nativeContent #playClubRounds .round-card h3{font-size:20px!important;line-height:1.25!important}
+body #nativeContent #playClubRounds .round-card .round-register{min-height:44px!important;padding:10px!important}
+body #nativeContent #myMembershipSection.my-app-account-only .my-membership-details>div:not(:has(#myMembershipStatus)){display:none!important}
+@media(max-width:340px){body #nativeContent #communityTimelineView .gg-final-feed-tools{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){body .app .tabbar *,body #nativeContent .gg-final-feed-tools *{transition:none!important;animation:none!important}}
