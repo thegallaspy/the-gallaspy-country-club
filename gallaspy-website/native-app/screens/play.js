@@ -686,8 +686,7 @@
     if (!requireGolfer()) return;
     form.hidden = false;
     void refreshSnapshotOwner();
-    const mode=form.querySelector('.gg-round-mode');
-    if(mode && mode.getAttribute('aria-pressed')==='false') mode.click();
+    // Respect the saved global sunlight preference when resuming a round.
     if (launch) launch.hidden = true;
 
     const content = document.getElementById("nativeContent");
@@ -892,7 +891,7 @@
       const owner = tokenOwner(snap.token);
       if (!owner) { status.textContent="Sign in again to save course data."; return; }
       course.value=snap.data.course.name; holeCount=count; roundLength.value=String(count); selectedHole=selectedNine=0;
-      courseSnapshot={owner, courseName:course.value, teeName:t.name, provisional:snap.data.provisional===true, holes:rows.map(h=>({number:h.number,par:h.par,yards:h.yards,hcp:Number.isInteger(h.hcp)?h.hcp:null}))};
+      courseSnapshot={owner, courseId:selected.id, courseName:course.value, teeName:t.name, provisional:snap.data.provisional===true, holes:rows.map(h=>({number:h.number,par:h.par,yards:h.yards,hcp:Number.isInteger(h.hcp)?h.hcp:null}))};
       snapshotVisible=true;
       pars.fill(4); rows.forEach((h,i)=>{pars[i]=h.par;}); renderHoles(); saveDraft(); updateScoreboard();
       status.textContent=`Loaded ${t.name} tees · ${count} holes. Tee data stored with your personal draft when device storage succeeds.`;
