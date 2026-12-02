@@ -137,6 +137,8 @@ function init(){
   const scene=el('img','gg43-tee-scene');scene.src='./assets/gallaspy-tee-platform.svg';scene.alt='';
   const mark=el('img','gg43-tee-mark');mark.src='./assets/falcon-G.png';mark.alt='';
   turf.append(scene,mark);
+  // Use the photographic asset only after it loads; retain original official-mark fallback.
+  const photo=new Image();photo.onload=()=>{scene.src=photo.src;turf.classList.add('gg-photo-turf');mark.hidden=true;};photo.src='./assets/3d/turf-tee-hero.png';
   return turf;
  };
  const playIcon=q('.tabbar [data-route="/play"] svg');
