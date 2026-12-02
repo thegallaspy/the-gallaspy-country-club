@@ -6,7 +6,7 @@ const el=(tag,cls,copy)=>{const n=document.createElement(tag);if(cls)n.className
 const button=(cls,copy,fn)=>{const n=el('button',cls,copy);n.type='button';n.addEventListener('click',fn);return n;};
 const openEvent=view=>window.openGallaspyEventHub?.(view);
 function ticketDate(round){const raw=round.date||'';if(/^\d{4}-\d{2}-\d{2}$/.test(raw)){const d=new Date(raw+'T12:00:00Z');if(Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===raw)return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(d).toUpperCase();}return 'DATE TBD';}
-function openBag(){document.querySelector('.tabbar [data-route="/my-gallaspy"]')?.click();const bag=[...($('myDashboardNavigation')?.querySelectorAll('button')||[])].find(b=>/^my bag\b/i.test(b.textContent.trim()));if(bag)bag.click();else window.gallaspyMyDashboard?.showView('overview');}
+function openBag(){document.querySelector('.tabbar [data-route="/my-gallaspy"]')?.click();const bag=q('#myDashboardNavigation [data-gg414-tile=bag]')||[...($('myDashboardNavigation')?.querySelectorAll('button')||[])].find(b=>/^my bag\b/i.test(b.textContent.trim()));if(bag)bag.click();else window.gallaspyMyDashboard?.showView('overview');}
 function radar(){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 180 112');svg.classList.add('gg412-radar');
  const node=(tag,attrs)=>{const n=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,String(v));svg.append(n);return n;};
@@ -76,19 +76,19 @@ function init(){
  // V4.14: retain original controls in their original navigation context.
  if(nav){
   const shortcuts=el('div','gg414-play-shortcuts');shortcuts.setAttribute('role','group');shortcuts.setAttribute('aria-label','Golf tools');
-  const rules=q('[data-play-target="playGolfRules"]',nav),progress=q('[data-play-target="playProgressSection"]',nav),range=q('.gg18-range',nav);
+  const rules=q('[data-play-target="playGolfRules"]',nav),progress=q('[data-play-target="playProgressSection"]',nav),range=q('.gg18-launch',nav);
   if(rules)shortcuts.append(rules);
   if(progress){progress.classList.add('gg414-retired');shortcuts.append(button('gg414-progress','My progress',()=>{q('.tabbar [data-route="/my-gallaspy"]')?.click();q('#myDashboardNavigation [data-my-view="golf"]')?.click();}));}
   if(range)shortcuts.append(range);
   nav.append(shortcuts);
-  for(const b of nav.querySelectorAll(':scope > button'))if(b.classList.contains('gg4-tool-row')&&(/^(Host (your own |a )?round|Find a round|Gallaspy rounds|My rounds|Calendar|Championship I|The Gallaspy Cup|My progress)$/i.test((q('span:not(.ng4-icon)',b)?.textContent||[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')).trim())||['playFoursomes','playClubRounds','playGolfCalendar','playProgressSection'].includes(b.dataset.playTarget)))b.classList.add('gg414-retired');
+  for(const b of nav.querySelectorAll(':scope > button'))if((/^(Host (your own |a )?round|Find a round|Gallaspy rounds|My rounds|Calendar|Championship I|The Gallaspy Cup|My progress)$/i.test((q('span:not(.ng4-icon)',b)?.textContent||[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')).trim())||['playFoursomes','playClubRounds','playGolfCalendar','playProgressSection'].includes(b.dataset.playTarget)))b.classList.add('gg414-retired');
  }
  const directory=$('myDashboardNavigation'),intro=$('myClubhouseIntro');
  if(directory&&intro){
   directory.classList.add('gg414-bento-directory');
   const originalBack=q('[data-my-view="overview"]',directory);
   const back=button('gg414-back','←',()=>originalBack?.click());back.setAttribute('aria-label','Back to profile');intro.prepend(back);
-  const syncBack=()=>{back.hidden=!originalBack||originalBack.hidden||!directory.classList.contains('my-v3-detail-open');};
+  const syncBack=()=>{back.hidden=!originalBack||originalBack.hidden;};
   new MutationObserver(syncBack).observe(directory,{attributes:true,attributeFilter:['class','hidden']});if(originalBack)new MutationObserver(syncBack).observe(originalBack,{attributes:true,attributeFilter:['hidden']});syncBack();
   const labels={golf:['My Golf','Scorecards & history'],passport:['Golf Passport','Courses & milestones'],bag:['My Bag','Club intelligence'],practice:['Practice','Range sessions'],points:['Club Points','Rewards & activity'],membership:['Membership','Club privileges'],flight:['Flight Log','Your year in golf']};
   const order=['flight','golf','passport','bag','practice','points','membership'];
@@ -99,7 +99,7 @@ function init(){
    const key=b.dataset.myView||({'my bag':'bag','practice':'practice','flight log':'flight'})[direct];
    if(!labels[key])continue;
    b.dataset.gg414Tile=key;b.classList.add('gg414-tile');tiles[key]=b;
-   // Keep direct text nodes intact for older account metadata consumers.
+   // Stable data keys preserve metadata lookup after wrapping the original label.
    for(const n of [...b.childNodes].filter(n=>n.nodeType===3)){if(n.textContent.trim()){const label=el('span','gg414-title',labels[key][0]);n.replaceWith(label);break;}}
    const sub=q('small',b);if(sub)sub.textContent=labels[key][1];else b.append(el('small','',labels[key][1]));
    const metric=el('span','gg414-metric','—');metric.setAttribute('aria-live','off');b.append(metric);
