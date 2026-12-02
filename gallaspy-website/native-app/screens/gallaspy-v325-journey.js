@@ -39,7 +39,7 @@
       return true;
     }
     window.gallaspyJourney={start};
-    if(score)score.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();start(window.gallaspyNextRound?.());},true);
+    if(score)score.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const next=window.gallaspyNextRound?.();const now=new Date();const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');start(next?.roundDate===today?next:null);},true);
     for(const event of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:next-round-changed','gallaspy:auth-changed','gallaspy:personal-storage-changed'])window.addEventListener(event,render);
     watch($('nativePlayScreen'),render,{attributes:true,attributeFilter:['hidden']});watch(nav,render,{attributes:true,attributeFilter:['hidden']});
     watch($('weatherLocation'),render,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['data-forecast-time']});
@@ -50,7 +50,7 @@
       if(/^Register\s*[↗→]?$/i.test(b.textContent.trim())){set(b,'Register for Championship');const actions=b.closest('.ng3-event-actions');if(actions&&!actions.previousElementSibling?.classList.contains('gg325-event-status'))actions.before(el('span','gg325-event-status','View registration details'));}
     }
     for(const b of document.querySelectorAll('[data-gallaspy-web-route="/invitational/register"]')){set(b,'Register for Championship →');}
-    const championship=q('.gg315-card[data-event="championship"]');if(championship&&!q('.gg325-event-status',championship))q('.gg315-open',championship)?.before(el('span','gg325-event-status','Player registration open'));
+    const championship=q('.gg315-card[data-event="championship"]');if(championship&&!q('.gg325-event-status',championship))q('.gg315-open',championship)?.before(el('span','gg325-event-status','View registration details'));
     const pulse=q('#ggHomePlay .gg-club-activity'), official=$('homeNextRoundName'), status=$('homeNextRoundStatus');
     if(pulse&&official&&status){
       const item=el('p','gg325-pulse-live');pulse.append(item);q('.gg-activity-rows',pulse)?.classList.add('gg325-hide');q('.gg318-pulse-summary',pulse)?.classList.add('gg325-hide');
