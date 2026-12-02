@@ -17,6 +17,9 @@ export async function GET(request: NextRequest) {
     const checked=await membershipStatus(request);
     if(!checked.ok)return reply({access:false,error:"Unable to verify your membership."},checked.status);
     const record=await checked.json(), member=record.membership;
+    if(record.success===true && record.access?.is_founder===true && record.access?.can_access_members_locker===true){
+      return reply({access:true,plan:"founder",paidThrough:null,founder:true});
+    }
     if(record.success!==true||member?.is_official_member!==true||member.access_status!=="active")return reply({access:false,error:"An active official Gallaspy membership is required."},403);
     const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     if(!url||!key)return reply({access:false,error:"Locker temporarily unavailable."},503);
