@@ -513,7 +513,9 @@
 
   const myRounds = $("foursomeMyRounds");
 
+  let mineGeneration = 0;
   async function loadMyFoursomes() {
+    const generation = ++mineGeneration;
     if (!myRounds) return;
 
     myRounds.replaceChildren(
@@ -523,38 +525,31 @@
     try {
       const result = await window.gallaspyAuth.foursomeRequest("/mine");
 
+      if (generation !== mineGeneration) return;
+      if (!Array.isArray(result.hosting) || !Array.isArray(result.joined)) throw new Error("Unable to verify your schedule.");
       myRounds.replaceChildren();
+      const confirmed = element("section", undefined, "gg-my-schedule-group");
+      const pendingGroup = element("section", undefined, "gg-my-schedule-group");
+      const past = element("details", undefined, "gg-my-schedule-group");
+      past.append(element("summary", "Other round activity"));
+      confirmed.append(element("h3", "Confirmed & hosting"));
+      pendingGroup.append(element("h3", "Pending requests & invites"));
+      myRounds.append(confirmed, pendingGroup);
+      const now = new Date();
+      const today = [now.getFullYear(),String(now.getMonth()+1).padStart(2,"0"),String(now.getDate()).padStart(2,"0")].join("-");
+      const upcoming = round => ["open","full"].includes(round.status) && /^\d{4}-\d{2}-\d{2}$/.test(round.round_date || "") && round.round_date >= today;
 
-      const refresh = element("button", "REFRESH");
-      refresh.type = "button";
-      refresh.addEventListener("click", loadMyFoursomes);
-      myRounds.append(refresh);
 
-      myRounds.append(
-        element("h4", "ROUNDS YOU’RE HOSTING")
-      );
 
       const hosting = Array.isArray(result.hosting)
         ? result.hosting
         : [];
 
-      if (!hosting.length) {
-        myRounds.append(
-          element(
-            "p",
-            "You haven't hosted an upcoming round yet."
-          ),
-          makeEmptyAction(
-            "CREATE A ROUND →",
-            tabs.host
-          )
-        );
-      }
-
       for (const round of hosting) {
         const card = element("article", undefined, "foursome-card");
 
         card.append(
+          element("span", upcoming(round) ? "Hosting" : "Hosted round", "foursome-spots"),
           element("h4", round.course_name),
           element("p", formatDate(round.round_date)),
           element("p", "TEE TIME: " + formatTime(round.tee_time)),
@@ -571,13 +566,13 @@
           ? round.requests
           : [];
 
-        const pending = round.status === "open"
+        const pending = upcoming(round) && round.status === "open"
           ? requests.filter(
               request => request.status === "pending"
             )
           : [];
 
-        if (round.status === "open") {
+        if (upcoming(round) && round.status === "open") {
           const invite = element("button", "SHARE INVITATION →");
           invite.type = "button";
           invite.addEventListener("click", async () => {
@@ -646,7 +641,10 @@
                   }
                 );
 
+                window.dispatchEvent(new Event("gallaspy:round-schedule-changed"));
                 await loadMyFoursomes();
+                void window.loadGallaspyGolfCalendar?.();
+                void loadFoursomes();
 
                 if (message) {
                   message.textContent =
@@ -671,8 +669,9 @@
             actions.append(button);
           }
 
+          requestBox.prepend(element("strong", round.course_name + " · Incoming join request"));
           requestBox.append(actions);
-          card.append(requestBox);
+          pendingGroup.append(requestBox);
         }
 
         // gallaspy-cancel-management-v1
@@ -694,8 +693,7 @@
           window.GALLASPY_ENABLE_ROUND_CANCEL !== false;
 
         const mayCancel =
-          roundStatus === "open" ||
-          roundStatus === "full";
+          upcoming(round);
 
         if (cancellationEnabled && mayCancel) {
           const cancelButton = element(
@@ -767,29 +765,12 @@
           card.append(cancelButton);
         }
 
-        myRounds.append(card);
+        (upcoming(round) ? confirmed : past).append(card);
       }
-
-      myRounds.append(
-        element("h4", "CONFIRMED ROUNDS & JOIN REQUESTS")
-      );
 
       const joined = Array.isArray(result.joined)
         ? result.joined
         : [];
-
-      if (!joined.length) {
-        myRounds.append(
-          element(
-            "p",
-            "You haven't requested any upcoming rounds yet."
-          ),
-          makeEmptyAction(
-            "FIND AVAILABLE ROUNDS →",
-            tabs.find
-          )
-        );
-      }
 
       for (const request of joined) {
         const round = request.round;
@@ -803,14 +784,18 @@
           element("p", "TEE TIME: " + formatTime(round.tee_time)),
           element(
             "span",
-            round.status === "cancelled" ? "ROUND CANCELLED" : "REQUEST: " + String(request.status).toUpperCase(),
+            round.status === "cancelled" ? "Cancelled" : request.status === "approved" ? "Confirmed" : request.status === "pending" ? "Outgoing request · Pending" : "Request: " + String(request.status),
             "foursome-spots"
           )
         );
 
-        myRounds.append(card);
+        (upcoming(round) && request.status === "approved" ? confirmed : upcoming(round) && request.status === "pending" ? pendingGroup : past).append(card);
       }
+      if (confirmed.children.length === 1) confirmed.append(element("p","No confirmed or hosted rounds."),makeEmptyAction("Find a round →",tabs.find));
+      if (pendingGroup.children.length === 1) pendingGroup.append(element("p","No pending join requests."));
+      if (past.children.length > 1) myRounds.append(past);
     } catch (error) {
+      if (generation !== mineGeneration) return;
       myRounds.replaceChildren(
         element(
           "p",
@@ -826,6 +811,7 @@
   }
 
   tabs.mine.addEventListener("click", loadMyFoursomes);
+  window.addEventListener("gallaspy:auth-changed",()=>{++mineGeneration;myRounds.replaceChildren();if(!myRounds.hidden)void loadMyFoursomes();});
 
 
 
