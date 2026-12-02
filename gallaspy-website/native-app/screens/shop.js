@@ -23,12 +23,18 @@
   const form = dialog.querySelector("form"), input = dialog.querySelector("input");
   const status = dialog.querySelector('[role="status"]'), grid = dialog.querySelector(".locker-grid");
   const urls = new Set();
+  let founderAccess = false;
+  const retry = document.createElement("button");
+  retry.type = "button"; retry.textContent = "Retry collection"; retry.hidden = true;
+  status.after(retry);
+  retry.onclick = () => { retry.hidden = true; void checkFalconAccess(); };
   let active;
   function clear() {
     active?.abort(); active = null;
     urls.forEach(url => URL.revokeObjectURL(url)); urls.clear();
     grid.replaceChildren(); input.value=""; status.textContent="";
-    form.hidden=false; form.querySelector("button").disabled=false;
+    founderAccess=false; retry.hidden=true;
+    form.hidden=true; form.querySelector("button").disabled=false;
   }
   dialog.addEventListener("close", clear);
   window.addEventListener("gallaspy:auth-changed",()=>{if(dialog.open)dialog.close();clear();});
@@ -145,7 +151,8 @@
 
       if (result.success !== true || typeof result.access?.can_access_falcon_collection !== "boolean") throw Error("Couldn’t verify Falcon Society access.");
       if (result.access.can_access_falcon_collection !== true) {status.textContent="Falcon Society approval is required. Return to Pro Shop to explore the Society.";return;}
-      if (result.access.is_founder===true) {
+      founderAccess=result.access.is_founder===true;
+      if (founderAccess) {
         await unlockFalcon("");
         return;
       }
@@ -155,12 +162,14 @@
     } catch {
       if (controller.signal.aborted || active!==controller) return;
       form.hidden=true;
-      status.textContent="Couldn’t verify Falcon Society access. Return to Pro Shop and try again.";
+      status.textContent="Unable to verify access right now. Please retry.";
+      retry.hidden=false;
     }
   }
 
   form.onsubmit=async event=>{
     event.preventDefault();
+    if (founderAccess || form.hidden) return;
     const code=input.value.trim();
     input.value="";
     await unlockFalcon(code);
@@ -169,6 +178,7 @@
   async function unlockFalcon(code) {
     active?.abort();
     const controller=new AbortController(); active=controller;
+    retry.hidden=true;
     form.querySelector("button").disabled=true; status.textContent="Verifying your access…";
     try {
       const token=await window.gallaspyAuth?.getCheckoutAccessToken?.();
@@ -180,7 +190,11 @@
       if(controller.signal.aborted || active!==controller || !dialog.open)return;
       const response=await request({}), data=await response.json();
       if(controller.signal.aborted || active!==controller || !dialog.open)return;
-      if(!response.ok)throw Error(data.error||"Access denied.");
+      if(!response.ok){
+        const error=new Error(response.status===401?"Your session expired. Sign in again.":response.status===403?"Collection access denied. Verify your privileges with the club.":response.status===400?"Enter your personal collection passcode.":"Collection service is temporarily unavailable.");
+        error.status=response.status; throw error;
+      }
+      if(!Array.isArray(data.products))throw Error("Invalid collection response.");
       for(const item of data.products){
         const photo=await request({image:item.id});
         if(!photo.ok)continue;
@@ -196,9 +210,11 @@
       if(controller.signal.aborted)return;
       form.hidden=true;status.textContent=grid.children.length?"Collection preview unlocked. Contact the club for purchasing inquiries.":"No collection items are currently available.";
     }catch(error){if(!controller.signal.aborted && active===controller){
-      status.textContent=error.message||"Unable to unlock the collection.";
+      status.textContent=error.status?error.message:"Unable to load the collection. Check your connection and retry.";
       grid.replaceChildren();
-      form.hidden=false;
+      urls.forEach(url=>URL.revokeObjectURL(url)); urls.clear();
+      form.hidden=founderAccess || ![400,403].includes(error.status);
+      retry.hidden=!form.hidden;
     }}
     finally{if(!controller.signal.aborted)form.querySelector("button").disabled=false;}
   };
