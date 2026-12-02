@@ -1,3 +1,4 @@
+import { getSquarePaymentConfig } from "@/lib/square/payment-config";
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "crypto";
 import { createClient } from "@supabase/supabase-js";
@@ -7,10 +8,7 @@ const PLAYER_PRICE_CENTS = 20000;
 
 export async function POST(request: NextRequest) {
   try {
-    const accessToken = process.env.SQUARE_ACCESS_TOKEN;
-    const locationId = process.env.SQUARE_LOCATION_ID;
-    const squareEnvironment =
-      process.env.SQUARE_ENVIRONMENT ?? "sandbox";
+    const { accessToken, locationId, baseUrl: squareBaseUrl, apiVersion } = getSquarePaymentConfig();
 
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseSecretKey =
@@ -138,10 +136,7 @@ export async function POST(request: NextRequest) {
 
 const amount = PLAYER_PRICE_CENTS;
 
-    const squareBaseUrl =
-      squareEnvironment === "production"
-        ? "https://connect.squareup.com"
-        : "https://connect.squareupsandbox.com";
+
 
     const idempotencyKey = randomUUID();
 
@@ -157,7 +152,7 @@ const amount = PLAYER_PRICE_CENTS;
         headers: {
           Authorization: `Bearer ${accessToken}`,
           "Content-Type": "application/json",
-          "Square-Version": "2026-07-15",
+          "Square-Version": apiVersion,
         },
         body: JSON.stringify({
           source_id: sourceId,
