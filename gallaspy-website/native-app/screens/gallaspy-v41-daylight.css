@@ -1,5 +1,6 @@
 /* V4.1 Alabaster — native dashboard surfaces only, keep transactional forms intact. */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@font-face{font-family:'Plus Jakarta Sans';src:url('../assets/fonts/PlusJakartaSans-Variable.ttf') format('truetype');font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/fonts/JetBrainsMono-Variable.ttf') format('truetype');font-weight:100 800;font-style:normal;font-display:swap}
 html body[data-gg41]{--paper:#f8f9fa;--ink:#0b1221;--emerald:#15803d;--signal:#dc2626;--muted:#526174;--line:#dce3e7;--display:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;background:var(--paper)!important;color:var(--ink)!important;color-scheme:light}
 html body[data-gg41] :is(h1,h2,h3,h4,h5,button,label,input,select,textarea,p,span,strong,small){font-family:var(--display)!important}
 html body[data-gg41] :is(h1,h2,h3){font-weight:800!important;letter-spacing:-.045em!important}
@@ -142,3 +143,9 @@ html body[data-gg41] #nativeContent #nativePlayScreen .gg43-flight-art{display:b
 html body[data-gg41] #nativeContent #nativePlayScreen .gg41-tech:has(.gg43-flight-art){background:#0b1221!important;min-height:195px!important}
 html body[data-gg41] #nativeContent #nativePlayScreen .gg43-preview-label{font-size:10px!important;font-weight:500!important;color:#dce3e7!important}
 html body[data-gg41] #nativeContent #nativePlayScreen .gg41-bento>button:focus-visible,.gg41-slider:focus-visible{outline:3px solid #15803d!important;outline-offset:3px}
+
+/* V4.5: offline type and optional motion control. */
+html body[data-gg41] .gg44-motion{display:block;min-height:44px;margin:12px auto 0;border:1px solid #dce3e7;border-radius:24px;padding:8px 16px;background:#fff;color:#0b1221;font-weight:700}
+html body[data-gg41] .gg44-motion[aria-pressed=true]{background:#15803d;color:#fff;border-color:#15803d}
+html body[data-gg41] .gg44-motion-status{color:#526174;font-size:12px;text-align:center}
+html body[data-gg41] :is(.gg41-mono,.ng3-countdown,.gg301-balance,.gg315-date,.golf-calendar-date,.round-card-date,.gg-hole-jumper,.gg-yardage-value,#myAvailablePoints,[id^=scoreboard]) :is(span,strong,small,b,button){font-family:var(--mono)!important;font-variant-numeric:tabular-nums}

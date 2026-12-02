@@ -53,6 +53,16 @@ for(const asset of illustrations){
  assert.ok(daylight.includes('./'+asset),'Unconnected V4.3 illustration '+asset);
  assert.match(readFileSync(join(source,asset),'utf8'),/^<svg\b/,'Invalid SVG '+asset);
 }
+const fonts=['PlusJakartaSans-Variable.ttf','JetBrainsMono-Variable.ttf'].map(n=>'assets/fonts/'+n);
+const licenses=['PlusJakartaSans-OFL.txt','JetBrainsMono-OFL.txt'].map(n=>'assets/fonts/'+n);
+const daylightCSS=readFileSync(join(source,'screens/gallaspy-v41-daylight.css'),'utf8');
+assert.doesNotMatch(daylightCSS,/fonts\.googleapis\.com/,'Remote fonts are not allowed');
+for(const font of fonts){
+ const bytes=readFileSync(join(source,font));
+ assert.ok(bytes.length>10000&&bytes.readUInt32BE(0)===0x00010000,'Invalid bundled font '+font);
+ assert.ok(daylightCSS.includes('../'+font),'Font is not loaded '+font);
+}
+for(const license of licenses)assert.match(readFileSync(join(source,license),'utf8'),/SIL OPEN FONT LICENSE/);
 const html=readFileSync(join(source,'index.html'),'utf8');
 assert.doesNotMatch(html,/PREVIEW · V3\.\d+/,'Customer-facing build stamp must not be visible');
 assert.doesNotMatch(html,/PAYMENT COMING SOON|PLANNED STATUS PROGRAM|GHIN HANDICAP · PLANNED|Phone verification is coming soon/i,'Development copy remains in native shell');
@@ -83,10 +93,10 @@ const verifyCopied=process.argv.includes('--ios');
 if(verifyCopied) {
   assert.ok(existsSync(target),'Capacitor iOS assets not synced: run npx cap copy ios');
   const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
-  for(const asset of [...critical,...illustrations]){
+  for(const asset of [...critical,...illustrations,...fonts,...licenses]){
     const src=join(source,asset),dst=join(target,asset);
     assert.ok(existsSync(dst),'iOS bundle missing '+asset);
     assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');
   }
 }
-console.log('PASS: V4.3 Alabaster five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
+console.log('PASS: V4.5 Alabaster five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
