@@ -110,7 +110,7 @@
 
     content.scrollTo({
       top: Math.max(0, top),
-      behavior: "smooth"
+      behavior: "auto"
     });
   }
 
@@ -132,7 +132,7 @@
     const first = panels[target].find(Boolean);
     if (first) {
       requestAnimationFrame(() => {
-        scrollWithinContent(target === "playShotTracer" ? featureHeader : first);
+        scrollWithinContent(featureHeader);
       });
     }
 
@@ -169,7 +169,7 @@
 
     if (active) {
       const first = panels[active][0];
-      if (first) scrollWithinContent(active === "playShotTracer" ? featureHeader : first);
+      if (first) scrollWithinContent(featureHeader);
     }
   });
 
