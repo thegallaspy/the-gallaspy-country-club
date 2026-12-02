@@ -905,3 +905,36 @@ html body[data-gg41][data-gg4] #nativeContent #playScorecard :is(.gg55-summary,.
 html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg55-target-read small{font:700 10px/1.3 var(--mono)!important;color:var(--hud-muted)!important;-webkit-text-fill-color:var(--hud-muted)!important}
 html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg55-target-read strong{font:700 20px/1.3 var(--mono)!important;color:var(--hud-ink)!important;-webkit-text-fill-color:var(--hud-ink)!important}
 @media(prefers-reduced-motion:no-preference){.gg55-stat-button{transition:scale .18s cubic-bezier(.2,.8,.2,1.2)}.gg55-stat-button:active{scale:.97}}
+
+/* First Tee Briefing — native dialog, scroll-contained and keyboard accessible. */
+body dialog.gg56-briefing{box-sizing:border-box;width:min(100% - 24px,520px);max-width:520px;max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);padding:0;border:1px solid #0b122114;border-radius:24px;background:#f8f9fa;color:#0b1221;box-shadow:0 24px 80px #0b122150;font-family:'Plus Jakarta Sans',sans-serif;overflow:auto;overscroll-behavior:contain}
+body dialog.gg56-briefing:not([open]){display:none}
+body dialog.gg56-briefing::backdrop{background:#0b122199;backdrop-filter:blur(5px)}
+.gg56-briefing *{box-sizing:border-box;min-width:0}
+.gg56-head{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:2;background:#f8f9fa;padding:16px;border-bottom:1px solid #0b122114}
+.gg56-briefing h2{font:800 24px/1.15 'Plus Jakarta Sans',sans-serif;letter-spacing:-.4px;margin:0;color:#0b1221}
+.gg56-briefing h3{font:800 17px/1.3 'Plus Jakarta Sans',sans-serif;margin:10px 0 4px;color:#0b1221}
+.gg56-body{display:flex;flex-direction:column;gap:10px;padding:12px 16px 20px}
+.gg56-briefing button{appearance:none;min-height:44px;padding:9px 12px;border:1px solid #0b122122;border-radius:16px;background:white;color:#0b1221;font:700 13px/1.3 'Plus Jakarta Sans',sans-serif;white-space:normal;cursor:pointer}
+.gg56-briefing button[aria-pressed=true]{background:#0b1221;color:white;border-color:#15803d;box-shadow:inset 0 -3px #15803d}
+.gg56-briefing button:disabled{opacity:.45;cursor:default}
+.gg56-briefing button:focus-visible,.gg56-briefing input:focus-visible,.gg56-briefing select:focus-visible{outline:2px solid #15803d;outline-offset:2px}
+.gg56-briefing .gg56-close{border-radius:50%;width:44px;height:44px;padding:0;font-size:24px;flex:0 0 44px}
+.gg56-briefing .gg56-kicker{font:800 10px/1.3 'Plus Jakarta Sans',sans-serif;letter-spacing:.12em;color:#15803d;margin:0}
+.gg56-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:2px 0 6px}
+.gg56-rail:empty{display:none}
+.gg56-briefing .gg56-course{flex:0 0 66%;scroll-snap-align:start;min-height:82px;text-align:left;background:linear-gradient(130deg,#e3eee6,#fff);border-radius:18px}
+.gg56-briefing .gg56-course[aria-pressed=true]{background:#0b1221;color:white}
+.gg56-briefing input,.gg56-briefing select{font:500 16px/1.3 'Plus Jakarta Sans',sans-serif;border:1px solid #0b122122;border-radius:12px;background:white;color:#0b1221;padding:10px;width:100%;min-height:44px}
+.gg56-briefing [hidden]{display:none!important}
+.gg56-tees,.gg56-pills,.gg56-settings{display:flex;flex-wrap:wrap;gap:6px}
+.gg56-tees button,.gg56-pills button,.gg56-settings button{flex:1 1 auto}
+.gg56-briefing .gg56-metrics{font:700 12px/1.6 'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;color:#14543b;margin:0;padding:10px;border-radius:12px;background:#e5f2e9}
+.gg56-briefing :is(.gg56-status,.gg56-note){font:500 12px/1.5 'Plus Jakarta Sans',sans-serif;color:#526174;margin:0}
+.gg56-group{border-top:1px solid #0b122114;padding-top:8px}
+.gg56-players{display:grid;gap:8px}
+.gg56-player{display:grid;gap:7px;padding:10px;border-radius:14px;background:white;border:1px solid #0b122114;font:700 13px/1.4 'Plus Jakarta Sans',sans-serif}
+.gg56-briefing .gg56-launch{position:sticky;bottom:0;z-index:2;display:block;width:calc(100% - 32px);margin:0 16px 16px;padding:14px;min-height:52px;border:0;border-radius:28px;background:linear-gradient(120deg,#15803d,#0d5c2b);color:white;box-shadow:0 0 0 8px #f8f9fa;font-size:15px}
+.gg56-game-hud{padding:9px 12px;border:1px solid #d4af37;border-radius:14px;background:#0b1221;color:#fff!important;font:700 12px/1.4 'JetBrains Mono',monospace;margin:8px 0}
+.gg56-game-hud[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.gg56-briefing[open]{animation:gg56-enter .22s ease-out}.gg56-briefing button{transition:scale .18s cubic-bezier(.2,.8,.2,1.2)}.gg56-briefing button:active{scale:.97}@keyframes gg56-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}}
