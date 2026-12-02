@@ -92,7 +92,7 @@
   if(today){
     const heading=today.querySelector('.course-home-heading');const daily=today.querySelector('.ng3-daily-weather');const welcome=heading?.querySelector('#homePersonalWelcome');
     if(welcome&&daily){daily.querySelector('.ng3-day').prepend(welcome);const falcon=heading.querySelector('.home-rotating-falcon');if(falcon){falcon.classList.add('ng4-daily-falcon');daily.querySelector('.ng3-day').prepend(falcon);}heading.hidden=true;}
-    const quick=make('div','ng4-quick');for(const [mode,label,key,detail] of [['find','Find a round','find','+100 Club Points for verified Gallaspy Round attendance'],['host','Host a round','host','+200 points after verified completion']]){const b=make('button','');b.type='button';b.append(icon(key),make('strong','',label),make('small','',detail));b.addEventListener('click',()=>{if(window.openGallaspyPlayFeature?.('playFoursomes'))document.getElementById(mode==='host'?'foursomeHost':'foursomeFind')?.click();});quick.append(b);}
+    const quick=make('div','ng4-quick');for(const [mode,label,key,detail] of [['find','Find a round','find','Discover open groups and playing partners'],['host','Host a round','host','+200 Club Points for approved hosting after verified completion']]){const b=make('button','');b.type='button';b.append(icon(key),make('strong','',label),make('small','',detail));b.addEventListener('click',()=>{if(window.openGallaspyPlayFeature?.('playFoursomes'))document.getElementById(mode==='host'?'foursomeHost':'foursomeFind')?.click();});quick.append(b);}
     daily?.after(quick);today.querySelector('.course-home-feature')?.setAttribute('hidden','');today.querySelector('.home-snapshot')?.setAttribute('hidden','');
     const featured=today.querySelector('.ng3-championship');if(featured){const count=make('p','ng4-countdown');const update=()=>{const now=new Date();const days=Math.max(0,Math.ceil((Date.UTC(2027,5,21)-Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()))/86400000));count.textContent=days?`${days} DAYS TO CHAMPIONSHIP I`:'';count.hidden=!days;};featured.querySelector('.ng3-championship-header')?.after(count);update();setInterval(update,60000);}
     const community=today.querySelector('.home-community-section');const feed=document.getElementById('communityFeed');
@@ -110,7 +110,7 @@
     photo.addEventListener('error',()=>{photo.hidden=true;shortcut.classList.remove('ng5-has-avatar');});new MutationObserver(sync).observe(avatar,{subtree:true,childList:true,attributes:true,attributeFilter:['src','hidden']});sync();
   }
   const status=document.getElementById('myIdentityStatus');
-  if(status){const badge=icon('membership');badge.classList.add('ng5-verified');status.before(badge);const sync=()=>{badge.hidden=status.textContent.trim().toUpperCase()!=='VERIFIED GALLASPY PLAYER';};new MutationObserver(sync).observe(status,{childList:true,characterData:true,subtree:true});sync();}
+  if(status){const badge=icon('membership');badge.classList.add('ng5-verified');status.before(badge);const sync=()=>{badge.hidden=!['VERIFIED GALLASPY PLAYER','FOUNDING PRESIDENT'].includes(status.textContent.trim().toUpperCase());};new MutationObserver(sync).observe(status,{childList:true,characterData:true,subtree:true});sync();}
   const performance=document.getElementById('myGolfPerformance');const played=document.getElementById('myRoundsPlayed');
   if(performance&&played){performance.querySelector('h3').textContent='Your game';const start=make('button','ng5-first-round');start.type='button';start.append(icon('score'),make('span','','Start your first scorecard'),make('span','','→'));start.addEventListener('click',()=>window.openGallaspyPlayFeature?.('playScorecardLaunch'));performance.append(start);const sync=()=>{start.hidden=played.textContent.trim()!=='0';};new MutationObserver(sync).observe(played,{childList:true,subtree:true,characterData:true});sync();}
   const rewards=my?.querySelector('.ng3-profile-rewards');
@@ -128,7 +128,7 @@
     const round=today.querySelector('[aria-labelledby="homeRoundsTitle"]');
     if(round){round.querySelector('.home-club-card-label')?.remove();const featured=today.querySelector('.ng3-championship');if(featured)featured.before(round);}
     const label=home?.querySelector('.course-home-tile[data-home-community] small');if(label)label.textContent='Connect, post and share your game';
-    const host=quick?.querySelector('button:nth-child(2) strong');if(host)host.textContent='Host a round · +200 pts';
+    const host=quick?.querySelector('button:nth-child(2) strong');if(host)host.textContent='Host a round';
   }
   const membership=document.getElementById('myMembershipSection');
   if(membership){const group=membership.querySelector('.membership-benefit-group');if(group){const disclosure=make('details','ng6-disclosure');const summary=make('summary','','View all membership benefits');group.before(disclosure);disclosure.append(summary,group);}}
