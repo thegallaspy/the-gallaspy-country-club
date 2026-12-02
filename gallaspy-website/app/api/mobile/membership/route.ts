@@ -182,9 +182,33 @@ export async function GET(request: NextRequest) {
 
     const officialMember = falcon || standardActive;
 
+    // Founder leadership is independent of a paid membership subscription.
+    // Never interpret a failed role lookup as a verified non-founder.
+    const suspended = membership?.membership_status === "suspended";
+    let founderVerified = false;
+    if (user.email_confirmed_at && user.is_anonymous !== true && !suspended) {
+      const serviceKey = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+      if (!serviceKey) return respond({success:false,error:"Club access verification unavailable."},503);
+      const server = createClient(url, serviceKey, {auth:{persistSession:false,autoRefreshToken:false}});
+      const {data: role,error: roleError} = await server.from("gallaspy_admin_users")
+        .select("role").eq("user_id",user.id).eq("role","owner").maybeSingle();
+      if (roleError) {
+        console.error("Club role verification failed:",roleError.code);
+        return respond({success:false,error:"Club access verification unavailable."},503);
+      }
+      founderVerified = role?.role === "owner";
+    }
+    const access = {
+      is_founder: founderVerified,
+      founder_title: founderVerified ? "FOUNDING PRESIDENT" : null,
+      can_access_members_locker: !suspended && (officialMember || founderVerified),
+      can_access_falcon_collection: !suspended && (falcon || founderVerified)
+    };
+
     return respond({
       success: true,
       membership_found: Boolean(membership),
+      access,
       membership: membership
         ? {
             status: membership.membership_status,
