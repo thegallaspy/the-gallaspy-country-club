@@ -15,7 +15,7 @@ function init(){
   const track=el('div','gg41-track'), slider=el('input','gg41-slider');slider.type='range';slider.min='0';slider.max='100';slider.value='0';slider.setAttribute('aria-label','Slide golf ball to tee off');track.append(el('span','','Slide golf ball to tee off'),slider);
   let launched=false;const launch=()=>{if(launched)return;launched=true;slider.value='0';try{if(typeof window.gallaspyJourney?.start==='function')window.gallaspyJourney.start(null);else window.openGallaspyPlayFeature?.('playScorecardLaunch');}finally{setTimeout(()=>{launched=false;},500);}};
   slider.addEventListener('change',()=>{if(Number(slider.value)>=95)launch();else slider.value='0';});
-  tee.append(track,button('gg41-tee-access','Start or resume round →',launch));hero.after(tee);
+  tee.append(track);hero.after(tee);slider.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();launch();}});
   const copy=q('.gd-pulse-copy',hero)||hero;
   const heading=q('h1',copy);
   if(heading){heading.classList.add('gg42-welcome');heading.replaceChildren(el('span','','Welcome to'),el('span','','The Gallaspy'));}
@@ -41,6 +41,10 @@ function init(){
   if(daily&&heading){
    const tabs=el('div','gg41-segments'),majors=el('section','gg41-majors');majors.hidden=true;
    let mode='daily';const choose=v=>{mode=v;daily.hidden=v!=='daily';majors.hidden=v!=='majors';if(upcoming)upcoming.classList.toggle('gg41-schedule-suppressed',v==='majors');d.setAttribute('aria-pressed',String(v==='daily'));m.setAttribute('aria-pressed',String(v==='majors'));if(next&&v==='majors')next.classList.add('gg41-schedule-suppressed');else next?.classList.remove('gg41-schedule-suppressed');};
+   const tickets=el('section','gg412-tickets');tickets.append(el('h3','','Upcoming club rounds'));const ticketList=el('div','gg412-ticket-list');tickets.append(ticketList);
+   const host=q('[data-gg-schedule-action=host]',daily);if(host){const copy=q('.gg-schedule-copy',host);if(copy){copy.replaceChildren(el('strong','','+ Host a Round (+200 PTS)'));host.setAttribute('aria-label','Host a round. Earn 200 points after approved verified completion.');}host.after(el('small','gg412-host-note','Points awarded after approved, verified completion.'),tickets);}
+   let loading=false;async function loadTickets(){if(loading)return;loading=true;ticketList.replaceChildren(el('p','','Loading rounds…'));try{const response=await fetch('https://thegallaspy.com/api/mobile/rounds',{cache:'no-store'});if(!response.ok)throw Error('rounds');const payload=await response.json();if(payload.success!==true||!Array.isArray(payload.rounds))throw Error('rounds');ticketList.replaceChildren();for(const round of payload.rounds.filter(r=>r&&typeof window.gallaspyIsArchivedRound==='function'&&!window.gallaspyIsArchivedRound(r))){const ticket=el('article','gg412-ticket'),date=el('div','gg412-date',round.dateLabel||round.date||'Date TBD'),info=el('div','gg412-ticket-copy');info.append(el('strong','',round.venue?.name||'Course to be announced'),el('small','',round.name||'Gallaspy Round'),el('small','','Tee time not published · Spots not confirmed'));ticket.append(date,info);const href=round.registrationHref;if(['REGISTRATION_OPEN','WAITLIST'].includes(round.status)&&typeof href==='string'&&href.startsWith('/')&&!href.startsWith('//'))ticket.append(button('gg412-register',round.status==='WAITLIST'?'WAITLIST ›':'REGISTER ›',()=>window.openClubRoute(href)));else ticket.append(el('small','gg412-register-state',String(round.status||'Details pending').replaceAll('_',' ')));ticketList.append(ticket);}if(!ticketList.children.length)ticketList.append(el('p','','No upcoming club rounds listed.'));}catch{ticketList.replaceChildren(el('p','','Unable to load rounds.'),button('gg412-retry','Retry',loadTickets));}finally{loading=false;}}
+   new MutationObserver(()=>{if(!hub.hidden&&!daily.hidden)loadTickets();}).observe(hub,{attributes:true,attributeFilter:['hidden']});if(!hub.hidden)loadTickets();
    const d=button('','Daily rounds',()=>choose('daily')),m=button('','Majors',()=>choose('majors'));tabs.append(d,m);heading.after(tabs);daily.after(majors);
    for(const [view,name,date,asset] of [['overview','Championship I','June 21, 2027 · Metro Atlanta','the-gallaspy-championship.png'],['cup','The Gallaspy Cup','October 23, 2027','the-gallaspy-cup.png'],['gala','Night at the Nest','December 11, 2027','night-at-the-nest.png']]){
     const card=el('article','gg41-major'),front=el('div','gg41-major-front'),back=el('div','gg41-major-back');back.hidden=true;card.dataset.event=view;
@@ -49,7 +53,7 @@ function init(){
     back.append(el('h3','','Event information'));
     if(view==='overview'){for(const term of ['sponsor','vendor','visitor']){const original=[...($('ggHomeCompete')?.querySelectorAll('button')||[])].find(b=>b.textContent.toLowerCase().includes(term));if(original)back.append(button('gg41-info-link',original.textContent,()=>original.click()));}}
     else back.append(el('p','','Explore official event details for participation and guest information.'),button('gg41-info-link','View official event →',()=>openEvent(view)));
-    card.append(front,back,flip);majors.append(card);
+    card.append(front,back,flip);front.classList.add('gg412-tappable');front.addEventListener('click',e=>{if(!e.target.closest('button,a'))openEvent(view);});majors.append(card);
    }choose(mode);
   }
  }
@@ -67,34 +71,11 @@ function init(){
  const reset=key=>{key.style.removeProperty('--tilt-x');key.style.removeProperty('--tilt-y');};
  const tilt=(key,x,y)=>{if(reduced.matches)return;key.style.setProperty('--tilt-x',Math.max(-8,Math.min(8,x))+'deg');key.style.setProperty('--tilt-y',Math.max(-8,Math.min(8,y))+'deg');};
  for(const key of keys){
-  key.classList.add('gg41-keycard');
+  key.classList.add('gg41-keycard');key.addEventListener('click',e=>{if(e.target.closest('button,a,input,select,textarea'))return;const action=q('[data-shop-exclusive]',key);if(action&&!action.disabled)action.click();});
   key.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&e.buttons===0)return;const r=key.getBoundingClientRect();if(r.width&&r.height)tilt(key,((e.clientY-r.top)/r.height-.5)*-12,((e.clientX-r.left)/r.width-.5)*12);});
   for(const type of ['pointerleave','pointerup','pointercancel','focusout'])key.addEventListener(type,()=>reset(key));
  }
- if(keys.length&&typeof window.DeviceOrientationEvent!=='undefined'){
-  const toggle=button('gg44-motion','Enable card motion',async()=>{
-   if(reduced.matches){status.textContent='Motion is disabled by your accessibility preference.';return;}
-   if(active){stop();return;}
-   toggle.disabled=true;
-   try{
-    if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted'){status.textContent='Motion permission declined. Touch feedback remains available.';return;}
-    if(reduced.matches||document.hidden||shop.hidden)return;
-    active=true;base=null;toggle.setAttribute('aria-pressed','true');toggle.textContent='Disable card motion';status.textContent='Tilt your phone to explore the cards.';
-    window.addEventListener('deviceorientation',orient,{passive:true});
-   }catch{status.textContent='Motion is unavailable. Touch feedback remains available.';}
-   finally{toggle.disabled=false;}
-  });
-  toggle.setAttribute('aria-pressed','false');
-  const status=el('p','gg44-motion-status');status.setAttribute('role','status');
-  let active=false,base=null;
-  function orient(e){if(!active||reduced.matches||document.hidden||shop.hidden)return;if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;if(!base)base=[e.beta,e.gamma];for(const key of keys){if(!key.closest('[hidden]'))tilt(key,(base[0]-e.beta)*.45,(e.gamma-base[1])*.45);}}
-  function stop(){active=false;base=null;window.removeEventListener('deviceorientation',orient);keys.forEach(reset);toggle.setAttribute('aria-pressed','false');toggle.textContent='Enable card motion';status.textContent='';}
-  keys[keys.length-1].after(toggle,status);
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-  new MutationObserver(()=>{if(shop.hidden)stop();}).observe(shop,{attributes:true,attributeFilter:['hidden']});
-  reduced.addEventListener?.('change',()=>{if(reduced.matches)stop();});
-  window.addEventListener('gallaspy:auth-changed',stop);
- }
+
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
