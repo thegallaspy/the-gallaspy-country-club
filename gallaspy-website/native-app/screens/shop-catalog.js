@@ -240,5 +240,14 @@
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+  window.gallaspyShopCatalog = {
+    open(productSlug) {
+      const product = products.find(item => item.slug === productSlug);
+      if (!product) return false;
+      openProduct(product);
+      return true;
+    }
+  };
+
   loadCatalog();
 })();

@@ -53,9 +53,12 @@
         allowed ? (standard ? "Enter Members Locker →" : "Enter Falcon Society →") :
         standard ? "Explore club membership →" : "Request invitation →";
       button.dataset.accessState = state;
+      if (standard) button.parentElement.dataset.verifiedFounder = String(
+        state === "verified" && allowed && access.is_founder === true
+      );
       let note=button.parentElement?.querySelector('[data-access-note="'+button.dataset.shopExclusive+'"]');
       if(!note){note=document.createElement("p");note.dataset.accessNote=button.dataset.shopExclusive;note.className="gg-access-note";note.setAttribute("role","status");button.after(note);}
-      note.textContent=state==="failed"?"Couldn’t verify club access. Select Verify Player ID to retry.":state==="checking"?"Verifying club privileges…":state==="guest"?"Sign in to check your club privileges.":allowed?"Verified club access.":standard?"Official club membership required.":"Separate approval required.";
+      note.textContent=state==="failed"?"Couldn’t verify club access. Select Verify Player ID to retry.":state==="checking"?"Verifying club privileges…":state==="guest"?"Sign in to check your club privileges.":allowed?(standard&&access.is_founder===true?"Verified Founder":"Verified club access."):standard?"Official club membership required.":"Separate approval required.";
       button.disabled = state === "checking";
     }
   }

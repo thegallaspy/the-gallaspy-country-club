@@ -15,7 +15,7 @@ html body[data-gg41] .app .topbar .gg41-coin{position:relative;isolation:isolate
 .gg41-coin .gg301-avatar{display:none!important}.gg41-coin .gg301-balance{color:#fff!important;text-align:center}.gg41-coin .gg301-balance strong{color:#fff!important}.gg41-coin .gg301-balance small{color:#fff!important}
 .gg41-coin-lid{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#fff0ae,#c6a047 55%,#9b7628);border:1px solid #e7c680;border-radius:50%;transform-origin:50% 0;transform:perspective(140px) rotateX(73deg);pointer-events:none;transition:transform .25s}
 .gg41-coin-lid img{width:25px;height:25px;object-fit:contain}.gg41-coin:active .gg41-coin-lid{transform:perspective(140px) rotateX(0deg)}
-html body[data-gg41] .app #nativeContent{background-color:var(--paper)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' viewBox='0 0 320 260'%3E%3Cg fill='none' stroke='%230b1221' stroke-opacity='.03'%3E%3Cpath d='M-40 50Q70 -40 155 55T350 45M-40 70Q70 -20 155 75T350 65M-40 90Q70 0 155 95T350 85M-40 110Q70 20 155 115T350 105M-40 130Q70 40 155 135T350 125M-40 150Q70 60 155 155T350 145M-40 170Q70 80 155 175T350 165M-40 190Q70 100 155 195T350 185M-40 210Q70 120 155 215T350 205'/%3E%3C/g%3E%3C/svg%3E")!important;padding:12px 16px calc(116px + env(safe-area-inset-bottom))!important;color:var(--ink)!important}
+html body[data-gg41] .app #nativeContent{background-color:var(--paper)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' viewBox='0 0 320 260'%3E%3Cg fill='none' stroke='%230b1221' stroke-opacity='.035'%3E%3Cpath d='M-40 50Q70 -40 155 55T350 45M-40 70Q70 -20 155 75T350 65M-40 90Q70 0 155 95T350 85M-40 110Q70 20 155 115T350 105M-40 130Q70 40 155 135T350 125M-40 150Q70 60 155 155T350 145M-40 170Q70 80 155 175T350 165M-40 190Q70 100 155 195T350 185M-40 210Q70 120 155 215T350 205'/%3E%3C/g%3E%3C/svg%3E")!important;padding:12px 16px calc(116px + env(safe-area-inset-bottom))!important;color:var(--ink)!important}
 html body[data-gg41] .app .tabbar{position:absolute!important;left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;height:auto!important;min-height:0!important;padding:0!important;border:1px solid #fff!important;border-radius:42px!important;background:rgba(248,249,250,.91)!important;box-shadow:0 10px 28px #0b122126!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;overflow:visible!important;z-index:100}
 html body[data-gg41] .app .tabbar .tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:4px 5px!important;align-items:center!important;overflow:visible!important}
 html body[data-gg41] .app .tabbar .tabs > button.tab{color:var(--ink)!important;background:transparent!important;box-shadow:none!important;border:0!important;min-height:52px!important}
@@ -516,4 +516,263 @@ html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-h
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay .home-club-card .home-round-status:not(:empty) {
   justify-self:start;color:#145135!important;background:#c9f0d8!important;
   border-radius:999px;padding:3px 7px;font-size:10px!important;
+}
+
+/* V4.12 final reference layout, scoped to original live components. */
+html body[data-gg41][data-gg4] .app #nativeContent{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+html body[data-gg41][data-gg4] .app .topbar .gg41-coin{width:72px!important;min-width:72px!important;flex-basis:72px!important;height:54px!important;padding:16px 2px 2px!important;overflow:visible!important}
+html body[data-gg41][data-gg4] .app .topbar .gg41-coin .gg41-coin-lid{height:23px!important;transform:translate(-6px,-11px) rotate(-19deg) scaleY(.7)!important;z-index:1!important}
+html body[data-gg41][data-gg4] .app .topbar .gg41-coin .gg301-balance{z-index:3!important;position:relative!important;transform:none!important;overflow:visible!important}
+html body[data-gg41][data-gg4] .app .topbar .gg41-coin .gg301-balance strong{font-family:'JetBrains Mono',monospace!important;font-size:15px!important;line-height:1.2!important;-webkit-text-fill-color:#fff!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero .gg42-welcome{letter-spacing:-.025em!important;word-spacing:.06em!important;font-weight:800!important;line-height:1.04!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg301-next-round{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee{margin:0 0 12px!important;padding:0!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-track{margin:-22% 12% 8%!important;background:linear-gradient(110deg,#064e3be8,#0b322bd9)!important;color:#fff!important;box-shadow:0 5px 18px #052e3280,inset 0 0 12px #86efac35!important;border:1px solid #b7efd5!important;height:48px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-track span{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:0!important;border-radius:30px!important;background:#fff!important;border:1px solid #dbe7df!important;padding:4px!important;overflow:hidden!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions>button.ng2-weather-launch{display:flex!important;align-items:center!important;gap:4px!important;min-height:44px!important;height:auto!important;padding:4px 6px!important;border-radius:24px!important;font-size:11px!important;background:#0b1221!important;color:#fff!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions>button.ng2-weather-launch :is(span,strong,small){font-size:11px!important;line-height:1.25!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions .gg325-sunlight{font-size:11px!important;line-height:1.2!important;min-height:44px!important;padding:4px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento{grid-template-columns:1fr 1fr!important;gap:8px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>button{min-height:138px!important;height:auto!important;padding:10px!important;border-radius:19px!important;gap:4px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>button :is(strong,span){font-size:14px!important;line-height:1.18!important;letter-spacing:0!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>button small{font-size:10px!important;line-height:1.25!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento :is(.gg43-green-art,.gg43-flight-art,.gg412-radar){height:66px!important;width:100%!important;object-fit:contain!important;flex:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-carry{padding:8px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-club{padding:8px!important;gap:3px!important;flex-basis:92px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-club strong{font-size:16px!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-schedule-entry:not([data-gg-schedule-action=host]) :is(strong,small){color:#0b1221!important;-webkit-text-fill-color:#0b1221!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub [data-gg-schedule-action=host]{min-height:44px!important;padding:8px 12px!important;border-radius:32px!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub [data-gg-schedule-action=host] strong{color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:14px!important}
+.gg412-host-note{display:block;color:#526174;font-size:11px;text-align:center;margin:5px 0 12px}
+.gg412-tickets{margin:12px 0}.gg412-tickets h3{color:#0b1221!important;font-size:16px;margin:0 0 10px}.gg412-ticket-list{display:grid;gap:10px}
+.gg412-ticket{display:grid;grid-template-columns:66px minmax(0,1fr) auto;align-items:center;gap:9px;background:#fff;color:#0b1221;border:1px solid #dce4e7;border-left:4px solid #15803d;border-radius:14px;padding:12px 9px;position:relative;box-shadow:0 4px 12px #0b122115}
+.gg412-ticket::before,.gg412-ticket::after{content:'';position:absolute;left:-7px;width:12px;height:12px;background:#f8f9fa;border-radius:50%}.gg412-ticket::before{top:-6px}.gg412-ticket::after{bottom:-6px}
+.gg412-date{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;overflow-wrap:normal;border-right:1px solid #d4af37;padding-right:5px}
+.gg412-ticket-copy{display:grid;gap:3px;min-width:0}.gg412-ticket-copy strong{color:#0b1221!important;-webkit-text-fill-color:#0b1221!important;font-size:13px;line-height:1.2}.gg412-ticket-copy small{color:#526174!important;-webkit-text-fill-color:#526174!important;font-size:10px;line-height:1.3}
+.gg412-register,.gg412-register-state{border-left:1px dashed #9aa7b1;padding:8px 4px;font-size:10px;color:#0b1221}.gg412-register{min-height:44px;background:#e8f5ee!important;color:#14543b!important;border-radius:20px;border:1px solid #b5d9c2!important;font-weight:800}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg4-schedule-rows{display:grid!important;grid-template-columns:1fr 1fr!important;gap:6px!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg4-schedule-rows button.gg-schedule-entry{min-height:48px!important;padding:8px!important;grid-template-columns:20px minmax(0,1fr)!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg4-schedule-rows button.gg-schedule-entry :is(small,.gg-schedule-arrow){display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg4-schedule-rows button.gg-schedule-entry strong{font-size:12px!important;line-height:1.3!important}
+.gg412-major-faces{display:grid;transform-style:preserve-3d;transition:transform .45s ease;min-width:0}
+.gg412-major-faces>div{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;min-width:0}
+.gg412-major-faces>.gg41-major-back{transform:rotateY(180deg)}
+.gg41-flipped .gg412-major-faces{transform:rotateY(180deg)}
+.gg41-major.gg41-flipped .gg41-major-back{animation:none!important}
+.gg412-major-faces>[aria-hidden=true]{visibility:hidden;pointer-events:none}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major{padding:12px!important;min-height:0!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major-front>img{height:64px!important;max-height:64px!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major-front h3{font-size:19px!important;margin:4px 0!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major-front .gg41-primary{min-height:44px!important;background:transparent!important;border:0!important;padding:4px 0!important;font-size:12px!important;text-align:left!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg41-keycard{min-height:0!important;padding:12px!important;cursor:pointer}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg41-keycard .gg412-key-action{min-height:44px!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:left!important;font-size:12px!important;padding:4px 0!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhouseIntro :is(h2,h3){color:#0b1221!important;-webkit-text-fill-color:#0b1221!important}
+@media(prefers-reduced-motion:reduce){.gg412-major-faces{transition:none!important}}
+
+
+/* V4.13 precision polish. Preserve original navigation and action nodes. */
+html body[data-gg41][data-gg4] .app #nativeContent{padding-bottom:calc(115px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(115px + env(safe-area-inset-bottom))!important}
+html body[data-gg41][data-gg4] .app .tabbar{left:16px!important;right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;border-radius:32px!important}
+html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab[data-route="/play"]:not([hidden]){transform:translateY(-22px)!important;background:radial-gradient(circle at 32% 24%,#34c66c,#15803d 48%,#0d5c2b)!important;box-shadow:0 0 20px #15803d70,inset 0 2px 3px #ffffff90!important}
+html body[data-gg41][data-gg4] .app .topbar .identity-copy{border-left:1px solid #a9b5bf;padding-left:10px!important}
+html body[data-gg41][data-gg4] .app .topbar .identity-copy .club-name{font-family:'Plus Jakarta Sans',sans-serif!important;font-weight:800!important;text-transform:uppercase!important;line-height:1.15!important;font-size:13px!important;letter-spacing:.015em!important}
+html body[data-gg41][data-gg4] .app .topbar .identity-copy .eyebrow{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg412-ticket{grid-template-columns:minmax(0,1fr) auto!important;column-gap:10px;row-gap:5px;padding:12px 13px!important;border-radius:15px!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg412-date{grid-column:1;grid-row:1;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;border:0!important;font-size:11px!important;color:#0b1221!important;font-family:'JetBrains Mono',monospace!important;font-weight:700!important}
+.gg412-ticket::before,.gg412-ticket::after{top:calc(50% - 7px)!important;bottom:auto!important;width:14px!important;height:14px!important;background:#f8f9fa!important;z-index:1}
+.gg412-ticket::before{left:-8px!important;right:auto!important}.gg412-ticket::after{right:-8px!important;left:auto!important}
+.gg412-ticket-copy{grid-column:1;grid-row:2}
+.gg413-ticket-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.gg413-tag{font-size:9px;font-weight:700;line-height:1.2;color:#526174!important;background:#edf1f4;border-radius:12px;padding:4px 6px;white-space:normal}
+.gg413-tag.gg413-open{background:#e4f3e9;color:#14543b!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg412-ticket :is(.gg412-register,.gg412-register-state){grid-column:2;grid-row:1/3;align-self:stretch;position:relative;display:flex;align-items:center;justify-content:center;max-width:94px;margin-left:7px;padding:6px 8px!important;min-height:44px!important;font-size:10px!important;white-space:normal!important;text-align:center;border-radius:22px!important}
+.gg412-ticket :is(.gg412-register,.gg412-register-state)::before{content:'';position:absolute;left:-12px;top:-8px;bottom:-8px;border-left:1px dashed #a1adb6}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub [data-gg-schedule-action=host]{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;height:auto!important;min-height:44px!important;padding:8px 12px!important;border-radius:32px!important;box-shadow:0 5px 15px #15803d35!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub [data-gg-schedule-action=host] svg{width:20px!important;height:20px!important;flex:0 0 20px!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub [data-gg-schedule-action=host] .gg-schedule-arrow{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-majors:not([hidden]){display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:12px!important;padding:8px 4px 18px!important;align-items:stretch;scroll-padding-inline:4px}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-majors[hidden]{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major{flex:0 0 78%;min-width:0!important;max-width:290px!important;scroll-snap-align:start;border:1px solid #c6a047!important;box-shadow:inset 0 0 0 1px #f6df9f35,0 6px 14px #0b122122!important}
+.gg412-major-faces>[aria-hidden=true]{visibility:visible;pointer-events:none}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions .gg325-sunlight{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important;position:relative!important;padding:6px!important;text-align:left!important;white-space:normal!important;background:#fff!important;border:0!important;min-height:44px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions .gg325-sunlight::before{content:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions .gg325-sunlight::after{content:''!important;position:static!important;transform:none!important;flex:0 0 32px!important;width:32px!important;height:18px!important;border-radius:20px!important;background:radial-gradient(circle at 9px 9px,#fff 0 6px,transparent 7px),#85939e!important;box-shadow:none!important;inset:auto!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions .gg325-sunlight[aria-checked=true]::after{background:radial-gradient(circle at 23px 9px,#fff 0 6px,transparent 7px),#15803d!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>button{min-height:128px!important;padding:9px!important;gap:3px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento :is(.gg43-green-art,.gg43-flight-art,.gg412-radar){height:54px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-carry{margin-top:6px!important;padding:6px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-club.gg413-add-club{display:grid!important;min-height:60px!important;background:#eaf4ed!important;color:#14543b!important;border:1px dashed #7cb593!important;box-shadow:none!important;text-align:left!important;border-radius:14px!important;padding:8px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg413-add-club strong{font-size:11px!important;color:#14543b!important;-webkit-text-fill-color:#14543b!important;white-space:nowrap!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhouseIntro{box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-inline:0!important;padding-inline:20px!important;overflow:visible!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhouseIntro :is(h2,h3,p){margin-inline:0!important;max-width:100%!important;overflow-wrap:normal!important}
+
+
+/* V4.14 — Player HQ Bento and retired duplicate Play shortcuts. */
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav>.gg414-retired{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts>button:not([hidden]){display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:4px!important;min-width:0!important;width:100%!important;min-height:52px!important;height:auto!important;padding:8px 4px!important;border:1px solid #dce3e7!important;border-radius:20px!important;background:#fff!important;color:#0b1221!important;-webkit-text-fill-color:#0b1221!important;font-size:11px!important;font-weight:700!important;line-height:1.25!important;text-align:center!important;box-shadow:0 3px 9px #0b122110!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts>button :is(span,strong){color:#0b1221!important;-webkit-text-fill-color:#0b1221!important;max-width:100%!important;font-size:11px!important;white-space:normal!important;word-break:normal!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts>button small{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts>button::after{content:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts>button svg{width:20px!important;height:20px!important;color:#15803d!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhouseIntro{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:center;padding:8px 20px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhouseIntro[hidden]{display:none!important}
+#myClubhouseIntro .gg414-back{grid-column:1;grid-row:1/3;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;border-radius:50%!important;background:#fff!important;border:1px solid #dce3e7!important;color:#0b1221!important;font-size:22px!important}
+#myClubhouseIntro .gg414-back[hidden]{display:none!important}
+#myClubhouseIntro>p,#myClubhouseIntro>h3{grid-column:2;min-width:0}
+#myClubhouseIntro:has(.gg414-back[hidden])>p,#myClubhouseIntro:has(.gg414-back[hidden])>h3{grid-column:1/-1}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:0 20px 8px!important;margin:0!important;width:100%!important;box-sizing:border-box!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory[hidden]{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-my-view=overview]{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button.gg414-tile:not([hidden]){display:grid!important;grid-template-columns:1fr!important;grid-template-rows:25px auto auto auto!important;align-content:start!important;justify-items:start!important;gap:3px!important;min-width:0!important;width:100%!important;min-height:112px!important;height:auto!important;padding:10px!important;box-sizing:border-box!important;border:1px solid #dce3e7!important;border-radius:20px!important;background:#fff!important;box-shadow:0 4px 12px #0b12210b!important;text-align:left!important;overflow:hidden!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button.gg414-tile[hidden]{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory .gg414-tile>svg{grid-column:1!important;grid-row:1!important;width:25px!important;height:25px!important;padding:4px!important;background:#e7f3eb!important;color:#14543b!important;border-radius:50%!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory .gg414-metric{grid-column:1!important;grid-row:2!important;font-family:'JetBrains Mono',monospace!important;font-weight:700!important;font-size:clamp(18px,5vw,25px)!important;line-height:1.1!important;color:#0b1221!important;-webkit-text-fill-color:#0b1221!important;max-width:100%!important;overflow-wrap:anywhere!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory .gg414-title{grid-column:1!important;grid-row:3!important;font-family:'Plus Jakarta Sans',sans-serif!important;font-weight:800!important;font-size:13px!important;color:#0b1221!important;-webkit-text-fill-color:#0b1221!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory .gg414-tile>small{grid-column:1!important;grid-row:4!important;font-size:10px!important;line-height:1.25!important;color:#526174!important;-webkit-text-fill-color:#526174!important}
+#myDashboardNavigation.gg414-bento-directory .gg229-meta{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=membership] .gg414-metric{font-size:13px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight]:not([hidden]){grid-column:1/-1!important;grid-template-columns:32px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;align-items:center!important;min-height:76px!important;background:linear-gradient(125deg,#18324c,#0b1221)!important;border:1px solid #c6a047!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight]>svg{grid-column:1!important;grid-row:1/3!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight] .gg414-title{grid-column:2!important;grid-row:1!important;color:white!important;-webkit-text-fill-color:white!important;font-size:15px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight]>small{grid-column:2!important;grid-row:2!important;color:#c5d5df!important;-webkit-text-fill-color:#c5d5df!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight] .gg414-metric{grid-column:3!important;grid-row:1/3!important;background:#15803d!important;padding:7px 9px!important;border-radius:24px!important;color:white!important;-webkit-text-fill-color:white!important;font-size:10px!important;max-width:106px!important;text-align:center!important}
+
+/* Flagship system tokens and compact interactive layouts. */
+html body[data-gg41] {
+  --gg415-surface:#fff;
+  --gg415-hairline:rgba(11,18,33,.06);
+  --gg415-elevation:0 12px 28px rgba(11,18,33,.06);
+  --gg415-action:linear-gradient(145deg,#15803d,#0d5c2b);
+  font-family:var(--display)!important;
+}
+html body[data-gg41] :is(h1,h2,h3,h4,h5) {word-spacing:normal!important}
+html body[data-gg41][data-gg4] .app #nativeContent {
+  padding-inline:20px!important;
+  padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;
+  scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;
+}
+html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab[data-route="/play"]:not([hidden]) {
+  width:64px!important;height:64px!important;min-height:64px!important;
+}
+html body[data-gg41][data-gg4] .app .topbar button.gg41-coin .gg301-balance strong {
+  font-family:var(--mono)!important;font-variant-numeric:tabular-nums;
+}
+html body[data-gg41][data-gg4] .app .topbar button.gg41-coin {
+  padding-top:12px!important;
+}
+html body[data-gg41][data-gg4] #nativeContent :is(.gg23-tabs,.gg41-segments)>button {
+  min-height:44px!important;transition:background-color .22s,box-shadow .22s;
+}
+.gg415-legacy-countdown {display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #ggHomeCompete .gg415-countdown {
+  display:inline-flex;align-self:start;padding:8px 12px;
+  border-radius:999px;border:1px solid #ffffff36;
+  font:700 .9rem var(--mono)!important;letter-spacing:.04em;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggHomeCompete .gg415-countdown[hidden]{display:none!important}
+html body[data-gg41] .gg415-refresh-feed {
+  min-height:44px;background:transparent!important;border:0!important;
+  box-shadow:none!important;color:#14543b!important;text-decoration:underline;
+  text-underline-offset:4px;padding-inline:8px!important;
+}
+.gg415-feed-pull {
+  position:absolute;inset-inline:20px;top:4px;z-index:5;margin:0;
+  background:#0b1221;color:#fff;text-align:center;border-radius:20px;padding:7px;
+  pointer-events:none;font-size:12px;
+}
+.gg415-round-recap .gallaspy-community-gallery {position:relative;overflow:hidden}
+.gg415-recap-telemetry {
+  position:absolute;inset:auto 8px 8px;display:flex;gap:4px;flex-wrap:wrap;
+  background:#0b1221d9;color:white;backdrop-filter:blur(12px);border:1px solid #ffffff50;
+  padding:8px;border-radius:12px;font:700 .71rem var(--mono,monospace);
+}
+html body[data-gg41] .gg415-recap-telemetry span {
+  color:#fff!important;font-family:var(--mono)!important;font-variant-numeric:tabular-nums;
+}
+.gg415-round-recap .gallaspy-social-action-row button {
+  border-radius:999px!important;min-height:44px;
+}
+html body[data-gg41] .gg415-gps-dialog {
+  width:min(calc(100% - 32px),420px);max-height:calc(100dvh - 80px);overflow:auto;
+  padding:18px;border:1px solid #ffffff40;border-radius:26px;background:#0b1221;color:#fff;
+  box-shadow:0 14px 50px #0b12214d;
+}
+.gg415-gps-dialog::backdrop {background:#0b12217a}
+.gg415-gps-dialog select {
+  display:block;width:100%;min-height:44px;margin-block:8px;
+  padding:6px 9px;border-radius:12px;background:#f8f9fa;color:#0b1221;
+}
+.gg415-gps-dialog :is(.gg415-close,.gg415-locate) {
+  min-height:44px;padding:7px 12px;margin:3px 4px 3px 0;border:0;border-radius:22px;
+  color:white;background:var(--gg415-action);
+}
+.gg415-gps-dialog button:disabled {opacity:.55}
+.gg415-gps-values {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+}
+.gg415-gps-values div {background:#172a40;border-radius:10px;padding:8px 5px;text-align:center}
+.gg415-gps-values dd {margin:0;color:#bef3cf}
+.gg415-gps-status {min-height:2.5em;color:#cbd9e5}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg415-tracer {
+  position:relative;isolation:isolate;padding-top:64px!important;
+}
+.gg415-tracer .gg43-flight-art {display:none!important}
+.gg415-tracer-arc {position:absolute;inset:1px 8px auto;width:calc(100% - 16px);height:71px;pointer-events:none}
+.gg415-tracer-arc path {
+  fill:none;stroke:#ff736c;stroke-width:2.5;stroke-linecap:round;
+  filter:drop-shadow(0 0 4px #dc2626);stroke-dasharray:1;animation:gg415-flight 1.2s ease-out both;
+}
+@keyframes gg415-flight {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;gap:8px;
+}
+.gg415-filter {min-height:44px;padding:8px 14px;background:#fff;color:#14543b;border:1px solid #a3bfad;border-radius:26px;font-weight:800}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major {
+  flex-basis:min(73%,230px);aspect-ratio:.78;display:grid;grid-template-rows:1fr auto;
+  border-color:#d4af37!important;
+}
+.gg412-major-faces>.gg41-major-back {align-content:center}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg4-retail-feature {
+  background:radial-gradient(ellipse at 78% 44%,#fff,#f8fafb 67%)!important;
+  border-radius:24px!important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg4-retail-feature>.gg415-quick-add {
+  grid-row:6;align-self:start;min-height:44px!important;
+  color:#14543b!important;background:#e9f4ed!important;box-shadow:none!important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .shop-landing-categories {
+  display:grid!important;grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:calc((100% - 14px)/3);
+  overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .shop-landing-categories button {
+  scroll-snap-align:start;border:0!important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg413-lockers .gg41-keycard {
+  aspect-ratio:1.58;min-height:min-content!important;position:relative;
+  transform:perspective(700px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));
+}
+.gg413-lockers .gg41-keycard::after {
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(128deg,transparent 20%,#ffffff18 40%,transparent 63%);
+  opacity:.8;
+}
+.gg413-lockers .gg41-keycard[data-verified-founder=true] [data-access-note] {
+  color:#fff2bd!important;font-weight:800;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg413-lockers .gg41-keycard .gg412-key-action {
+  line-height:1.25!important;min-height:44px!important;
+}
+.gg415-lock-dials {
+  display:inline-flex;padding:.2rem .35rem;border:1px solid #eac1b5;border-radius:6px;
+  font-family:var(--mono)!important;letter-spacing:.16em;color:#fff;
+}
+@media (max-width:350px) {
+  html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .shop-landing-categories {grid-auto-columns:43%}
+}
+@media (prefers-reduced-motion:reduce) {
+  .gg415-tracer-arc path {animation:none}
+  html body[data-gg41][data-gg4] #nativeContent :is(.gg23-tabs,.gg41-segments)>button {transition:none}
+  html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg413-lockers .gg41-keycard {transform:none}
 }

@@ -191,6 +191,7 @@
     const nav = $("myDashboardNavigation");
 
     function tileName(tile) {
+      if(tile.dataset.gg414Tile) return ({bag:'my bag',flight:'flight log',practice:'practice'})[tile.dataset.gg414Tile] || tile.dataset.gg414Tile;
 
       return [...tile.childNodes]
         .filter(node => node.nodeType === Node.TEXT_NODE)

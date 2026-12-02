@@ -19,6 +19,8 @@ const critical=[
   'screens/checkout.js',
   'screens/foursomes.js',
   'screens/shop.js',
+  'screens/shop-catalog.js',
+  'screens/community.js',
   'screens/my-player.js',
   'screens/gallaspy-nextgen.js',
   'screens/gallaspy-v2-home.js',
@@ -55,7 +57,8 @@ for(const asset of illustrations){
 }
 const bundledFairway='assets/daylight-fairway.webp';
 const shopPortrait='assets/gallaspy-events/navy-falcon-womens-quarter-zip.webp';
-for(const artwork of [bundledFairway,shopPortrait]){
+const lookbookColors=['forest-green','white'].map(color=>'assets/gallaspy-events/'+color+'-falcon-mens-polo.webp');
+for(const artwork of [bundledFairway,shopPortrait,...lookbookColors]){
  const bytes=readFileSync(join(source,artwork));
  assert.equal(bytes.toString('ascii',8,12),'WEBP','Invalid bundled artwork '+artwork);
 }
@@ -102,7 +105,7 @@ const verifyCopied=process.argv.includes('--ios');
 if(verifyCopied) {
   assert.ok(existsSync(target),'Capacitor iOS assets not synced: run npx cap copy ios');
   const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
-  for(const asset of [...critical,...illustrations,...fonts,...licenses,bundledFairway,shopPortrait]){
+  for(const asset of [...critical,...illustrations,...fonts,...licenses,bundledFairway,shopPortrait,...lookbookColors]){
     const src=join(source,asset),dst=join(target,asset);
     assert.ok(existsSync(dst),'iOS bundle missing '+asset);
     assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');

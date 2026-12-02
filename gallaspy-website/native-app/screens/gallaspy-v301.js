@@ -31,7 +31,7 @@
     let signedOut = false;
     function sync() {
       const raw = signedOut ? '—' : source?.textContent.trim();
-      points.textContent = /^\d[\d,]*$/.test(raw || '') ? raw : '—';
+      points.textContent = /^\d[\d,]*$/.test(raw || '') ? raw.replace(/,/g,'').padStart(4,'0') : '—';
       pill.setAttribute('aria-label', 'Open Club Points ledger: ' + (points.textContent === '—' ? 'unavailable' : points.textContent));
       const url = !signedOut && imageSource?.querySelector('img:not([hidden])')?.getAttribute('src');
       if (url && photo.getAttribute('src') !== url) { photo.src = url; photo.hidden = false; fallback.hidden = true; }

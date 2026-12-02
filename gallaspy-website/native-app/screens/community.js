@@ -51,7 +51,56 @@
   allPostsButton?.addEventListener("click",()=>setMediaFilter("all"));
   photoPostsButton?.addEventListener("click",()=>setMediaFilter("photos"));
   videoPostsButton?.addEventListener("click",()=>setMediaFilter("videos"));
-  document.getElementById("communityRefreshPosts")?.addEventListener("click",()=>{if (!posting) void loadPosts();});
+  const refreshPosts = document.getElementById("communityRefreshPosts");
+  const refreshFeed = () => {
+    if (!posting && !loading) void loadPosts();
+  };
+  refreshPosts?.addEventListener("click", refreshFeed);
+  if (refreshPosts) {
+    refreshPosts.textContent = "Refresh feed";
+    refreshPosts.classList.add("gg415-refresh-feed");
+  }
+  const content = document.getElementById("nativeContent");
+  if (content) {
+    let pullStart = null;
+    const indicator = document.createElement("p");
+    indicator.className = "gg415-feed-pull";
+    indicator.hidden = true;
+    indicator.setAttribute("aria-hidden", "true");
+    feed.before(indicator);
+    content.addEventListener("touchstart", event => {
+      pullStart = null;
+      if (screen.hidden || content.scrollTop > 0 || loading || posting ||
+          event.touches.length !== 1 || event.target.closest("input, textarea, select, video")) return;
+      const touch = event.touches[0];
+      pullStart = { x: touch.clientX, y: touch.clientY, ready: false };
+    }, { passive: true });
+    content.addEventListener("touchmove", event => {
+      if (!pullStart || event.touches.length !== 1) return;
+      const touch = event.touches[0];
+      const distance = touch.clientY - pullStart.y;
+      if (Math.abs(touch.clientX - pullStart.x) > 30 || distance < 0) {
+        pullStart = null;
+        indicator.hidden = true;
+        return;
+      }
+      pullStart.ready = distance >= 80;
+      indicator.textContent = pullStart.ready ? "Release to refresh" : "Pull to refresh";
+      indicator.hidden = distance < 25;
+    }, { passive: true });
+    const finishPull = event => {
+      const ready = event.type === "touchend" && pullStart?.ready && !screen.hidden;
+      pullStart = null;
+      indicator.hidden = true;
+      if (!ready) return;
+      try {
+        Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({ style: "LIGHT" })).catch(() => {});
+      } catch {}
+      refreshFeed();
+    };
+    content.addEventListener("touchend", finishPull, { passive: true });
+    content.addEventListener("touchcancel", finishPull, { passive: true });
+  }
 
   function clearVideo() {
     selectedVideo = null;
@@ -402,7 +451,22 @@
         img.referrerPolicy = "no-referrer";
         gallery.append(img);
       }
-      if (gallery.childElementCount) article.append(gallery);
+      if (gallery.childElementCount) {
+        article.append(gallery);
+        const recap = /^Round recap · .+? · (\d{1,3}) \([^)]+\) · \d{4}-\d{2}-\d{2}(?: · FIR (\d{1,3})%)?(?: · GIR (\d{1,3})%)?$/i.exec(post.body?.trim() || "");
+        if (recap) {
+          article.classList.add("gg415-round-recap");
+          const telemetry = document.createElement("div");
+          telemetry.className = "gg415-recap-telemetry";
+          for (const [label, value] of [["Score", recap[1]], ["FIR", recap[2]], ["GIR", recap[3]]]) {
+            if (value === undefined || (label !== "Score" && Number(value) > 100)) continue;
+            const stat = document.createElement("span");
+            stat.textContent = label + " · " + value + (label === "Score" ? "" : "%");
+            telemetry.append(stat);
+          }
+          gallery.append(telemetry);
+        }
+      }
     }
     if (typeof post.video_url === "string" && post.video_url.startsWith("https://")) {
       const wrap = document.createElement("div"); wrap.className = "gallaspy-community-video";
@@ -461,7 +525,7 @@
     const submitReport = socialButton("Submit report", "gallaspy-social-send");
     reporting.append(reportReason, submitReport);
     const update = () => {
-      like.textContent = `${liked ? "♥ Liked" : "♡ Like"} · ${likesCount}`;
+      like.textContent = `${article.classList.contains("gg415-round-recap") ? "🦅 " : ""}${liked ? "Liked" : "Like"} · ${likesCount}`;
       like.setAttribute("aria-pressed", String(liked));
       comments.textContent = `💬 Comments · ${commentCount}`;
     };
@@ -617,6 +681,7 @@
   async function loadPosts(before = null) {
     if (loading) return;
     loading = true;
+    feed.setAttribute("aria-busy", "true");
 
     if (!before) feed.replaceChildren(message("Loading Community posts..."));
     const olderButton = feed.querySelector("[data-load-older-posts]");
@@ -657,6 +722,7 @@
       } else feed.replaceChildren(message(error.message || "Unable to load Community."));
     } finally {
       loading = false;
+      feed.removeAttribute("aria-busy");
     }
   }
 
