@@ -51,7 +51,45 @@
   allPostsButton?.addEventListener("click",()=>setMediaFilter("all"));
   photoPostsButton?.addEventListener("click",()=>setMediaFilter("photos"));
   videoPostsButton?.addEventListener("click",()=>setMediaFilter("videos"));
-  document.getElementById("communityRefreshPosts")?.addEventListener("click",()=>{if (!posting) void loadPosts();});
+  const refreshButton = document.getElementById("communityRefreshPosts");
+  refreshButton?.addEventListener("click",()=>{if (!posting) void loadPosts();});
+  // V4.16: pull to refresh delegates to the authenticated feed loader.
+  const scrollRoot = document.getElementById("nativeContent");
+  if (scrollRoot && refreshButton) {
+    const pull = document.createElement("div");
+    pull.className = "gg416-feed-pull";
+    pull.setAttribute("role","status");
+    pull.setAttribute("aria-live","polite");
+    pull.hidden = true;
+    feed.before(pull);
+    let start = null, armed = false;
+    function resetPull() { start = null; armed = false; pull.hidden = true; }
+    scrollRoot.addEventListener("touchstart", event => {
+      if (screen.hidden || !screen.getClientRects().length || scrollRoot.scrollTop > 2 || loading || posting || event.touches.length !== 1 || !screen.contains(event.target) || event.target.closest("input,textarea,select,button,a,video,[contenteditable]")) return;
+      start = {x:event.touches[0].clientX,y:event.touches[0].clientY};
+    },{passive:true});
+    scrollRoot.addEventListener("touchmove",event=>{
+      if (!start || event.touches.length !== 1) return;
+      const dy=event.touches[0].clientY-start.y, dx=event.touches[0].clientX-start.x;
+      if (Math.abs(dx)>Math.max(24,dy) || dy < -8 || scrollRoot.scrollTop>2) {resetPull();return;}
+      if (dy>15) {
+        const nextArmed=dy>=76;
+        if(pull.hidden || nextArmed!==armed) pull.textContent=nextArmed?"Release to refresh":"Pull down to refresh";
+        armed=nextArmed;pull.hidden=false;
+      }
+    },{passive:true});
+    scrollRoot.addEventListener("touchend",async()=>{
+      if(!start)return;
+      const run=armed&&!loading&&!posting&&!screen.hidden;
+      resetPull();
+      if(!run)return;
+      pull.textContent="Refreshing clubhouse…";pull.hidden=false;
+      try {await loadPosts();} finally {pull.hidden=true;}
+    },{passive:true});
+    scrollRoot.addEventListener("touchcancel",resetPull,{passive:true});
+    refreshButton.classList.add("gg416-refresh-fallback");
+    refreshButton.textContent="Refresh feed";
+  }
 
   function clearVideo() {
     selectedVideo = null;
