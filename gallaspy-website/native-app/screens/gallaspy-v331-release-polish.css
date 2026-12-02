@@ -983,3 +983,32 @@ body #nativeContent #playClubRounds .round-card .round-register{min-height:44px!
 body #nativeContent #myMembershipSection.my-app-account-only .my-membership-details>div:not(:has(#myMembershipStatus)){display:none!important}
 @media(max-width:340px){body #nativeContent #communityTimelineView .gg-final-feed-tools{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){body .app .tabbar *,body #nativeContent .gg-final-feed-tools *{transition:none!important;animation:none!important}}
+
+/* Flagship scorecard: fixed outdoor contrast, touch targets, and honest local receipts. */
+body #nativeContent #nativePlayScreen #playScorecard #ggHoleJumper {
+ display:flex!important;gap:6px;overflow-x:auto;max-width:100%;padding:4px 2px 12px;
+ scroll-snap-type:x proximity;overscroll-behavior-inline:contain;
+}
+body #nativeContent #nativePlayScreen #playScorecard #ggHoleJumper button {
+ flex:0 0 44px;min-width:44px!important;min-height:44px!important;
+ border:1px solid #9ba7b6!important;border-radius:50%!important;
+ background:#f8f9fa!important;color:#0b1320!important;font:700 15px/1 system-ui!important;
+ scroll-snap-align:nearest;box-shadow:none!important;padding:0!important;
+}
+body #nativeContent #nativePlayScreen #playScorecard #ggHoleJumper button[data-result=under]{background:#d4af37!important;color:#0b1320!important;border-color:#a07b12!important}
+body #nativeContent #nativePlayScreen #playScorecard #ggHoleJumper button[data-result=over]{background:#f2d5d4!important;color:#751c1a!important;border-color:#b96b67!important}
+body #nativeContent #nativePlayScreen #playScorecard #ggHoleJumper button[aria-current=step]{outline:3px solid #185a37;outline-offset:-3px}
+body #nativeContent #nativePlayScreen #playScorecard.gg-round-day .gallaspy-hole-editor {background:#f8f9fa!important;color:#0b1320!important;border:1px solid #c0cad4!important;padding:14px 10px!important}
+body #nativeContent #nativePlayScreen #playScorecard.gg-round-day .gallaspy-score-controls {display:grid!important;grid-template-columns:56px minmax(0,1fr) 56px;gap:10px!important;align-items:center}
+body #nativeContent #nativePlayScreen #playScorecard.gg-round-day :is(#scoreboardMinus,#scoreboardPlus){width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important}
+body #nativeContent #nativePlayScreen #playScorecard.gg-round-day #scoreboardPlus{background:#185a37!important;color:#fff!important}
+body #nativeContent #nativePlayScreen #playScorecard.gg-round-day #scoreboardSelectedScore{font-size:clamp(42px,12vw,64px)!important;min-width:0!important;font-variant-numeric:tabular-nums}
+body #nativeContent #nativePlayScreen #playScorecard #ggStrokeReceipt{color:#185a37!important;background:#e7f2e9!important;font-size:12px!important;line-height:1.5;min-height:1.5em;text-align:center;margin:6px 0!important;padding:3px 6px;border-radius:6px}
+body #nativeContent #nativePlayScreen #playScorecard #ggStrokeReceipt:empty{visibility:hidden}
+body #nativeContent #nativePlayScreen #playScorecard.gg-round-day .gg-stat-option{min-height:44px!important;border:1px solid #9ba7b6!important;background:#fff!important;color:#0b1320!important}
+body #nativeContent #nativePlayScreen #playScorecard.gg-round-day .gg-stat-option[aria-pressed=true]{background:#185a37!important;color:#fff!important;border-color:#185a37!important}
+body #nativeContent #nativeShopScreen button[data-shop-exclusive][data-access-state=failed]{background:#152033!important;color:#f8f9fa!important;border:1px solid #d4af37!important;box-shadow:none!important}
+body #nativeContent #nativeShopScreen .gg-access-note{font-size:12px!important;line-height:1.5!important;margin:6px 0 0!important;overflow-wrap:anywhere}
+body #nativeContent #nativeShopScreen .native-shop-member-entry{border:1px solid #d4af37!important;border-radius:12px!important}
+body #nativeContent #nativeShopScreen .gg331-society-access{border:1px solid #9e6570!important;border-radius:12px!important}
+@media(prefers-reduced-motion:reduce){body #nativeContent #playScorecard #ggHoleJumper{scroll-behavior:auto!important;scroll-snap-type:none}}
