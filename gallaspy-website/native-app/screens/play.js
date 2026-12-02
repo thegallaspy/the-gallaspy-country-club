@@ -262,11 +262,25 @@
     if (!requireGolfer()) return;
     if (index < 0 || index >= holeCount) return;
 
+    const previousHole = selectedHole, previousNine = selectedNine;
     selectedHole = index;
     selectedNine = Math.floor(index / 9);
-    saveDraft();
+    if (!saveDraft()) {
+      selectedHole = previousHole;
+      selectedNine = previousNine;
+      return;
+    }
+    const receipt = $("ggStrokeReceipt");
+    if (receipt) receipt.textContent = "";
     renderHoles();
     updateScoreboard();
+    const active = $("ggHoleJumper")?.children[selectedHole];
+    const rail = $("ggHoleJumper");
+    if (active && rail) {
+      const a = active.getBoundingClientRect(), b = rail.getBoundingClientRect();
+      if (a.left < b.left) rail.scrollLeft += a.left - b.left - 6;
+      else if (a.right > b.right) rail.scrollLeft += a.right - b.right + 6;
+    }
   }
 
   function updateScoreboard() {
@@ -372,7 +386,10 @@
     const persisted = saveDraft();
     if (!persisted) {
       strokes[selectedHole] = current;
+      const receipt = $("ggStrokeReceipt");
+      if (receipt) receipt.textContent = "";
       renderHoles();
+      updateScoreboard();
       return;
     }
     renderHoles();
