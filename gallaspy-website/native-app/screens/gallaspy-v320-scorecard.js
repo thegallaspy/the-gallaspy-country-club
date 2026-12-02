@@ -63,3 +63,76 @@ setInterval(()=>{if(active()&&watcher!==null)paint();},10000);
 form.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest('#scoreboardPlus,#scoreboardMinus,#scoreboardNext,.gg-stat-option'))return;try{Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({style:'LIGHT'})).catch(()=>{});}catch{}});
 sync();
 })();
+
+(() => {
+'use strict';
+const $=id=>document.getElementById(id),form=$('playScorecard');
+if(!form||form.querySelector('.gg55-stats'))return;
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt)n.textContent=txt;return n;};
+const read=()=>{try{return JSON.parse(window.gallaspyGolfStorage.getItem('gallaspy-golf-draft-v1'));}catch{return null;}};
+const panel=el('section','gg55-stats'),summary=el('p','gg55-summary'),feedback=el('p','gg55-feedback');
+feedback.setAttribute('role','status');
+const groups=[
+ ['putts','Putts',[[0,'0'],[1,'1'],[2,'2'],[3,'3+']]],
+ ['fairway','Fairway',[['left','Left'],['hit','Hit'],['right','Right']]],
+ ['gir','Green in regulation',[[null,'Auto'],[true,'Yes'],[false,'No']]],
+ ['penalties','Penalties',[[0,'0'],[1,'1'],[2,'2'],[3,'3+']]]
+];
+const controls=[];
+for(const [key,label,opts] of groups){
+ const group=el('div','gg55-stat-group'),row=el('div','gg55-stat-row');
+ row.setAttribute('role','group');row.setAttribute('aria-label',label);
+ group.append(el('strong','gg55-stat-label',label),row);
+ for(const [value,caption] of opts){
+  const b=el('button','gg55-stat-button',caption);b.type='button';
+  b.addEventListener('click',()=>{
+   let chosen=value;
+   if(value===3&&(key==='putts'||key==='penalties')){
+    const answer=prompt('Enter exact '+label.toLowerCase()+' (3–20)','3');
+    if(answer===null)return;
+    if(!/^([3-9]|1[0-9]|20)$/.test(answer.trim())){feedback.textContent='Enter a whole number from 3 to 20.';return;}
+    chosen=Number(answer);
+   }
+   const d=read(),previous=d?.holeStats?.[d.selectedHole]?.[key];
+   if(key!=='gir'&&previous===chosen)chosen=null;
+   if(!window.gallaspyHoleStats?.set(key,chosen)){feedback.textContent='Unable to save this statistic. Check the recorded strokes.';return;}
+   feedback.textContent='Saved on this device.';
+   try{Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({style:'LIGHT'})).catch(()=>{});}catch{}
+   render();
+  });
+  row.append(b);controls.push({key,value,b,group});
+ }
+ panel.append(group);
+}
+panel.append(summary,feedback);
+const editor=form.querySelector('.gallaspy-hole-editor');
+editor?.querySelector('.gallaspy-hole-navigation')?.before(panel);
+if(!panel.isConnected)editor?.append(panel);
+function gir(d,i){
+ const x=d.holeStats?.[i]||{},s=d.strokes?.[i],p=d.pars?.[i];
+ if(!Number.isInteger(s)||!Number.isInteger(p))return null;
+ if(typeof x.gir==='boolean')return x.gir;
+ return Number.isInteger(x.putts)&&x.putts<=s?s-x.putts<=p-2:null;
+}
+function render(){
+ const d=read();if(!d||form.hidden){feedback.textContent='';return;}
+ const i=d.selectedHole,x=d.holeStats?.[i]||{};
+ for(const {key,value,b,group} of controls){
+  group.hidden=key==='fairway'&&d.pars?.[i]<4;
+  const v=x[key];b.setAttribute('aria-pressed',String(value===null?v===undefined:value===3&&(key==='putts'||key==='penalties')?Number.isInteger(v)&&v>=3:v===value));
+  if(value===3&&(key==='putts'||key==='penalties'))b.textContent=Number.isInteger(v)&&v>=3?String(v):'3+';
+ }
+ let f=0,fh=0,g=0,gh=0,p=0,ph=0;
+ for(let j=0;j<d.holeCount;j++){
+  if(!Number.isInteger(d.strokes?.[j]))continue;
+  const a=d.holeStats?.[j]||{};
+  if(d.pars[j]>=4&&['left','hit','right'].includes(a.fairway)){f++;if(a.fairway==='hit')fh++;}
+  const hit=gir(d,j);if(hit!==null){g++;if(hit)gh++;}
+  if(Number.isInteger(a.putts)&&a.putts<=d.strokes[j]){p+=a.putts;ph++;}
+ }
+ const current=gir(d,i);
+ summary.textContent='GIR: '+(current===null?'—':current?'Yes':'No')+' · FIR '+(f?Math.round(fh/f*100)+'%':'—')+' · GIR '+(g?Math.round(gh/g*100)+'%':'—')+' · Putts '+(ph?p+' ('+ph+' holes)':'—');
+}
+for(const name of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed'])window.addEventListener(name,render);
+new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hidden']});render();
+})();
