@@ -46,6 +46,13 @@ const critical=[
   'screens/gallaspy-v41-daylight.js',
   'screens/gallaspy-v41-daylight.css',
 ];
+const illustrations=['assets/gallaspy-tee-platform.svg','assets/gallaspy-green-preview.svg','assets/gallaspy-flight-preview.svg'];
+const daylight=readFileSync(join(source,'screens/gallaspy-v41-daylight.js'),'utf8');
+for(const asset of illustrations){
+ assert.ok(existsSync(join(source,asset)),'Missing V4.3 illustration '+asset);
+ assert.ok(daylight.includes('./'+asset),'Unconnected V4.3 illustration '+asset);
+ assert.match(readFileSync(join(source,asset),'utf8'),/^<svg\b/,'Invalid SVG '+asset);
+}
 const html=readFileSync(join(source,'index.html'),'utf8');
 assert.doesNotMatch(html,/PREVIEW · V3\.\d+/,'Customer-facing build stamp must not be visible');
 assert.doesNotMatch(html,/PAYMENT COMING SOON|PLANNED STATUS PROGRAM|GHIN HANDICAP · PLANNED|Phone verification is coming soon/i,'Development copy remains in native shell');
@@ -76,10 +83,10 @@ const verifyCopied=process.argv.includes('--ios');
 if(verifyCopied) {
   assert.ok(existsSync(target),'Capacitor iOS assets not synced: run npx cap copy ios');
   const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
-  for(const asset of critical){
+  for(const asset of [...critical,...illustrations]){
     const src=join(source,asset),dst=join(target,asset);
     assert.ok(existsSync(dst),'iOS bundle missing '+asset);
     assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');
   }
 }
-console.log('PASS: V4.1 Alabaster five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
+console.log('PASS: V4.3 Alabaster five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
