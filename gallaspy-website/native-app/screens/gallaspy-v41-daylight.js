@@ -59,11 +59,20 @@ function init(){
  const pill=q('.gg301-member-pill');if(pill){pill.classList.add('gg41-coin');const lid=el('span','gg41-coin-lid'),mark=el('img');mark.src='./assets/falcon-G.png';mark.alt='';lid.append(mark);lid.setAttribute('aria-hidden','true');pill.prepend(lid);}
  if(nav){
   const score=q('[data-play-target=playScorecardLaunch]',nav), caddie=q('[data-play-caddie]',nav),tracer=q('[data-play-target=playShotTracer]',nav),weather=q('.ng2-weather-launch',nav),prefs=q('.gg4-play-preferences',nav);
-  const strip=el('div','gg41-conditions gg5-conditions');const weatherControl=weather||q('.ng2-weather-launch',$('nativePlayScreen'));if(weatherControl)strip.append(weatherControl);if(prefs)strip.append(prefs);nav.prepend(strip);const sunlight=q('.gg325-sunlight',strip);if(sunlight){sunlight.setAttribute('role','switch');const syncSun=()=>sunlight.setAttribute('aria-checked',String(sunlight.getAttribute('aria-pressed')==='true'));new MutationObserver(syncSun).observe(sunlight,{attributes:true,attributeFilter:['aria-pressed']});syncSun();}
+  const strip=el('div','gg41-conditions gg5-conditions');const weatherControl=weather||q('.ng2-weather-launch',$('nativePlayScreen'));if(weatherControl){strip.append(weatherControl);weatherControl.classList.add('gg51-weather');
+  const temperature=q('.ng2-weather-preview',weatherControl),windSource=$('weatherWind');
+  const wind=el('span','gg51-wind','Wind —');
+  if(temperature)temperature.after(wind);
+  const syncWind=()=>{const raw=windSource?.textContent.trim()||'—';const copy=/^wind\b/i.test(raw)?raw:'Wind '+raw;if(wind.textContent!==copy)wind.textContent=copy;};
+  if(windSource)new MutationObserver(syncWind).observe(windSource,{childList:true,subtree:true,characterData:true});syncWind();
+ }if(prefs)strip.append(prefs);nav.prepend(strip);const sunlight=q('.gg325-sunlight',strip);if(sunlight){sunlight.setAttribute('role','switch');const syncSun=()=>sunlight.setAttribute('aria-checked',String(sunlight.getAttribute('aria-pressed')==='true'));new MutationObserver(syncSun).observe(sunlight,{attributes:true,attributeFilter:['aria-pressed']});syncSun();}
   const grid=el('div','gg41-bento');strip.after(grid);
-  if(score){score.classList.add('gg41-score-tile');grid.append(score);}
-  const gps=button('gg41-gps','',()=>window.gallaspyJourney?.start(null));const green=el('img','gg43-green-art');green.src='./assets/gallaspy-green-preview.svg';green.alt='';gps.append(el('strong','','Course preview'),green,el('small','','Select course · yardages unavailable'));grid.append(gps);
-  for(const [b,kind] of [[caddie,'radar'],[tracer,'arc']])if(b){b.classList.add('gg41-tech');const graphic=kind==='arc'?el('img','gg43-flight-art'):radar();if(kind==='arc'){graphic.src='./assets/gallaspy-flight-preview.svg';graphic.alt='';}graphic.setAttribute('aria-hidden','true');b.prepend(graphic);if(kind==='radar')b.append(el('small','gg412-chart-state','Analysis available in Caddie'));if(kind==='arc')b.append(el('small','gg43-preview-label','Illustrative flight path'));grid.append(b);}
+  if(score){score.classList.add('gg41-score-tile','gg51-round');grid.append(score);}
+  const gps=button('gg41-gps gg51-gps','',()=>window.gallaspyJourney?.start(null));const green=el('img','gg43-green-art');green.src='./assets/gallaspy-green-preview.svg';green.alt='';
+  const gpsReadout=el('span','gg51-gps-readout');for(const label of ['BACK','CENTER','FRONT']){const line=el('span','gg51-yardage');line.append(el('strong','gg41-mono','—'),el('small','',label));gpsReadout.append(line);}
+  gps.append(el('strong','gg51-gps-title','COURSE PREVIEW'),green,gpsReadout,el('small','gg51-gps-note','Select course'));grid.append(gps);
+  for(const [b,kind] of [[caddie,'radar'],[tracer,'arc']])if(b){b.classList.add('gg41-tech');const graphic=kind==='arc'?el('img','gg43-flight-art'):radar();if(kind==='arc'){graphic.src='./assets/gallaspy-flight-preview.svg';graphic.alt='';}graphic.setAttribute('aria-hidden','true');b.prepend(graphic);if(kind==='radar'){b.classList.add('gg51-caddie');const status=el('span','gg51-telemetry-footer');status.append(el('small','','RECOMMENDED CLUB'),el('strong','','Analyze shot →'));b.append(status);}
+  if(kind==='arc'){b.classList.add('gg51-tracer');const status=el('span','gg51-tracer-metrics');for(const label of ['CARRY','APEX','CURVE']){const metric=el('span');metric.append(el('small','',label),el('strong','gg41-mono','—'));status.append(metric);}b.append(status,el('small','gg43-preview-label','Illustrative flight path'));}grid.append(b);}
   const carry=el('section','gg41-carry');carry.append(el('h3','','Club gapping'));const rail=el('div','gg41-carry-rail');rail.tabIndex=0;rail.setAttribute('aria-label','Saved club carry distances');carry.append(rail);grid.after(carry);
   const arrows=el('div','gg5-carry-controls');const left=button('gg5-carry-arrow','‹',()=>rail.scrollBy({left:-rail.clientWidth*.75,behavior:'smooth'})),right=button('gg5-carry-arrow','›',()=>rail.scrollBy({left:rail.clientWidth*.75,behavior:'smooth'}));left.setAttribute('aria-label','Previous clubs');right.setAttribute('aria-label','Next clubs');rail.before(arrows);arrows.append(left,rail,right);
   function renderCarry(){const bag=window.gallaspyCarry?.bag?.()||{};rail.replaceChildren();for(const club of ['DR','3W','5I','6I','7I','8I','9I','PW','56°','PT']){const saved=Number.isFinite(bag[club]);const card=saved?el('div','gg41-club'):button('gg41-club gg413-add-club','',openBag);card.append(el('small','',club));if(saved)card.append(el('strong','gg41-mono',bag[club]+' yd'),el('span','','Saved carry'));else{card.append(el('strong','','+ Add Club'));card.setAttribute('aria-label','Add '+club+' carry in My Bag');}rail.append(card);}}
@@ -131,8 +140,8 @@ function init(){
   function refreshMetrics(){
    for(const [key,b] of Object.entries(tiles)){
     const old=q('.gg229-meta',b)?.textContent.trim(),metric=q('.gg414-metric',b);let value='—';
-    if(key==='points'){const raw=$('myAvailablePoints')?.textContent.trim();value=/^\d[\d,]*$/.test(raw||'')?raw+' PTS':'—';}
-    else if(key==='membership')value=$('myMembershipStatus')?.textContent.trim()||'—';
+    if(key==='points'){const raw=$('myAvailablePoints')?.textContent.trim();value=/^\d[\d,]*$/.test(raw||'')?raw.replace(/,/g,'').padStart(4,'0')+' PTS':'—';}
+    else if(key==='membership'){const status=$('myMembershipStatus')?.textContent.trim()||'—';value=/^FOUNDING (PRESIDENT|MEMBER|VICE PRESIDENT)$/i.test(status)?'FOUNDER':status;}
     else if(key==='flight')value=old||'View recap';
     else if(old)value=old.split(' ')[0];
     if(metric.textContent!==value)metric.textContent=value;
@@ -167,20 +176,23 @@ function init(){
    visual.append(top,metric,title,desc);
    for(const child of [...tile.children])child.classList.add('gg5-tile-legacy');
    tile.append(visual);tile.classList.add('gg5-tile');
-   const syncBadge=()=>{const v=metric.textContent.trim();const label=({golf:v+' ROUNDS',passport:v+' COURSES',bag:v+' SET',practice:v+' SESSIONS',points:'REWARDS',membership:'CLUB ACCESS'})[key]||'';if(badge.textContent!==label)badge.textContent=label;};
+   const syncBadge=()=>{const v=metric.textContent.trim();const label=({golf:v+' ROUNDS',passport:v+' COURSES',bag:v+' SET',practice:v+' SESSIONS',points:'REWARDS',membership:v==='FOUNDER'?'FOUNDER':'CLUB ACCESS'})[key]||'';if(badge.textContent!==label)badge.textContent=label;};
    new MutationObserver(syncBadge).observe(metric,{childList:true,characterData:true,subtree:true});syncBadge();
   }
  }
- const editorial=q('.shop-editorial',shop);if(editorial){
+ const editorial=q('.shop-editorial',shop);if(editorial){editorial.classList.add('gg51-editorial');
   const landing=$('nativeShopLanding'),categories=q('.shop-landing-categories',landing),label=categories?.previousElementSibling;
   if(landing&&categories){landing.prepend(editorial);if(label?.matches('.intro-label'))editorial.after(label);}
   const mast=el('div','gg42-shop-mast');mast.append(el('p','','The Gallaspy Collection'),el('h2','','The Pro Shop.'),el('span','','Performance apparel. On and off the course.'));editorial.before(mast);
 
   const image=q('img',editorial),heading=q('h3',editorial),cta=q('button[data-shop-landing-category]',editorial);
   const swatches=el('div','gg41-swatches'),price=el('p','gg41-mono gg41-price');swatches.setAttribute('role','group');swatches.setAttribute('aria-label','Featured polo color');if(cta)cta.before(price,swatches);
-  fetch('./data/apparel-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{const products=(data.products||[]).filter(p=>p.collection==='men'&&p.mark==='Falcon'&&p.name==='Falcon Performance Polo'&&typeof p.image==='string'&&p.image.startsWith('/images/'));if(!products.length)return;const select=p=>{if(image){image.src='https://thegallaspy.com'+p.image;image.alt=p.name+' · '+p.color;}if(heading)heading.textContent=p.name;price.textContent=p.price+' · '+p.color;for(const b of swatches.children)b.setAttribute('aria-pressed',String(b.dataset.color===p.color));};for(const p of products){const b=button('gg41-swatch','',()=>select(p));b.dataset.color=p.color;b.setAttribute('aria-label',p.color);b.style.setProperty('--swatch',({'Navy':'#0b1221','Forest Green':'#185a37','White':'#fff'})[p.color]||'#aaa');swatches.append(b);}select(products.find(p=>p.color==='Navy')||products[0]);}).catch(()=>{swatches.hidden=true;price.hidden=true;});
+  fetch('./data/apparel-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{const products=(data.products||[]).filter(p=>p.collection==='men'&&p.mark==='Falcon'&&p.name==='Falcon Performance Polo'&&typeof p.image==='string'&&p.image.startsWith('/images/'));if(!products.length)return;
+  for(const category of categories?.querySelectorAll('[data-shop-landing-category]')||[]){const count=(data.products||[]).filter(p=>p.collection===category.dataset.shopLandingCategory).length;const copy=q('.gg-collection-copy',category);if(copy&&count){const label=q('small',copy)||el('small');label.textContent=count+' ITEMS';if(!label.parentElement)copy.append(label);}}
+  const select=p=>{if(image){image.src='https://thegallaspy.com'+p.image;image.alt=p.name+' · '+p.color;}if(heading)heading.textContent=p.name;price.textContent=p.price+' · '+p.color;for(const b of swatches.children)b.setAttribute('aria-pressed',String(b.dataset.color===p.color));};for(const p of products){const b=button('gg41-swatch','',()=>select(p));b.dataset.color=p.color;b.setAttribute('aria-label',p.color);b.style.setProperty('--swatch',({'Navy':'#0b1221','Forest Green':'#185a37','White':'#fff'})[p.color]||'#aaa');swatches.append(b);}select(products.find(p=>p.color==='Navy')||products[0]);}).catch(()=>{swatches.hidden=true;price.hidden=true;});
  }
  const keys=[...(shop?.querySelectorAll('.native-shop-member-entry,.gg331-society-access')||[])];
+ if(keys.length===2&&keys[0].parentElement===keys[1].parentElement){const stage=el('div','gg51-vault-stage');keys[0].before(stage);stage.append(...keys);}
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const reset=key=>{key.style.removeProperty('--tilt-x');key.style.removeProperty('--tilt-y');};
  const tilt=(key,x,y)=>{if(reduced.matches)return;key.style.setProperty('--tilt-x',Math.max(-8,Math.min(8,x))+'deg');key.style.setProperty('--tilt-y',Math.max(-8,Math.min(8,y))+'deg');};
