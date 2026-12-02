@@ -999,3 +999,23 @@ html body[data-gg41][data-gg4] #nativeContent #nativeAiCaddieScreen .caddie-scre
 html body[data-gg41][data-gg4] #nativeContent #caddieBackHome{color:#0b1221!important;background:#fff!important;border:1px solid #d7dfe4!important;border-radius:22px!important;min-height:44px!important}
 html body[data-gg41][data-gg4] #nativeContent #playShotTracer .gallaspy-shot-tracer{border-radius:20px!important;padding:14px!important;box-sizing:border-box!important;overflow:hidden}
 html body[data-gg41][data-gg4] #nativeContent #playFoursomes .foursome-tabs{gap:6px!important}
+
+/* V5.10 secondary scorecard surfaces: inherit the active HUD theme, not legacy dark defaults. */
+html body[data-gg41][data-gg4] #nativeContent #playScorecard :is(.gg18-pace,.gg19-panel,.gg-sidegame,.gg-tactical-yardages,.gg-shot-capture,.gg-hole-telemetry){background:var(--hud-bg,#fff)!important;color:var(--hud-ink,#0b1221)!important;border:1px solid var(--hud-line,#0b122120)!important;border-radius:16px!important;padding:12px!important;margin:8px 0!important;min-width:0!important;box-sizing:border-box!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard :is(.gg18-pace,.gg19-panel,.gg-sidegame,.gg-tactical-yardages,.gg-shot-capture,.gg-hole-telemetry) :is(h3,h4,summary,label,small,p){color:var(--hud-ink,#0b1221)!important;-webkit-text-fill-color:var(--hud-ink,#0b1221)!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard :is(.gg18-pace,.gg19-panel,.gg-sidegame,.gg-tactical-yardages,.gg-shot-capture,.gg-hole-telemetry) summary{font:800 14px/1.4 var(--display)!important;min-height:44px;align-content:center;cursor:pointer}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard :is(.gg18-pace,.gg19-panel,.gg-sidegame,.gg-tactical-yardages,.gg-shot-capture,.gg-hole-telemetry) :is(input,select){background:var(--hud-bg,#fff)!important;color:var(--hud-ink,#0b1221)!important;-webkit-text-fill-color:var(--hud-ink,#0b1221)!important;border:1px solid var(--hud-line,#0b122120)!important;min-height:44px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg-tactical-hud{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg-yardage-field{min-width:0!important;font:700 11px/1.4 var(--mono)!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg-yardage-field input{width:100%!important;min-width:0!important;font:700 18px/1.3 var(--mono)!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg18-pace>strong{font:800 20px/1.3 var(--display)!important;color:var(--hud-ink,#0b1221)!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg18-pace>strong[data-state=behind]{color:#dc2626!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg18-pace>strong[data-state=ahead]{color:#15803d!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg54-gps-art{background:linear-gradient(90deg,#081b18ee,transparent 85%),url('../assets/3d/gps-green-topdown.png') right center/cover no-repeat,#143d2c!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg-v310-course-selector :is(p,small,label){color:var(--hud-ink,#0b1221)!important;-webkit-text-fill-color:var(--hud-ink,#0b1221)!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg55-stat-row{gap:6px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg55-stats{gap:8px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg55-stat-group{gap:4px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg55-stat-button{min-height:44px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard .gallaspy-hole-editor:has(.gg55-stats)>.gg-hole-telemetry{margin-top:12px!important}
+@media(prefers-reduced-motion:no-preference){html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg55-stat-button:active{transform:scale(.97)}}
