@@ -11,8 +11,8 @@
   const list = document.getElementById("nativeRoundsList");
   const content = document.getElementById("nativeContent");
   const labels = {
-    DETAILS_COMING_SOON: "Details Coming Soon",
-    REGISTRATION_OPENING_SOON: "Registration Opening Soon",
+    DETAILS_COMING_SOON: "Details unconfirmed",
+    REGISTRATION_OPENING_SOON: "Registration closed",
     REGISTRATION_OPEN: "Registration Open",
     WAITLIST: "Waitlist",
     INVITATION_ONLY: "Invitation Only",
@@ -150,16 +150,9 @@
 
   const toggleRounds = document.getElementById("playToggleRounds");
 
-  toggleRounds?.addEventListener("click", () => {
-    const expanded = toggleRounds.getAttribute("aria-expanded") === "true";
-    const nextExpanded = !expanded;
-
-    list.hidden = !nextExpanded;
-    toggleRounds.setAttribute("aria-expanded", String(nextExpanded));
-    toggleRounds.textContent = nextExpanded
-      ? "HIDE GALLASPY ROUNDS ↑"
-      : "VIEW GALLASPY ROUNDS →";
-  });
+  // Club rounds are a dedicated destination, not a collapsible widget.
+  if (toggleRounds) toggleRounds.hidden = true;
+  list.hidden = false;
 
   window.showNativeScreen = show;
 
