@@ -33,6 +33,7 @@
   let selectedHole = 0;
   let selectedNine = 0;
   let draftId = null;
+  let briefing = null;
   let holeStats = Array.from({length:18},()=>({}));
   function cleanHoleStats(input, count) {
     return Array.from({length:count},(_,i)=>{
@@ -132,7 +133,7 @@
         holeCount,
         pars: pars.slice(0, holeCount),
         strokes: strokes.slice(0, holeCount),
-        selectedHole, courseSnapshot, holeStats:cleanHoleStats(holeStats,holeCount)
+        selectedHole, courseSnapshot, briefing, holeStats:cleanHoleStats(holeStats,holeCount)
       }));
       window.dispatchEvent(new Event("gallaspy:draft-changed"));
       return true;
@@ -604,6 +605,7 @@
 
   function resetForm() {
     invalidateSnapshot();
+    briefing=null;
     holeStats=Array.from({length:18},()=>({}));
     course.value = "";
     date.value = new Date().toLocaleDateString("en-CA");
@@ -639,6 +641,7 @@
       }
       selectedHole=Number.isInteger(draft.selectedHole)&&draft.selectedHole>=0&&draft.selectedHole<holeCount?draft.selectedHole:0;
       selectedNine=Math.floor(selectedHole/9);
+      briefing=draft.briefing||null;
       holeStats=cleanHoleStats(draft.holeStats,18);
       const snap=draft.courseSnapshot;
       if(snap && typeof snap.owner==='string' && typeof snap.teeName==='string' && snap.courseName===course.value && Array.isArray(snap.holes) && snap.holes.length===holeCount && snap.holes.every((h,j)=>h&&h.number===j+1&&h.par===pars[j]&&Number.isInteger(h.yards)&&h.yards>0)) courseSnapshot=snap;
@@ -719,17 +722,23 @@
 
   start.addEventListener("click", () => {
     if (!requireGolfer()) return;
-    if (hasDraft() &&
-        !confirm("Start a new round? Your unfinished scorecard will be replaced.")) {
-      return;
-    }
-
-    clearDraft();
-    resetForm();
-    updateScoreboard();
-    openScorecard();
-    saveDraft();
+    if(window.gallaspyFirstTee?.open){window.gallaspyFirstTee.open();return;}
+    message.textContent="First Tee Briefing is unavailable. Reload the app.";
   });
+  window.gallaspyLaunchBriefing=async function(config){
+    if(!requireGolfer())return false;
+    const owner=tokenOwner(await window.gallaspyAuth?.getCheckoutAccessToken?.());
+    if(!owner||owner!==config.owner||!golfStorage.available())return false;
+    const name=String(config.courseName||"").trim(),count=config.holeCount;
+    if(!name||name.length>100||![9,18].includes(count))return false;
+    const rows=config.snapshot?.holes;
+    if(rows&&(!validPars(rows.map(h=>h.par),count)||rows.length!==count||!rows.every((h,i)=>h.number===i+1&&Number.isInteger(h.yards)&&h.yards>0)))return false;
+    if(hasDraft()&&!confirm("Replace your unfinished scorecard with this new round?"))return false;
+    const record={id:newRoundId(),course:name,date:new Date().toLocaleDateString("en-CA"),holeCount:count,pars:rows?rows.map(h=>h.par):Array(count).fill(4),strokes:Array(count).fill(null),selectedHole:0,courseSnapshot:config.snapshot||null,briefing:config.briefing||null,holeStats:cleanHoleStats(null,count)};
+    try{golfStorage.setItem(DRAFT_KEY,JSON.stringify(record));}catch{return false;}
+    restoreAccountDraft();updateScoreboard();openScorecard();updateLaunch();
+    window.dispatchEvent(new Event("gallaspy:draft-changed"));return true;
+  };
 
   if (continueButton) {
     continueButton.addEventListener("click", () => {
@@ -783,7 +792,8 @@
       scores: strokes.slice(0, holeCount),
       holeCount,
       total,
-      holeStats:cleanHoleStats(holeStats,holeCount)
+      holeStats:cleanHoleStats(holeStats,holeCount),
+      ...(briefing?{briefing}: {})
     };
 
     try {
@@ -796,7 +806,7 @@
       } else {
         // Persist the ID before committing history, allowing a safe retry after interruption.
         golfStorage.setItem(DRAFT_KEY, JSON.stringify({ id: draftId, course: name, date: date.value,
-          holeCount, pars: record.pars, strokes: record.scores, selectedHole, courseSnapshot, holeStats:record.holeStats }));
+          holeCount, pars: record.pars, strokes: record.scores, selectedHole, courseSnapshot, briefing, holeStats:record.holeStats }));
         golfStorage.setItem(STORAGE_KEY, JSON.stringify([...rounds, record]));
       }
       // V3.20 completion event is dispatched after the draft is cleared.
