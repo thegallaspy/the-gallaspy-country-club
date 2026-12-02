@@ -97,15 +97,31 @@
       const action = make('button','','Open Game Plan →'); action.type = 'button';
       card.append(make('small','','YOUR NEXT TEE TIME'),course,date,action); quick.before(card);
       action.addEventListener('click',()=>window.gallaspyPocket?.open(course.textContent));
+      const label=card.firstElementChild;
+      let signedOut=false;
       function update() {
-      const next = [...calendar.querySelectorAll('.golf-calendar-card')].find(row => ['HOSTING','CONFIRMED'].includes(row.querySelector('.golf-calendar-state')?.textContent.trim()));
-        const name = next?.querySelector('h5')?.textContent.trim();
-        card.hidden = !name; quick.hidden = Boolean(name);
-        course.textContent = name || '';
-        date.textContent = [next?.querySelector('.golf-calendar-date')?.textContent, next?.querySelector('.gg301-tee-time')?.textContent].filter(Boolean).join(' · ');
+        let draft=null;
+        if(!signedOut)try{draft=JSON.parse(window.gallaspyGolfStorage.getItem('gallaspy-golf-draft-v1')||'null');}catch{}
+        const next = signedOut?null:[...calendar.querySelectorAll('.golf-calendar-card')].find(row => ['HOSTING','CONFIRMED'].includes(row.querySelector('.golf-calendar-state')?.textContent.trim()));
+        const name=next?.querySelector('h5')?.textContent.trim();
+        const active=Boolean(draft?.id&&[9,18].includes(draft.holeCount));
+        card.dataset.roundState=active?'active':name?'scheduled':'empty';
+        card.hidden=!active&&!name;quick.hidden=active||Boolean(name);
+        const put=(node,value)=>{if(node.textContent!==value)node.textContent=value;};
+        put(label,active?'ROUND IN PROGRESS':'YOUR NEXT TEE TIME');
+        put(course,active?(draft.course||'Your scorecard'):(name||''));
+        put(date,active?'Hole '+Math.max(1,Math.min(draft.holeCount,Number(draft.selectedHole||0)+1))+' · Personal scorecard':[next?.querySelector('.golf-calendar-date')?.textContent,next?.querySelector('.gg301-tee-time')?.textContent].filter(Boolean).join(' · '));
+        put(action,active?'Resume round →':'Open Game Plan →');
       }
-      new MutationObserver(update).observe(calendar,{childList:true,subtree:true}); update();
-      window.addEventListener('gallaspy:auth-changed',event=>{card.hidden=true;quick.hidden=false;if(event.detail?.signedIn) window.loadGallaspyGolfCalendar?.();});
+      action.addEventListener('click',event=>{
+        if(card.dataset.roundState!=='active')return;
+        event.stopImmediatePropagation();
+        window.gallaspyJourney?.start(null);
+      },true);
+      new MutationObserver(update).observe(calendar,{childList:true,subtree:true});
+      for(const type of ['gallaspy:draft-changed','gallaspy:personal-storage-changed','gallaspy:rounds-changed'])window.addEventListener(type,update);
+      window.addEventListener('gallaspy:auth-changed',event=>{signedOut=event.detail?.signedIn===false;update();if(event.detail?.signedIn)window.loadGallaspyGolfCalendar?.();});
+      update();
       if (!document.querySelector('.app')?.hidden) window.loadGallaspyGolfCalendar?.();
     }
     console.info('Gallaspy V3.01 loaded');
