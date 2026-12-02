@@ -950,3 +950,41 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>butt
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions>[data-gg-schedule-action=host]{height:50px!important;min-height:50px!important;max-height:50px!important;border-radius:25px!important;padding:4px 8px!important}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions>[data-gg-schedule-action=host] svg{width:18px!important;height:18px!important}
 html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg54-gps-art{background:linear-gradient(90deg,#081b18ee,transparent 85%),url('../assets/3d/gps-green-topdown.png') center/cover no-repeat,#143d2c!important}
+
+/* V5.8: reference composition and photographic framing. No route or state overrides. */
+html body[data-gg41][data-gg4] .app .topbar{min-height:64px!important;padding:4px 16px 6px!important}
+html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab:not([data-route="/play"])[aria-current="page"]::after{background:#15803d!important}
+html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab .tab-label{font-size:10px!important;text-transform:uppercase;letter-spacing:.025em}
+html body[data-gg41][data-gg4] .app #nativeContent{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero{padding-block:8px!important;margin-bottom:0!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero .gg42-welcome{font:800 clamp(27px,7.6vw,36px)/1.04 'Plus Jakarta Sans',sans-serif!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee{padding:0!important;margin:0 0 8px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee .gg-photo-turf{height:clamp(140px,46vw,205px)!important;aspect-ratio:auto!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee .gg-photo-turf .gg43-tee-scene{object-fit:contain!important}
+html body[data-gg41][data-gg4] #nativeContent .gg-photo-turf .gg43-tee-mark[hidden]{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-track{margin:-48px 8% 8px!important;height:44px!important;min-height:44px!important;border-radius:26px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-track .gg42-slide-arrows{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-track>span:not(.gg42-slide-arrows){font:700 clamp(9px,2.7vw,12px)/1.2 'JetBrains Mono',monospace!important;padding:0 8px 0 44px!important;letter-spacing:.04em!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg23-tabs{margin-block:8px!important;min-height:44px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay .gg413-featured-round:not([hidden]){margin-block:10px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay .gg413-featured-round .home-club-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:4px 8px!important;min-height:0!important;height:auto!important;padding:10px 12px!important;border-radius:18px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay .home-club-card .gg413-eyebrow{font:700 10px/1.2 'JetBrains Mono',monospace!important;margin:0!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay #homeNextRoundName{font:800 16px/1.2 'Plus Jakarta Sans',sans-serif!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay #homeNextRoundDetails{font-size:11px!important;line-height:1.3!important;margin:0!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay #homeNextRoundStatus{font-size:10px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay .home-club-card button{min-height:44px!important;max-width:100px!important;padding:6px 8px!important;border-radius:22px!important;font-size:11px!important;white-space:normal!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg413-schedule-turf:not([hidden]){height:110px!important;max-height:110px!important;margin:4px 0!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg413-schedule-turf .gg-photo-turf{height:100%!important;aspect-ratio:auto!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions>button[data-gg-schedule-action="host"].gg-schedule-entry{height:50px!important;min-height:50px!important;max-height:50px!important;aspect-ratio:auto!important;align-self:center!important;padding:4px 8px!important;border-radius:25px!important;box-sizing:border-box!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions>button[data-gg-schedule-action="host"] .gg-schedule-copy{min-height:0!important;margin:0!important;padding:0!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions>button[data-gg-schedule-action="host"] strong{font-size:12px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:10px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>button{grid-column:span 5!important;min-height:156px!important;height:auto!important;aspect-ratio:auto!important;padding:10px!important;overflow:hidden!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-gps,html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg415-tracer{grid-column:span 7!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-score-tile{background:linear-gradient(0deg,#052a1cfa 6%,#052a1c80 37%,transparent 72%),url('../assets/3d/resume-round-tee.png') center top/auto 77% no-repeat,#164533!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg415-tracer{background:linear-gradient(0deg,#0b1221f5 5%,transparent 68%),url('../assets/3d/shot-tracer-fairway.png') center/cover no-repeat,#152b37!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg415-tracer .gg415-tracer-arc{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-gps{background:linear-gradient(0deg,#071b17f5,transparent 72%),url('../assets/3d/gps-green-topdown.png') center/cover no-repeat,#164533!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento .gg412-radar{height:78px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions{margin-block:8px!important}
+@media(max-width:350px){html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>button{grid-column:span 6!important}}
