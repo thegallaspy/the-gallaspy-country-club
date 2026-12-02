@@ -1,0 +1,80 @@
+/* Gallaspy V4: a deliberately scoped visual system for recomposed native layouts. */
+html body[data-gg4] {
+ --gg4-canvas:#0b1320;--gg4-panel:#152033;--gg4-line:#23324d;--gg4-gold:#d4af37;--gg4-muted:#b8c6d7;--gg4-green:#185a37;
+}
+html body[data-gg4] .app .topbar {min-height:50px!important;padding:6px 16px!important;background:var(--gg4-canvas)!important;border-bottom:1px solid var(--gg4-line)!important}
+html body[data-gg4] .app .topbar .identity {gap:8px!important;min-width:0}
+html body[data-gg4] .app .topbar .identity .falcon {width:30px!important;height:34px!important;object-fit:contain}
+html body[data-gg4] .app .topbar .identity-copy .eyebrow {font:600 9px/1.2 system-ui!important;letter-spacing:.09em!important}
+html body[data-gg4] .app .topbar .identity-copy .club-name {font:600 13px/1.3 system-ui!important}
+html body[data-gg4] .app .topbar .gg301-member-pill {min-height:44px!important;padding:4px 9px!important;background:transparent!important;border:1px solid #53637a!important;border-radius:24px!important;gap:6px!important}
+html body[data-gg4] .app .topbar .gg301-avatar {width:28px!important;height:28px!important}
+html body[data-gg4] .app .tabbar {background:#0e1726!important;border-top:1px solid #23324d!important;padding-top:0!important}
+html body[data-gg4] .app .tabbar .tabs {padding:3px 4px!important;gap:0!important}
+html body[data-gg4] .app .tabbar .tabs > button.tab {min-height:48px!important;height:auto!important;min-width:0!important;padding:5px 2px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#a8b7ca!important}
+html body[data-gg4] .app .tabbar .tabs > button.tab:is(.active,[aria-current=page]) {background:transparent!important;color:#e7c680!important;box-shadow:none!important}
+html body[data-gg4] .app .tabbar .tabs > button.tab::after {content:none!important}
+html body[data-gg4] .app .tabbar .tabs > button.tab svg {width:23px!important;height:23px!important;stroke:currentColor!important}
+html body[data-gg4] .app .tabbar .tab-label {font:600 10px/1.2 system-ui!important;letter-spacing:0!important;text-transform:none!important}
+html body[data-gg4] #nativeContent .gg4-section-title {font:600 19px/1.25 system-ui!important;color:#f8f9fa!important;letter-spacing:-.025em!important;margin:12px 0 4px!important}
+html body[data-gg4] #nativeContent :is(#nativeHomeScreen,#nativeCommunityScreen) .gg23-tabs {background:transparent!important;border:0!important;border-bottom:1px solid #23324d!important;border-radius:0!important;padding:0!important;margin:0 0 14px!important;gap:0!important}
+html body[data-gg4] #nativeContent :is(#nativeHomeScreen,#nativeCommunityScreen) .gg23-tabs button:not([hidden]) {background:transparent!important;color:#b8c6d7!important;min-height:44px!important;border:0!important;border-radius:0!important;font:600 14px/1.2 system-ui!important;letter-spacing:0!important;text-transform:none!important;box-shadow:none!important}
+html body[data-gg4] #nativeContent :is(#nativeHomeScreen,#nativeCommunityScreen) .gg23-tabs button[aria-current=page]:not([hidden]) {background:transparent!important;color:#f8f9fa!important;box-shadow:inset 0 -2px #d4af37!important}
+html body[data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero {min-height:152px!important;padding:18px!important;background:linear-gradient(110deg,#0b1320e8,#0b132098),url('https://thegallaspy.com/images/home-hero.jpg') center/cover!important;border:0!important;border-radius:12px!important;overflow:hidden}
+html body[data-gg4] #nativeContent #nativeHomeScreen .gg4-edition {font:600 10px/1.4 system-ui!important;letter-spacing:.12em!important;color:#e7c680!important;margin:0 0 8px!important}
+html body[data-gg4] #nativeContent #nativeHomeScreen #homePersonalWelcome {font:650 clamp(19px,6vw,27px)/1.2 system-ui!important;color:#fff!important}
+html body[data-gg4] #nativeContent #nativeHomeScreen .gg-home-section-head h2 {font:650 23px/1.2 system-ui!important;letter-spacing:-.035em!important}
+html body[data-gg4] #nativeContent #nativeHomeScreen .gg301-next-round {background:#152033!important;border:0!important;border-left:3px solid #d4af37!important;border-radius:4px 12px 12px 4px!important;padding:14px!important;gap:5px!important}
+html body[data-gg4] #nativeContent #nativeHomeScreen .gg301-next-round button {min-height:44px!important;border-radius:8px!important}
+html body[data-gg4] #nativeContent #nativeHomeScreen #ggHomeCompete .ng3-championship {background:#152033!important;border:1px solid #23324d!important;border-radius:12px!important;padding:14px!important;gap:8px!important}
+html body[data-gg4] #nativeContent #nativeHomeScreen #ggHomeCompete .ng3-event-actions {display:flex!important;flex-direction:column!important}
+html body[data-gg4] #nativeContent #nativeHomeScreen #ggHomeCompete .ng3-event-actions button {width:100%!important;min-height:44px!important;background:#185a37!important;color:white!important;border-radius:8px!important}
+html body[data-gg4] #nativeContent .gg4-event-more summary {min-height:44px;padding:12px 0;color:#e7c680;font-size:13px;cursor:pointer}
+html body[data-gg4] #nativeContent .gg4-event-links {display:grid;grid-template-columns:1fr 1fr;gap:6px}
+html body[data-gg4] #nativeContent .gg4-event-links button {min-height:44px!important;white-space:normal!important;color:white!important;background:#0e1726!important;border:1px solid #40536b!important;border-radius:8px!important;font-size:12px!important}
+html body[data-gg4] #nativeContent .gg325-event-status[hidden] {display:none!important}
+html body[data-gg4] #nativeContent #communityTimelineView .gg-final-feed-tools {margin:0 0 8px!important;gap:8px!important}
+html body[data-gg4] #nativeContent #communityTimelineView .gg330-club-updates {background:transparent!important;border:0!important;border-left:2px solid #d4af37!important;border-radius:0!important;padding:4px 10px!important;margin:8px 0 12px!important}
+html body[data-gg4] #nativeContent #communityTimelineView .gallaspy-community-media-filters {background:transparent!important;border:0!important;border-bottom:1px solid #23324d!important;border-radius:0!important;padding:0!important}
+html body[data-gg4] #nativeContent #communityTimelineView .gallaspy-community-media-filters button {background:transparent!important;color:#b8c6d7!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-weight:600!important}
+html body[data-gg4] #nativeContent #communityTimelineView .gallaspy-community-media-filters button[aria-pressed=true] {color:#fff!important;box-shadow:inset 0 -2px #d4af37!important}
+html body[data-gg4] #nativeContent #communityTimelineView .community-post {border:0!important;border-bottom:1px solid #23324d!important;border-radius:0!important;background:transparent!important;padding:14px 2px!important}
+html body[data-gg4] #nativeContent #communityTimelineView .community-post .gallaspy-social-action {border:0!important;background:transparent!important;color:#b8c6d7!important}
+html body[data-gg4] #nativeContent #communityTimelineView .community-post .gallaspy-social-action[aria-pressed=true] {color:#a8dbc5!important}
+html body[data-gg4] #nativeContent #ggScheduleHub .gg-schedule-list {display:block!important}
+html body[data-gg4] #nativeContent #ggScheduleHub .gg-schedule-list > [data-gg-schedule-action=host] {width:100%!important;min-height:92px!important;border:0!important;border-radius:12px!important;background:#185a37!important;display:grid!important;grid-template-columns:28px 1fr 20px!important;align-items:center!important;gap:10px!important}
+html body[data-gg4] #nativeContent #ggScheduleHub .gg4-schedule-rows {border-block:1px solid #23324d}
+html body[data-gg4] #nativeContent #ggScheduleHub .gg4-schedule-rows .gg-schedule-entry {display:grid!important;grid-template-columns:28px minmax(0,1fr) 20px!important;align-items:center!important;width:100%!important;min-height:64px!important;background:transparent!important;border:0!important;border-bottom:1px solid #23324d!important;border-radius:0!important;box-shadow:none!important;padding:10px 4px!important;gap:12px!important}
+html body[data-gg4] #nativeContent #ggScheduleHub .gg4-schedule-rows .gg-schedule-entry:last-child {border-bottom:0!important}
+html body[data-gg4] #nativeContent #ggScheduleHub .gg4-schedule-rows .gg-schedule-copy strong {font-size:16px!important;font-weight:600!important}
+html body[data-gg4] #nativeContent #ggScheduleHub .gg4-schedule-rows .gg-schedule-copy small {font-size:12px!important;color:#b8c6d7!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav:not([hidden]) {display:flex!important;flex-direction:column!important;gap:8px!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav > .gg4-score-launch {order:-30!important;min-height:130px!important;border-radius:12px!important;background:linear-gradient(110deg,#185a37,#102e29)!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav > .ng2-weather-launch {order:-20!important;min-height:66px!important;border:0!important;border-bottom:1px solid #23324d!important;border-radius:0!important;background:transparent!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav > .gg4-tool-row:not([hidden]) {order:0!important;min-height:64px!important;display:grid!important;grid-template-columns:32px 1fr 20px!important;grid-template-rows:auto auto!important;align-content:center!important;column-gap:10px!important;row-gap:2px!important;text-align:left!important;padding:8px 4px!important;background:transparent!important;border:0!important;border-bottom:1px solid #23324d!important;border-radius:0!important;box-shadow:none!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav > .gg4-tool-row .ng4-icon {grid-column:1;grid-row:1/3;width:30px!important;height:30px!important;align-self:center!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav > .gg4-tool-row span:not(.ng4-icon) {grid-column:2;grid-row:1;font-size:16px!important;font-weight:600!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav > .gg4-tool-row small {grid-column:2;grid-row:2;font-size:12px!important;color:#b8c6d7!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .gg4-play-preferences {order:20!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .gg4-play-preferences button.gg325-sunlight {width:100%!important;min-height:44px!important;height:auto!important;padding:8px!important;border:1px solid #23324d!important;border-radius:8px!important;background:#152033!important;color:#f8f9fa!important;font-size:13px!important}
+html body[data-gg4] #nativeContent #nativePlayScreen .gg4-play-preferences button.gg325-sunlight[aria-pressed=true] {border-color:#438b64!important;color:#a8dbc5!important}
+html body[data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories {gap:6px!important}
+html body[data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories button {background:transparent!important;border:0!important;border-radius:0!important;padding:0 0 8px!important;box-shadow:none!important}
+html body[data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories button img {border-radius:8px!important}
+html body[data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories .gg-collection-copy strong {font-size:15px!important;font-weight:600!important}
+html body[data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .gg4-retail-feature {margin-top:18px!important}
+html body[data-gg4] #nativeContent #nativeShopScreen :is(.native-shop-member-entry,.gg331-society-access) {border:1px solid #40536b!important;border-radius:10px!important;padding:14px!important}
+html body[data-gg4] #nativeContent #nativeShopScreen :is(.native-shop-member-entry,.gg331-society-access) h3 {font:650 22px/1.2 system-ui!important;letter-spacing:-.025em!important;text-transform:none!important}
+html body[data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg4-player-directory {display:flex!important;flex-direction:column!important;gap:0!important;border-block:1px solid #23324d!important}
+html body[data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg4-player-directory button:not([hidden]) {display:grid!important;grid-template-columns:32px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;min-height:64px!important;align-content:center!important;align-items:center!important;text-align:left!important;padding:9px 4px!important;gap:2px 10px!important;background:transparent!important;border:0!important;border-bottom:1px solid #23324d!important;border-radius:0!important;box-shadow:none!important}
+html body[data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg4-player-directory button :is(svg,.ng4-icon) {grid-column:1;grid-row:1/3;max-width:30px!important;max-height:30px!important}
+html body[data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg4-player-directory button small {font-size:12px!important;font-weight:400!important;color:#b8c6d7!important}
+html body[data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg4-player-directory button .gg229-meta {grid-column:3;grid-row:1/3;max-width:90px!important;font-size:10px!important;white-space:normal!important}
+html body[data-gg4] #nativeContent #nativePlayScreen #playClubRounds:not([hidden]),html body[data-gg4] #nativeContent #nativePlayScreen #nativeRoundsList {background:transparent!important;color:#f8f9fa!important;border:0!important;padding:0!important;box-shadow:none!important}
+html body[data-gg4] #nativeContent #nativePlayScreen #nativeRoundsList .round-card {background:#152033!important;border:1px solid #23324d!important;border-radius:10px!important;padding:14px!important;color:#f8f9fa!important}
+html body[data-gg4] #nativeContent #nativePlayScreen #nativeRoundsList :is(.rounds-section-title,.round-card h3) {color:#f8f9fa!important}
+html body[data-gg4] #nativeContent #nativePlayScreen #nativeRoundsList .round-card-date {color:#e7c680!important}
+html body[data-gg4] #nativeContent #nativePlayScreen #nativeRoundsList .round-card-venue {color:#b8c6d7!important}
+html body[data-gg4] #nativeContent #nativePlayScreen #nativeRoundsList .round-register {background:#185a37!important;color:#fff!important;border-radius:8px!important}
+html body[data-gg4] #nativeContent [hidden] {display:none!important}
+@media(prefers-reduced-motion:reduce){html body[data-gg4] #nativeContent *{scroll-behavior:auto!important}}
