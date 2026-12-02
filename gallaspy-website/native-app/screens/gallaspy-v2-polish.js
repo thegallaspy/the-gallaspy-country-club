@@ -48,9 +48,17 @@
         // The old preview is the existing authenticated visibility gate.
         if(!q('.ng5-post-meta strong',preview)&&!q(':scope > strong',preview))return;
         const post=q('article.community-post',feed);if(!post)return;
-        const header=q('.community-post-header',post)?.cloneNode(true);if(header){q('.gallaspy-post-menu',header)?.remove();header.querySelectorAll('[role=button]').forEach(el=>{el.removeAttribute('role');el.removeAttribute('tabindex');});rich.append(header);}
+        const header=make('div','gg-preview-author');
+        const avatar=make('span','gg-preview-avatar');
+        const author=q('.community-post-author',post)?.textContent.trim()||'Gallaspy golfer';
+        avatar.textContent=author.replace(/^@/,'').charAt(0).toUpperCase()||'G';
+        const sourcePhoto=q('.community-post-avatar img',post);
+        if(sourcePhoto&&/^https:\/\//.test(sourcePhoto.getAttribute('src')||'')){
+          const photo=document.createElement('img');photo.alt='';photo.width=32;photo.height=32;photo.loading='lazy';photo.referrerPolicy='no-referrer';photo.src=sourcePhoto.getAttribute('src');photo.addEventListener('error',()=>photo.remove());avatar.append(photo);
+        }
+        const authorInfo=make('div','gg-preview-author-copy');authorInfo.append(make('strong','',author),make('small','',q('.community-post-time',post)?.textContent||''));header.append(avatar,authorInfo);rich.append(header);
         const body=q('.community-post-body',post);if(body)rich.append(make('p','community-post-body',body.textContent));
-        const gallery=q('.gallaspy-community-gallery',post);if(gallery)rich.append(gallery.cloneNode(true));
+        const gallery=q('.gallaspy-community-gallery',post);if(gallery){const media=gallery.cloneNode(true);media.classList.add('gg-preview-media');rich.append(media);}
         const video=q('.gallaspy-community-video video',post);if(video){const clip=video.cloneNode(false);clip.controls=true;clip.playsInline=true;clip.preload='none';rich.append(clip,button('Open clip in Community →',open));}
         // Only display metadata actually supplied by the rendered post.
         for(const tag of post.querySelectorAll('.community-course-tag,.community-score-tag'))rich.append(tag.cloneNode(true));
