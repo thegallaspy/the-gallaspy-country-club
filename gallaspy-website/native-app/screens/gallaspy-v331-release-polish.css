@@ -1084,3 +1084,58 @@ body #nativeContent #communityTimelineView .community-post .gallaspy-social-comp
   body #nativeContent #communityTimelineView .community-post{padding:10px!important;}
   body #nativeContent #communityTimelineView .community-post .gallaspy-social-action{padding-inline:8px!important;}
 }
+
+
+/* V3.37 native release: golf, retail, identity and competition presentation. */
+body #nativeContent #nativeHomeScreen .course-home-heading {position:relative;min-width:0;padding:16px!important;border:1px solid #23324d!important;border-radius:14px!important;background:#0e1726!important}
+body #nativeContent #nativeHomeScreen .home-personal-welcome {font-size:15px!important;line-height:1.45!important;color:#f8f9fa!important;text-transform:none!important}
+body #nativeContent #nativeHomeScreen .course-home-grid {gap:8px!important}
+body #nativeContent #nativeHomeScreen .course-home-tile {min-width:0;min-height:64px!important;border:1px solid #23324d!important;border-radius:10px!important}
+body #nativeContent #nativeHomeScreen .home-snapshot-grid {gap:6px!important}
+body #nativeContent #nativeHomeScreen .home-stat {min-width:0;padding:10px 6px!important}
+body #nativeContent #nativeHomeScreen .home-stat strong {font-variant-numeric:tabular-nums;font-size:clamp(20px,6vw,30px)!important}
+body #nativeContent #nativePlayScreen #playScorecard .gallaspy-hole-navigation {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+body #nativeContent #nativePlayScreen #playScorecard .gallaspy-hole-navigation button {min-height:48px!important;font-size:13px!important;white-space:normal!important}
+body #nativeContent #nativePlayScreen #playScorecard .gallaspy-scoreboard-stats {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
+body #nativeContent #nativePlayScreen #playScorecard .gallaspy-scoreboard-stats>div {min-width:0;padding:8px 4px!important}
+body #nativeContent #nativePlayScreen #playScorecard .gallaspy-scoreboard-stats strong {font-size:clamp(16px,5vw,24px)!important;font-variant-numeric:tabular-nums}
+body #nativeContent #nativePlayScreen #playScorecard .gallaspy-round-details summary {min-height:44px!important;cursor:pointer}
+body #nativeContent #nativePlayScreen #playScorecard #ggV311TeeData {font-size:12px!important;line-height:1.4!important;margin:4px 0!important}
+body #nativeContent #nativePlayScreen #playScorecard #playSaveRound {min-height:52px!important;background:#185a37!important;color:#fff!important}
+body #nativeContent #nativePlayScreen #playScorecard #playDiscardDraft {min-height:44px!important}
+body #nativeContent #nativePlayScreen #foursomeBrowse .play-fields {min-width:0;gap:8px!important}
+body #nativeContent #nativePlayScreen #foursomeBrowse :is(input,select,button),body #nativeContent #nativePlayScreen .foursome-tabs button {min-height:44px!important;min-width:0}
+body #nativeContent #nativeShopScreen .shop-landing-categories {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px!important}
+body #nativeContent #nativeShopScreen .shop-landing-categories button {min-height:64px!important;min-width:0;color:#fff!important;background:#152033!important;border:1px solid #53637a!important;border-radius:10px!important;white-space:normal!important}
+body #nativeContent #nativeShopScreen .native-shop-filters {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
+body #nativeContent #nativeShopScreen .native-shop-filters button {min-height:44px!important;color:#f8f9fa!important;background:#152033!important;border:1px solid #53637a!important}
+body #nativeContent #nativeShopScreen .native-shop-filters button[aria-pressed=true] {background:#185a37!important;color:#fff!important;border-color:#438b64!important}
+body #nativeContent #nativeShopScreen #nativeShopGrid {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important}
+body #nativeContent #nativeShopScreen .native-shop-product {min-width:0;background:#152033!important;border:1px solid #23324d!important;border-radius:12px!important;overflow:hidden;box-shadow:none!important}
+body #nativeContent #nativeShopScreen .native-shop-product .native-shop-cutout {background:#f8f9fa!important;width:100%;aspect-ratio:4/5;object-fit:contain!important}
+body #nativeContent #nativeShopScreen .native-shop-product-info {min-width:0;padding:10px!important;color:#f8f9fa!important;overflow-wrap:anywhere}
+body #nativeContent #nativeShopScreen .native-shop-product-info :is(h3,h4,strong,p,span,small) {color:#f8f9fa!important;white-space:normal!important}
+body #nativeContent #nativeShopScreen #nativeShopDetail .native-shop-detail-info {min-width:0;color:#f8f9fa!important}
+body #nativeContent #nativeShopScreen #nativeShopDetail :is(select,button) {min-height:44px!important}
+body #nativeContent #nativeShopScreen #nativeShopAddToBag:not(:disabled),body #nativeContent #nativeShopScreen #nativeShopCheckout:not(:disabled) {background:#185a37!important;color:#fff!important}
+body #nativeContent #nativeShopScreen #nativeShopColor {min-height:44px!important;background:#0e1726!important;color:#fff!important;border:1px solid #53637a!important}
+body #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation {gap:8px!important}
+body #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation button {min-width:0;min-height:76px!important;padding:10px!important;border-radius:10px!important;white-space:normal!important;overflow-wrap:anywhere}
+body #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation button small {font-size:12px!important;line-height:1.4!important;text-transform:none!important}
+body #nativeContent #nativeMyGallaspyScreen :is(.my-stats,.my-points-stats,.my-passport-stats)>div {min-width:0;padding:10px 6px!important}
+body #nativeContent #nativeMyGallaspyScreen :is(.my-stats,.my-points-stats,.my-passport-stats) strong {font-variant-numeric:tabular-nums;font-size:clamp(18px,5vw,28px)!important;overflow-wrap:anywhere}
+body #nativeContent #nativeMyGallaspyScreen .my-wallet-earning-row {gap:8px!important;padding:10px!important;min-width:0}
+body #nativeContent #nativeMyGallaspyScreen .my-wallet-earning-row>div {min-width:0}
+body #nativeContent #nativeMyGallaspyScreen .my-wallet-earning-row b {flex-shrink:0;font-size:13px!important}
+body #nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .my-identity-note {font-size:12px!important;line-height:1.45!important}
+body .gg315-directory .gg315-card {min-width:0;border-radius:14px!important;padding:16px!important;box-shadow:none!important}
+body .gg315-directory .gg315-card-top {align-items:center!important;gap:10px!important}
+body .gg315-directory .gg315-card strong {font-size:clamp(20px,6vw,28px)!important;line-height:1.2!important;overflow-wrap:anywhere}
+body .gg315-directory .gg315-date {font-size:13px!important;line-height:1.45!important}
+body .gg315-directory .gg315-calendar {min-height:48px!important}
+body dialog.native-club-route.gg342-championship-registration[open] :is(input,select,textarea,button) {min-height:44px}
+@media(max-width:350px){
+ body #nativeContent #nativeShopScreen .shop-landing-categories {grid-template-columns:minmax(0,1fr)!important}
+ body #nativeContent #nativeShopScreen #nativeShopGrid {gap:6px!important}
+ body #nativeContent #nativeMyGallaspyScreen .my-wallet-earning-row {flex-wrap:wrap}
+}
