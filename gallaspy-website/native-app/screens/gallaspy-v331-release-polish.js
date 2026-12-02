@@ -41,7 +41,19 @@
       row.append(heading, refresh);
       refresh.setAttribute('aria-label','Refresh club feed');
     }
-    // Move the original Falcon-only copy with its original access button.
+    // Compact toolbar preserves the live composer, search, refresh and filter handlers.
+    const searchRow = feed?.querySelector('.gg301-feed-title');
+    const search = searchRow?.querySelector('.gg301-search-toggle');
+    const compose = feed?.querySelector('.ng-compose-toggle');
+    const composer = feed?.querySelector('.community-composer');
+    if (search && compose && composer && !feed.querySelector('.gg-final-feed-tools')) {
+      const tools = document.createElement('div');
+      tools.className = 'gg-final-feed-tools';
+      composer.before(tools);
+      tools.append(search, compose);
+      searchRow.hidden = true;
+    }
+        // Move the original Falcon-only copy with its original access button.
     const falconCopy = locker?.querySelector('.gg325-falcon-copy');
     if (falconCopy) {
       const target = shop.querySelector('.gg331-society-description');
