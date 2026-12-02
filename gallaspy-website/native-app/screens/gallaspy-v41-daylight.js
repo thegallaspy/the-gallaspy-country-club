@@ -138,7 +138,11 @@ function init(){
   const mark=el('img','gg43-tee-mark');mark.src='./assets/falcon-G.png';mark.alt='';
   turf.append(scene,mark);
   // Use the photographic asset only after it loads; retain original official-mark fallback.
-  const photo=new Image();photo.onload=()=>{scene.src=photo.src;turf.classList.add('gg-photo-turf');mark.hidden=true;};photo.src='./assets/3d/turf-tee-hero.png';
+  // Never display a generated approximation of the club mark.
+  mark.hidden=true;
+  const ball=el('img','gg-unbranded-hero-ball');ball.alt='';ball.src='./assets/3d/golf-ball-slider-thumb.png';
+  ball.onload=()=>{turf.classList.add('gg-unbranded-turf');turf.append(ball);};
+  // The original scene remains the fallback; the plain photographic ball covers its ball.
   return turf;
  };
  const playIcon=q('.tabbar [data-route="/play"] svg');
