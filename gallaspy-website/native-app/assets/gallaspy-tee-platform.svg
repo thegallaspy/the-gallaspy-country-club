@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340">
 <defs>
-<linearGradient id="soil" x2=".2" y2="1"><stop stop-color="#856647"/><stop offset="1" stop-color="#30251a"/></linearGradient>
-<linearGradient id="grass" x2=".6" y2="1"><stop stop-color="#b0d36b"/><stop offset=".45" stop-color="#5c913e"/><stop offset="1" stop-color="#245329"/></linearGradient>
+<linearGradient id="soil" x1="0%" y1="0%" x2="20%" y2="100%"><stop stop-color="#856647"/><stop offset="1" stop-color="#30251a"/></linearGradient>
+<linearGradient id="grass" x1="12%" y1="0%" x2="80%" y2="100%"><stop stop-color="#a5d66c"/><stop offset=".45" stop-color="#287a43"/><stop offset="1" stop-color="#073b27"/></linearGradient>
 <radialGradient id="ball" cx=".32" cy=".22" r=".83"><stop stop-color="#fff"/><stop offset=".53" stop-color="#edf2f4"/><stop offset=".84" stop-color="#b8c5ce"/><stop offset="1" stop-color="#82909c"/></radialGradient>
 <pattern id="dimples" width="13" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.3" fill="#64748b" opacity=".2"/><circle cx="10" cy="10" r="2.3" fill="#64748b" opacity=".16"/><path d="M2 5q2 2 4 0" fill="none" stroke="white" opacity=".8"/></pattern>
 <filter id="shadow"><feGaussianBlur stdDeviation="13"/></filter>
 <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".35 .16" numOctaves="3" seed="18"/><feColorMatrix type="saturate" values="0"/></filter>
 <clipPath id="top"><path d="M59 198Q67 154 160 146L567 146Q670 150 701 198L690 238Q665 270 579 275H176Q83 272 59 237Z"/></clipPath>
 <clipPath id="sphere"><circle cx="380" cy="105" r="76"/></clipPath>
-</defs>
+<radialGradient id="light" cx="23%" cy="15%" r="80%"><stop stop-color="#e2f5a7" stop-opacity=".5"/><stop offset=".55" stop-color="#a2c66d" stop-opacity=".08"/><stop offset="1" stop-color="#001e12" stop-opacity=".48"/></radialGradient><pattern id="blades" width="18" height="14" patternUnits="userSpaceOnUse"><path d="M2 14l-1-5m5 5 2-8m4 8-2-6m5 6 2-10" stroke="#a9d76c" stroke-width=".8" opacity=".4"/><path d="M4 12l-2-6m8 7 2-5m4 5-1-7" stroke="#052d1a" stroke-width="1" opacity=".65"/></pattern><pattern id="earth" width="23" height="17" patternUnits="userSpaceOnUse"><path d="M1 5l7-3m2 11 7-4m1-5 4 2M0 15l5-2" stroke="#c09663" stroke-width="1.4" opacity=".35"/><circle cx="8" cy="8" r="2" fill="#201a14" opacity=".5"/></pattern></defs>
 <ellipse cx="380" cy="287" rx="323" ry="27" fill="#0b1221" opacity=".23" filter="url(#shadow)"/>
 <path d="M59 209Q60 250 80 270Q111 292 175 296H579Q669 291 690 263L701 209Z" fill="url(#soil)"/>
-<path d="M65 247Q220 286 390 276T695 244" fill="none" stroke="#bd925b" stroke-width="3" opacity=".38"/>
+<path d="M59 209Q60 250 80 270Q111 292 175 296H579Q669 291 690 263L701 209Z" fill="url(#earth)"/><path d="M65 247Q220 286 390 276T695 244" fill="none" stroke="#bd925b" stroke-width="3" opacity=".38"/>
 <path d="M59 198Q67 154 160 146L567 146Q670 150 701 198L690 238Q665 270 579 275H176Q83 272 59 237Z" fill="url(#grass)"/>
-<g clip-path="url(#top)"><rect x="45" y="140" width="670" height="150" filter="url(#noise)" opacity=".2" style="mix-blend-mode:multiply"/><g fill="none" stroke="#d8efad" opacity=".18" stroke-width="12"><path d="M-40 275L260 130M65 285L365 140M170 295L470 150M275 305L575 160M380 315L680 170M485 325L785 180"/></g></g>
+<g clip-path="url(#top)"><rect x="45" y="140" width="670" height="150" filter="url(#noise)" opacity=".2" style="mix-blend-mode:multiply"/><g fill="none" stroke="#d8efad" opacity=".18" stroke-width="12"><path d="M-40 275L260 130M65 285L365 140M170 295L470 150M275 305L575 160M380 315L680 170M485 325L785 180"/></g><rect x="45" y="140" width="670" height="150" fill="url(#light)"/><rect x="45" y="140" width="670" height="150" fill="url(#blades)" opacity=".9"/></g>
 <ellipse cx="407" cy="222" rx="79" ry="16" fill="#183d22" opacity=".5" filter="url(#shadow)"/>
 <path d="M365 170Q380 181 395 170L386 222L374 222Z" fill="#d6aa65" stroke="#966831" stroke-width="2"/>
 <circle cx="380" cy="105" r="76" fill="url(#ball)"/><circle cx="380" cy="105" r="76" fill="url(#dimples)" opacity=".85"/><ellipse cx="354" cy="71" rx="28" ry="17" fill="white" opacity=".32" filter="url(#shadow)"/>
