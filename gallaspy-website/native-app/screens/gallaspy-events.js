@@ -16,7 +16,7 @@
   entry.innerHTML = `
     <p class="gallaspy-event-kicker">SIGNATURE EVENTS</p>
 
-    <article class="gallaspy-event-feature" aria-label="The Gallaspy Championship and Summer Festival">
+    <article class="gallaspy-event-feature" data-event-date="2027-06-21" aria-label="The Gallaspy Championship and Summer Festival">
       <img class="gallaspy-signature-event-logo"
         src="./assets/gallaspy-events/the-gallaspy-championship.png"
         alt="Official The Gallaspy Championship logo"
