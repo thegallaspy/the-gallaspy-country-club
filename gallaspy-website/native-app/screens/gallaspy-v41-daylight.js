@@ -73,6 +73,56 @@ function init(){
    }choose(mode);
   }
  }
+ // V4.14: retain original controls in their original navigation context.
+ if(nav){
+  const shortcuts=el('div','gg414-play-shortcuts');shortcuts.setAttribute('role','group');shortcuts.setAttribute('aria-label','Golf tools');
+  const rules=q('[data-play-target="playGolfRules"]',nav),progress=q('[data-play-target="playProgressSection"]',nav),range=q('.gg18-range',nav);
+  if(rules)shortcuts.append(rules);
+  if(progress){progress.classList.add('gg414-retired');shortcuts.append(button('gg414-progress','My progress',()=>{q('.tabbar [data-route="/my-gallaspy"]')?.click();q('#myDashboardNavigation [data-my-view="golf"]')?.click();}));}
+  if(range)shortcuts.append(range);
+  nav.append(shortcuts);
+  for(const b of nav.querySelectorAll(':scope > button'))if(b.classList.contains('gg4-tool-row')&&(/^(Host (your own |a )?round|Find a round|Gallaspy rounds|My rounds|Calendar|Championship I|The Gallaspy Cup|My progress)$/i.test((q('span:not(.ng4-icon)',b)?.textContent||[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')).trim())||['playFoursomes','playClubRounds','playGolfCalendar','playProgressSection'].includes(b.dataset.playTarget)))b.classList.add('gg414-retired');
+ }
+ const directory=$('myDashboardNavigation'),intro=$('myClubhouseIntro');
+ if(directory&&intro){
+  directory.classList.add('gg414-bento-directory');
+  const originalBack=q('[data-my-view="overview"]',directory);
+  const back=button('gg414-back','←',()=>originalBack?.click());back.setAttribute('aria-label','Back to profile');intro.prepend(back);
+  const syncBack=()=>{back.hidden=!originalBack||originalBack.hidden||!directory.classList.contains('my-v3-detail-open');};
+  new MutationObserver(syncBack).observe(directory,{attributes:true,attributeFilter:['class','hidden']});if(originalBack)new MutationObserver(syncBack).observe(originalBack,{attributes:true,attributeFilter:['hidden']});syncBack();
+  const labels={golf:['My Golf','Scorecards & history'],passport:['Golf Passport','Courses & milestones'],bag:['My Bag','Club intelligence'],practice:['Practice','Range sessions'],points:['Club Points','Rewards & activity'],membership:['Membership','Club privileges'],flight:['Flight Log','Your year in golf']};
+  const order=['flight','golf','passport','bag','practice','points','membership'];
+  const tiles={};
+  for(const b of directory.querySelectorAll(':scope > button')){
+   if(b===originalBack)continue;
+   const direct=[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ').trim().toLowerCase();
+   const key=b.dataset.myView||({'my bag':'bag','practice':'practice','flight log':'flight'})[direct];
+   if(!labels[key])continue;
+   b.dataset.gg414Tile=key;b.classList.add('gg414-tile');tiles[key]=b;
+   // Keep direct text nodes intact for older account metadata consumers.
+   for(const n of [...b.childNodes].filter(n=>n.nodeType===3)){if(n.textContent.trim()){const label=el('span','gg414-title',labels[key][0]);n.replaceWith(label);break;}}
+   const sub=q('small',b);if(sub)sub.textContent=labels[key][1];else b.append(el('small','',labels[key][1]));
+   const metric=el('span','gg414-metric','—');metric.setAttribute('aria-live','off');b.append(metric);
+   b.setAttribute('aria-label',labels[key][0]);
+  }
+  for(const key of order)if(tiles[key])directory.append(tiles[key]);
+  function refreshMetrics(){
+   for(const [key,b] of Object.entries(tiles)){
+    const old=q('.gg229-meta',b)?.textContent.trim(),metric=q('.gg414-metric',b);let value='—';
+    if(key==='points'){const raw=$('myAvailablePoints')?.textContent.trim();value=/^\d[\d,]*$/.test(raw||'')?raw+' PTS':'—';}
+    else if(key==='membership')value=$('myMembershipStatus')?.textContent.trim()||'—';
+    else if(key==='flight')value=old||'View recap';
+    else if(old)value=old.split(' ')[0];
+    if(metric.textContent!==value)metric.textContent=value;
+    b.setAttribute('aria-label',labels[key][0]+', '+value);
+   }
+  }
+  const metricsObserver=new MutationObserver(records=>{if(records.some(r=>!((r.target.nodeType===1?r.target:r.target.parentElement)?.closest('.gg414-metric'))))refreshMetrics();});
+  metricsObserver.observe(directory,{childList:true,subtree:true,characterData:true});
+  for(const id of ['myAvailablePoints','myMembershipStatus'])if($(id))metricsObserver.observe($(id),{childList:true,subtree:true,characterData:true});
+  for(const event of ['gallaspy:auth-changed','gallaspy:practice-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed'])window.addEventListener(event,refreshMetrics);
+  refreshMetrics();
+ }
  const editorial=q('.shop-editorial',shop);if(editorial){
   const landing=$('nativeShopLanding'),categories=q('.shop-landing-categories',landing),label=categories?.previousElementSibling;
   if(landing&&categories){landing.prepend(editorial);if(label?.matches('.intro-label'))editorial.after(label);}
