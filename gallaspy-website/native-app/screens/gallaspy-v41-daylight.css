@@ -88,3 +88,42 @@ html body[data-gg41] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigati
 html body[data-gg41] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg4-player-directory button :is(strong,span,small){color:var(--ink)!important}
 html body[data-gg41] #nativeContent [hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){.gg41-major-back,.gg41-keycard,.gg41-coin-lid{animation:none!important;transition:none!important;transform:none!important}}
+
+
+/* Reference composition: airy editorial mastheads, dimensional tee, retail showroom. */
+html body[data-gg41] #nativeContent #nativeHomeScreen .gg4-editorial-hero .gg42-welcome {max-width:none!important;font-size:clamp(32px,9vw,48px)!important;line-height:.99!important;letter-spacing:-.065em!important;margin:8px 0!important}
+html body[data-gg41] #nativeContent #nativeHomeScreen .gg42-welcome span {display:block!important;color:#0b1221!important}
+html body[data-gg41] #nativeContent #nativeHomeScreen .gg42-mantra {font-size:10px!important;letter-spacing:.13em!important;text-transform:uppercase!important;color:#526174!important;margin:10px 0 0!important}
+html body[data-gg41] #nativeContent #nativeHomeScreen .gg4-edition {color:#15803d!important}
+.gg41-tee {padding-top:39px;margin:8px 0 14px;isolation:isolate}
+.gg41-turf {height:122px;margin:0 9px;border-radius:50% 48% 20px 22px/34px 32px 20px 20px;background:radial-gradient(ellipse at 32% 5%,#b4cf77,#6b9c3d 30%,#367539 65%,#204d2b);box-shadow:0 6px 0 #416b2e,0 12px 0 #67523b,0 17px 0 #45382b,0 27px 24px #0b12212b}
+.gg42-turf-texture{position:absolute;inset:0;border-radius:inherit;overflow:hidden;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='80'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.48 .13' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='80' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");mix-blend-mode:soft-light;pointer-events:none}
+.gg41-ball {width:78px;height:78px;left:calc(50% - 39px);top:-37px;background-image:radial-gradient(circle at 32% 22%,#ffffffd9,transparent 55%),radial-gradient(circle at 40% 35%,#aab5bd65 0 1px,transparent 2px),radial-gradient(circle at 35% 28%,white,#e7ecef 55%,#8e9ca6);background-size:100% 100%,8px 8px,100% 100%;box-shadow:8px 12px 16px #0b122144,inset -5px -6px 12px #52617444}
+.gg41-ball img{width:40px;height:40px}
+.gg41-peg{top:39px;height:31px}
+.gg41-track{margin:-29px 18px 0;background:linear-gradient(100deg,#e5f7e7d9,#c0dfc8d9);border:1px solid #fff;box-shadow:0 5px 16px #0b122140,inset 0 1px 1px #fff;color:#0b1221;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.gg41-track>span:not(.gg42-slide-arrows){font-size:11px;text-transform:uppercase;letter-spacing:.055em;padding-left:65px}
+.gg42-slide-arrows{position:absolute;left:53px;color:#15803d;font-size:23px!important;letter-spacing:-.18em;padding:0!important;pointer-events:none}
+.gg41-slider::-webkit-slider-thumb{background-image:radial-gradient(circle at 35% 25%,#fff8,transparent 60%),radial-gradient(circle,#9da9b955 0 1px,transparent 1.5px),radial-gradient(circle at 30% 25%,white,#cbd5db);background-size:100% 100%,6px 6px,100% 100%;border-color:white}
+html body[data-gg41] #nativeContent #nativeHomeScreen .gg23-tabs{margin-top:10px!important}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg42-shop-mast{padding:8px 0 12px;color:#0b1221}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg42-shop-mast p{font-size:10px!important;letter-spacing:.15em!important;text-transform:uppercase;color:#15803d!important}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg42-shop-mast h2{font-size:clamp(34px,11vw,52px)!important;line-height:.96!important;margin:8px 0!important;color:#0b1221!important}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg42-shop-mast span{font-size:13px;color:#526174}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg4-retail-feature{display:grid!important;grid-template-columns:1fr 1fr!important;grid-template-rows:auto auto auto auto auto!important;gap:6px!important;align-items:center!important;padding:10px 0!important;min-height:250px!important;overflow:visible!important;background:radial-gradient(ellipse at 80% 45%,#dcebe1 0,transparent 62%)!important}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg4-retail-feature>img{grid-column:2;grid-row:1/6;width:100%!important;height:220px!important;max-width:none!important;object-fit:contain!important;transform:rotate(-7deg);filter:drop-shadow(7px 18px 13px #0b12212e)}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg4-retail-feature>h3{grid-column:1;grid-row:2;font-size:clamp(22px,6vw,30px)!important;line-height:1.03!important}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg4-retail-feature>p:not(.gg41-price){grid-column:1;grid-row:1;font-size:9px!important;color:#15803d!important}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg4-retail-feature>.gg41-price{grid-column:1;grid-row:3;font-size:12px!important}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg4-retail-feature>.gg41-swatches{grid-column:1;grid-row:4;gap:0}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg4-retail-feature>button{grid-column:1;grid-row:5;border-radius:30px!important;background:#15803d!important;color:white!important;min-height:44px!important;font-size:11px!important;white-space:normal!important}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg41-keycard{position:relative;isolation:isolate;min-height:170px;overflow:hidden}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg41-keycard::before{content:'';position:absolute;right:12px;top:16px;width:66px;height:66px;background:url('../assets/falcon-G.png') center/contain no-repeat;opacity:.8;z-index:-1}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg41-keycard h3{max-width:75%;font-size:clamp(23px,7vw,32px)!important;line-height:1.04!important}
+html body[data-gg41] #nativeContent #nativeShopScreen .gg41-keycard button{border-radius:22px!important}
+html body[data-gg41] #nativeContent .golf-calendar-card{position:relative;background:#fff!important;border:1px solid #dce3e7!important;border-left:4px solid #15803d!important;border-radius:16px!important;box-shadow:0 5px 16px #0b12210c!important;padding:14px 18px!important;color:#0b1221!important}
+html body[data-gg41] #nativeContent .golf-calendar-card :is(h5,.golf-calendar-date,.golf-calendar-state,.gg301-tee-time){color:#0b1221!important}
+html body[data-gg41] #nativeContent .golf-calendar-card .golf-calendar-date{font-size:12px!important;color:#15803d!important}
+html body[data-gg41] #nativeContent #nativeRoundsList .round-card{position:relative;padding-right:25px!important;overflow:hidden}
+html body[data-gg41] #nativeContent #nativeRoundsList .round-card::after{content:'';position:absolute;right:10px;top:10px;bottom:10px;border-right:1px dashed #aebbc6;pointer-events:none}
+@media(max-width:350px){.gg42-slide-arrows{display:none}.gg41-track>span:not(.gg42-slide-arrows){padding-left:44px;font-size:10px}.gg41-ball{width:66px;height:66px;left:calc(50% - 33px)}}
