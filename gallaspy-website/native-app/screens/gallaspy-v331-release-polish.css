@@ -1139,3 +1139,51 @@ body dialog.native-club-route.gg342-championship-registration[open] :is(input,se
  body #nativeContent #nativeShopScreen #nativeShopGrid {gap:6px!important}
  body #nativeContent #nativeMyGallaspyScreen .my-wallet-earning-row {flex-wrap:wrap}
 }
+
+
+/* Flagship finish: consistent native type, focus and surface rhythm.
+   Deliberately scoped to native content; preserve daylight scorecard, hidden states,
+   original event artwork, and membership entitlement handlers. */
+body .app>.topbar .identity-copy {min-width:0}
+body .app>.topbar .club-name {font-size:14px!important;line-height:1.25!important;letter-spacing:-.015em!important}
+body .app>.topbar .eyebrow {font-size:10px!important;line-height:1.3!important}
+body .app>.tabbar .tabs>.tab {min-width:0;min-height:50px!important;gap:3px!important;padding-inline:3px!important}
+body .app>.tabbar .tabs>.tab:is(.active,[aria-current=page]) {background:#1e3046!important;color:#fff!important;box-shadow:inset 0 -2px #d4af37!important}
+body #nativeContent .native-screen :is(button,a,input,select,textarea):focus-visible {outline:2px solid #d4af37!important;outline-offset:2px}
+body #nativeContent .native-screen :is(.my-heading,.play-heading) {padding-block:14px!important;margin-block:0 10px!important}
+body #nativeContent .native-screen :is(.my-heading,.play-heading) h2 {font-size:clamp(25px,7vw,34px)!important;line-height:1.12!important;letter-spacing:-.035em!important}
+body #nativeContent .native-screen :is(.my-heading,.play-heading)>p:not(.intro-label) {font-size:14px!important;line-height:1.5!important}
+body #nativeContent #nativeHomeScreen :is(#ggHomePlay,#ggHomeCompete,#ggHomeGather) {min-width:0}
+body #nativeContent #nativeHomeScreen :is(#ggHomePlay,#ggHomeCompete,#ggHomeGather) :is(h2,h3) {letter-spacing:-.025em!important;line-height:1.2!important}
+body #nativeContent #nativeHomeScreen .home-section-heading {gap:8px!important;align-items:center!important}
+body #nativeContent #nativeHomeScreen .home-section-link {min-height:44px!important;white-space:normal!important}
+body #nativeContent #communityTimelineView .gg-final-feed-tools button {background:#152033!important;color:#fff!important;border:1px solid #40536b!important;border-radius:10px!important}
+body #nativeContent #communityTimelineView .gg-final-feed-tools .ng-compose-toggle {background:#185a37!important;border-color:#438b64!important}
+body #nativeContent #communityTimelineView .community-composer:not([hidden]) {background:#152033!important;border:1px solid #23324d!important;border-radius:14px!important;padding:12px!important}
+body #nativeContent #communityTimelineView #communityPostBody {background:#0e1726!important;color:#fff!important;font-size:16px!important;line-height:1.5!important;border:1px solid #53637a!important;border-radius:10px!important}
+body #nativeContent #communityTimelineView #communityPublishButton {min-height:48px!important}
+body #nativeContent #ggScheduleHub .gg319-next {min-width:0;border:1px solid #40536b!important;border-radius:14px!important;padding:16px!important;background:#152033!important;color:#f8f9fa!important}
+body #nativeContent #ggScheduleHub .gg319-next h3 {font-size:clamp(20px,6vw,28px)!important;line-height:1.2!important;overflow-wrap:anywhere;color:#fff!important}
+body #nativeContent #ggScheduleHub .gg319-next p {font-size:14px!important;line-height:1.5!important;color:#bec9d6!important}
+body #nativeContent #ggScheduleHub .gg319-next button {min-height:48px!important;background:#185a37!important;color:#fff!important;border:1px solid #438b64!important}
+body #nativeContent #nativePlayScreen #playScorecard .gg-hole-telemetry {margin-top:12px!important;min-width:0}
+body #nativeContent #nativePlayScreen #playScorecard .gg-stat-choice[data-gg-fairway][hidden] {display:none!important}
+body #nativeContent #nativePlayScreen #playScorecard .gg-stat-options {display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+body #nativeContent #nativePlayScreen #playScorecard .gg-stat-option {flex:1 1 auto;min-height:44px!important;min-width:44px!important}
+body #nativeContent #nativePlayScreen #playScorecard .gg-tactical-hud {gap:6px!important}
+body #nativeContent #nativePlayScreen #playScorecard .gg-yardage-field {min-width:0}
+body #nativeContent #nativePlayScreen #playScorecard .gg-yardage-field input {width:100%!important;min-width:0;min-height:44px!important;font-size:16px!important}
+body #nativeContent #nativeShopScreen .native-shop-heading-row {gap:12px!important;align-items:center!important}
+body #nativeContent #nativeShopScreen #nativeShopViewBag {min-width:48px!important;min-height:48px!important}
+body #nativeContent #nativeShopScreen .shop-editorial {border-radius:14px!important;overflow:hidden;border:1px solid #40536b!important}
+body #nativeContent #nativeShopScreen :is(.native-shop-member-entry,.gg331-society-access) {padding:16px!important}
+body #nativeContent #nativeShopScreen :is(.native-shop-member-entry,.gg331-society-access) button {min-height:48px!important;white-space:normal!important}
+body #nativeContent #nativeMyGallaspyScreen :is(.my-points-wallet,.gg-bag,.gg-personal-telemetry) {border-radius:14px!important;min-width:0}
+body #nativeContent #nativeMyGallaspyScreen .gg-club-rack {gap:8px!important}
+body #nativeContent #nativeMyGallaspyScreen .gg-club-rack .gg-club {min-width:0;min-height:60px!important;overflow-wrap:anywhere}
+body #nativeContent #nativeMyGallaspyScreen #myOpenSettings {min-height:44px!important}
+body .gg315-directory .gg315-card:focus-visible {outline:2px solid #d4af37!important;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+ body #nativeContent .home-rotating-falcon {animation:none!important}
+ body #nativeContent .native-screen :is(button,a){transition:none!important}
+}
