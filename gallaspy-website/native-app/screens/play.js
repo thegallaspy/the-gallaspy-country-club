@@ -33,6 +33,17 @@
   let selectedHole = 0;
   let selectedNine = 0;
   let draftId = null;
+  let holeStats = Array.from({length:18},()=>({}));
+  function cleanHoleStats(input, count) {
+    return Array.from({length:count},(_,i)=>{
+      const x=input?.[i]||{}, y={};
+      if(Number.isInteger(x.putts)&&x.putts>=0&&x.putts<=20)y.putts=x.putts;
+      if(["left","hit","right"].includes(x.fairway))y.fairway=x.fairway;
+      if(typeof x.gir==="boolean")y.gir=x.gir;
+      if(Number.isInteger(x.penalties)&&x.penalties>=0&&x.penalties<=20)y.penalties=x.penalties;
+      return y;
+    });
+  }
   // V3.11: active-round persistence
   let courseSnapshot = null, snapshotVisible = false;
   function tokenOwner(token) {
@@ -121,7 +132,7 @@
         holeCount,
         pars: pars.slice(0, holeCount),
         strokes: strokes.slice(0, holeCount),
-        selectedHole, courseSnapshot
+        selectedHole, courseSnapshot, holeStats:cleanHoleStats(holeStats,holeCount)
       }));
       window.dispatchEvent(new Event("gallaspy:draft-changed"));
       return true;
@@ -593,6 +604,7 @@
 
   function resetForm() {
     invalidateSnapshot();
+    holeStats=Array.from({length:18},()=>({}));
     course.value = "";
     date.value = new Date().toLocaleDateString("en-CA");
     holeCount = 18;
@@ -627,6 +639,7 @@
       }
       selectedHole=Number.isInteger(draft.selectedHole)&&draft.selectedHole>=0&&draft.selectedHole<holeCount?draft.selectedHole:0;
       selectedNine=Math.floor(selectedHole/9);
+      holeStats=cleanHoleStats(draft.holeStats,18);
       const snap=draft.courseSnapshot;
       if(snap && typeof snap.owner==='string' && typeof snap.teeName==='string' && snap.courseName===course.value && Array.isArray(snap.holes) && snap.holes.length===holeCount && snap.holes.every((h,j)=>h&&h.number===j+1&&h.par===pars[j]&&Number.isInteger(h.yards)&&h.yards>0)) courseSnapshot=snap;
     } else {
@@ -769,7 +782,8 @@
       pars: pars.slice(0, holeCount),
       scores: strokes.slice(0, holeCount),
       holeCount,
-      total
+      total,
+      holeStats:cleanHoleStats(holeStats,holeCount)
     };
 
     try {
@@ -782,7 +796,7 @@
       } else {
         // Persist the ID before committing history, allowing a safe retry after interruption.
         golfStorage.setItem(DRAFT_KEY, JSON.stringify({ id: draftId, course: name, date: date.value,
-          holeCount, pars: record.pars, strokes: record.scores, selectedHole, courseSnapshot }));
+          holeCount, pars: record.pars, strokes: record.scores, selectedHole, courseSnapshot, holeStats:record.holeStats }));
         golfStorage.setItem(STORAGE_KEY, JSON.stringify([...rounds, record]));
       }
       // V3.20 completion event is dispatched after the draft is cleared.
@@ -925,6 +939,20 @@
     }
   );
 
+  window.gallaspyHoleStats={
+    set(key,value){
+      if(!requireGolfer()||form.hidden||!draftId||!["putts","fairway","gir","penalties"].includes(key))return false;
+      const old=holeStats[selectedHole]||{},next={...old};
+      if(value===null)delete next[key];else next[key]=value;
+      const clean=cleanHoleStats([next],1)[0];
+      if(value!==null&&clean[key]!==value)return false;
+      if(key==="fairway"&&pars[selectedHole]<4)return false;
+      if((key==="putts"||key==="penalties")&&Number.isInteger(strokes[selectedHole])&&value>strokes[selectedHole])return false;
+      holeStats[selectedHole]=clean;
+      if(!saveDraft()){holeStats[selectedHole]=old;return false;}
+      return true;
+    }
+  };
   start.disabled = !golfStorage.available();
 
   updateLaunch();
