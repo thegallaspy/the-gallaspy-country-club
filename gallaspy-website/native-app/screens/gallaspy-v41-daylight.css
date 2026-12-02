@@ -229,3 +229,21 @@ html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-h
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major{padding:16px!important}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major-front>img{height:96px!important;max-height:96px!important;object-fit:contain!important}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major-front h3{font-size:24px!important;line-height:1.15!important}
+
+
+/* V4.11: Player HQ device screenshot contrast, preserve dark credential. */
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhouseIntro{background:transparent!important;padding:8px 0!important;margin:12px 0 6px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhouseIntro h3{color:#0b1221!important;-webkit-text-fill-color:#0b1221!important;opacity:1!important;font-family:var(--display)!important;font-size:26px!important;line-height:1.2!important;margin:4px 0!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhouseIntro p{color:#185a37!important;-webkit-text-fill-color:#185a37!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen .my-identity-note{color:#526174!important;-webkit-text-fill-color:#526174!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg4-player-directory{gap:6px!important;border:0!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg4-player-directory button:not([hidden]) small:not(.gg229-meta){color:#526174!important;-webkit-text-fill-color:#526174!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg4-player-directory button:not([hidden]) .gg229-meta{font-size:10px!important;line-height:1.3!important;text-align:center!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myGolfPerformance{padding:16px!important;gap:12px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myGolfPerformance .gg21-hero{padding:0!important;margin:0!important;gap:10px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg41-keycard{padding:16px!important;min-height:0!important;gap:8px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg41-keycard h3{font-size:clamp(22px,6vw,28px)!important;line-height:1.12!important;margin:5px 0!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg41-keycard :is(p,small){font-size:13px!important;line-height:1.45!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg41-keycard button{min-height:44px!important;height:auto!important;padding:12px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg44-motion{margin:12px auto!important;min-height:44px!important;color:#0b1221!important;-webkit-text-fill-color:#0b1221!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg44-motion[aria-pressed=true]{color:#fff!important;-webkit-text-fill-color:#fff!important}
