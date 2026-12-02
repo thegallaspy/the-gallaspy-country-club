@@ -936,3 +936,25 @@ body #nativeContent #nativeMyGallaspyScreen #myGolfPerformance.gg-first-use .gg2
 body #nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .gg-holo-back button[hidden] {display:none!important}
 body #nativeContent #nativePlayScreen #foursomeListings .gg-no-filter-matches {padding:12px;border:1px solid #b8c8d4;border-radius:10px;margin:8px 0}
 @media(max-width:340px){body #nativeContent #ggScheduleHub .gg-schedule-list{grid-template-columns:minmax(0,1fr)!important}}
+
+/* V3.44 device acceptance: one selected destination, compact navigation cards. */
+body .app .tabbar .tabs > button.tab[data-route="/play"]:not(.active):not([aria-current="page"]) {
+  background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#c1cddd!important;
+}
+body .app .tabbar .tabs > button.tab[data-route="/play"]:not(.active):not([aria-current="page"])::after {content:none!important}
+body #nativeContent #nativeMyGallaspyScreen .my-v2-navigation button {
+  min-height:112px!important;padding:12px!important;gap:6px!important;align-content:start!important;
+}
+body #nativeContent #nativeMyGallaspyScreen .my-v2-navigation button .gg229-meta {font-size:10px!important;max-width:100%;white-space:normal!important}
+body #nativeContent #nativePlayScreen #foursomeHostForm .gg313-wizard {grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;gap:8px!important}
+body #nativeContent #nativePlayScreen #foursomeHostForm .gg313-wizard button:not([hidden]) {width:100%!important;min-height:44px!important}
+body #nativeContent #nativePlayScreen #foursomeHostForm .gallaspy-host-intro p {margin:6px 0!important}
+body #nativeContent #nativePlayScreen #foursomeHostForm .play-fields {gap:8px!important}
+body #nativeContent #nativePlayScreen #foursomeMyRounds .golf-calendar-empty-actions {margin-block:8px!important}
+body #nativeContent #ggScheduleHub .gg-schedule-list [data-gg-schedule-action=club] .gg-schedule-arrow {display:block!important;color:#e7c680!important}
+body #nativeContent #ggScheduleHub .gg-schedule-upcoming {margin-bottom:20px!important}
+body #nativeContent #nativeMyGallaspyScreen .gg-telemetry-grid[hidden] {display:none!important}
+body #nativeContent #communityTimelineView .gg-community-kicker {color:#ff8a89!important}
+body #nativeContent #communityTimelineView .gg301-feed-title {margin-block:4px!important}
+body #nativeContent #communityTimelineView .gg301-search-toggle {justify-content:center!important;min-height:44px!important}
+body .app #nativeContent {scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important}
