@@ -124,8 +124,10 @@
         selectedHole, courseSnapshot
       }));
       window.dispatchEvent(new Event("gallaspy:draft-changed"));
+      return true;
     } catch {
       message.textContent = "Unable to save draft on this device.";
+      return false;
     }
   }
 
@@ -268,6 +270,27 @@
   }
 
   function updateScoreboard() {
+    let jumper = $("ggHoleJumper");
+    if(!jumper){
+      jumper=document.createElement("nav");
+      jumper.id="ggHoleJumper";
+      jumper.setAttribute("aria-label","Choose hole");
+      $("scoreboardHoleLabel").closest(".gallaspy-hole-editor")?.prepend(jumper);
+    }
+    if(jumper && jumper.isConnected){
+      if(jumper.children.length!==holeCount){
+        jumper.replaceChildren();
+        for(let i=0;i<holeCount;i++){
+          const b=document.createElement("button");b.type="button";b.textContent=String(i+1);
+          b.addEventListener("click",()=>selectHole(i));jumper.append(b);
+        }
+      }
+      for(let i=0;i<holeCount;i++){
+        const b=jumper.children[i],v=strokes[i],state=v===null?"unscored":v<pars[i]?"under":v===pars[i]?"par":"over";
+        b.dataset.result=state;b.setAttribute("aria-current",i===selectedHole?"step":"false");
+        b.setAttribute("aria-label","Hole "+(i+1)+(v===null?", unscored":", "+v+" strokes, "+state+" par"));
+      }
+    }
     const entered = strokes.slice(0, holeCount)
       .map((score, i) => ({ score, par: pars[i] }))
       .filter(item => Number.isInteger(item.score));
@@ -331,6 +354,10 @@
     renderCourseSnapshot();
   }
 
+  const receipt=document.createElement("p");
+  receipt.id="ggStrokeReceipt";receipt.setAttribute("role","status");
+  $("scoreboardHoleResult")?.after(receipt);
+  window.addEventListener("gallaspy:personal-storage-changed",()=>{receipt.textContent="";});
   function adjustScore(change) {
     if (!requireGolfer()) return;
     const current = strokes[selectedHole];
@@ -342,10 +369,20 @@
         : Math.min(20, current + change);
 
     strokes[selectedHole] = next;
-
-    saveDraft();
+    const persisted = saveDraft();
+    if (!persisted) {
+      strokes[selectedHole] = current;
+      renderHoles();
+      return;
+    }
     renderHoles();
     updateScoreboard();
+    const receipt = $("ggStrokeReceipt");
+    if (receipt) receipt.textContent = "Hole " + (selectedHole+1) + (next===null ? " cleared" : " · " + next + " strokes") + " · Saved on this iPhone";
+    try { Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({style:"LIGHT"})).catch(()=>{}); } catch {}
+    if(next!==null && next<pars[selectedHole] && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      $("scoreboardHoleResult")?.animate?.([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],{duration:220});
+    }
   }
 
   $("scoreboardMinus").addEventListener(
@@ -620,9 +657,11 @@
   }
 
   function updateLaunch() {
-    start.textContent = "START NEW ROUND →";
+    start.textContent = hasDraft() ? "Start a new round" : "Start round →";
     if (continueButton) {
       continueButton.hidden = !hasDraft();
+      continueButton.textContent = "Resume round →";
+      if(hasDraft()) start.before(continueButton);
     }
   }
 
