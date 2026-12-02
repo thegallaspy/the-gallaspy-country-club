@@ -450,3 +450,52 @@ html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg416-round-filter
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg412-ticket[hidden]{display:none!important}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg416-filter-status{color:#526174!important;font-size:12px;margin:8px 0}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg416-filter-status[hidden]{display:none!important}
+
+/* V5 flagship component migration: scope to the existing live nodes. */
+html body[data-gg41][data-gg4] .app .topbar .identity-copy .club-name{font:800 15px/1.08 var(--display)!important;letter-spacing:-.3px!important;word-spacing:normal!important}
+html body[data-gg41][data-gg4] .app .topbar .identity-copy .club-name span{display:block!important;white-space:nowrap!important}
+html body[data-gg41][data-gg4] .app .topbar .gg41-coin{width:76px!important;height:64px!important;flex:0 0 76px!important;padding-top:16px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero .gg42-welcome{font-size:clamp(28px,8vw,38px)!important;line-height:1.04!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay:has(.gg301-next-round[hidden]):not(:has(.gg5-next-round)){display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-next-round{display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px!important;align-items:center!important;background:#ffffffed!important;color:#0b1221!important;border:1px solid #dce3e7!important;border-radius:20px!important;padding:14px!important;margin:10px 0!important;box-shadow:0 8px 20px #0b12210d!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-next-round :is(h3,p){grid-column:1!important;color:#0b1221!important;margin:0!important;line-height:1.25!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-next-round h3{font-size:15px!important;font-weight:800!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-next-round .home-club-card-label{font-size:10px!important;color:#15803d!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-next-round #homeNextRoundDetails{font-size:11px!important;color:#526174!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-next-round #homeNextRoundStatus{font-size:10px!important;color:#14543b!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-next-round button{grid-column:2!important;grid-row:1/5!important;min-height:44px!important;max-width:90px!important;background:#15803d!important;color:#fff!important;font-size:10px!important;border:0!important;border-radius:24px!important;padding:8px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-spotlight{padding:16px!important;margin:12px 0!important;gap:10px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-spotlight .ng3-championship-header{display:grid!important;grid-template-columns:minmax(0,1fr) 84px!important;align-items:center!important;gap:10px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-spotlight .ng3-championship-header img{width:100%!important;max-width:84px!important;object-fit:contain!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-spotlight :is(.ng4-countdown,.ng3-countdown){display:none!important}
+.gg5-countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+html body[data-gg41][data-gg4] #nativeContent .gg5-count-cell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 3px;border:1px solid #ffffff22;border-radius:12px;background:#ffffff0d}
+html body[data-gg41][data-gg4] #nativeContent .gg5-count-cell strong{font:700 20px/1.2 var(--mono)!important;color:#fff!important}
+html body[data-gg41][data-gg4] #nativeContent .gg5-count-cell small{font:500 9px/1.2 var(--mono)!important;color:#d0dce6!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg5-spotlight .ng3-event-actions button{border-radius:24px!important;min-height:44px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav .gg5-conditions{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:center!important;min-height:46px!important;height:auto!important;gap:0!important;margin:0!important;padding:2px!important;border-radius:24px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg5-conditions>.ng2-weather-launch{width:100%!important;max-width:100%!important;min-width:0!important;min-height:44px!important;height:auto!important;margin:0!important;padding:4px 6px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;grid-column:1!important;position:relative!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg5-conditions .ng2-weather-launch .ng2-weather-preview{font:700 15px/1.2 var(--mono)!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg5-conditions .ng2-weather-launch :is(.ng2-weather-small-icon){font-size:17px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg5-conditions .ng2-weather-launch small{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg5-conditions .gg4-play-preferences{grid-column:2!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;border-left:1px solid #dce3e7!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg5-conditions .gg325-sunlight{width:100%!important;min-width:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:4px!important;font-size:10px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento{gap:12px!important}
+.gg5-carry-controls{display:grid;grid-template-columns:24px minmax(0,1fr) 24px;align-items:center;gap:3px}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg5-carry-controls .gg5-carry-arrow{min-width:0!important;width:24px!important;min-height:44px!important;padding:0!important;border:0!important;background:transparent!important;color:#14543b!important;font-size:24px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg5-carry-controls .gg41-carry-rail{min-width:0!important;width:100%!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg413-add-club::after{content:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts>button{grid-column:auto!important;grid-row:auto!important;min-width:0!important}
+.gg5-schedule-turf{height:64px;background:url('../assets/gallaspy-tee-platform.svg') center 70%/100% auto no-repeat;margin:4px 0 8px;pointer-events:none}
+.gg5-major-heading{font-size:14px!important;color:#0b1221!important;font-weight:800!important;margin:16px 0 0!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-majors{scroll-margin-top:12px}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major{flex-basis:66%!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg4-retail-feature{overflow:hidden!important;position:relative;isolation:isolate;min-height:220px!important;padding:8px 0!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg4-retail-feature>img{transform:none!important;max-width:100%!important;border-radius:18px!important;height:190px!important;filter:drop-shadow(0 12px 10px #0b122121)!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;overflow:visible!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories>button{min-width:0!important;width:100%!important;max-width:100%!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories>button img{width:100%!important;aspect-ratio:1!important;height:auto!important;object-fit:cover!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories .gg-collection-copy strong{font-size:12px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories .gg-collection-copy small{font-size:10px!important}
+@media(max-width:360px){html body[data-gg41][data-gg4] .app .topbar .identity-copy .club-name{font-size:13px!important}}
