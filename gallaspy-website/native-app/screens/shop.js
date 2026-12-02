@@ -33,7 +33,55 @@
   dialog.addEventListener("close", clear);
   window.addEventListener("gallaspy:auth-changed",()=>{if(dialog.open)dialog.close();clear();});
   dialog.querySelector("[data-locker-close]").onclick=()=>dialog.close();
-  document.querySelectorAll("[data-shop-exclusive]").forEach(button=>button.addEventListener("click",()=>{
+  const exclusiveButtons = [...document.querySelectorAll("[data-shop-exclusive]")];
+  const shopScreen = document.getElementById("nativeShopScreen");
+  let eligibility = null, eligibilityEpoch = 0;
+  function drawEligibility(state, access = {}) {
+    eligibility = {state, access};
+    for (const button of exclusiveButtons) {
+      const standard = button.dataset.shopExclusive === "members";
+      const allowed = standard ? access.can_access_members_locker === true : access.can_access_falcon_collection === true;
+      button.textContent = state === "checking" ? "Checking club access…" :
+        state === "failed" ? "Try again · " + (standard ? "Members Locker" : "Falcon Society") :
+        allowed ? (standard ? "Enter Members Locker →" : "Enter Falcon Society →") :
+        standard ? "Explore membership →" : "Explore Falcon Society →";
+      button.disabled = state === "checking";
+    }
+  }
+  async function refreshEligibility() {
+    const epoch = ++eligibilityEpoch;
+    drawEligibility("checking");
+    try {
+      const auth = window.gallaspyAuth;
+      if (!auth?.getCheckoutAccessToken || !auth?.getMembership) throw Error("Sign-in service not ready");
+      const token = await auth.getCheckoutAccessToken();
+      if (epoch !== eligibilityEpoch) return;
+      if (!token) { drawEligibility("guest"); return; }
+      const result = await auth.getMembership();
+      if (epoch !== eligibilityEpoch) return;
+      if (token !== await auth.getCheckoutAccessToken()) { if(epoch===eligibilityEpoch)drawEligibility("failed"); return; }
+      if (epoch !== eligibilityEpoch) return;
+      if (result.success !== true || typeof result.access?.can_access_members_locker !== "boolean" || typeof result.access?.can_access_falcon_collection !== "boolean") throw Error("Club access not verified");
+      drawEligibility("verified",result.access);
+    } catch { if(epoch===eligibilityEpoch)drawEligibility("failed"); }
+  }
+  window.addEventListener("gallaspy:auth-changed",()=>{eligibilityEpoch++;drawEligibility("checking");if(shopScreen&&!shopScreen.hidden)void refreshEligibility();});
+  if(shopScreen)new MutationObserver(()=>{if(!shopScreen.hidden)void refreshEligibility();else{eligibilityEpoch++;drawEligibility("checking");}}).observe(shopScreen,{attributes:true,attributeFilter:["hidden"]});
+  function initEligibility(){if(shopScreen&&!shopScreen.hidden)void refreshEligibility();else drawEligibility("checking");}
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>queueMicrotask(initEligibility),{once:true});else queueMicrotask(initEligibility);
+  exclusiveButtons.forEach(button=>button.addEventListener("click",()=>{
+    const standard = button.dataset.shopExclusive === "members";
+    if(!eligibility || eligibility.state === "failed"){void refreshEligibility();return;}
+    if(eligibility.state === "checking")return;
+    const permitted = standard ? eligibility.access.can_access_members_locker === true : eligibility.access.can_access_falcon_collection === true;
+    if(!permitted){
+      if(standard){window.openClubRoute?.("/membership");return;}
+      // The existing web application is the live Falcon Society application flow.
+      const destination="https://thegallaspy.com/falcon-society";
+      if(window.Capacitor?.Plugins?.Browser?.open){void window.Capacitor.Plugins.Browser.open({url:destination}).catch(()=>window.openClubRoute?.("/contact"));}
+      else window.location.assign(destination);
+      return;
+    }
     clear(); if(!dialog.open) dialog.showModal();
     if(button.dataset.shopExclusive === "members") void openStandard();
     else {
@@ -87,7 +135,9 @@
       if (controller.signal.aborted ||
           active!==controller || !dialog.open) return;
 
-      if (result.success===true && result.access?.is_founder===true) {
+      if (result.success !== true || typeof result.access?.can_access_falcon_collection !== "boolean") throw Error("Couldn’t verify Falcon Society access.");
+      if (result.access.can_access_falcon_collection !== true) {status.textContent="Falcon Society approval is required. Return to Pro Shop to explore the Society.";return;}
+      if (result.access.is_founder===true) {
         await unlockFalcon("");
         return;
       }
@@ -96,8 +146,8 @@
       status.textContent="Enter your personal Falcon Society passcode.";
     } catch {
       if (controller.signal.aborted || active!==controller) return;
-      form.hidden=false;
-      status.textContent="Sign in or enter your authorized locker code.";
+      form.hidden=true;
+      status.textContent="Couldn’t verify Falcon Society access. Return to Pro Shop and try again.";
     }
   }
 
@@ -136,7 +186,7 @@
         card.append(image,title,color);grid.append(card);
       }
       if(controller.signal.aborted)return;
-      form.hidden=true;status.textContent=grid.children.length?"Collection unlocked. Purchasing is not yet available.":"No collection items are currently available.";
+      form.hidden=true;status.textContent=grid.children.length?"Collection preview unlocked. Contact the club for purchasing inquiries.":"No collection items are currently available.";
     }catch(error){if(!controller.signal.aborted && active===controller){
       status.textContent=error.message||"Unable to unlock the collection.";
       grid.replaceChildren();
