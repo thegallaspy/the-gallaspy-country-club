@@ -127,3 +127,18 @@ html body[data-gg41] #nativeContent .golf-calendar-card .golf-calendar-date{font
 html body[data-gg41] #nativeContent #nativeRoundsList .round-card{position:relative;padding-right:25px!important;overflow:hidden}
 html body[data-gg41] #nativeContent #nativeRoundsList .round-card::after{content:'';position:absolute;right:10px;top:10px;bottom:10px;border-right:1px dashed #aebbc6;pointer-events:none}
 @media(max-width:350px){.gg42-slide-arrows{display:none}.gg41-track>span:not(.gg42-slide-arrows){padding-left:44px;font-size:10px}.gg41-ball{width:66px;height:66px;left:calc(50% - 33px)}}
+
+
+/* Bundled V4.3 illustration layer: no remote images or simulated live readings. */
+html body[data-gg41] #nativeContent .gg41-tee{padding-top:0!important;margin:2px 0 14px!important}
+html body[data-gg41] #nativeContent .gg43-tee-art{position:relative;width:100%;height:auto!important;aspect-ratio:760/340;margin:0!important;background:none!important;border-radius:0!important;box-shadow:none!important;overflow:visible!important}
+html body[data-gg41] #nativeContent .gg43-tee-scene{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important}
+html body[data-gg41] #nativeContent .gg43-tee-mark{position:absolute!important;left:45.8%;top:21.5%;width:8.4%!important;height:auto!important;object-fit:contain!important}
+html body[data-gg41] #nativeContent .gg41-track{margin:-13% 18px 0!important;z-index:2}
+html body[data-gg41] #nativeContent #nativePlayScreen .gg41-bento{grid-template-columns:1.14fr 1fr;gap:10px}
+html body[data-gg41] #nativeContent #nativePlayScreen .gg41-bento>.gg41-gps{min-height:200px!important;background:linear-gradient(160deg,#203e37,#0b1221)!important;justify-content:space-between!important}
+html body[data-gg41] #nativeContent #nativePlayScreen .gg43-green-art{display:block;width:100%;height:95px;object-fit:contain}
+html body[data-gg41] #nativeContent #nativePlayScreen .gg43-flight-art{display:block;width:100%;height:92px;object-fit:cover;border-radius:12px}
+html body[data-gg41] #nativeContent #nativePlayScreen .gg41-tech:has(.gg43-flight-art){background:#0b1221!important;min-height:195px!important}
+html body[data-gg41] #nativeContent #nativePlayScreen .gg43-preview-label{font-size:10px!important;font-weight:500!important;color:#dce3e7!important}
+html body[data-gg41] #nativeContent #nativePlayScreen .gg41-bento>button:focus-visible,.gg41-slider:focus-visible{outline:3px solid #15803d!important;outline-offset:3px}
