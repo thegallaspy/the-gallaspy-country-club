@@ -441,3 +441,12 @@ html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboa
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhouseIntro{padding-inline:0!important}
 html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab:focus-visible,.gg41-slider:focus-visible,.gg41-flip:focus-visible{outline:2px solid #15803d!important;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.gg41-keycard,.gg412-major-faces{transition:none!important}}
+
+/* V4.16: accessible feed refresh and real registration filters. */
+html body[data-gg41][data-gg4] #nativeContent .gg416-feed-pull{padding:10px 12px;margin:6px 0;text-align:center;font:700 12px/1.4 var(--display);color:#14543b!important;background:#e8f5ee;border-radius:24px}
+html body[data-gg41][data-gg4] #nativeContent .gg416-feed-pull[hidden]{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #communityRefreshPosts.gg416-refresh-fallback{border:0!important;background:transparent!important;box-shadow:none!important;color:#14543b!important;font-size:11px!important;min-height:44px!important;text-decoration:underline!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg416-round-filter{display:block;width:auto;max-width:100%;min-height:44px;margin:0 0 10px auto;padding:8px 32px 8px 14px;border:1px solid #dce3e7;border-radius:24px;background:#fff;color:#0b1221;font:700 12px/1.4 var(--display)}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg412-ticket[hidden]{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg416-filter-status{color:#526174!important;font-size:12px;margin:8px 0}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg416-filter-status[hidden]{display:none!important}
