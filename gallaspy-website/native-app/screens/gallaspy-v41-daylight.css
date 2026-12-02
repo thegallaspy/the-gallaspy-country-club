@@ -942,7 +942,7 @@ body dialog.gg56-briefing::backdrop{background:#0b122199;backdrop-filter:blur(5p
 /* Flagship photographic surfaces: keep existing control and route ownership. */
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-gps{background:linear-gradient(0deg,#071b17ed,transparent 80%),url('../assets/3d/gps-green-topdown.png') center/cover no-repeat,#164533!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-gps .gg43-green-art{visibility:hidden!important}
-html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-score-tile{background:linear-gradient(0deg,#052a1cee 5%,transparent 75%),url('../assets/3d/resume-round-tee.png') center/cover no-repeat,#164533!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-score-tile{background:linear-gradient(0deg,#052a1cee 5%,transparent 75%),url('../assets/3d/golf-ball-slider-thumb.png') center/cover no-repeat,#164533!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-tech:has(.gg43-flight-art){background:linear-gradient(0deg,#0b1221ed 10%,transparent 80%),url('../assets/3d/shot-tracer-fairway.png') center/cover no-repeat,#152b37!important}
 html body[data-gg41][data-gg4] #nativeContent .gg41-slider::-webkit-slider-thumb{background:url('../assets/3d/golf-ball-slider-thumb.png') center/contain no-repeat,radial-gradient(circle at 30% 25%,white,#cbd5db)!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)!important}
@@ -981,10 +981,21 @@ html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-act
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:10px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>button{grid-column:span 5!important;min-height:156px!important;height:auto!important;aspect-ratio:auto!important;padding:10px!important;overflow:hidden!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-gps,html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg415-tracer{grid-column:span 7!important}
-html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-score-tile{background:linear-gradient(0deg,#052a1cfa 6%,#052a1c80 37%,transparent 72%),url('../assets/3d/resume-round-tee.png') center top/auto 77% no-repeat,#164533!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-score-tile{background:linear-gradient(0deg,#052a1cfa 6%,#052a1c80 37%,transparent 72%),url('../assets/3d/golf-ball-slider-thumb.png') center top/auto 77% no-repeat,#164533!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg415-tracer{background:linear-gradient(0deg,#0b1221f5 5%,transparent 68%),url('../assets/3d/shot-tracer-fairway.png') center/cover no-repeat,#152b37!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg415-tracer .gg415-tracer-arc{display:none!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-gps{background:linear-gradient(0deg,#071b17f5,transparent 72%),url('../assets/3d/gps-green-topdown.png') center/cover no-repeat,#164533!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento .gg412-radar{height:78px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions{margin-block:8px!important}
 @media(max-width:350px){html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>button{grid-column:span 6!important}}
+
+/* Brand-safe photographic ball and readable secondary screen surfaces. */
+html body[data-gg41][data-gg4] #nativeContent .gg43-tee-mark[hidden]{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent .gg-unbranded-hero-ball{position:absolute!important;left:50%;top:29%;transform:translate(-50%,-50%);width:23%!important;height:auto!important;aspect-ratio:1;object-fit:contain!important;z-index:2;pointer-events:none}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento>.gg41-score-tile{background:linear-gradient(0deg,#052a1cfa 5%,#052a1c80 38%,transparent 70%),url('../assets/3d/golf-ball-slider-thumb.png') center 8px/auto 48% no-repeat,#164533!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeAiCaddieScreen .caddie-screen>h2,html body[data-gg41][data-gg4] #nativeContent #playShotTracer>h3,html body[data-gg41][data-gg4] #nativeContent #playFoursomes>h3{color:#0b1221!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeAiCaddieScreen .caddie-screen>.intro-label,html body[data-gg41][data-gg4] #nativeContent #playShotTracer>.intro-label,html body[data-gg41][data-gg4] #nativeContent #playFoursomes>.intro-label{color:#15803d!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeAiCaddieScreen .caddie-screen>.caddie-intro,html body[data-gg41][data-gg4] #nativeContent #playShotTracer>p:not(.intro-label),html body[data-gg41][data-gg4] #nativeContent #playFoursomes>p:not(.intro-label){color:#526174!important}
+html body[data-gg41][data-gg4] #nativeContent #caddieBackHome{color:#0b1221!important;background:#fff!important;border:1px solid #d7dfe4!important;border-radius:22px!important;min-height:44px!important}
+html body[data-gg41][data-gg4] #nativeContent #playShotTracer .gallaspy-shot-tracer{border-radius:20px!important;padding:14px!important;box-sizing:border-box!important;overflow:hidden}
+html body[data-gg41][data-gg4] #nativeContent #playFoursomes .foursome-tabs{gap:6px!important}
