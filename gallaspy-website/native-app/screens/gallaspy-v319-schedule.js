@@ -39,7 +39,7 @@
       pocket,start,manage,el('p','','Tee times and green fees are arranged with the course. This is not a booking confirmation.'));
     document.body.append(dialog);
     function read(row){
-      return {roundDate:row.dataset.roundDate||'',id:row.dataset.roundId||'',course:q('h5',row)?.textContent.trim()||'',date:q('.golf-calendar-date',row)?.textContent.trim()||'',time:q('.gg301-tee-time',row)?.textContent.trim()||'',status:q('.golf-calendar-state',row)?.textContent.trim()||''};
+      return {roundDate:row.dataset.roundDate||'',roundTime:row.dataset.roundTime||'',id:row.dataset.roundId||'',course:q('h5',row)?.textContent.trim()||'',date:q('.golf-calendar-date',row)?.textContent.trim()||'',time:q('.gg301-tee-time',row)?.textContent.trim()||'',status:q('.golf-calendar-state',row)?.textContent.trim()||''};
     }
     function openPlan(round){
       if(!round?.course)return;
@@ -60,7 +60,7 @@
     // The existing Clubhouse button uses the same calendar source; route it to this exact record.
     document.addEventListener('click',event=>{
       const button=event.target.closest?.('.gg301-next-round button');
-      if(!button||!selected)return;
+      if(!button||!selected||button.closest('.gg301-next-round')?.dataset.roundState==='active')return;
       event.preventDefault();event.stopImmediatePropagation();openPlan(selected);
     },true);
     const titles={foursomeHost:'Host a round',foursomeFind:'Find a round',foursomeMine:'Your rounds'};
