@@ -145,6 +145,32 @@ function init(){
   for(const event of ['gallaspy:auth-changed','gallaspy:practice-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed'])window.addEventListener(event,refreshMetrics);
   refreshMetrics();
  }
+ // V5 Player HQ: isolate the new visual content from legacy tile grids.
+ const identity=$('myPlayerIdentity'),settings=$('myOpenSettings');
+ if(settings){settings.replaceChildren();const gear=document.createElementNS('http://www.w3.org/2000/svg','svg');gear.setAttribute('viewBox','0 0 24 24');gear.setAttribute('aria-hidden','true');gear.innerHTML='<path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-6 2 3 3 .5 3 2-.5 3 2 2-2 2 .5 3-3 2-3 .5-2 3-2-3-3-.5-3-2 .5-3-2-2 2-2-.5-3 3-2 3-.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>';settings.append(gear);}
+ if(identity){
+  identity.classList.add('gg5-credential');
+  const footer=q('.my-identity-footer',identity),points=$('myAvailablePoints');
+  if(footer&&points){const cell=el('div','gg5-credential-points'),value=el('strong','gg41-mono','—');cell.append(el('span','','POINTS'),value);footer.append(cell);
+   const sync=()=>{const raw=points.textContent.trim();value.textContent=/^\d[\d,]*$/.test(raw)?raw.replace(/,/g,'').padStart(4,'0'):'—';};new MutationObserver(sync).observe(points,{childList:true,subtree:true,characterData:true});sync();}
+  const status=$('myIdentityStatus'),eyebrow=q('.my-identity-eyebrow',identity),head=q('#nativeMyGallaspyScreen .my-heading .intro-label');
+  const syncRole=()=>{const founder=/^FOUNDING (PRESIDENT|MEMBER|VICE PRESIDENT)$/i.test(status?.textContent.trim()||'');if(eyebrow)eyebrow.textContent=founder?'OFFICIAL FOUNDER CREDENTIAL':'GALLASPY PLAYER CREDENTIAL';if(head)head.textContent=founder?'THE GALLASPY / FOUNDER HQ':'THE GALLASPY / PLAYER HQ';identity.classList.toggle('gg5-founder',founder);};
+  if(status)new MutationObserver(syncRole).observe(status,{childList:true,subtree:true,characterData:true});syncRole();
+ }
+ if(directory){
+  const descriptions={golf:'Scorecards & stats',passport:'Courses played',bag:'Club gapping',practice:'Range telemetry',points:'Redeem & ledger',membership:'Club privileges'};
+  for(const tile of directory.querySelectorAll('.gg414-tile')){
+   const key=tile.dataset.gg414Tile;if(key==='flight')continue;
+   const visual=el('span','gg5-tile-content'),top=el('span','gg5-tile-top'),badge=el('span','gg5-tile-badge'),icon=q('svg',tile),metric=q('.gg414-metric',tile),title=q('.gg414-title',tile),desc=q('small',tile);
+   if(!metric||!title||!desc)continue;
+   if(icon)top.append(icon);top.append(badge);desc.textContent=descriptions[key]||desc.textContent;
+   visual.append(top,metric,title,desc);
+   for(const child of [...tile.children])child.classList.add('gg5-tile-legacy');
+   tile.append(visual);tile.classList.add('gg5-tile');
+   const syncBadge=()=>{const v=metric.textContent.trim();const label=({golf:v+' ROUNDS',passport:v+' COURSES',bag:v+' SET',practice:v+' SESSIONS',points:'REWARDS',membership:'CLUB ACCESS'})[key]||'';if(badge.textContent!==label)badge.textContent=label;};
+   new MutationObserver(syncBadge).observe(metric,{childList:true,characterData:true,subtree:true});syncBadge();
+  }
+ }
  const editorial=q('.shop-editorial',shop);if(editorial){
   const landing=$('nativeShopLanding'),categories=q('.shop-landing-categories',landing),label=categories?.previousElementSibling;
   if(landing&&categories){landing.prepend(editorial);if(label?.matches('.intro-label'))editorial.after(label);}
