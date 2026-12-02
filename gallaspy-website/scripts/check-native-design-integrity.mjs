@@ -53,9 +53,18 @@ for(const asset of illustrations){
  assert.ok(daylight.includes('./'+asset),'Unconnected V4.3 illustration '+asset);
  assert.match(readFileSync(join(source,asset),'utf8'),/^<svg\b/,'Invalid SVG '+asset);
 }
+const bundledFairway='assets/daylight-fairway.webp';
+const shopPortrait='assets/gallaspy-events/navy-falcon-womens-quarter-zip.webp';
+for(const artwork of [bundledFairway,shopPortrait]){
+ const bytes=readFileSync(join(source,artwork));
+ assert.equal(bytes.toString('ascii',8,12),'WEBP','Invalid bundled artwork '+artwork);
+}
+assert.ok(readFileSync(join(source,'screens/gallaspy-v2-polish.js'),'utf8').includes('navy-falcon-womens-quarter-zip.webp'),'Bundled shop portrait is not loaded');
+
 const fonts=['PlusJakartaSans-Variable.ttf','JetBrainsMono-Variable.ttf'].map(n=>'assets/fonts/'+n);
 const licenses=['PlusJakartaSans-OFL.txt','JetBrainsMono-OFL.txt'].map(n=>'assets/fonts/'+n);
 const daylightCSS=readFileSync(join(source,'screens/gallaspy-v41-daylight.css'),'utf8');
+assert.ok(daylightCSS.includes('../'+bundledFairway),'Bundled daylight fairway is not loaded');
 assert.doesNotMatch(daylightCSS,/fonts\.googleapis\.com/,'Remote fonts are not allowed');
 for(const font of fonts){
  const bytes=readFileSync(join(source,font));
@@ -93,7 +102,7 @@ const verifyCopied=process.argv.includes('--ios');
 if(verifyCopied) {
   assert.ok(existsSync(target),'Capacitor iOS assets not synced: run npx cap copy ios');
   const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
-  for(const asset of [...critical,...illustrations,...fonts,...licenses]){
+  for(const asset of [...critical,...illustrations,...fonts,...licenses,bundledFairway,shopPortrait]){
     const src=join(source,asset),dst=join(target,asset);
     assert.ok(existsSync(dst),'iOS bundle missing '+asset);
     assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');
