@@ -42,9 +42,14 @@
       const standard = button.dataset.shopExclusive === "members";
       const allowed = standard ? access.can_access_members_locker === true : access.can_access_falcon_collection === true;
       button.textContent = state === "checking" ? "Checking club access…" :
-        state === "failed" ? "Try again · " + (standard ? "Members Locker" : "Falcon Society") :
+        state === "failed" ? "Verify Player ID →" :
+        state === "guest" ? "Sign in to verify →" :
         allowed ? (standard ? "Enter Members Locker →" : "Enter Falcon Society →") :
-        standard ? "Explore membership →" : "Explore Falcon Society →";
+        standard ? "Explore club membership →" : "Request invitation →";
+      button.dataset.accessState = state;
+      let note=button.parentElement?.querySelector('[data-access-note="'+button.dataset.shopExclusive+'"]');
+      if(!note){note=document.createElement("p");note.dataset.accessNote=button.dataset.shopExclusive;note.className="gg-access-note";note.setAttribute("role","status");button.after(note);}
+      note.textContent=state==="failed"?"Couldn’t verify club access. Select Verify Player ID to retry.":state==="checking"?"Verifying club privileges…":state==="guest"?"Sign in to check your club privileges.":allowed?"Verified club access.":standard?"Official club membership required.":"Separate approval required.";
       button.disabled = state === "checking";
     }
   }
@@ -67,12 +72,15 @@
   }
   window.addEventListener("gallaspy:auth-changed",()=>{eligibilityEpoch++;drawEligibility("checking");if(shopScreen&&!shopScreen.hidden)void refreshEligibility();});
   if(shopScreen)new MutationObserver(()=>{if(!shopScreen.hidden)void refreshEligibility();else{eligibilityEpoch++;drawEligibility("checking");}}).observe(shopScreen,{attributes:true,attributeFilter:["hidden"]});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&shopScreen&&!shopScreen.hidden)void refreshEligibility();});
+  window.addEventListener("pageshow",()=>{if(shopScreen&&!shopScreen.hidden)void refreshEligibility();});
   function initEligibility(){if(shopScreen&&!shopScreen.hidden)void refreshEligibility();else drawEligibility("checking");}
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>queueMicrotask(initEligibility),{once:true});else queueMicrotask(initEligibility);
   exclusiveButtons.forEach(button=>button.addEventListener("click",()=>{
     const standard = button.dataset.shopExclusive === "members";
     if(!eligibility || eligibility.state === "failed"){void refreshEligibility();return;}
     if(eligibility.state === "checking")return;
+    if(eligibility.state === "guest"){window.showNativeScreen?.("my-gallaspy");document.getElementById("myAuthEmail")?.focus();return;}
     const permitted = standard ? eligibility.access.can_access_members_locker === true : eligibility.access.can_access_falcon_collection === true;
     if(!permitted){
       if(standard){window.openClubRoute?.("/membership");return;}
