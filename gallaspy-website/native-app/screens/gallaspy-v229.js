@@ -212,6 +212,7 @@
       } else if (pill.textContent !== value) {
         pill.textContent = value;
       }
+      pill.hidden = /^0 (ROUNDS|COURSES|SESSIONS)$/.test(value);
     }
 
     function refreshMetadata() {
