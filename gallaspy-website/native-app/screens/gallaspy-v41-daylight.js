@@ -11,7 +11,7 @@ function init(){
  const hero=q('.gg4-editorial-hero',home);
  if(hero){
   const tee=el('section','gg41-tee');tee.setAttribute('aria-label','Tee off');
-  const turf=el('div','gg41-turf');turf.setAttribute('aria-hidden','true');const ball=el('div','gg41-ball');const mark=el('img');mark.src='./assets/falcon-G.png';mark.alt='';ball.append(mark);turf.append(ball,el('i','gg41-peg'));tee.append(turf);
+  const turf=el('div','gg41-turf gg43-tee-art');turf.setAttribute('aria-hidden','true');const scene=el('img','gg43-tee-scene');scene.src='./assets/gallaspy-tee-platform.svg';scene.alt='';const mark=el('img','gg43-tee-mark');mark.src='./assets/falcon-G.png';mark.alt='';turf.append(scene,mark);tee.append(turf);
   const track=el('div','gg41-track'), slider=el('input','gg41-slider');slider.type='range';slider.min='0';slider.max='100';slider.value='0';slider.setAttribute('aria-label','Slide golf ball to tee off');track.append(el('span','','Slide golf ball to tee off'),slider);
   let launched=false;const launch=()=>{if(launched)return;launched=true;slider.value='0';try{window.gallaspyJourney?.start(null);}finally{setTimeout(()=>{launched=false;},500);}};
   slider.addEventListener('change',()=>{if(Number(slider.value)>=95)launch();else slider.value='0';});
@@ -20,7 +20,6 @@ function init(){
   const heading=q('h1',copy);
   if(heading){heading.classList.add('gg42-welcome');heading.replaceChildren(el('span','','Welcome to'),el('span','','The Gallaspy'));}
   const brand=el('p','gg42-mantra','Golf · Community · Competition');copy.append(brand);
-  const art=el('div','gg42-turf-texture');art.setAttribute('aria-hidden','true');turf.prepend(art);
   const arrows=el('span','gg42-slide-arrows','›››');arrows.setAttribute('aria-hidden','true');track.prepend(arrows);
   const segments=q('.gg23-tabs',home);
   if(segments)tee.after(segments);
@@ -31,8 +30,8 @@ function init(){
   const strip=el('div','gg41-conditions');if(weather)strip.append(weather);if(prefs)strip.append(prefs);nav.prepend(strip);
   const grid=el('div','gg41-bento');strip.after(grid);
   if(score){score.classList.add('gg41-score-tile');grid.append(score);}
-  const gps=button('gg41-gps','',()=>window.gallaspyJourney?.start(null));gps.append(el('strong','','Course GPS'),el('span','gg41-green-visual'),el('small','','Course selection · no live GPS'));grid.append(gps);
-  for(const [b,kind] of [[caddie,'radar'],[tracer,'arc']])if(b){b.classList.add('gg41-tech');const graphic=el('i','gg41-'+kind);graphic.setAttribute('aria-hidden','true');b.prepend(graphic);grid.append(b);}
+  const gps=button('gg41-gps','',()=>window.gallaspyJourney?.start(null));const green=el('img','gg43-green-art');green.src='./assets/gallaspy-green-preview.svg';green.alt='';gps.append(el('strong','','Course GPS'),green,el('small','','Illustration · select course'));grid.append(gps);
+  for(const [b,kind] of [[caddie,'radar'],[tracer,'arc']])if(b){b.classList.add('gg41-tech');const graphic=kind==='arc'?el('img','gg43-flight-art'):el('i','gg41-radar');if(kind==='arc'){graphic.src='./assets/gallaspy-flight-preview.svg';graphic.alt='';}graphic.setAttribute('aria-hidden','true');b.prepend(graphic);if(kind==='arc')b.append(el('small','gg43-preview-label','Illustrative flight path'));grid.append(b);}
   const carry=el('section','gg41-carry');carry.append(el('h3','','Club gapping'));const rail=el('div','gg41-carry-rail');rail.tabIndex=0;rail.setAttribute('aria-label','Saved club carry distances');carry.append(rail);grid.after(carry);
   function renderCarry(){const bag=window.gallaspyCarry?.bag?.()||{};rail.replaceChildren();for(const club of ['DR','3W','5I','6I','7I','8I','9I','PW','56°','PT']){const card=el('div','gg41-club');card.append(el('small','',club),el('strong','gg41-mono',Number.isFinite(bag[club])?bag[club]+' yd':'—'),el('span','',Number.isFinite(bag[club])?'Saved carry':'Not set'));rail.append(card);}}
   renderCarry();window.addEventListener('gallaspy:practice-changed',renderCarry);window.addEventListener('gallaspy:auth-changed',renderCarry);
