@@ -198,6 +198,14 @@ public class GallaspyPaymentPlugin: CAPPlugin, CAPBridgedPlugin,
 @objc(GallaspyPaymentBridgeController)
 class GallaspyPaymentBridgeController: CAPBridgeViewController {
 
+    // The flagship shell is always light, even when the device uses dark appearance.
+    override var preferredStatusBarStyle: UIStatusBarStyle { .darkContent }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        setNeedsStatusBarAppearanceUpdate()
+    }
+
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(
             GallaspyPaymentPlugin()
