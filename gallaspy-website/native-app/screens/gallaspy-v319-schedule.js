@@ -49,7 +49,11 @@
     }
     window.gallaspyNextRound=()=>selected?{...selected}:null;
     function refresh(){
-      selected=[...list.querySelectorAll('.golf-calendar-card')].map(read).find(r=>r.course&&['HOSTING','CONFIRMED'].includes(r.status))||null;
+      const now=Date.now();
+      const timestamp=r=>/^\d{4}-\d{2}-\d{2}$/.test(r.roundDate)&&/^\d{2}:\d{2}(:\d{2})?$/.test(r.roundTime)?new Date(r.roundDate+'T'+r.roundTime).getTime():NaN;
+      selected=[...list.querySelectorAll('.golf-calendar-card')].map(read)
+        .filter(r=>r.course&&['HOSTING','CONFIRMED'].includes(r.status)&&Number.isFinite(timestamp(r))&&timestamp(r)>=now)
+        .sort((a,b)=>timestamp(a)-timestamp(b))[0]||null;
       name.textContent=selected?.course||'Plan your next round';
       detail.textContent=selected?[selected.date.replace(/,?\s+\d{4}$/, ''),selected.time.replace(/^TEE TIME\s*·\s*/i,'')].filter(Boolean).join(' · '):'Find an open group or host your own.';
       state.textContent=selected?'YOUR NEXT ROUND · '+selected.status:'YOUR NEXT ROUND';
@@ -63,7 +67,7 @@
       if(!button||!selected||button.closest('.gg301-next-round')?.dataset.roundState==='active')return;
       event.preventDefault();event.stopImmediatePropagation();openPlan(selected);
     },true);
-    const titles={foursomeHost:'Host a round',foursomeFind:'Find a round',foursomeMine:'Your rounds'};
+    const titles={foursomeHost:'Host a round',foursomeFind:'Find a round',foursomeMine:'My schedule'};
     for(const [id,label] of Object.entries(titles)){const b=$(id);if(b)b.textContent=label;}
     const courseInput=$('foursomeCourse');if(courseInput)courseInput.placeholder='Search or enter golf course';
     const clear=$('foursomeClearFilters');if(clear)clear.textContent='Clear filters';
