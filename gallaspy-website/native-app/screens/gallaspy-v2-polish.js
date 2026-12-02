@@ -126,17 +126,25 @@
     watch(home,load,true);window.addEventListener('gallaspy:auth-changed',e=>{revision++;next=null;last=0;draw();if(e.detail?.signedIn)load();});setInterval(()=>{if(!home.hidden){draw();load();}},60000);load();
   }
   // Record only explicit user-entered measurements; never infer FIR/GIR/putts from scores.
-  let draftStats=read(TRACK,{});if(!draftStats||typeof draftStats!=='object'||Array.isArray(draftStats))draftStats={};
+  // Keep telemetry scoped to the same persisted round ID and account as the scorecard.
+  const legacyTrack=TRACK, scopedTrack=legacyTrack+'-by-round';
+  const readTracks=()=>{const v=read(scopedTrack,{});return v&&typeof v==='object'&&!Array.isArray(v)?v:{};};
+  const readRoundStats=id=>{const v=id?readTracks()[id]:null;return v&&typeof v==='object'&&!Array.isArray(v)?v:{};};
+  let statsRoundId=draft()?.id||null, draftStats=readRoundStats(statsRoundId);
+  const syncStats=()=>{const id=draft()?.id||null;if(id!==statsRoundId){statsRoundId=id;draftStats=readRoundStats(id);}return id;};
+  const persistStats=(id,stats,access)=>{if(!id)return false;try{const storage=access||window.gallaspyGolfStorage;const raw=JSON.parse(storage.getItem(scopedTrack)||'{}');const all=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};all[id]=stats;storage.setItem(scopedTrack,JSON.stringify(all));return true;}catch{return false;}};
+  const forgetStats=id=>{if(!id)return;const all=readTracks();delete all[id];save(scopedTrack,all);};
+  // Old unbound telemetry is preserved in storage but never attributed to a new round.
   const statsPanel=make('section','gg-hole-telemetry');const statsTitle=make('h4','','Shot details');statsPanel.append(statsTitle);
   const groups=[['fairway','Fairway',[['left','← Left'],['hit','✓ Hit'],['right','Right →'],['na','N/A']]],['gir','Green in regulation',[['yes','✓ Yes'],['no','✕ No']]],['putts','Putts',Array.from({length:7},(_,i)=>[String(i),String(i)])]];
-  const selected=()=>draftStats[currentHole()]||{};
-  const statButtons=[];
-  for(const [key,label,choices] of groups){const row=make('div','gg-stat-choice');row.append(make('small','gg-r16-label',label));const options=make('div','gg-stat-options');for(const [value,text] of choices){const b=btn(text,()=>{const h=currentHole();const record={...selected()};if(record[key]===value)delete record[key];else record[key]=value;draftStats[h]=record;save(TRACK,draftStats);paint();},'gg-stat-option');statButtons.push([b,key,value]);options.append(b);}row.append(options);statsPanel.append(row);}
-  const paint=()=>{const s=selected();for(const [b,k,v] of statButtons)b.setAttribute('aria-pressed',String(s[k]===v));};watch(hole,paint);paint();q('.gallaspy-hole-editor',card)?.append(statsPanel);
+  const selected=()=>{syncStats();return draftStats[currentHole()]||{};};
+  const statButtons=[];const statFeedback=make('p','gg-telemetry-note');statFeedback.setAttribute('role','status');
+  for(const [key,label,choices] of groups){const row=make('div','gg-stat-choice');row.append(make('small','gg-r16-label',label));const options=make('div','gg-stat-options');for(const [value,text] of choices){const b=btn(text,()=>{const id=syncStats();if(!id){statFeedback.textContent='Start a scorecard first.';return;}const h=currentHole();const record={...selected()};if(record[key]===value)delete record[key];else record[key]=value;const next={...draftStats,[h]:record};if(persistStats(id,next)){draftStats=next;statFeedback.textContent='';}else statFeedback.textContent='Unable to save shot details.';paint();},'gg-stat-option');statButtons.push([b,key,value]);options.append(b);}row.append(options);if(key==='fairway')row.dataset.ggFairway='true';statsPanel.append(row);}statsPanel.append(statFeedback);
+  const paint=()=>{const s=selected(),par=Number($('scoreboardSelectedPar')?.textContent);const fairway=statsPanel.querySelector('[data-gg-fairway]');if(fairway)fairway.hidden=par===3;for(const [b,k,v] of statButtons){b.setAttribute('aria-pressed',String(s[k]===v));b.disabled=!statsRoundId;}};watch(hole,paint);watch($('scoreboardSelectedPar'),paint);window.addEventListener('gallaspy:draft-changed',()=>{paint();updateYards();});paint();q('.gallaspy-hole-editor',card)?.append(statsPanel);
   const tactical=make('section','gg-tactical-yardages');tactical.append(make('small','gg-r16-label','HOLE TELEMETRY · MANUAL YARDAGES'));
   const hud=make('div','gg-tactical-hud');const yardage={};for(const name of ['Front','Center','Back']){const field=make('label','gg-yardage-field',name);const input=make('input','');input.type='number';input.inputMode='numeric';input.min='1';input.max='600';input.placeholder='—';input.setAttribute('aria-label',name+' yardage');field.append(input);hud.append(field);yardage[name]=input;}
   const updateYards=()=>{const data=selected();for(const name of Object.keys(yardage))yardage[name].value=data['yard'+name]||'';};
-  for(const [name,input] of Object.entries(yardage))input.addEventListener('change',()=>{const s={...selected()};const value=Number(input.value);if(value>=1&&value<=600)s['yard'+name]=Math.round(value);else delete s['yard'+name];draftStats[currentHole()]=s;save(TRACK,draftStats);updateYards();});
+  for(const [name,input] of Object.entries(yardage))input.addEventListener('change',()=>{const id=syncStats();if(!id){updateYards();return;}const s={...selected()};const value=Number(input.value);if(value>=1&&value<=600)s['yard'+name]=Math.round(value);else delete s['yard'+name];const next={...draftStats,[currentHole()]:s};if(persistStats(id,next)){draftStats=next;statFeedback.textContent='';}else statFeedback.textContent='Unable to save yardage.';updateYards();});
   let weather=make('p','gg-tactical-wind');const windSync=()=>weather.textContent='Regional wind · '+($('weatherWind')?.textContent||'Unavailable');watch($('weatherWind'),windSync);windSync();
   tactical.append(hud,weather,make('p','gg-telemetry-note','Course map, GPS pin distances and slope require verified course mapping.'));
   const ask=btn('AI Caddie →',()=>{const value=Number(yardage.Center.value);if(value>=1&&value<=600){const input=$('caddieDistance');if(input){input.value=String(value);input.dispatchEvent(new Event('input',{bubbles:true}));}}q('.gg-round-caddie',card)?.click();});tactical.append(ask);q('.gg-round-toolbar',card)?.after(tactical);watch(hole,updateYards);updateYards();
@@ -166,11 +174,7 @@
         log.disabled = false;
       }
 
-      const s=draftStats[h]||{};if(!validDraft()||!card.isConnected||card.hidden){feedback.textContent='Round no longer active.';log.disabled=false;return;}s.shots=[...(Array.isArray(s.shots)?s.shots:[]),{club,latitude:pos.coords.latitude,longitude:pos.coords.longitude,accuracy:pos.coords.accuracy,at:Date.now()}];draftStats[h]=s;let saved = false;
-    try {
-      access.setItem(TRACK, JSON.stringify(draftStats));
-      saved = true;
-    } catch {}
+      if(syncStats()!==roundId||!validDraft()||!card.isConnected||card.hidden){feedback.textContent='Round no longer active.';log.disabled=false;return;}const s={...(draftStats[h]||{})};s.shots=[...(Array.isArray(s.shots)?s.shots:[]),{club,latitude:pos.coords.latitude,longitude:pos.coords.longitude,accuracy:pos.coords.accuracy,at:Date.now()}];const next={...draftStats,[h]:s};const saved=persistStats(roundId,next,access);if(saved)draftStats=next;
 
     feedback.textContent=saved?'Shot location saved on this device.':'Unable to save shot.';log.disabled=false;},()=>{feedback.textContent='Location unavailable. Check permission and try again.';log.disabled=false;},{enableHighAccuracy:true,timeout:10000,maximumAge:0});});shot.append(shotLabel,log,feedback);tactical.after(shot);
   const allStats=()=>{const data=read(HISTORY,{});return data&&typeof data==='object'?data:{};};
@@ -245,18 +249,14 @@
       access=window.gallaspyGolfStorage.capture();
     } catch {return;}const body=$('communityPostBody');if(!body)return;const r=recapRound;if(window.gallaspyCommunityPhotos?.isPreparing?.()) {status.textContent='Wait for your selected photos to finish preparing.';return;}if((body.value.trim()||window.gallaspyCommunityPhotos?.hasPhotos?.()||$('communityVideoFile')?.files?.length)&&!confirm('Replace your existing Community post draft with this recap?'))return;let image;try{image=await file();access.getItem(ROUNDS);}catch{status.textContent='Unable to generate recap image. Try again.';return;}if(typeof DataTransfer!=='function'||!$('communityPhotoFiles')){status.textContent='Sharing to Feed is unavailable; save or share the image instead.';return;}window.gallaspyCommunityPhotos?.clear?.();$('communityRemoveVideo')?.click();recap.close();window.showNativeScreen?.('community');const toggle=q('.ng-compose-toggle');if(toggle?.getAttribute('aria-expanded')==='false')toggle.click();body.value='Round recap · '+r.course+' · '+r.total+' ('+relative(r.total-r.pars.reduce((a,b)=>a+b,0))+') · '+r.date;body.dispatchEvent(new Event('input',{bubbles:true}));const photos=$('communityPhotoFiles');if(image&&photos&&typeof DataTransfer==='function'){try{const dt=new DataTransfer();dt.items.add(image);photos.files=dt.files;photos.dispatchEvent(new Event('change',{bubbles:true}));}catch{}}body.focus();};
   recap.append(recapTitle,recapText,canvas,btn('9:16 Story',()=>{ratio='story';drawCard();}),btn('4:5 Feed',()=>{ratio='feed';drawCard();}),btn('Save / share image',share),btn('Share to Clubhouse',community),btn('Close',()=>recap.close()),status);document.body.append(recap);
-  window.addEventListener('gallaspy:rounds-changed',event=>{const completedId=event.detail?.completedRoundId;const r=completedId?history().find(round=>round.id===completedId):null;if(r?.id&&!knownIds.has(r.id)&&Array.isArray(r.pars)&&Array.isArray(r.scores)){knownIds.add(r.id);const all=allStats();all[r.id]=draftStats;save(HISTORY,all);draftStats={};save(TRACK,{});recapRound=r;ratio='story';recapText.textContent=r.course+' · '+r.total+' strokes';drawCard();if(typeof recap.showModal==='function'&&!recap.open)recap.showModal();}refreshTelemetry();setTimeout(syncRound,0);});
-  $('playDiscardDraft')?.addEventListener('click',()=>{setTimeout(()=>{if(!draft()){draftStats={};save(TRACK,{});syncRound();}},0);});
+  window.addEventListener('gallaspy:rounds-changed',event=>{const completedId=event.detail?.completedRoundId;const r=completedId?history().find(round=>round.id===completedId):null;if(r?.id&&!knownIds.has(r.id)&&Array.isArray(r.pars)&&Array.isArray(r.scores)){knownIds.add(r.id);const all=allStats();all[r.id]=readRoundStats(r.id);if(save(HISTORY,all))forgetStats(r.id);syncStats();recapRound=r;ratio='story';recapText.textContent=r.course+' · '+r.total+' strokes';drawCard();if(typeof recap.showModal==='function'&&!recap.open)recap.showModal();}refreshTelemetry();setTimeout(syncRound,0);});
+  $('playDiscardDraft')?.addEventListener('click',()=>{setTimeout(()=>{syncStats();syncRound();},0);});
   window.addEventListener(
     'gallaspy:personal-storage-changed',
     () => {
-      draftStats = read(TRACK, {});
-
-      if (!draftStats ||
-          typeof draftStats !== 'object' ||
-          Array.isArray(draftStats)) {
-        draftStats = {};
-      }
+      statsRoundId=draft()?.id||null;
+      draftStats=readRoundStats(statsRoundId);
+      statFeedback.textContent='';
 
       knownIds.clear();
       for (const r of history()) knownIds.add(r.id);
