@@ -202,7 +202,43 @@
   const knownIds=new Set(history().map(r=>r.id));
   const recap=make('dialog','gg-recap');const recapTitle=make('h2','','Round complete');const recapText=make('p','');const canvas=make('canvas','gg-recap-canvas');const status=make('p','gg-recap-status');status.setAttribute('role','status');let recapRound=null,ratio='story';
   const crest=new Image();crest.src='./assets/gallaspy-events/crest.png';
-  function drawCard(){if(!recapRound)return;const r=recapRound,w=1080,h=ratio==='story'?1920:1350;canvas.width=w;canvas.height=h;const c=canvas.getContext('2d');if(!c)return;c.fillStyle='#08101E';c.fillRect(0,0,w,h);c.fillStyle='#E62E2D';c.fillRect(70,70,940,10);c.textAlign='center';c.fillStyle='#FFFFFF';c.font='bold 46px Arial';c.fillText('THE GALLASPY GOLF CLUB',540,170);if(crest.complete&&crest.naturalWidth)c.drawImage(crest,440,220,200,200);c.fillStyle='#C5A059';c.font='bold 32px monospace';c.fillText('ROUND RECAP',540,490);c.fillStyle='#FFFFFF';c.font='bold 190px monospace';c.fillText(String(r.total),540,710);const par=r.pars.reduce((a,b)=>a+b,0);c.font='bold 62px monospace';c.fillText(relative(r.total-par),540,800);c.font='bold 48px Arial';c.fillText(r.course,540,900,940);c.font='32px monospace';c.fillText(r.date+' · '+r.scores.length+' HOLES',540,970);const best=Math.min(...r.scores.map((s,i)=>s-r.pars[i]));c.font='bold 30px monospace';c.fillText('BEST HOLE '+(r.scores.findIndex((s,i)=>s-r.pars[i]===best)+1)+' · '+relative(best),540,1040);const bw=940/r.scores.length;for(let i=0;i<r.scores.length;i++){let d=r.scores[i]-r.pars[i];c.fillStyle=d<0?'#18A56B':d===0?'#FFFFFF':'#E62E2D';c.fillRect(70+i*bw,1100,bw-4,48);}c.fillStyle='#FFFFFF';c.font='bold 32px Arial';c.fillText('PLAY. COMPETE. GATHER.',540,h-75);}
+  function drawCard(){
+    if(!recapRound)return;
+    const r=recapRound,w=1080,h=ratio==='story'?1920:1350;
+    canvas.width=w;canvas.height=h;
+    const c=canvas.getContext('2d');if(!c)return;
+    const gold='#D4AF37',white='#F8F9FA';
+    c.fillStyle='#0B1320';c.fillRect(0,0,w,h);
+    c.strokeStyle=gold;c.lineWidth=3;c.strokeRect(48,48,w-96,h-96);
+    c.textAlign='center';
+    const text=(value,y,size,color=white,weight='600',max=900)=>{c.fillStyle=color;c.font=weight+' '+size+'px Arial';c.fillText(String(value),540,y,max);};
+    text('THE GALLASPY GOLF CLUB',125,34,gold);
+    if(crest.complete&&crest.naturalWidth)c.drawImage(crest,465,151,150,150);
+    text('THE 19TH HOLE',357,36,gold,'700');
+    text(r.course,424,48,white,'700');
+    text(r.date+' · '+r.scores.length+' holes',476,28,'#C9D3DF');
+    const total=r.scores.reduce((a,b)=>a+b,0),par=r.pars.reduce((a,b)=>a+b,0);
+    text(total,658,144,white,'700');text('Gross strokes · '+relative(total-par)+' to par',715,36,gold);
+    const front=r.scores.slice(0,9).reduce((a,b)=>a+b,0),back=r.scores.slice(9).reduce((a,b)=>a+b,0);
+    text('Front 9: '+front+(r.scores.length===18?'   ·   Back 9: '+back:''),785,38);
+    const stats=allStats()[r.id]||{};
+    const rows=Array.from({length:r.scores.length},(_,i)=>stats[i]||{});
+    const fair=rows.filter((v,i)=>r.pars[i]!==3&&['left','hit','right'].includes(v.fairway));
+    const greens=rows.filter(v=>['yes','no'].includes(v.gir));
+    const putts=rows.map(v=>v.putts).filter(v=>typeof v==='string'&&/^[0-6]$/.test(v)).map(Number);
+    const ring=(x,label,value,den,count,possible)=>{
+      const y=945;c.beginPath();c.arc(x,y,82,0,Math.PI*2);c.lineWidth=13;c.strokeStyle='#23324D';c.stroke();
+      if(den>0){c.beginPath();c.arc(x,y,82,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.min(1,Math.max(0,count/den)));c.strokeStyle=gold;c.stroke();}
+      c.fillStyle=white;c.font='700 38px Arial';c.fillText(value,x,y+14);
+      c.font='600 25px Arial';c.fillText(label,x,y+126);
+      c.fillStyle='#C9D3DF';c.font='22px Arial';c.fillText(possible,x,y+160);
+    };
+    ring(240,'Fairways',fair.length?Math.round(100*fair.filter(v=>v.fairway==='hit').length/fair.length)+'%':'—',fair.length,fair.filter(v=>v.fairway==='hit').length,fair.length+' recorded');
+    ring(540,'Greens',greens.length?Math.round(100*greens.filter(v=>v.gir==='yes').length/greens.length)+'%':'—',greens.length,greens.filter(v=>v.gir==='yes').length,greens.length+' recorded');
+    ring(840,'Putts',putts.length?String(putts.reduce((a,b)=>a+b,0)):'—',r.scores.length,putts.length,putts.length+'/'+r.scores.length+' holes');
+    text('Personal scorecard · recorded statistics only',1180,25,'#C9D3DF');
+    text('PLAY. COMPETE. GATHER.',h-80,28,gold);
+  }
   crest.addEventListener('load',drawCard);
   const file=()=>new Promise((resolve,reject)=>canvas.toBlob(blob=>blob?resolve(new File([blob],'gallaspy-round-recap.png',{type:'image/png'})):reject(Error('Unable to create image.')),'image/png'));
   const share=async()=>{try{
