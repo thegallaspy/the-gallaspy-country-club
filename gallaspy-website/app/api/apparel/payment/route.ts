@@ -1,3 +1,4 @@
+import { getSquarePaymentConfig } from "@/lib/square/payment-config";
 import { createHash, randomUUID } from "crypto";
 import { PRODUCT_CATALOG } from "@/lib/apparel-catalog";
 import { NextRequest, NextResponse } from "next/server";
@@ -72,9 +73,7 @@ export async function POST(request: NextRequest) {
   let idempotencyKey: string | null = null;
 
   try {
-    const accessToken = process.env.SQUARE_ACCESS_TOKEN;
-    const locationId = process.env.SQUARE_LOCATION_ID;
-    const squareEnvironment = process.env.SQUARE_ENVIRONMENT ?? "sandbox";
+    const { accessToken, locationId, environment: squareEnvironment, baseUrl: squareBaseUrl, apiVersion } = getSquarePaymentConfig();
     const supabaseUrl = process.env.SUPABASE_URL;
     const supabaseSecretKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
     const resendApiKey = process.env.RESEND_API_KEY;
@@ -353,10 +352,7 @@ export async function POST(request: NextRequest) {
       .join("; ")
       .slice(0, 450);
 
-    const squareBaseUrl =
-      squareEnvironment === "production"
-        ? "https://connect.squareup.com"
-        : "https://connect.squareupsandbox.com";
+
 
 
     const orderPayload = {
@@ -575,7 +571,7 @@ export async function POST(request: NextRequest) {
       headers: {
         Authorization: `Bearer ${accessToken}`,
         "Content-Type": "application/json",
-        "Square-Version": "2026-07-15",
+        "Square-Version": apiVersion,
       },
       body: JSON.stringify({
         source_id: sourceId,
@@ -648,7 +644,7 @@ export async function POST(request: NextRequest) {
             method: "GET",
             headers: {
               Authorization: `Bearer ${accessToken}`,
-              "Square-Version": "2026-07-15",
+              "Square-Version": apiVersion,
               Accept: "application/json",
             },
             cache: "no-store",
