@@ -62,7 +62,39 @@ function init(){
   const swatches=el('div','gg41-swatches'),price=el('p','gg41-mono gg41-price');swatches.setAttribute('role','group');swatches.setAttribute('aria-label','Featured polo color');if(cta)cta.before(price,swatches);
   fetch('./data/apparel-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{const products=(data.products||[]).filter(p=>p.collection==='men'&&p.mark==='Falcon'&&p.name==='Falcon Performance Polo'&&typeof p.image==='string'&&p.image.startsWith('/images/'));if(!products.length)return;const select=p=>{if(image){image.src='https://thegallaspy.com'+p.image;image.alt=p.name+' · '+p.color;}if(heading)heading.textContent=p.name;price.textContent=p.price+' · '+p.color;for(const b of swatches.children)b.setAttribute('aria-pressed',String(b.dataset.color===p.color));};for(const p of products){const b=button('gg41-swatch','',()=>select(p));b.dataset.color=p.color;b.setAttribute('aria-label',p.color);b.style.setProperty('--swatch',({'Navy':'#0b1221','Forest Green':'#185a37','White':'#fff'})[p.color]||'#aaa');swatches.append(b);}select(products.find(p=>p.color==='Navy')||products[0]);}).catch(()=>{swatches.hidden=true;price.hidden=true;});
  }
- for(const key of shop?.querySelectorAll('.native-shop-member-entry,.gg331-society-access')||[]){key.classList.add('gg41-keycard');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){key.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=key.getBoundingClientRect();key.style.setProperty('--tilt-x',((e.clientY-r.top)/r.height-.5)*-8+'deg');key.style.setProperty('--tilt-y',((e.clientX-r.left)/r.width-.5)*8+'deg');});key.addEventListener('pointerleave',()=>{key.style.removeProperty('--tilt-x');key.style.removeProperty('--tilt-y');});}}
+ const keys=[...(shop?.querySelectorAll('.native-shop-member-entry,.gg331-society-access')||[])];
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const reset=key=>{key.style.removeProperty('--tilt-x');key.style.removeProperty('--tilt-y');};
+ const tilt=(key,x,y)=>{if(reduced.matches)return;key.style.setProperty('--tilt-x',Math.max(-8,Math.min(8,x))+'deg');key.style.setProperty('--tilt-y',Math.max(-8,Math.min(8,y))+'deg');};
+ for(const key of keys){
+  key.classList.add('gg41-keycard');
+  key.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&e.buttons===0)return;const r=key.getBoundingClientRect();if(r.width&&r.height)tilt(key,((e.clientY-r.top)/r.height-.5)*-12,((e.clientX-r.left)/r.width-.5)*12);});
+  for(const type of ['pointerleave','pointerup','pointercancel','focusout'])key.addEventListener(type,()=>reset(key));
+ }
+ if(keys.length&&typeof window.DeviceOrientationEvent!=='undefined'){
+  const toggle=button('gg44-motion','Enable card motion',async()=>{
+   if(reduced.matches){status.textContent='Motion is disabled by your accessibility preference.';return;}
+   if(active){stop();return;}
+   toggle.disabled=true;
+   try{
+    if(typeof DeviceOrientationEvent.requestPermission==='function'&&await DeviceOrientationEvent.requestPermission()!=='granted'){status.textContent='Motion permission declined. Touch feedback remains available.';return;}
+    if(reduced.matches||document.hidden||shop.hidden)return;
+    active=true;base=null;toggle.setAttribute('aria-pressed','true');toggle.textContent='Disable card motion';status.textContent='Tilt your phone to explore the cards.';
+    window.addEventListener('deviceorientation',orient,{passive:true});
+   }catch{status.textContent='Motion is unavailable. Touch feedback remains available.';}
+   finally{toggle.disabled=false;}
+  });
+  toggle.setAttribute('aria-pressed','false');
+  const status=el('p','gg44-motion-status');status.setAttribute('role','status');
+  let active=false,base=null;
+  function orient(e){if(!active||reduced.matches||document.hidden||shop.hidden)return;if(!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;if(!base)base=[e.beta,e.gamma];for(const key of keys){if(!key.closest('[hidden]'))tilt(key,(base[0]-e.beta)*.45,(e.gamma-base[1])*.45);}}
+  function stop(){active=false;base=null;window.removeEventListener('deviceorientation',orient);keys.forEach(reset);toggle.setAttribute('aria-pressed','false');toggle.textContent='Enable card motion';status.textContent='';}
+  keys[keys.length-1].after(toggle,status);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+  new MutationObserver(()=>{if(shop.hidden)stop();}).observe(shop,{attributes:true,attributeFilter:['hidden']});
+  reduced.addEventListener?.('change',()=>{if(reduced.matches)stop();});
+  window.addEventListener('gallaspy:auth-changed',stop);
+ }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
