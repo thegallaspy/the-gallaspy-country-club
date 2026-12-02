@@ -41,6 +41,10 @@ const critical=[
   'screens/gallaspy-v331-release-polish.css',
   'screens/gallaspy-v332-design-integrity.js',
   'screens/gallaspy-v332-design-integrity.css',
+  'screens/gallaspy-v4-layout.js',
+  'screens/gallaspy-v4-layout.css',
+  'screens/gallaspy-v41-daylight.js',
+  'screens/gallaspy-v41-daylight.css',
 ];
 const html=readFileSync(join(source,'index.html'),'utf8');
 assert.doesNotMatch(html,/PREVIEW · V3\.\d+/,'Customer-facing build stamp must not be visible');
@@ -78,4 +82,4 @@ if(verifyCopied) {
     assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');
   }
 }
-console.log('PASS: V3.35 navy five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
+console.log('PASS: V4.1 Alabaster five-tab native design'+(verifyCopied?' matches the Capacitor iOS bundle':' source is protected'));
