@@ -1,3 +1,4 @@
+import { getSquarePaymentConfig } from "./payment-config";
 import {
   STANDARD_MEMBERSHIP_LIVE_ENROLLMENT_READY
 } from "../membership/standard-plan-policy";
@@ -39,33 +40,8 @@ export function isMembershipV2WebhookEnabled() {
   );
 }
 
-const SQUARE_API_VERSION = "2026-07-15";
-
 export function getSquareMembershipConfig() {
-  const accessToken = process.env.SQUARE_ACCESS_TOKEN;
-  const locationId = process.env.SQUARE_LOCATION_ID;
-  const environment = process.env.SQUARE_ENVIRONMENT ?? "sandbox";
-
-  if (!accessToken || !locationId) {
-    throw new Error("Square membership configuration is incomplete");
-  }
-
-  if (environment !== "sandbox" && environment !== "production") {
-    throw new Error("Invalid Square environment");
-  }
-
-  const baseUrl =
-    environment === "production"
-      ? "https://connect.squareup.com"
-      : "https://connect.squareupsandbox.com";
-
-  return {
-    accessToken,
-    locationId,
-    environment,
-    baseUrl,
-    apiVersion: SQUARE_API_VERSION,
-  };
+  return getSquarePaymentConfig();
 }
 
 export async function sendSquareMembershipRequest(
