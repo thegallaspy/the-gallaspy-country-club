@@ -213,3 +213,19 @@ html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg4-retail-feat
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg4-retail-feature>h3{overflow-wrap:normal!important;word-break:normal!important;font-size:clamp(20px,5.7vw,29px)!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg41-swatches{gap:0!important;flex-wrap:wrap!important}
 @media(prefers-reduced-motion:reduce){html body[data-gg41][data-gg4] .app .topbar .gg41-coin-lid{transform:translateY(-7px) scaleY(.46)!important;transition:none!important}}
+
+
+/* V4.10: WKWebView text-fill reset for screenshot-confirmed light controls. */
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-list .gg4-schedule-rows button.gg-schedule-entry .gg-schedule-copy strong{color:#0b1221!important;-webkit-text-fill-color:#0b1221!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-list .gg4-schedule-rows button.gg-schedule-entry .gg-schedule-copy small{color:#526174!important;-webkit-text-fill-color:#526174!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-note{color:#526174!important;-webkit-text-fill-color:#526174!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #ggScheduleHub .gg-schedule-list .gg4-schedule-rows button.gg-schedule-entry{min-height:64px!important;padding:10px 12px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav>button:is([data-play-target=playGolfRules],[data-play-target=playProgressSection]) :is(strong,span):not(.ng4-icon){color:#0b1221!important;-webkit-text-fill-color:#0b1221!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav>button.gg4-tool-row small{color:#526174!important;-webkit-text-fill-color:#526174!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions .gg4-play-preferences .gg325-sunlight,html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-conditions .gg4-play-preferences .gg325-sunlight :is(span,strong,small){color:#14543b!important;-webkit-text-fill-color:#14543b!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .intro-label{color:#185a37!important;-webkit-text-fill-color:#185a37!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories button :is(span,strong,small,h3,h4){color:#0b1221!important;-webkit-text-fill-color:#0b1221!important;opacity:1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero .gg42-welcome{letter-spacing:-.045em!important;word-spacing:.045em!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major{padding:16px!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major-front>img{height:96px!important;max-height:96px!important;object-fit:contain!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-major-front h3{font-size:24px!important;line-height:1.15!important}
