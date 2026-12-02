@@ -55,18 +55,19 @@
     window.dispatchEvent(new Event("gallaspy:club-access-updated"));
     status.textContent = membershipStatus;
     $("myMembershipSection")?.classList.toggle(
-      "my-app-account-only", membershipStatus === "GALLASPY GOLFER"
+      "my-app-account-only", membershipStatus === "GALLASPY PLAYER"
     );
     number.textContent = membershipNumber;
     type.textContent = membershipType;
     founder.textContent = founderNumber;
     membershipDestination = verified ? "/my-gallaspy/benefits" : "/membership";
     const action = $("myMembership");
-    if (action) action.textContent = membershipStatus === "COULDN’T LOAD MEMBERSHIP" ? "TRY AGAIN" : isFounder
+    if (action) action.disabled = membershipStatus === "CHECKING";
+    if (action) action.textContent = membershipStatus === "CHECKING" ? "CHECKING CLUB ACCESS…" : membershipStatus === "COULDN’T LOAD MEMBERSHIP" ? "TRY AGAIN" : isFounder
       ? "VIEW EXCLUSIVE COLLECTIONS →"
       : verified
         ? "VIEW MEMBER BENEFITS →"
-        : "EXPLORE MEMBERSHIP PLANS →";
+        : "EXPLORE CLUB MEMBERSHIP →";
 
     if (isFounder) membershipDestination = "/apparel";
 
@@ -145,7 +146,8 @@
 
       if (version !== requestVersion) return;
 
-      if (error || !data?.user) {
+      if (error) throw error;
+      if (!data?.user) {
         signedOut();
         return;
       }
@@ -153,7 +155,8 @@
       const result = await auth.getMembership();
       const currentUser = await auth.getUser();
       if (version !== requestVersion) return;
-      if (currentUser.error || currentUser.data?.user?.id !== data.user.id) { signedOut(); return; }
+      if (currentUser.error) throw currentUser.error;
+      if (currentUser.data?.user?.id !== data.user.id) { signedOut(); return; }
 
       if (version !== requestVersion) return;
 
@@ -182,7 +185,7 @@
       if (!result.membership_found || !result.membership) {
         display({
           text: "Your Gallaspy Player ID is active. Explore membership for priority registration and eligible apparel discounts.",
-          membershipStatus: "GALLASPY GOLFER",
+          membershipStatus: "GALLASPY PLAYER",
           benefitsText: "Official members receive priority registration and discounts on eligible apparel."
         });
         return;
@@ -211,7 +214,7 @@
         verified: approved,
         billing: falcon ? null : membership.billing,
         membershipStatus: membershipLabel,
-        benefitsText: approved ? (falcon ? "Falcon Society membership verified. Exclusive Falcon Society privileges are available." : "Standard Membership verified. Eligible benefits are available.") : "Your MyGallaspy account gives you access to the golfing experience. Become an official member to enjoy exclusive club privileges, benefits and opportunities.",
+        benefitsText: approved ? (falcon ? "Falcon Society membership verified. Exclusive Falcon Society privileges are available." : "Standard membership verified. Enjoy 72-hour priority registration for eligible events and discounts on eligible apparel.") : "Your MyGallaspy account gives you access to the golfing experience. Become an official member to enjoy exclusive club privileges, benefits and opportunities.",
         membershipNumber: approved
           ? membership.membership_number || "—"
           : "—",
@@ -251,6 +254,8 @@
     else signedOut();
   });
 
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)void refresh();});
+  window.addEventListener("pageshow",()=>{void refresh();});
   window.gallaspyMembership = { refresh };
 
   signedOut();
