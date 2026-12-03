@@ -245,12 +245,21 @@ function init(){
   if(community&&competition)competition.after(community);if(community){const title=q('#homeCommunityTitle',community);if(title)title.textContent='Around the Club';const action=q('[data-home-community]',community);if(action){action.textContent='View all →';q('.home-section-heading',community)?.append(action);}}
   const event=q('.ng3-championship',home);
   if(event){
-   const headline=q('.ng3-championship-copy h2',event), subtitle=q('.ng3-championship-copy p',event);
-   if(headline&&subtitle){headline.textContent=subtitle.textContent;subtitle.remove();}
-   q('.ng3-championship-copy',event)?.prepend(el('p','gg413-event-brand','The Gallaspy™'));
+   event.classList.add('gg-compact-championship');
+   const copy=q('.ng3-championship-copy',event),headline=q('h2',copy),subtitle=q('p',copy);
+   if(headline){headline.textContent='Championship I & Summer Festival';if(subtitle)subtitle.hidden=true;}
+   if(copy&&!q('.gg413-event-brand',copy))copy.prepend(el('p','gg413-event-brand','THE GALLASPY™'));
    spotlightCountdown(event);
-   const register=q('.ng3-event-actions button',event);
-   if(register)register.textContent='View pass →';
+   const actions=q('.ng3-event-actions',event),register=q('button',actions),countdown=q('.gg415-countdown',event);
+   if(register){register.textContent='Register now →';register.classList.add('gg-compact-register');
+    // Replace the old pass action while keeping the established registration route.
+    const replacement=register.cloneNode(false);replacement.textContent='Register now →';replacement.removeAttribute('data-gallaspy-hub-view');replacement.removeAttribute('data-gallaspy-web-route');replacement.type='button';
+    replacement.addEventListener('click',()=>{if(typeof window.openClubRoute==='function')window.openClubRoute('/invitational/register');else openEvent('championship');});register.replaceWith(replacement);
+    const row=el('div','gg-compact-event-row');actions.before(row);if(countdown)row.append(countdown);row.append(replacement);
+    if(!actions.children.length)actions.hidden=true;
+   }
+   const more=q('.gg4-event-more',event);const portal=button('gg-compact-portal','Enter event portal →',()=>openEvent('overview'));
+   if(more){more.before(portal);more.hidden=true;}else event.append(portal);
   }
  }
  const clubName=q('.topbar .club-name');if(clubName)clubName.replaceChildren(el('span','','THE GALLASPY'),el('span','','GOLF CLUB'));
