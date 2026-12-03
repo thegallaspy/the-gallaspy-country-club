@@ -469,3 +469,46 @@ function init(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
+
+/* V5.29: local decorative assets, no changes to data or navigation. */
+(() => {
+'use strict';
+const root='./assets/3d/';
+function mount(target,file,kind,placement='prepend',fallback=null){
+ if(!target||target.querySelector(':scope > [data-gg-art="'+kind+'"]'))return;
+ const img=document.createElement('img');img.className='gg-art-v529 gg-art-'+kind;img.dataset.ggArt=kind;
+ img.alt='';img.setAttribute('aria-hidden','true');img.decoding='async';img.hidden=true;
+ img.addEventListener('load',()=>{img.hidden=false;target.classList.add('gg-has-art-'+kind);if(fallback)fallback.hidden=true;},{once:true});
+ img.addEventListener('error',()=>{img.hidden=true;target.classList.remove('gg-has-art-'+kind);if(fallback)fallback.hidden=false;},{once:true});
+ target[placement](img);img.src=root+file;
+}
+function decorate(){
+ const screen=document.querySelector('#nativeAiCaddieScreen .caddie-screen');
+ if(screen&&!screen.querySelector('.gg-caddie-art-v529')){
+  const hero=document.createElement('div');hero.className='gg-caddie-art-v529';
+  const intro=screen.querySelector('.caddie-intro');if(intro)intro.after(hero);else screen.prepend(hero);
+  mount(hero,'ai-caddie-hero.png','caddie');
+ }
+ const bagTile=document.querySelector('.gg-state-bag');
+ mount(bagTile,'my-bag-clubs.png','tile', 'prepend',bagTile?.querySelector('.gg-bag-symbol-v528'));
+ const files={bag:'my-bag-clubs.png',passport:'golf-passport-crest.png',practice:'practice-launch-monitor.png',flight:'flight-log-trophy.png'};
+ for(const [key,file] of Object.entries(files)){
+  mount(document.querySelector('#myDashboardNavigation [data-gg414-tile="'+key+'"]'),file,key==='flight'?'flight-banner':'journey');
+ }
+ for(const node of document.querySelectorAll('#nativeMyGallaspyScreen .gg-bag'))mount(node,files.bag,'header');
+ mount(document.getElementById('myGolfPassport'),files.passport,'header');
+ mount(document.querySelector('.gg18-range'),files.practice,'header');
+ mount(document.querySelector('.gg24-flight'),files.flight,'flight-header');
+ mount(document.querySelector('.gg24-banner'),files.flight,'flight-banner');
+}
+function start(){
+ decorate();
+ // Dynamic dialogs and late-created Journey tiles are mounted without modifying existing handlers.
+ let queued=false;
+ new MutationObserver(records=>{
+  if(queued||!records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&!n.matches('[data-gg-art],.gg-caddie-art-v529'))))return;
+  queued=true;requestAnimationFrame(()=>{queued=false;decorate();});
+ }).observe(document.body,{childList:true,subtree:true});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
