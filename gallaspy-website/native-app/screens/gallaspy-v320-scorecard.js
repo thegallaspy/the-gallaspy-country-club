@@ -203,7 +203,7 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  const sheet=form.querySelector('.gg54-score-sheet'),sheetSummary=sheet?.querySelector('summary');
  if(sheetSummary){const originalSummary=form.querySelector('.gallaspy-scoreboard-header'),originalStats=form.querySelector('.gallaspy-scoreboard-stats');if(originalSummary)sheetSummary.after(originalSummary);if(originalStats)(originalSummary||sheetSummary).after(originalStats);}
 
- const dial=button('gg-tour-dial','',()=>{const d=read();if(d&&d.strokes?.[d.selectedHole]==null)$('scoreboardPlus')?.click();});
+ const dial=el('button','gg-tour-dial');dial.type='button';dial.addEventListener('click',e=>{if(e.target===score||score.contains(e.target))return;const d=read();if(d&&d.strokes?.[d.selectedHole]==null)score.click();});
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 112 112');svg.setAttribute('aria-hidden','true');
  for(const [cls,stroke] of [['gg-tour-ring-base','#cbd5e1'],['gg-tour-ring-live','currentColor']]){const c=document.createElementNS(ns,'circle');c.setAttribute('class',cls);c.setAttribute('cx','56');c.setAttribute('cy','56');c.setAttribute('r','49');c.setAttribute('fill','none');c.setAttribute('stroke',stroke);c.setAttribute('stroke-width','5');svg.append(c);}
  score.before(dial);dial.append(svg,score);
@@ -290,4 +290,17 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  const teeData=$('ggV311TeeData');if(teeData)new MutationObserver(render).observe(teeData,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true});
  if(badge)new MutationObserver(render).observe(badge,{childList:true,subtree:true,characterData:true});
  setInterval(()=>{if(!form.hidden&&!play.hidden)render();},1000);render();form.dataset.ggTour='true';save.classList.add('gg-tour-native-save');
+ // V5.34: keep the active hole controls first; secondary tools remain available.
+ const extras=el('details','gg-tour-extras');extras.append(el('summary','','Round tools & details'));
+ const gps=form.querySelector('.gg-compact-gps'),advanced=form.querySelector('.gg-compact-advanced'),penalties=form.querySelector('.gg-compact-optional-stats');
+ editor.after(extras);
+ for(const node of [gps,advanced,penalties,sheet,details])if(node)extras.append(node);
+ // Course edit must expose the original controls even when tools are collapsed.
+ edit.addEventListener('click',()=>{if(selector&&!selector.hidden){extras.open=true;if(details)details.open=true;selector.scrollIntoView({block:'nearest'});}});
+ form.classList.add('gg-v534-scorecard');
+ const compactSync=()=>{const d=read();const on=!!d&&!form.hidden&&!play.hidden;form.classList.toggle('gg-v534-active',on);if(!on)extras.open=false;};
+ for(const e of ['gallaspy:draft-changed','gallaspy:personal-storage-changed','gallaspy:auth-changed'])window.addEventListener(e,compactSync);
+ for(const n of [form,play])new MutationObserver(compactSync).observe(n,{attributes:true,attributeFilter:['hidden']});
+ compactSync();
+
 })();
