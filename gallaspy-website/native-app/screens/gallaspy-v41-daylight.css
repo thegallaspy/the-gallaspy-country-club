@@ -1373,3 +1373,10 @@ html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboa
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button:has(>.gg-ref-tile):not([hidden]){min-height:82px!important;padding:10px!important;box-shadow:0 2px 7px #0b12210b!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory .gg-ref-tile>.gg414-metric{font-size:15px!important;line-height:1.2!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen .gg-compact-round-shortcuts #myRoundShortcuts:not([hidden]){margin:0 0 10px!important;gap:8px!important}
+
+/* V5.23.1: the actual driver button is a direct, independently hit-testable child. */
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero{position:relative!important;overflow:visible!important;pointer-events:auto!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero>button.gg-strike-driver{position:absolute!important;left:var(--gg-swing-left,55%)!important;top:var(--gg-swing-top,35%)!important;right:auto!important;bottom:auto!important;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:pan-y!important;z-index:20!important;isolation:isolate!important;-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero>button.gg-strike-driver>.gg-strike-club-motion{pointer-events:none!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero>.gg-strike-track{pointer-events:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero>.gg-strike-trace{pointer-events:none!important}
