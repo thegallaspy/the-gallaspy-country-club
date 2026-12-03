@@ -1635,3 +1635,24 @@ html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopGrid 
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopGrid .native-shop-product-info p{font-size:12px!important;color:#526174!important;-webkit-text-fill-color:#526174!important;margin:0!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopGrid .native-shop-product-info strong{margin-top:auto!important;padding-top:8px!important;font:800 15px/1.2 var(--mono)!important;color:#0E4D31!important;-webkit-text-fill-color:#0E4D31!important}
 @media(prefers-reduced-motion:reduce){html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myPlayerIdentity:not([hidden])::after{animation:none!important;background:none!important}}
+
+/* V5.29 local photorealistic artwork; decorative only. */
+@keyframes gg-art-hover-v529{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-4px,0)}}
+html body[data-gg41][data-gg4] .gg-art-v529{display:block!important;object-fit:contain!important;border:0!important;box-shadow:none!important;background:transparent!important;pointer-events:none!important;max-width:100%!important;animation:gg-art-hover-v529 5s ease-in-out infinite!important}
+html body[data-gg41][data-gg4] .gg-art-v529[hidden]{display:none!important}
+html body[data-gg41][data-gg4] #nativeAiCaddieScreen .gg-caddie-art-v529:not(.gg-has-art-caddie){display:none!important}
+html body[data-gg41][data-gg4] #nativeAiCaddieScreen .gg-caddie-art-v529.gg-has-art-caddie{position:relative!important;isolation:isolate;overflow:hidden!important;border-radius:20px!important;background:#0B192C!important;aspect-ratio:5/4;margin:8px 0!important}
+html body[data-gg41][data-gg4] #nativeAiCaddieScreen .gg-art-caddie{width:100%!important;height:100%!important;max-height:none!important;object-fit:cover!important;object-position:50% 62%!important;animation:none!important}
+html body[data-gg41][data-gg4] #nativeAiCaddieScreen .gg-caddie-art-v529::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 45%,rgba(11,25,44,.3) 72%,#0B192C 100%)}
+html body[data-gg41][data-gg4] #nativeAiCaddieScreen .caddie-panel{min-width:0!important;max-width:100%!important;border-radius:18px!important;box-sizing:border-box!important}
+html body[data-gg41][data-gg4] #nativeContent .gg-state-bag.gg-has-art-tile{overflow:hidden!important;isolation:isolate}
+html body[data-gg41][data-gg4] #nativeContent .gg-state-bag>.gg-art-tile{position:relative!important;align-self:center!important;height:clamp(64px,21vw,112px)!important;width:100%!important;max-width:100%!important;min-height:0!important;margin:0 auto 4px!important;filter:drop-shadow(0 6px 9px rgba(0,0,0,.25))}
+html body[data-gg41][data-gg4] #nativeContent .gg-state-bag .gg-bag-symbol-v528[hidden]{display:none!important}
+html body[data-gg41][data-gg4] #myDashboardNavigation .gg414-tile.gg-has-art-journey{position:relative!important;isolation:isolate;overflow:hidden!important;min-height:96px!important;aspect-ratio:auto!important;padding-right:clamp(50px,16vw,84px)!important}
+html body[data-gg41][data-gg4] #myDashboardNavigation .gg414-tile>.gg-art-journey{position:absolute!important;right:5px!important;top:8px!important;width:clamp(44px,14vw,76px)!important;height:72px!important;max-height:80%!important;margin:0!important;z-index:0!important}
+html body[data-gg41][data-gg4] #myDashboardNavigation .gg414-tile.gg-has-art-journey .gg-ref-tile{display:none!important}
+html body[data-gg41][data-gg4] .gg-has-art-flight-banner{position:relative!important;isolation:isolate;overflow:hidden!important;padding-right:clamp(92px,30vw,146px)!important;min-height:100px!important}
+html body[data-gg41][data-gg4] .gg-has-art-flight-banner>.gg-art-flight-banner{position:absolute!important;right:8px!important;top:8px!important;width:clamp(80px,26vw,132px)!important;height:calc(100% - 16px)!important;max-height:110px!important;margin:0!important}
+html body[data-gg41][data-gg4] .gg-art-header,html body[data-gg41][data-gg4] .gg-art-flight-header{position:relative!important;width:min(72%,200px)!important;height:142px!important;margin:10px auto 12px!important;filter:drop-shadow(0 7px 12px rgba(11,25,44,.19))}
+html body[data-gg41][data-gg4] .gg18-range>.gg-art-header,html body[data-gg41][data-gg4] .gg24-flight>.gg-art-flight-header{height:104px!important;margin:4px auto 8px!important}
+@media(prefers-reduced-motion:reduce){html body[data-gg41][data-gg4] .gg-art-v529{animation:none!important;transform:none!important}}
