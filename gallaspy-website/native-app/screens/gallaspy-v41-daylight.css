@@ -1851,3 +1851,55 @@ html body[data-gg41][data-gg4] #nativeContent #nativeAiCaddieScreen.gg-compact-c
 html body[data-gg41][data-gg4] #nativeContent #nativeAiCaddieScreen.gg-compact-caddie .caddie-screen {
   gap: 8px;
 }
+
+.gg56-search-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+.gg56-briefing .gg56-course {
+  min-height: 44px;
+  flex-basis: 55%;
+}
+.gg56-briefing .gg56-options > summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+  color: #185A37;
+  font-weight: 750;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #playGolfRules,
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #gallaspyRulesContent {
+  background: #F8F9FA !important;
+  border-color: #D4DEE5 !important;
+  box-shadow: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #gallaspyRulesContent {
+  padding: 0 !important;
+  border: 0 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #gallaspyRulesContent :is(label, #gallaspyRulesStatus, .gallaspy-rules-disclaimer, .gallaspy-rule-card p, .gallaspy-rule-card summary span) {
+  color: #435568 !important;
+  -webkit-text-fill-color: #435568 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #gallaspyRulesContent :is(input, .gallaspy-rule-card, .gallaspy-rules-categories button) {
+  background: #fff !important;
+  border-color: #CBD7DF !important;
+  color: #0B1320 !important;
+  -webkit-text-fill-color: #0B1320 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #gallaspyRulesSearch::placeholder {
+  color: #566678 !important;
+  -webkit-text-fill-color: #566678 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #gallaspyRulesContent .gallaspy-rules-categories button[aria-pressed=true] {
+  background: #185A37 !important;
+  border-color: #185A37 !important;
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #gallaspyRulesContent .gallaspy-rule-card summary strong {
+  color: #0B1320 !important;
+  -webkit-text-fill-color: #0B1320 !important;
+}
