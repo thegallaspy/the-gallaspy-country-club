@@ -188,9 +188,9 @@ function init(){
    handle.style.setProperty('--gg-swing-left',(desiredX-trackRect.left-w*.04)+'px');
    handle.style.setProperty('--gg-swing-top',(desiredY-trackRect.top-h*.57)+'px');
   }
-  const draw=()=>{clubMotion.style.transform=reduced()?pose(0):pose(progress);label.style.opacity=String(1-progress*.6);};
-  function release(){const id=pointer;pointer=null;if(id!==null&&handle.hasPointerCapture?.(id))handle.releasePointerCapture(id);}
-  function reset(){generation++;release();for(const a of animations)a.cancel();animations=[];progress=0;locked=false;dragged=false;handle.style.transform='';clubMotion.style.transform='';label.style.opacity='';handle.removeAttribute('aria-disabled');tee.classList.remove('gg-strike-dragging','gg-strike-playing');line.removeAttribute('d');place();}
+  const draw=()=>{clubMotion.style.transform=pose(progress);label.style.opacity=String(1-progress*.6);};
+  function release(){const id=pointer;pointer=null;if(typeof id==='number'&&handle.hasPointerCapture?.(id))handle.releasePointerCapture(id);}
+  function reset(){generation++;touchId=null;release();for(const a of animations)a.cancel();animations=[];progress=0;locked=false;dragged=false;handle.style.transform='';clubMotion.style.transform='';label.style.opacity='';handle.removeAttribute('aria-disabled');tee.classList.remove('gg-strike-dragging','gg-strike-playing');line.removeAttribute('d');place();}
   function abort(){if(locked)return;release();progress=0;dragged=false;tee.classList.remove('gg-strike-dragging');draw();place();}
   async function launch(automatic=false){
    if(locked||(performance.now()<ignoreClickUntil&&pointer===null))return;
@@ -225,10 +225,22 @@ function init(){
     if(token===generation)await Promise.resolve(startRound());
    }catch(error){console.warn('Tee-off action unavailable',error);}finally{if(token===generation){reset();ignoreClickUntil=performance.now()+500;}}
   }
-  handle.addEventListener('pointerdown',e=>{if(locked||pointer!==null||(e.pointerType==='mouse'&&e.button!==0)||performance.now()<ignoreClickUntil)return;pointer=e.pointerId;x=e.clientX;y=e.clientY;dragged=false;progress=0;try{handle.setPointerCapture?.(e.pointerId);}catch{}});
-  handle.addEventListener('pointermove',e=>{if(locked||pointer!==e.pointerId)return;const dx=e.clientX-x,dy=e.clientY-y;if(!dragged){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){abort();return;}if(dx<7)return;dragged=true;tee.classList.add('gg-strike-dragging');}progress=Math.max(0,Math.min(1,dx/pullDistance()));draw();});
-  handle.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;if(dragged){progress=Math.max(0,Math.min(1,(e.clientX-x)/pullDistance()));draw();if(progress>=threshold){void launch();return;}}else if(Math.abs(e.clientX-x)<7&&Math.abs(e.clientY-y)<7){void launch(true);return;}ignoreClickUntil=performance.now()+350;abort();});
-  const cancelPointer=e=>{if(pointer===e.pointerId){ignoreClickUntil=performance.now()+350;abort();}};handle.addEventListener('pointercancel',cancelPointer);handle.addEventListener('lostpointercapture',cancelPointer);
+  // iOS uses an explicit touch stream. Capture on the document so a moving
+  // artwork or WebKit's implicit pointer capture cannot interrupt the drag.
+  const hit=(cx,cy)=>{const r=handle.getBoundingClientRect();return r.width>0&&r.height>0&&cx>=r.left-8&&cx<=r.right+8&&cy>=r.top-8&&cy<=r.bottom+8;};
+  function begin(id,cx,cy){if(locked||pointer!==null||performance.now()<ignoreClickUntil)return false;pointer=id;x=cx;y=cy;dragged=false;progress=0;return true;}
+  function move(cx,cy){const dx=cx-x,dy=cy-y;if(!dragged){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){abort();return false;}if(Math.abs(dx)<5)return false;dragged=true;tee.classList.add('gg-strike-dragging');}progress=Math.max(0,Math.min(1,dx/pullDistance()));draw();return true;}
+  function finish(cx,cy){if(dragged){progress=Math.max(0,Math.min(1,(cx-x)/pullDistance()));draw();if(progress>=threshold){void launch();return;}}else if(Math.abs(cx-x)<7&&Math.abs(cy-y)<7){void launch(true);return;}ignoreClickUntil=performance.now()+350;abort();}
+  let touchId=null;
+  const visible=()=>!home.hidden&&!tee.hidden&&tee.getClientRects().length>0;
+  document.addEventListener('touchstart',e=>{if(!visible()||e.touches.length!==1||touchId!==null)return;const t=e.changedTouches[0];if(!t||!hit(t.clientX,t.clientY))return;if(begin('touch',t.clientX,t.clientY))touchId=t.identifier;},{capture:true,passive:true});
+  document.addEventListener('touchmove',e=>{if(pointer!=='touch'||touchId===null)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===touchId);if(!t)return;if(move(t.clientX,t.clientY)&&e.cancelable)e.preventDefault();if(pointer===null)touchId=null;},{capture:true,passive:false});
+  document.addEventListener('touchend',e=>{if(touchId===null)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===touchId);if(!t)return;touchId=null;if(pointer==='touch'){if(e.cancelable)e.preventDefault();finish(t.clientX,t.clientY);}},{capture:true,passive:false});
+  document.addEventListener('touchcancel',()=>{if(pointer==='touch')abort();touchId=null;},{capture:true,passive:true});
+  document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!visible()||e.button!==0||!hit(e.clientX,e.clientY))return;begin(e.pointerId,e.clientX,e.clientY);},true);
+  document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&pointer===e.pointerId)move(e.clientX,e.clientY);},true);
+  document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'&&pointer===e.pointerId)finish(e.clientX,e.clientY);},true);
+  document.addEventListener('pointercancel',e=>{if(pointer===e.pointerId)abort();},true);
   handle.addEventListener('click',e=>{if(!locked&&pointer===null&&performance.now()>=ignoreClickUntil)void launch(true);});
   handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)void launch(true);}});
   for(const node of [driver,ball,turf])node.addEventListener('load',place);
