@@ -389,7 +389,7 @@
     const current = strokes[selectedHole];
 
     const next = current === null
-      ? Math.max(1, pars[selectedHole] + (change < 0 ? -1 : 0))
+      ? Math.max(1, pars[selectedHole] + change)
       : current + change <= 0
         ? null
         : Math.min(20, current + change);
@@ -413,6 +413,10 @@
       $("scoreboardHoleResult")?.animate?.([{transform:"scale(1)"},{transform:"scale(1.06)"},{transform:"scale(1)"}],{duration:220});
     }
   }
+
+  $("scoreboardSelectedScore").addEventListener("click", () => {
+    if (strokes[selectedHole] === null) adjustScore(0);
+  });
 
   $("scoreboardMinus").addEventListener(
     "click", () => adjustScore(-1)
