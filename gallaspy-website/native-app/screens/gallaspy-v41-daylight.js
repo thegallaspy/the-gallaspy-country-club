@@ -407,6 +407,21 @@ function init(){
   refreshMetrics();
  }
  if(directory){for(const tile of directory.querySelectorAll('.gg414-tile')){if(tile.dataset.gg414Tile==='flight')continue;const icon=q('svg',tile),title=q('.gg414-title',tile),metric=q('.gg414-metric',tile),desc=q('small',tile);if(!title||!metric||!desc)continue;const visual=el('span','gg-ref-tile');if(icon)visual.append(icon);visual.append(title,desc,metric);for(const n of [...tile.children])n.classList.add('gg-ref-legacy');tile.append(visual);}}
+ // V5.22: retain performance modules in their original node, below the primary navigation.
+ const performance=$('myGolfPerformance');
+ if(directory&&performance){
+  const disclosure=el('details','gg-compact-performance');
+  disclosure.append(el('summary','','Performance analytics'));
+  directory.after(disclosure);disclosure.append(performance);
+  // Existing dashboard navigation remains authoritative for overview visibility.
+  const syncPerformance=()=>{disclosure.hidden=performance.hidden;if(performance.hidden)disclosure.open=false;};
+  new MutationObserver(syncPerformance).observe(performance,{attributes:true,attributeFilter:['hidden']});syncPerformance();
+  const flight=directory.querySelector('[data-gg414-tile="flight"]');
+  if(flight){const banner=q('.gg24-banner',performance);if(banner)banner.classList.add('gg-hq-redundant-flight');}
+  const greeting=$('myPlayerGreeting');if(greeting)greeting.classList.add('gg-hq-redundant-greeting');
+  const shortcuts=$('myRoundShortcuts');
+  if(shortcuts){const rounds=el('details','gg-compact-round-shortcuts');rounds.append(el('summary','','Manage golf rounds'));shortcuts.before(rounds);rounds.append(shortcuts);const syncRounds=()=>{rounds.hidden=shortcuts.hidden;if(shortcuts.hidden)rounds.open=false;};new MutationObserver(syncRounds).observe(shortcuts,{attributes:true,attributeFilter:['hidden']});syncRounds();}
+ }
  const editorial=q('.shop-editorial',shop);if(editorial){
   const landing=$('nativeShopLanding'),categories=q('.shop-landing-categories',landing),label=categories?.previousElementSibling;
   if(landing&&categories){landing.prepend(editorial);if(label?.matches('.intro-label'))editorial.after(label);}
