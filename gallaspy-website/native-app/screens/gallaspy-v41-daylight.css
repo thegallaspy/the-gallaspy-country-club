@@ -2189,3 +2189,48 @@ html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboa
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory .gg-ref-tile > small {
   overflow-wrap: break-word !important;
 }
+
+/* Feed tasks open over the timeline and keep their original forms and handlers. */
+html body[data-gg41][data-gg4] #nativeContent #communityTimelineView dialog.gg-feed-dialog {
+  box-sizing: border-box;
+  width: min(calc(100% - 24px), 460px);
+  max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
+  padding: 12px;
+  border: 1px solid #D0DAE1;
+  border-radius: 18px;
+  background: #F8F9FA;
+  color: #0B1320;
+  overflow: auto;
+}
+.gg-feed-dialog::backdrop {
+  background: #0B132099;
+}
+html body[data-gg41][data-gg4] #nativeContent #communityTimelineView .gg-feed-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+html body[data-gg41][data-gg4] #nativeContent #communityTimelineView .gg-feed-dialog-header h2 {
+  margin: 0;
+  color: #0B1320 !important;
+  -webkit-text-fill-color: #0B1320 !important;
+  font: 800 20px/1.15 var(--display);
+}
+html body[data-gg41][data-gg4] #nativeContent #communityTimelineView .gg-feed-dialog-close {
+  flex: 0 0 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid #D0DAE1;
+  border-radius: 50%;
+  background: #fff;
+  color: #0B1320;
+  font: 700 22px/1 system-ui;
+}
+html body[data-gg41][data-gg4] #nativeContent #communityTimelineView .gg-feed-dialog > :is(.community-composer,.gg229-inline-search) {
+  margin: 0 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #communityTimelineView .gg-feed-dialog > :is(.community-composer,.gg229-inline-search) > h3 {
+  display: none !important;
+}

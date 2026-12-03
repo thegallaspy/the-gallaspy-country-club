@@ -128,7 +128,52 @@ function radar(){
  for(let i=0;i<5;i++){const [x,y]=pt(i,36);node('line',{x1:98,y1:63,x2:x,y2:y,stroke:'#92dcb0','stroke-opacity':'.6'});const [tx,ty]=pt(i,48);node('text',{x:tx,y:ty+3,fill:'#CBD5E1','font-size':10,'font-weight':700,'font-family':'JetBrains Mono, monospace','text-anchor':'middle'}).textContent=['DIST','ACCUR','SPIN','LIE','WIND'][i];}
  return svg;
 }
+function focusFeedTools(){
+ const screen=$('nativeCommunityScreen'), timeline=$('communityTimelineView');
+ if(!screen||!timeline||typeof window.HTMLDialogElement?.prototype.showModal!=='function')return;
+ const tools=[
+  {id:'feedGolferDialog',title:'Find golfers',panel:'.gg229-inline-search',trigger:'.gg301-search-toggle',input:'communityGolferQuery'},
+  {id:'feedPostDialog',title:'Share your game',panel:'.community-composer',trigger:'.ng-compose-toggle',input:'communityPostBody'}
+ ];
+ for(const tool of tools){
+  const panel=q(tool.panel,timeline), trigger=q(tool.trigger,timeline);
+  if(!panel||!trigger)continue;
+  const dialog=el('dialog','gg-feed-dialog');
+  dialog.id=tool.id;
+  const heading=el('h2','',tool.title);
+  heading.id=tool.id+'Title';
+  dialog.setAttribute('aria-labelledby',heading.id);
+  const header=el('header','gg-feed-dialog-header');
+  const close=button('gg-feed-dialog-close','×',()=>dialog.close());
+  close.setAttribute('aria-label','Close '+tool.title.toLowerCase());
+  header.append(heading,close);
+  panel.before(dialog);
+  dialog.append(header,panel);
+  trigger.setAttribute('aria-controls',dialog.id);
+  trigger.setAttribute('aria-haspopup','dialog');
+
+  const sync=()=>{
+   const visible=!panel.hidden&&!screen.hidden&&!timeline.hidden;
+   if(visible&&!dialog.open){
+    dialog.showModal();
+    $(tool.input)?.focus({preventScroll:true});
+   }else if(!visible&&dialog.open){
+    dialog.close();
+   }
+  };
+  dialog.addEventListener('close',()=>{
+   if(dialog.open)return;
+   panel.hidden=true;
+   trigger.setAttribute('aria-expanded','false');
+   if(!screen.hidden&&!timeline.hidden)trigger.focus({preventScroll:true});
+  });
+  const observer=new MutationObserver(sync);
+  for(const node of [panel,screen,timeline])observer.observe(node,{attributes:true,attributeFilter:['hidden']});
+  sync();
+ }
+}
 function init(){
+ focusFeedTools();
  if(document.body.dataset.gg41)return;document.body.dataset.gg41='true';
  const home=$('nativeHomeScreen'), nav=q('#nativePlayScreen .play-dashboard-nav'), hub=$('ggScheduleHub'), shop=$('nativeShopScreen');
  const hero=q('.gg4-editorial-hero',home);
