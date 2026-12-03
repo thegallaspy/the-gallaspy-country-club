@@ -182,7 +182,7 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  'use strict';
  const $=id=>document.getElementById(id),form=$('playScorecard'),play=$('nativePlayScreen');
  if(!form||!play||form.dataset.ggTour)return;
- form.dataset.ggTour='true';
+ // Mark the cockpit ready only after its controls have been installed.
  const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
  const button=(cls,txt,fn)=>{const n=el('button',cls,txt);n.type='button';n.addEventListener('click',fn);return n;};
  const read=()=>{try{return JSON.parse(window.gallaspyGolfStorage.getItem('gallaspy-golf-draft-v1'));}catch{return null;}};
@@ -194,7 +194,7 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  stampCopy.append(el('small','','COURSE INTELLIGENCE'),course,holeData,wind);
  const edit=button('gg-tour-edit','Edit ✎',()=>{if(!selector)return;selector.hidden=!selector.hidden;edit.setAttribute('aria-expanded',String(!selector.hidden));if(!selector.hidden){if(details)details.open=true;selector.querySelector('input')?.focus({preventScroll:true});}});
  edit.setAttribute('aria-label','Edit course selection');edit.setAttribute('aria-expanded','false');stamp.append(stampCopy,edit);
- if(selector)selector.before(stamp);else editor.before(stamp);
+ editor.before(stamp);
  const ribbon=el('div','gg-tour-ribbon'),ribbonValues={};
  for(const [key,label] of [['relative','TO PAR'],['holes','HOLES'],['timer','ELAPSED']]){const cell=el('div','gg-tour-ribbon-cell'),v=el('strong','','—');cell.append(el('small','',label),v);ribbon.append(cell);ribbonValues[key]=v;}
  stamp.after(ribbon);
@@ -220,7 +220,7 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  // Sign only by explicit completed drag or accessible confirmed activation.
  const sign=el('section','gg-tour-sign'),track=el('div','gg-tour-sign-track'),label=el('span','gg-tour-sign-label','Slide to Sign Scorecard →');
  const thumb=button('gg-tour-sign-thumb','✦',()=>{});thumb.setAttribute('aria-label','Sign completed scorecard');track.append(label,thumb);
- const note=el('small','gg-tour-sign-note','Complete every hole before signing.');note.setAttribute('role','status');sign.append(track,note);save.before(sign);save.classList.add('gg-tour-native-save');
+ const note=el('small','gg-tour-sign-note','Complete every hole before signing.');note.setAttribute('role','status');sign.append(track,note);save.before(sign);
  let signed=false,signPointer=null,startSignX=0,signProgress=0,activeId=null,courseKey=null;
  const setProgress=p=>{signProgress=p;track.style.setProperty('--gg-sign-offset',Math.round(p*Math.max(0,track.clientWidth-thumb.offsetWidth-8))+'px');};
  const cancelSign=()=>{signPointer=null;setProgress(0);};
@@ -261,7 +261,7 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  thumb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!save.disabled&&!signed&&confirm('Confirm this is your scorecard and save it to your Gallaspy account?'))confirmSign();}});
  function timerPaint(d){const created=Number(String(d?.id||'').split('-')[0]);const seconds=Number.isFinite(created)&&created>946684800000&&created<=Date.now()?Math.floor((Date.now()-created)/1000):null;ribbonValues.timer.textContent=seconds===null?'—':Math.floor(seconds/3600).toString().padStart(2,'0')+':'+Math.floor(seconds%3600/60).toString().padStart(2,'0');}
  function render(){
-  const d=read();if(!d||form.hidden||play.hidden){cancelSign();activeId=null;courseKey=null;signed=false;return;}
+  const d=read();if(!d||form.hidden||play.hidden){cancelSign();activeId=null;courseKey=null;signed=false;stamp.hidden=true;ribbon.hidden=true;thumb.disabled=true;return;}stamp.hidden=false;ribbon.hidden=false;
   if(activeId!==d.id){activeId=d.id;signed=false;cancelSign();}
   const i=d.selectedHole||0,v=d.strokes?.[i],par=d.pars?.[i],diff=Number.isInteger(v)&&Number.isInteger(par)?v-par:null;
   course.textContent=d.course||'Choose course';
@@ -282,12 +282,12 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
   if(badge){const text=diff===null?'TAP TO SET PAR':diff<=-2?'EAGLE':diff===-1?'BIRDIE':diff===0?'PAR':diff===1?'BOGEY':'DOUBLE+';if(badge.textContent!==text)badge.textContent=text;badge.dataset.result=dial.dataset.result;}
   const girGroup=form.querySelector('.gg-tour-gir');
   if(girGroup){const x=d.holeStats?.[i]||{},auto=typeof x.gir!=='boolean',g=auto&&Number.isInteger(v)&&Number.isInteger(x.putts)&&x.putts<=v?v-x.putts<=par-2:x.gir;girGroup.dataset.target=g===true?'hit':g===false?'miss':'unset';}
-  thumb.disabled=save.disabled||signed;track.setAttribute('aria-disabled',String(thumb.disabled));note.textContent=save.disabled?'Complete every hole before signing.':'Signing confirms this is your scorecard and saves it to your Gallaspy account. Verified club activity earns points separately.';
+  thumb.disabled=save.disabled||signed||!window.gallaspyGolfStorage?.available();track.setAttribute('aria-disabled',String(thumb.disabled));note.textContent=save.disabled?'Complete every hole before signing.':'Signing confirms this is your scorecard and saves it to your Gallaspy account. Verified club activity earns points separately.';
  }
  for(const e of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed','gallaspy:auth-changed'])window.addEventListener(e,render);
  for(const n of [form,play])new MutationObserver(render).observe(n,{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(render).observe(save,{attributes:true,attributeFilter:['disabled']});
  const teeData=$('ggV311TeeData');if(teeData)new MutationObserver(render).observe(teeData,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true});
  if(badge)new MutationObserver(render).observe(badge,{childList:true,subtree:true,characterData:true});
- setInterval(()=>{if(!form.hidden&&!play.hidden)render();},1000);render();
+ setInterval(()=>{if(!form.hidden&&!play.hidden)render();},1000);render();form.dataset.ggTour='true';save.classList.add('gg-tour-native-save');
 })();
