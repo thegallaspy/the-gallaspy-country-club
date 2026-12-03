@@ -294,11 +294,11 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  const extras=el('details','gg-tour-extras');extras.append(el('summary','','Round tools & details'));
  const gps=form.querySelector('.gg-compact-gps'),advanced=form.querySelector('.gg-compact-advanced'),penalties=form.querySelector('.gg-compact-optional-stats');
  editor.after(extras);
- for(const node of [gps,advanced,penalties,sheet,details])if(node)extras.append(node);
+ for(const node of [gps,advanced,penalties,sheet,selector,details])if(node)extras.append(node);
  // Course edit must expose the original controls even when tools are collapsed.
  edit.addEventListener('click',()=>{if(selector&&!selector.hidden){extras.open=true;if(details)details.open=true;selector.scrollIntoView({block:'nearest'});}});
  form.classList.add('gg-v534-scorecard');
- const compactSync=()=>{const d=read();const on=!!d&&!form.hidden&&!play.hidden;form.classList.toggle('gg-v534-active',on);if(!on)extras.open=false;};
+ const compactSync=()=>{const d=read();const on=!!d&&!form.hidden&&!play.hidden;form.classList.toggle('gg-v534-active',on);if(!on)extras.open=false;else if(!d.course)extras.open=true;};
  for(const e of ['gallaspy:draft-changed','gallaspy:personal-storage-changed','gallaspy:auth-changed'])window.addEventListener(e,compactSync);
  for(const n of [form,play])new MutationObserver(compactSync).observe(n,{attributes:true,attributeFilter:['hidden']});
  compactSync();
