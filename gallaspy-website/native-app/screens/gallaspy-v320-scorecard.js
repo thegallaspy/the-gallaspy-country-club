@@ -198,7 +198,7 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  const ribbon=el('div','gg-tour-ribbon'),ribbonValues={};
  for(const [key,label] of [['relative','TO PAR'],['holes','HOLES'],['timer','ELAPSED']]){const cell=el('div','gg-tour-ribbon-cell'),v=el('strong','','—');cell.append(el('small','',label),v);ribbon.append(cell);ribbonValues[key]=v;}
  stamp.after(ribbon);
- const dial=button('gg-tour-dial','',()=>{if(read()?.strokes?.[read()?.selectedHole]==null)$('scoreboardPlus')?.click();});
+ const dial=button('gg-tour-dial','',()=>{const d=read();if(d&&d.strokes?.[d.selectedHole]==null)$('scoreboardPlus')?.click();});
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 112 112');svg.setAttribute('aria-hidden','true');
  for(const [cls,stroke] of [['gg-tour-ring-base','#cbd5e1'],['gg-tour-ring-live','currentColor']]){const c=document.createElementNS(ns,'circle');c.setAttribute('class',cls);c.setAttribute('cx','56');c.setAttribute('cy','56');c.setAttribute('r','49');c.setAttribute('fill','none');c.setAttribute('stroke',stroke);c.setAttribute('stroke-width','5');svg.append(c);}
  score.before(dial);dial.append(svg,score);
@@ -219,7 +219,29 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  let signed=false,signPointer=null,startSignX=0,signProgress=0,activeId=null,courseKey=null;
  const setProgress=p=>{signProgress=p;track.style.setProperty('--gg-sign-progress',String(p));};
  const cancelSign=()=>{signPointer=null;setProgress(0);};
- function confirmSign(){if(signed||save.disabled||!read())return;signed=true;cancelSign();haptic();save.click();if(read())signed=false;}
+ function confirmSign(){
+  const d=read();if(signed||save.disabled||!d)return;
+  let access;try{access=window.gallaspyGolfStorage.capture();}catch{note.textContent='Sign in before signing your round.';return;}
+  signed=true;cancelSign();
+  let completed=false;
+  const onComplete=e=>{if(e.detail?.completedRoundId===d.id)completed=true;};
+  window.addEventListener('gallaspy:rounds-changed',onComplete);
+  try{save.click();}finally{window.removeEventListener('gallaspy:rounds-changed',onComplete);}
+  if(!completed){signed=false;render();return;}
+  haptic();
+  const recap=document.querySelector('.gg-recap');
+  let cloudStatus;
+  if(recap){
+   recap.dataset.ggTourRound=d.id;
+   const heading=recap.querySelector('h2');if(heading)heading.textContent='The 19th Hole';
+   cloudStatus=recap.querySelector('.gg-tour-cloud-status');
+   if(!cloudStatus){cloudStatus=el('p','gg-tour-cloud-status');cloudStatus.setAttribute('role','status');recap.querySelector('canvas')?.before(cloudStatus);}
+   cloudStatus.textContent='Saved on this iPhone · Synchronizing cloud scorecard…';
+  }
+  const report=text=>{try{access.getItem('gallaspy-golf-rounds-v1');if(recap?.dataset.ggTourRound===d.id&&cloudStatus)cloudStatus.textContent=text;}catch{}};
+  if(typeof window.gallaspyScorecardCloud?.syncSignedRound!=='function'){report('Saved locally. Open My Golf to synchronize.');return;}
+  window.gallaspyScorecardCloud.syncSignedRound(d.id,access).then(()=>report('Scorecard synchronized · Personal score saved.')).catch(()=>report('Saved on this iPhone. Cloud sync unavailable; retry in My Golf.'));
+ }
  function startSign(cx){if(save.disabled||signed)return false;startSignX=cx;setProgress(0);return true;}
  function moveSign(cx){setProgress(Math.max(0,Math.min(1,(cx-startSignX)/Math.max(1,track.clientWidth-thumb.offsetWidth-8))));}
  thumb.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||!startSign(e.clientX))return;signPointer=e.pointerId;try{thumb.setPointerCapture(e.pointerId);}catch{}});
@@ -230,8 +252,8 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  thumb.addEventListener('touchmove',e=>{if(signPointer!=='touch')return;if(e.cancelable)e.preventDefault();moveSign(e.touches[0].clientX);},{passive:false});
  thumb.addEventListener('touchend',e=>{if(signPointer!=='touch')return;if(e.cancelable)e.preventDefault();moveSign(e.changedTouches[0].clientX);if(signProgress>=.92)confirmSign();else cancelSign();},{passive:false});
  thumb.addEventListener('touchcancel',cancelSign);
- thumb.addEventListener('click',e=>{if(e.detail===0&&!save.disabled&&!signed&&confirm('Sign and save this completed scorecard?'))confirmSign();});
- thumb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!save.disabled&&!signed&&confirm('Sign and save this completed scorecard?'))confirmSign();}});
+ thumb.addEventListener('click',e=>{if(e.detail===0&&!save.disabled&&!signed&&confirm('Confirm this is your scorecard and save it to your Gallaspy account?'))confirmSign();});
+ thumb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!save.disabled&&!signed&&confirm('Confirm this is your scorecard and save it to your Gallaspy account?'))confirmSign();}});
  function timerPaint(d){const created=Number(String(d?.id||'').split('-')[0]);const seconds=Number.isFinite(created)&&created>946684800000&&created<=Date.now()?Math.floor((Date.now()-created)/1000):null;ribbonValues.timer.textContent=seconds===null?'—':Math.floor(seconds/3600).toString().padStart(2,'0')+':'+Math.floor(seconds%3600/60).toString().padStart(2,'0');}
  function render(){
   const d=read();if(!d||form.hidden||play.hidden){cancelSign();activeId=null;courseKey=null;signed=false;return;}
@@ -255,7 +277,7 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
   if(badge){const text=diff===null?'TAP TO SET PAR':diff<=-2?'EAGLE':diff===-1?'BIRDIE':diff===0?'PAR':diff===1?'BOGEY':'DOUBLE+';if(badge.textContent!==text)badge.textContent=text;badge.dataset.result=dial.dataset.result;}
   const girGroup=form.querySelector('.gg-tour-gir');
   if(girGroup){const x=d.holeStats?.[i]||{},auto=typeof x.gir!=='boolean',g=auto&&Number.isInteger(v)&&Number.isInteger(x.putts)&&x.putts<=v?v-x.putts<=par-2:x.gir;girGroup.dataset.target=g===true?'hit':g===false?'miss':'unset';}
-  thumb.disabled=save.disabled||signed;track.setAttribute('aria-disabled',String(thumb.disabled));note.textContent=save.disabled?'Complete every hole before signing.':'Sign to save your personal scorecard. Verified club activity earns points separately.';
+  thumb.disabled=save.disabled||signed;track.setAttribute('aria-disabled',String(thumb.disabled));note.textContent=save.disabled?'Complete every hole before signing.':'Signing confirms this is your scorecard and saves it to your Gallaspy account. Verified club activity earns points separately.';
  }
  for(const e of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed','gallaspy:auth-changed'])window.addEventListener(e,render);
  for(const n of [form,play])new MutationObserver(render).observe(n,{attributes:true,attributeFilter:['hidden']});
