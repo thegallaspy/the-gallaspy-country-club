@@ -1196,3 +1196,12 @@ html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-str
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero .gg-strike-ball-motion>.gg-strike-ball{position:static!important;inset:auto!important;width:100%!important;height:100%!important;aspect-ratio:auto!important;display:block!important;object-fit:contain!important}
 @supports not (width:1cqw){html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero .gg-strike-custom-turf .gg-strike-ball-motion{bottom:69%}}
 @media(max-width:350px){html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero .gg-strike-track>.gg-strike-label{padding-left:84px!important;font-size:9px!important;letter-spacing:0!important}}
+
+/* V5.16: larger right-facing clubhead, independent handle size, fluid wind-up. */
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero .gg-strike-club-motion{width:clamp(108px,31vw,124px)!important;height:auto!important;aspect-ratio:4/3!important;left:-12px!important;bottom:1px!important;transform-origin:94% 69%;transition:transform .22s cubic-bezier(.2,.8,.2,1)}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero .gg-strike-club-motion>.gg-strike-fallback{transform:none!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero .gg-strike-club-motion>.gg-strike-image{object-fit:contain!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero .gg-strike-custom-turf .gg-strike-ball-motion{left:42.5%!important;width:15%!important;bottom:calc(38.82cqw - 5px)!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero .gg-strike-track>.gg-strike-label{padding-left:104px!important;padding-right:5px!important;white-space:normal!important;line-height:1.1!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero.gg-strike-dragging .gg-strike-club-motion,html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero.gg-strike-playing .gg-strike-club-motion{transition:none!important}
+@media(prefers-reduced-motion:reduce){html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero .gg-strike-club-motion{transition:none!important}}
