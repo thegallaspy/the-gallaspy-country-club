@@ -1585,9 +1585,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-str
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg41-tee.gg-strike-hero>button.gg-swing-surface:focus-visible{outline:2px solid #D4AF37!important}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;gap:9px!important;width:100%!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;overflow:visible!important}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528[hidden]{display:none!important}
-html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528>button.gg-major-row-v528{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(64px,30%)!important;grid-template-rows:auto auto!important;align-items:center!important;gap:4px 10px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:100px!important;max-height:none!important;aspect-ratio:auto!important;padding:11px!important;margin:0!important;border:1px solid #D4AF37!important;border-radius:15px!important;text-align:left!important;background:linear-gradient(90deg,#0B192Cfa,#0B192Cac),url('../assets/3d/gps-green-topdown.png') center/cover!important;color:white!important;box-shadow:0 3px 0 #D4AF37!important}
-html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528>button[data-event=cup]{background:linear-gradient(90deg,#0E4D31fa,#0E4D3199),url('../assets/3d/gps-green-topdown.png') center/cover!important}
-html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528>button[data-event=gala]{background:linear-gradient(90deg,#0B192Cfa,#0B192C99),url('../assets/3d/shot-tracer-fairway.png') center/cover!important}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528>button.gg-major-row-v528{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(64px,30%)!important;grid-template-rows:auto auto!important;align-items:center!important;gap:4px 10px!important;box-sizing:border-box!important;width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:100px!important;max-height:none!important;aspect-ratio:auto!important;padding:11px!important;margin:0!important;border:1px solid #D4AF37!important;border-radius:15px!important;text-align:left!important;background:linear-gradient(90deg,#0B1320 7%,#0B1320F0 47%,#0B132026 100%),var(--event-art) right center/cover,#0B1320!important;color:white!important;box-shadow:0 3px 0 #D4AF37!important}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-copy-v528{display:grid!important;gap:3px!important;min-width:0!important;grid-column:1!important;text-align:left!important}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-copy-v528 strong{font:800 15px/1.2 var(--display)!important}
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-copy-v528 span{font:600 10px/1.3 var(--mono)!important}
@@ -1925,4 +1923,52 @@ html body[data-gg41][data-gg4].gg-has-live-round .gg-live-round-pill:not([hidden
 html body[data-gg41][data-gg4].gg-has-live-round:not(.gg54-active) .app #nativeContent {
   padding-bottom: calc(var(--gg-live-round-clearance) + 64px) !important;
   scroll-padding-bottom: calc(var(--gg-live-round-clearance) + 64px) !important;
+}
+
+
+/* Use the same event artwork on discovery cards and in the event portal. */
+:is(.ng3-championship,
+    #nativeEventScreen[data-portal="championship"] .gallaspy-hub-hero,
+    .gg-major-row-v528[data-event="overview"], .gg315-card[data-event="championship"]) {
+  --event-art: url('../assets/gallaspy-events/championship-hero.webp');
+}
+:is(#nativeEventScreen[data-portal="cup"] .gallaspy-hub-hero,
+    .gg-major-row-v528[data-event="cup"], .gg315-card[data-event="cup"]) {
+  --event-art: url('../assets/gallaspy-events/cup-hero.webp');
+}
+:is(#nativeEventScreen[data-portal="gala"] .gallaspy-hub-hero,
+    .gg-major-row-v528[data-event="gala"], .gg315-card[data-event="gala"]) {
+  --event-art: url('../assets/gallaspy-events/gala-hero.webp');
+}
+html body[data-gg41][data-gg4] #nativeContent :is(
+    #nativeEventScreen[data-annuals] .gallaspy-hub-hero,
+    #nativeEventScreen[data-annuals] .gg315-card,
+    #nativeHomeScreen #ggHomeCompete .ng3-championship.gg-compact-championship
+)::before {
+  content: "";
+  display: block;
+  position: static;
+  width: 100%;
+  aspect-ratio: 3 / 1;
+  margin: 0 0 6px;
+  border-radius: 10px;
+  background: var(--event-art) center / cover no-repeat #0B1320;
+  pointer-events: none;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528 > button.gg-major-row-v528 {
+  background-size: auto, cover !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-row-v528[data-event="cup"] > .gg-major-mark-v528 {
+  visibility: hidden;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeEventScreen[data-portal="directory"] .gg315-intro :is(h1, span) {
+  color: #0B1320 !important;
+  -webkit-text-fill-color: #0B1320 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeEventScreen[data-portal="directory"] .gg315-intro p {
+  color: #185A37 !important;
+  -webkit-text-fill-color: #185A37 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeEventScreen .gg315-card strong {
+  font-family: var(--display) !important;
 }

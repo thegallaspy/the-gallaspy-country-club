@@ -23,8 +23,23 @@
   const panels=[...screen.querySelectorAll('[data-gallaspy-hub-panel]')];
   const selected=()=>tabs.querySelector('[aria-pressed=true]')?.dataset.gallaspyHubView||'overview';
   const reset=()=>{if(content){content.scrollTop=0;requestAnimationFrame(()=>{content.scrollTop=0;});}};
-  function paint(view){directory.hidden=true;hero.hidden=false;const kind=view==='cup'?'cup':view==='gala'?'gala':'championship';screen.dataset.portal=kind;tabs.hidden=kind!=='championship';for(const tab of tabs.querySelectorAll('[data-gallaspy-hub-view]'))tab.hidden=['cup','gala'].includes(tab.dataset.gallaspyHubView);back.textContent='← All club events';if(kind==='gala')screen.querySelector('#gallaspyHubTitle').textContent='NIGHT AT THE NEST™';}
-  function openPortal(view){original(view);paint(view);reset();}
+  function paint(view){directory.hidden=true;hero.hidden=false;const kind=view==='cup'?'cup':view==='gala'?'gala':'championship';screen.dataset.portal=kind;tabs.hidden=kind!=='championship';for(const tab of tabs.querySelectorAll('[data-gallaspy-hub-view]'))tab.hidden=['cup','gala'].includes(tab.dataset.gallaspyHubView);back.textContent=typeof window.gallaspyScheduleEventReturn==='function'?'← Back to Club Majors':'← All club events';if(kind==='gala')screen.querySelector('#gallaspyHubTitle').textContent='NIGHT AT THE NEST™';}
+  function openPortal(view){
+    original(view);
+    paint(view);
+    reset();
+    if(typeof window.gallaspyScheduleEventReturn==='function'){
+      requestAnimationFrame(()=>{
+        if(screen.hidden||typeof window.gallaspyScheduleEventReturn!=='function')return;
+        for(const tab of document.querySelectorAll('.tabbar .tab')){
+          const active=tab.classList.contains('gg-schedule-tab');
+          tab.classList.toggle('active',active);
+          if(active)tab.setAttribute('aria-current','page');
+          else tab.removeAttribute('aria-current');
+        }
+      });
+    }
+  }
   function openDirectory(){screen.dataset.portal='directory';hero.hidden=true;tabs.hidden=true;panels.forEach(p=>p.hidden=true);directory.hidden=false;back.textContent='← Back to Clubhouse';window.showNativeScreen('events');directory.querySelector('h1').focus({preventScroll:true});reset();}
   window.openGallaspyEventHub=(view)=>view==='annuals'?openDirectory():openPortal(view||'overview');
   screen.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;if(button===back){e.preventDefault();e.stopImmediatePropagation();if(typeof window.gallaspyScheduleEventReturn==='function'){const restore=window.gallaspyScheduleEventReturn;window.gallaspyScheduleEventReturn=null;restore();}else if(screen.dataset.portal==='directory')window.showNativeScreen('home');else openDirectory();return;}if(button.dataset.gallaspyHubView){e.preventDefault();e.stopImmediatePropagation();openPortal(button.dataset.gallaspyHubView);}},true);
@@ -37,5 +52,8 @@
   const cup=panels.find(p=>p.dataset.gallaspyHubPanel==='cup');
   const pending=cup?.querySelector('.gg22-board .gg22-list');if(pending&&[...pending.children].every(r=>r.textContent.includes('Pairing pending')))pending.hidden=true;
   for(const b of screen.querySelectorAll('.gg22-actions button'))if(b.textContent==='Save calendar date')b.textContent='Add to calendar';
+  new MutationObserver(()=>{
+    if(screen.hidden)window.gallaspyScheduleEventReturn=null;
+  }).observe(screen,{attributes:true,attributeFilter:['hidden']});
   paint(selected());
 })();
