@@ -183,13 +183,21 @@ function init(){
    node.style.setProperty('transform','translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg) scale('+scale+')','important');
    node.style.setProperty('opacity',String(opacity),'important');
   };
-  function pose(t){paint(handle,24*t,0,-28*t);label.style.opacity=String(1-t*.5);}
+  // Express the swing in clubface coordinates, compensating for rotation around the shaft.
+  let anchor={x:0,y:0},pivot={x:0,y:0};
+  function facePose(x,y,angle,opacity=1){
+   const radians=angle*Math.PI/180,c=Math.cos(radians),sn=Math.sin(radians);
+   const vx=anchor.x-pivot.x,vy=anchor.y-pivot.y;
+   paint(handle,x-(vx*c-vy*sn-vx),y-(vx*sn+vy*c-vy),angle,1,opacity);
+  }
+  function pose(t){facePose(44*t,-14*t*t,-28*t);label.style.opacity=String(1-t*.5);}
   function place(){
    if(busy||gesture||home.hidden||tee.hidden)return;
    const b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect(),w=handle.offsetWidth,h=handle.offsetHeight;
    if(!b.width||!w||!h)return;
    const face=(driver.hidden?fallback:driver).getBoundingClientRect(),mirror=driver.hidden||driver.dataset.mirrorFallback;
    const hr=handle.getBoundingClientRect(),ax=face.left-hr.left+face.width*(mirror ? .06 : .04),ay=face.top-hr.top+face.height*(mirror ? .69 : .57);
+   anchor={x:ax,y:ay};const origin=getComputedStyle(handle).transformOrigin.split(' ').map(parseFloat);pivot={x:Number.isFinite(origin[0])?origin[0]:w*.85,y:Number.isFinite(origin[1])?origin[1]:h*.1};
    handle.style.setProperty('left',(b.right+7-r.left-ax)+'px','important');
    handle.style.setProperty('top',(b.top+b.height*.62-r.top-ay)+'px','important');
    handle.style.setProperty('bottom','auto','important');
@@ -210,11 +218,11 @@ function init(){
      const mirror=driver.hidden||driver.dataset.mirrorFallback;
      const dx=b.right-2-(face.left+face.width*(mirror ? .06 : .04)),dy=b.top+b.height*.62-(face.top+face.height*(mirror ? .69 : .57));
      pose(from);
-     if(!await tween(200,t=>{const k=t*t;paint(handle,24*from*(1-k)+dx*k,dy*k,-28*from*(1-k));},token))return;
+     if(!await tween(200,t=>{const k=t*t;facePose(44*from*(1-k)+dx*k,-14*from*from*(1-k)+dy*k,-28*from*(1-k));},token))return;
      if(!await tween(50,()=>paint(handle,dx,dy),token))return;
      lightImpact();const fx=-Math.min(125,Math.max(30,b.left-r.left-8)),fy=-90;
      trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx*.4)+' '+(by-120)+' '+(bx+fx)+' '+(by+fy));
-     if(!await tween(410,t=>{paint(handle,dx-40*Math.min(1,t*1.6),dy-12*t,22*t,1,1-Math.max(0,t-.65)/.35);paint(ballMotion,fx*t,fy*t-30*Math.sin(Math.PI*t),0,1-.8*t,1-t);shadow.style.opacity=String(1-t);},token))return;
+     if(!await tween(410,t=>{facePose(dx-40*Math.min(1,t*1.6),dy-12*t,22*t,1-Math.max(0,t-.65)/.35);paint(ballMotion,fx*t,fy*t-30*Math.sin(Math.PI*t),0,1-.8*t,1-t);shadow.style.opacity=String(1-t);},token))return;
     }
     if(token===epoch)await Promise.resolve(startRound());
    }catch(error){console.warn('Tee off failed',error);}finally{if(token===epoch){reset();ignoreClick=performance.now()+650;}}
