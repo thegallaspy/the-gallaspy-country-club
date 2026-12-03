@@ -175,13 +175,26 @@ function init(){
   const shadow=el('span','gg-strike-shadow');const trace=document.createElementNS('http://www.w3.org/2000/svg','svg');trace.classList.add('gg-strike-trace');trace.setAttribute('aria-hidden','true');const line=document.createElementNS(trace.namespaceURI,'path');trace.append(line);
   const ballMotion=el('span','gg-strike-ball-motion');ballMotion.append(ball);art.append(turf,shadow,ballMotion);tee.append(trace);
   let pointer=null,x=0,y=0,progress=0,locked=false,dragged=false,ignoreClickUntil=0,animations=[],generation=0;
-  const diagnostic=el('p','gg-swing-diagnostic','SWING TEST 5.23.3 · READY');diagnostic.style.cssText='font:600 10px/1.3 monospace;color:#185a37;text-align:center;margin:2px 0;position:relative;z-index:30;pointer-events:none;';tee.after(diagnostic);
-  const report=message=>{diagnostic.textContent='SWING TEST 5.23.3 · '+message;};
+  const report=message=>{if(message.startsWith('ERROR'))console.warn('Tee-off:',message);};
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const maxAngle=38,threshold=.65,pullDistance=()=>Math.max(32,Math.min(54,tee.clientWidth*.14));
   const transform=(a=0,b=0,angle=0)=>'translate('+a+'px,'+b+'px) rotate('+angle+'deg)';
-  const animate=(node,frames,options)=>{const a=node.animate(frames,options);animations.push(a);return a.finished.catch(()=>{});};
-  const pose=p=>transform(0,-10*p,maxAngle*p);
+  const animate=(node,frames,options)=>{
+   const token=generation, duration=options.duration||200;
+   node.style.removeProperty('transform');
+   const nums=t=>Array.from(String(t||'').matchAll(/-?\d+(?:\.\d+)?/g),m=>Number(m[0]));
+   const parsed=frames.map((f,i)=>({ ...f,offset:f.offset??i/(frames.length-1)}));
+   return new Promise(resolve=>{let began=null;function tick(now){
+    if(token!==generation){resolve();return;}began??=now;const p=Math.min(1,(now-began)/duration);
+    let k=0;while(k<parsed.length-2&&p>parsed[k+1].offset)k++;
+    const a=parsed[k],b=parsed[k+1],t=Math.max(0,Math.min(1,(p-a.offset)/Math.max(.001,b.offset-a.offset))),lerp=(x,y)=>x+(y-x)*t;
+    if(a.transform||b.transform){const get=f=>{const str=f.transform||'',tr=str.match(/translate\(([^)]+)\)/),rot=str.match(/rotate\(([^)]+)\)/),sc=str.match(/scale\(([^)]+)\)/);return [...(tr?nums(tr[1]):[0,0]),rot?nums(rot[1])[0]:0,sc?nums(sc[1])[0]:1];};const u=get(a),v=get(b);node.style.setProperty('transform',transform(lerp(u[0],v[0]),lerp(u[1],v[1]),lerp(u[2],v[2]))+' scale('+lerp(u[3],v[3])+')','important');}
+    if(a.opacity!==undefined||b.opacity!==undefined)node.style.setProperty('opacity',String(lerp(a.opacity??1,b.opacity??1)),'important');
+    if(a.strokeDashoffset!==undefined||b.strokeDashoffset!==undefined)node.style.strokeDashoffset=String(lerp(a.strokeDashoffset??1,b.strokeDashoffset??0));
+    if(p<1)requestAnimationFrame(tick);else resolve();
+   }requestAnimationFrame(tick);});
+  };
+  const pose=p=>transform(28*p,-24*p,maxAngle*p);
   function place(){
    if(locked||dragged||home.hidden||tee.hidden)return;
    const ballRect=ball.getBoundingClientRect(),trackRect=tee.getBoundingClientRect(),w=clubMotion.offsetWidth,h=clubMotion.offsetHeight;
@@ -193,13 +206,13 @@ function init(){
   }
   const draw=()=>{clubMotion.style.setProperty('transform',pose(progress),'important');label.style.opacity=String(1-progress*.6);report('PULL '+Math.round(progress*100)+'% · '+Math.round(maxAngle*progress)+'°');};
   function release(){const id=pointer;pointer=null;if(typeof id==='number'&&handle.hasPointerCapture?.(id))handle.releasePointerCapture(id);}
-  function reset(){generation++;touchId=null;release();for(const a of animations)a.cancel();animations=[];progress=0;locked=false;dragged=false;handle.style.transform='';clubMotion.style.transform='';label.style.opacity='';handle.removeAttribute('aria-disabled');tee.classList.remove('gg-strike-dragging','gg-strike-playing');line.removeAttribute('d');place();}
+  function reset(){generation++;touchId=null;release();for(const a of animations)a.cancel();animations=[];progress=0;locked=false;dragged=false;handle.style.transform='';clubMotion.style.removeProperty('transform');clubMotion.style.removeProperty('opacity');ballMotion.style.removeProperty('transform');ballMotion.style.removeProperty('opacity');shadow.style.removeProperty('opacity');line.style.removeProperty('opacity');line.style.removeProperty('stroke-dashoffset');label.style.opacity='';handle.removeAttribute('aria-disabled');tee.classList.remove('gg-strike-dragging','gg-strike-playing');line.removeAttribute('d');place();}
   function abort(){if(locked)return;release();progress=0;dragged=false;tee.classList.remove('gg-strike-dragging');draw();place();}
   async function launch(automatic=false){
    if(locked||(performance.now()<ignoreClickUntil&&pointer===null))return;
    locked=true;report('STRIKE');const token=++generation;release();handle.setAttribute('aria-disabled','true');tee.classList.remove('gg-strike-dragging');tee.classList.add('gg-strike-playing');label.style.opacity='.25';
    try{
-    if(reduced()||typeof clubMotion.animate!=='function'){
+    if(reduced()){
      lightImpact();if(typeof ballMotion.animate==='function')await animate(ballMotion,[{opacity:1},{opacity:.12}],{duration:120,fill:'forwards'});else await new Promise(resolve=>setTimeout(resolve,120));
     }else{
      if(automatic){await animate(clubMotion,[{transform:pose(0)},{transform:pose(.85)}],{duration:220,easing:'ease-out',fill:'forwards'});if(token!==generation)return;progress=.85;}
@@ -230,9 +243,9 @@ function init(){
   }
   // iOS uses an explicit touch stream. Capture on the document so a moving
   // artwork or WebKit's implicit pointer capture cannot interrupt the drag.
-  const hit=(cx,cy)=>{const r=clubMotion.getBoundingClientRect();return r.width>0&&r.height>0&&cx>=r.left-16&&cx<=r.right+16&&cy>=r.top-16&&cy<=r.bottom+16;};
+  const hit=(cx,cy)=>{const r=tee.getBoundingClientRect(),b=ball.getBoundingClientRect();return r.width>0&&cx>=r.left&&cx<=r.right&&cy>=Math.min(b.top-30,r.top)&&cy<=r.bottom;};
   function begin(id,cx,cy){if(locked||pointer!==null||performance.now()<ignoreClickUntil)return false;pointer=id;x=cx;y=cy;dragged=false;progress=0;report('GRAB '+Math.round(cx)+','+Math.round(cy));return true;}
-  function move(cx,cy){const dx=cx-x,dy=cy-y;if(!dragged){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){abort();return false;}if(Math.abs(dx)<5)return false;dragged=true;tee.classList.add('gg-strike-dragging');}progress=Math.max(0,Math.min(1,dx/pullDistance()));draw();return true;}
+  function move(cx,cy){const dx=cx-x,dy=cy-y;if(!dragged){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){abort();return false;}if(Math.abs(dx)<3)return false;dragged=true;tee.classList.add('gg-strike-dragging');}progress=Math.max(0,Math.min(1,dx/pullDistance()));draw();return true;}
   function finish(cx,cy){if(dragged){progress=Math.max(0,Math.min(1,(cx-x)/pullDistance()));draw();if(progress>=threshold){void launch();return;}}else if(Math.abs(cx-x)<7&&Math.abs(cy-y)<7){void launch(true);return;}ignoreClickUntil=performance.now()+350;abort();}
   let touchId=null;
   const visible=()=>!home.hidden&&!tee.hidden&&tee.getClientRects().length>0;
@@ -270,14 +283,14 @@ function init(){
    if(personal)round.before(personal);
   }
   const community=q('.home-community-section',home), competition=$('ggHomeCompete');
-  if(community&&competition)competition.after(community);if(competition){competition.classList.add('gg-majors-schedule-only');competition.hidden=true;}if(community){const title=q('#homeCommunityTitle',community);if(title)title.textContent='Around the Club';const action=q('[data-home-community]',community);if(action){action.textContent='View all →';q('.home-section-heading',community)?.append(action);}}
+  if(community&&competition)competition.after(community);if(competition){competition.classList.remove('gg-majors-schedule-only');competition.hidden=false;}if(community){const title=q('#homeCommunityTitle',community);if(title)title.textContent='Around the Club';const action=q('[data-home-community]',community);if(action){action.textContent='View all →';q('.home-section-heading',community)?.append(action);}}
   const event=q('.ng3-championship',home);
   if(event){
-   event.hidden=true;event.classList.add('gg-majors-schedule-only','gg-compact-championship');
+   event.hidden=false;event.classList.remove('gg-majors-schedule-only');event.classList.add('gg-compact-championship');
    const copy=q('.ng3-championship-copy',event),headline=q('h2',copy),subtitle=q('p',copy);
    if(headline){headline.textContent='Championship I & Summer Festival';if(subtitle)subtitle.hidden=true;}
    if(copy&&!q('.gg413-event-brand',copy))copy.prepend(el('p','gg413-event-brand','THE GALLASPY™'));
-   // Countdown is rendered on the Schedule Major cards only.
+   spotlightCountdown(event);
    const actions=q('.ng3-event-actions',event),register=q('button',actions),countdown=q('.gg415-countdown',event);
    if(register){register.textContent='Register now →';register.classList.add('gg-compact-register');
     // Replace the old pass action while keeping the established registration route.
@@ -330,19 +343,19 @@ function init(){
   if(daily&&heading){
    const tabs=el('div','gg41-segments'),majors=el('section','gg41-majors');majors.hidden=true;majors.setAttribute('aria-label','The Gallaspy Majors');majors.tabIndex=0;
    let mode='daily',majorScroll=0;majors.addEventListener('scroll',()=>{if(!majors.hidden&&majors.clientWidth)majorScroll=majors.scrollLeft;},{passive:true});const choose=v=>{mode=v;daily.hidden=v!=='daily';majors.hidden=v!=='majors';majorsTitle.hidden=v!=='majors';if(upcoming)upcoming.classList.toggle('gg41-schedule-suppressed',v==='majors');d.setAttribute('aria-pressed',String(v==='daily'));m.setAttribute('aria-pressed',String(v==='majors'));if(next)next.hidden=v!=='daily';if(v==='daily')loadTickets();else requestAnimationFrame(()=>{majors.scrollLeft=majorScroll;});};
-   const tickets=el('section','gg412-tickets');tickets.append(el('h3','','Upcoming club rounds'));const ticketList=el('div','gg412-ticket-list');tickets.append(ticketList);
+   const tickets=el('section','gg412-tickets');const disclosure=el('details','gg-round-disclosure');disclosure.append(el('summary','','View upcoming club rounds'));const ticketList=el('div','gg412-ticket-list');disclosure.append(ticketList);tickets.append(disclosure);
    const host=q('[data-gg-schedule-action=host]',daily);if(host){host.classList.add('gg-compact-host');
     const copy=q('.gg-schedule-copy',host);if(copy)copy.replaceChildren(el('strong','','+ Host a round (+200 PTS)'));
     host.setAttribute('aria-label','Host a round. Earn 200 points after approved verified completion.');
     const actions=el('div','gg415-schedule-actions');
     const filter=el('select','gg415-filter');filter.setAttribute('aria-label','Filter club rounds');for(const [v,t] of [['all','All rounds'],['REGISTRATION_OPEN','Open'],['WAITLIST','Waitlist']]){const o=el('option','',t);o.value=v;filter.append(o);}const apply=()=>{for(const t of ticketList.querySelectorAll('.gg412-ticket'))t.hidden=filter.value!=='all'&&t.dataset.roundStatus!==filter.value;};filter.addEventListener('change',apply);
-    actions.append(host,filter);ticketList.addEventListener('gg-ref-tickets-loaded',apply);
-    daily.prepend(actions,el('small','gg412-host-note','Points awarded after approved, verified completion.'),tickets);
+    actions.append(host);disclosure.insertBefore(filter,ticketList);ticketList.addEventListener('gg-ref-tickets-loaded',apply);
+    daily.prepend(actions,el('small','gg412-host-note','Points awarded after approved, verified completion.'));daily.append(tickets);
    }
    let loading=false;async function loadTickets(){if(loading)return;loading=true;ticketList.replaceChildren(el('p','','Loading rounds…'));try{const response=await fetch('https://thegallaspy.com/api/mobile/rounds',{cache:'no-store'});if(!response.ok)throw Error('rounds');const payload=await response.json();if(payload.success!==true||!Array.isArray(payload.rounds))throw Error('rounds');ticketList.replaceChildren();for(const round of payload.rounds.filter(r=>r&&typeof window.gallaspyIsArchivedRound==='function'&&!window.gallaspyIsArchivedRound(r)).sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999')))){const ticket=el('article','gg412-ticket'),date=el('div','gg412-date',ticketDate(round)),info=el('div','gg412-ticket-copy');info.append(el('h4','',round.name||'Gallaspy Round'),el('small','',[round.venue?.name,round.venue?.city].filter(Boolean).join(' · ')),el('span','gg413-ticket-tags'));const tags=q('.gg413-ticket-tags',info);if(round.status)tags.append(el('span','gg413-tag'+(round.status==='REGISTRATION_OPEN'?' gg413-open':''),String(round.status).replaceAll('_',' ')));
     tags.append(el('span','gg413-tag',typeof round.teeTime==='string'&&round.teeTime.trim()?round.teeTime:'TEE TIME TBD'));ticket.dataset.roundStatus=String(round.status||'');ticket.append(date,info);const href=round.registrationHref;if(['REGISTRATION_OPEN','WAITLIST'].includes(round.status)&&typeof href==='string'&&href.startsWith('/')&&!href.startsWith('//'))ticket.append(button('gg412-register',round.status==='WAITLIST'?'Waitlist →':'Register →',()=>window.openClubRoute(href)));else ticket.append(el('small','gg412-register-state',String(round.status||'Details pending').replaceAll('_',' ')));ticketList.append(ticket);}if(!ticketList.children.length)ticketList.append(el('p','','No upcoming club rounds listed.'));ticketList.dispatchEvent(new Event('gg-ref-tickets-loaded'));}catch{ticketList.replaceChildren(el('p','','Unable to load rounds.'),button('gg412-retry','Retry',loadTickets));}finally{loading=false;}}
    new MutationObserver(()=>{if(!hub.hidden&&!daily.hidden)loadTickets();}).observe(hub,{attributes:true,attributeFilter:['hidden']});if(!hub.hidden)loadTickets();
-   const d=button('','Daily rounds',()=>choose('daily')),m=button('','Club Majors',()=>choose('majors'));tabs.append(d,m);const majorsTitle=el('h3','gg413-eyebrow','The Gallaspy Majors');
+   const d=button('','Rounds',()=>choose('daily')),m=button('','Club Majors',()=>choose('majors'));tabs.append(d,m);const majorsTitle=el('h3','gg413-eyebrow','The Gallaspy Majors');
    heading.after(tabs);if(next){next.classList.remove('gg41-schedule-suppressed');tabs.after(next);}daily.after(majorsTitle,majors);const guidance=q('.gg-schedule-note',hub);if(guidance){const actionRow=q('.gg415-schedule-actions',daily);if(actionRow)actionRow.after(guidance);}
    for(const [view,name,date,asset] of [['overview','Championship I','June 21, 2027 · Metro Atlanta','the-gallaspy-championship.png'],['cup','The Gallaspy Cup','October 23, 2027','the-gallaspy-cup.png'],['gala','Night at the Nest','December 11, 2027','night-at-the-nest.png']]){
     const card=el('article','gg41-major'),front=el('div','gg41-major-front'),back=el('div','gg41-major-back');back.inert=true;back.setAttribute('aria-hidden','true');card.dataset.event=view;
@@ -352,7 +365,7 @@ function init(){
     back.append(el('h3','','Event information'));
     if(view==='overview'){back.append(button('gg41-info-link','Register now →',()=>{if(typeof window.openClubRoute==='function')window.openClubRoute('/invitational/register');else openEvent('championship');}));for(const [target,label] of [['championship','Player information & rules'],['sponsors','Sponsorship'],['vendors','Vendor opportunities'],['visitors','Visitor information']])back.append(button('gg41-info-link',label,()=>openEvent(target)));}
     else back.append(el('p','','Explore official event details for participation and guest information.'),button('gg41-info-link','View official event →',()=>openEvent(view)));
-    const faces=el('div','gg412-major-faces');faces.append(front,back);card.append(faces,flip);front.classList.add('gg412-tappable');front.addEventListener('click',e=>{if(!e.target.closest('button,a'))flip.click();});majors.append(card);
+    const faces=el('div','gg412-major-faces');faces.append(front);card.append(faces);majors.append(card);
    }choose(mode);
   }
  }
