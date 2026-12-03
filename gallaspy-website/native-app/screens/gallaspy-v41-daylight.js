@@ -167,7 +167,7 @@ function init(){
   const fallback=el('span','gg-strike-fallback');fallback.setAttribute('aria-hidden','true');
   fallback.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="ggDriverMetal" x2="0" y2="1"><stop stop-color="#aab7c5"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#536273"/></linearGradient></defs><path d="M18 5L65 69" stroke="#172638" stroke-width="7" stroke-linecap="round"/><path d="M43 63Q68 49 87 65L91 83Q76 97 47 87Q34 78 43 63" fill="#101d2d" stroke="#8194a5" stroke-width="2"/><path d="M81 62Q93 67 92 83L83 88Z" fill="url(#ggDriverMetal)"/></svg>';
   driver.hidden=true;driver.addEventListener('load',()=>{driver.hidden=false;fallback.hidden=true;});driver.addEventListener('error',()=>{if(!driver.dataset.mirrorFallback){driver.dataset.mirrorFallback='true';driver.src='./assets/3d/clubhouse-driver.png';return;}driver.hidden=true;fallback.hidden=false;});driver.src='./assets/3d/clubhouse-driver-left.png';
-  const clubMotion=el('span','gg-strike-club-motion');clubMotion.append(fallback,driver);handle.append(clubMotion);track.append(label,handle);tee.append(track);hero.after(tee);
+  const clubMotion=el('span','gg-strike-club-motion');clubMotion.append(fallback,driver);handle.append(clubMotion);track.append(label);tee.append(track,handle);hero.after(tee);
   const ball=el('img','gg-strike-ball');ball.alt='';ball.addEventListener('error',()=>{if(!ball.dataset.fallback){ball.dataset.fallback='1';ball.src='./assets/3d/golf-ball-slider-thumb.png';}});ball.src='./assets/3d/clubhouse-tee-ball.png';
   const turf=el('img','gg-strike-turf');turf.alt='';turf.hidden=true;
   turf.addEventListener('load',()=>{turf.hidden=false;art.classList.add('gg-strike-custom-turf');});turf.src='./assets/3d/clubhouse-turf-tee.png';
@@ -175,13 +175,13 @@ function init(){
   const ballMotion=el('span','gg-strike-ball-motion');ballMotion.append(ball);art.append(turf,shadow,ballMotion);tee.append(trace);
   let pointer=null,x=0,y=0,progress=0,locked=false,dragged=false,ignoreClickUntil=0,animations=[],generation=0;
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const maxAngle=38,threshold=.65,pullDistance=()=>Math.max(45,Math.min(78,tee.clientWidth*.19));
+  const maxAngle=38,threshold=.65,pullDistance=()=>Math.max(32,Math.min(54,tee.clientWidth*.14));
   const transform=(a=0,b=0,angle=0)=>'translate('+a+'px,'+b+'px) rotate('+angle+'deg)';
   const animate=(node,frames,options)=>{const a=node.animate(frames,options);animations.push(a);return a.finished.catch(()=>{});};
-  const pose=p=>transform(0,-24*p,-maxAngle*p);
+  const pose=p=>transform(0,-10*p,maxAngle*p);
   function place(){
    if(locked||dragged||home.hidden||tee.hidden)return;
-   const ballRect=ball.getBoundingClientRect(),trackRect=track.getBoundingClientRect(),w=clubMotion.offsetWidth,h=clubMotion.offsetHeight;
+   const ballRect=ball.getBoundingClientRect(),trackRect=tee.getBoundingClientRect(),w=clubMotion.offsetWidth,h=clubMotion.offsetHeight;
    if(!ballRect.width||!w||!h)return;
    // Position the head to the right and slightly below the ball; reserve room for the arc.
    const desiredX=ballRect.right+9,desiredY=ballRect.top+ballRect.height*.78+12;
@@ -225,11 +225,11 @@ function init(){
     if(token===generation)await Promise.resolve(startRound());
    }catch(error){console.warn('Tee-off action unavailable',error);}finally{if(token===generation){reset();ignoreClickUntil=performance.now()+500;}}
   }
-  handle.addEventListener('pointerdown',e=>{if(locked||pointer!==null||e.button!==0||performance.now()<ignoreClickUntil)return;pointer=e.pointerId;x=e.clientX;y=e.clientY;dragged=false;progress=0;try{handle.setPointerCapture?.(e.pointerId);}catch{}});
+  handle.addEventListener('pointerdown',e=>{if(locked||pointer!==null||(e.pointerType==='mouse'&&e.button!==0)||performance.now()<ignoreClickUntil)return;pointer=e.pointerId;x=e.clientX;y=e.clientY;dragged=false;progress=0;try{handle.setPointerCapture?.(e.pointerId);}catch{}});
   handle.addEventListener('pointermove',e=>{if(locked||pointer!==e.pointerId)return;const dx=e.clientX-x,dy=e.clientY-y;if(!dragged){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){abort();return;}if(dx<7)return;dragged=true;tee.classList.add('gg-strike-dragging');}progress=Math.max(0,Math.min(1,dx/pullDistance()));draw();});
-  handle.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;if(dragged&&progress>=threshold){void launch();return;}ignoreClickUntil=performance.now()+350;abort();});
+  handle.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;if(dragged){progress=Math.max(0,Math.min(1,(e.clientX-x)/pullDistance()));draw();if(progress>=threshold){void launch();return;}}else if(Math.abs(e.clientX-x)<7&&Math.abs(e.clientY-y)<7){void launch(true);return;}ignoreClickUntil=performance.now()+350;abort();});
   const cancelPointer=e=>{if(pointer===e.pointerId){ignoreClickUntil=performance.now()+350;abort();}};handle.addEventListener('pointercancel',cancelPointer);handle.addEventListener('lostpointercapture',cancelPointer);
-  handle.addEventListener('click',e=>{if(e.detail===0&&!locked&&performance.now()>=ignoreClickUntil)void launch(true);});
+  handle.addEventListener('click',e=>{if(!locked&&pointer===null&&performance.now()>=ignoreClickUntil)void launch(true);});
   handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)void launch(true);}});
   for(const node of [driver,ball,turf])node.addEventListener('load',place);
   if(typeof ResizeObserver==='function')new ResizeObserver(place).observe(tee);
