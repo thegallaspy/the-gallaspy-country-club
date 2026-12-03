@@ -198,13 +198,18 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  const ribbon=el('div','gg-tour-ribbon'),ribbonValues={};
  for(const [key,label] of [['relative','TO PAR'],['holes','HOLES'],['timer','ELAPSED']]){const cell=el('div','gg-tour-ribbon-cell'),v=el('strong','','—');cell.append(el('small','',label),v);ribbon.append(cell);ribbonValues[key]=v;}
  stamp.after(ribbon);
+ // The ribbon supersedes the old summary on the primary scoring surface.
+ // Move the original nodes, not their values, so existing engine references remain valid.
+ const sheet=form.querySelector('.gg54-score-sheet'),sheetSummary=sheet?.querySelector('summary');
+ if(sheetSummary){const originalSummary=form.querySelector('.gallaspy-scoreboard-header'),originalStats=form.querySelector('.gallaspy-scoreboard-stats');if(originalSummary)sheetSummary.after(originalSummary);if(originalStats)(originalSummary||sheetSummary).after(originalStats);}
+
  const dial=button('gg-tour-dial','',()=>{const d=read();if(d&&d.strokes?.[d.selectedHole]==null)$('scoreboardPlus')?.click();});
  const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 112 112');svg.setAttribute('aria-hidden','true');
  for(const [cls,stroke] of [['gg-tour-ring-base','#cbd5e1'],['gg-tour-ring-live','currentColor']]){const c=document.createElementNS(ns,'circle');c.setAttribute('class',cls);c.setAttribute('cx','56');c.setAttribute('cy','56');c.setAttribute('r','49');c.setAttribute('fill','none');c.setAttribute('stroke',stroke);c.setAttribute('stroke-width','5');svg.append(c);}
  score.before(dial);dial.append(svg,score);
  const badge=$('scoreboardHoleResult');if(badge)badge.classList.add('gg-tour-result');
  const nav=$('ggHoleJumper');
- if(nav){nav.classList.add('gg-tour-ruler');nav.addEventListener('click',e=>{if(e.target.closest('button'))haptic();});
+ if(nav){nav.classList.add('gg-tour-ruler');nav.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;haptic();const r=nav.getBoundingClientRect(),q=b.getBoundingClientRect();nav.scrollTo({left:nav.scrollLeft+(q.left+q.right-r.left-r.right)/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});});
   let startX=null,startScroll=0,swipe=false,timer;
   const begin=e=>{startX=e.clientX;startScroll=nav.scrollLeft;swipe=false;};
   nav.addEventListener('pointerdown',begin,{passive:true});
@@ -217,7 +222,7 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  const thumb=button('gg-tour-sign-thumb','✦',()=>{});thumb.setAttribute('aria-label','Sign completed scorecard');track.append(label,thumb);
  const note=el('small','gg-tour-sign-note','Complete every hole before signing.');note.setAttribute('role','status');sign.append(track,note);save.before(sign);save.classList.add('gg-tour-native-save');
  let signed=false,signPointer=null,startSignX=0,signProgress=0,activeId=null,courseKey=null;
- const setProgress=p=>{signProgress=p;track.style.setProperty('--gg-sign-progress',String(p));};
+ const setProgress=p=>{signProgress=p;track.style.setProperty('--gg-sign-offset',Math.round(p*Math.max(0,track.clientWidth-thumb.offsetWidth-8))+'px');};
  const cancelSign=()=>{signPointer=null;setProgress(0);};
  function confirmSign(){
   const d=read();if(signed||save.disabled||!d)return;
@@ -283,5 +288,6 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  for(const n of [form,play])new MutationObserver(render).observe(n,{attributes:true,attributeFilter:['hidden']});
  new MutationObserver(render).observe(save,{attributes:true,attributeFilter:['disabled']});
  const teeData=$('ggV311TeeData');if(teeData)new MutationObserver(render).observe(teeData,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true});
+ if(badge)new MutationObserver(render).observe(badge,{childList:true,subtree:true,characterData:true});
  setInterval(()=>{if(!form.hidden&&!play.hidden)render();},1000);render();
 })();
