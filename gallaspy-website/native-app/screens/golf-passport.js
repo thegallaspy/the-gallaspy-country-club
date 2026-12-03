@@ -95,7 +95,18 @@
       empty.className = "passport-empty";
       empty.textContent =
         "Your passport is waiting. Complete a 9-hole or 18-hole scorecard to earn a course stamp.";
-      courseList.append(empty);
+      const start = document.createElement("button");
+      start.type = "button";
+      start.className = "my-action passport-start";
+      start.textContent = "Play your first round";
+      start.addEventListener("click", () => {
+        if (typeof window.gallaspyJourney?.start === "function") {
+          window.gallaspyJourney.start(null);
+        } else {
+          $("myGoToPlay")?.click();
+        }
+      });
+      courseList.append(empty, start);
     }
 
     collection.forEach(course => {

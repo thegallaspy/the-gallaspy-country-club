@@ -172,7 +172,7 @@ function init(){
   const ball=el('img','gg-strike-ball');ball.alt='';ball.addEventListener('error',()=>{if(!ball.dataset.fallback){ball.dataset.fallback='1';ball.src='./assets/3d/golf-ball-slider-thumb.png';}});ball.src='./assets/3d/clubhouse-tee-ball.png';
   const turf=el('img','gg-strike-turf');turf.alt='';turf.hidden=true;
   turf.addEventListener('load',()=>{turf.hidden=false;art.classList.add('gg-strike-custom-turf');});turf.src='./assets/3d/clubhouse-turf-tee.png';
-  const shadow=el('span','gg-strike-shadow');const trace=document.createElementNS('http://www.w3.org/2000/svg','svg');trace.classList.add('gg-strike-trace');trace.setAttribute('aria-hidden','true');const line=document.createElementNS(trace.namespaceURI,'path');trace.append(line);
+  const shadow=el('span','gg-strike-shadow');const trace=document.createElementNS('http://www.w3.org/2000/svg','svg');trace.classList.add('gg-strike-trace');trace.setAttribute('aria-hidden','true');const line=document.createElementNS(trace.namespaceURI,'path');line.setAttribute('pathLength','1');trace.append(line);
   const ballMotion=el('span','gg-strike-ball-motion');ballMotion.append(ball);art.append(turf,shadow,ballMotion);tee.append(trace);
   // One gesture surface and one renderer. No animation of legacy wrappers.
   const surface=el('button','gg-swing-surface');surface.type='button';surface.setAttribute('aria-label','Pull back and release to tee off');tee.append(surface);
@@ -190,7 +190,12 @@ function init(){
    const vx=anchor.x-pivot.x,vy=anchor.y-pivot.y;
    paint(handle,x-(vx*c-vy*sn-vx),y-(vx*sn+vy*c-vy),angle,1,opacity);
   }
-  function pose(t){facePose(44*t,-14*t*t,-28*t);label.style.opacity=String(1-t*.5);}
+  const releaseThreshold=.65;
+  function pose(t){
+   facePose(44*t,-14*t*t,-28*t);
+   label.textContent=t>=releaseThreshold?'Release to swing':'Pull back to swing';
+   label.style.opacity=String(t>=releaseThreshold?1:1-t*.5);
+  }
   function place(){
    if(busy||gesture||home.hidden||tee.hidden)return;
    const b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect(),w=handle.offsetWidth,h=handle.offsetHeight;
@@ -219,17 +224,30 @@ function init(){
      const dx=b.right-2-(face.left+face.width*(mirror ? .06 : .04)),dy=b.top+b.height*.62-(face.top+face.height*(mirror ? .69 : .57));
      pose(from);
      if(!await tween(200,t=>{const k=t*t;facePose(44*from*(1-k)+dx*k,-14*from*from*(1-k)+dy*k,-28*from*(1-k));},token))return;
-     if(!await tween(50,()=>paint(handle,dx,dy),token))return;
-     lightImpact();const fx=-Math.min(125,Math.max(30,b.left-r.left-8)),fy=-90;
-     trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx*.4)+' '+(by-120)+' '+(bx+fx)+' '+(by+fy));
-     if(!await tween(410,t=>{facePose(dx-40*Math.min(1,t*1.6),dy-12*t,22*t,1-Math.max(0,t-.65)/.35);paint(ballMotion,fx*t,fy*t-30*Math.sin(Math.PI*t),0,1-.8*t,1-t);shadow.style.opacity=String(1-t);},token))return;
+     label.textContent='Teeing off';
+     lightImpact();
+     const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;
+     // Keep the tracer inside the scene and draw it behind the moving ball.
+     const fx=-Math.min(125,bx-12),fy=-Math.min(90,Math.max(0,by-12));
+     const lift=Math.min(20,Math.max(0,(by+fy-6)/2));
+     const carry=Math.max(64,b.width+16);
+     trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+     line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx/2)+' '+(by+fy/2-2*lift)+' '+(bx+fx)+' '+(by+fy));
+     line.style.strokeDashoffset='1';
+     if(!await tween(400,t=>{
+      const through=1-Math.pow(1-t,3);
+      facePose(dx-carry*through,dy-25*through,38*through,1-Math.max(0,t-.72)/.28);
+      paint(ballMotion,fx*t,fy*t-4*lift*t*(1-t),0,1-.64*t,1-Math.max(0,t-.65)/.35);
+      line.style.strokeDashoffset=String(1-t);
+      shadow.style.opacity=String(1-t);
+     },token))return;
     }
     if(token===epoch)await Promise.resolve(startRound());
    }catch(error){console.warn('Tee off failed',error);}finally{if(token===epoch){reset();ignoreClick=window.performance.now()+650;}}
   }
   function begin(id,cx,cy){if(busy||gesture)return;gesture={id,x:cx,y:cy};p=0;}
   function move(id,cx){if(gesture?.id!==id)return;p=Math.max(0,Math.min(1,(cx-gesture.x)/Math.max(30,Math.min(55,tee.clientWidth*.15))));pose(p);}
-  function finish(id,cx,cy){if(gesture?.id!==id)return;const tap=Math.hypot(cx-gesture.x,cy-gesture.y)<6;move(id,cx);gesture=null;ignoreClick=window.performance.now()+650;if(p>=.65||tap){void swing(tap);}else{const from=p,token=++epoch;busy=true;void tween(180,t=>pose(from*(1-t)),token).then(ok=>{if(ok)reset();});}}
+  function finish(id,cx,cy){if(gesture?.id!==id)return;const tap=Math.hypot(cx-gesture.x,cy-gesture.y)<6;move(id,cx);gesture=null;ignoreClick=window.performance.now()+650;if(p>=releaseThreshold||tap){void swing(tap);}else{const from=p,token=++epoch;busy=true;void tween(180,t=>pose(from*(1-t)),token).then(ok=>{if(ok)reset();});}}
   surface.addEventListener('touchstart',e=>{if(e.touches.length!==1||busy)return;e.preventDefault();const t=e.changedTouches[0];begin(t.identifier,t.clientX,t.clientY);},{passive:false});
   surface.addEventListener('touchmove',e=>{if(!gesture)return;e.preventDefault();for(const t of e.changedTouches)move(t.identifier,t.clientX);},{passive:false});
   surface.addEventListener('touchend',e=>{e.preventDefault();for(const t of e.changedTouches)finish(t.identifier,t.clientX,t.clientY);},{passive:false});
@@ -361,16 +379,34 @@ function init(){
   for(const b of nav.querySelectorAll(':scope > button'))if((/^(Host (your own |a )?round|Find a round|Gallaspy rounds|My rounds|Calendar|Championship I|The Gallaspy Cup|My progress)$/i.test((q('span:not(.ng4-icon)',b)?.textContent||[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')).trim())||['playFoursomes','playClubRounds','playGolfCalendar','playProgressSection'].includes(b.dataset.playTarget)))b.classList.add('gg414-retired');
  }
  // Keep native form controls and existing click listeners; group fields for compact mobile entry.
- const caddieScreen=$('nativeAiCaddieScreen'), caddieBack=$('caddieBackHome');
- if(caddieBack){caddieBack.textContent='←';caddieBack.setAttribute('aria-label','Back');}
+ const caddieScreen=$('nativeAiCaddieScreen');
  if(caddieScreen){
   caddieScreen.classList.add('gg-compact-caddie');
   const fields=['caddieDistance','caddieLie','caddieWind'].map(id=>({input:$(id),label:q('label[for="'+id+'"]',caddieScreen)}));
   const parent=fields[0].input?.parentElement;
   if(parent&&fields.every(({input,label})=>input?.parentElement===parent&&label?.parentElement===parent)){
-   const grid=el('div','gg-compact-caddie-fields');
-   fields[0].label.before(grid);
-   for(const {input,label} of fields){const field=el('div','gg-compact-caddie-field');field.append(label,input);grid.append(field);}
+   const context=q('.gg-caddie-context',caddieScreen);
+   const ask=$('caddieAskButton'),status=$('caddieStatus');
+   if(context&&ask&&status){
+    const optionalPanel=context.parentElement;
+    const strategy=q('.gg-strategy',optionalPanel);
+    const grid=el('div','gg-compact-caddie-fields');
+    const [distance,...conditions]=fields;
+    const inputGroup=el('div','gg-compact-caddie-field');
+    inputGroup.append(distance.label,distance.input);
+    for(const {input,label} of conditions){
+     const field=el('div','gg-compact-caddie-field');
+     field.append(label,input);
+     grid.append(field);
+    }
+    q('summary',context).textContent='Shot conditions and strategy';
+    q('summary',context).after(grid);
+    if(strategy)context.append(strategy);
+    parent.append(inputGroup,ask,status,context);
+    if(!optionalPanel.children.length)optionalPanel.remove();
+    const hud=q('.gg-yardage-hud',caddieScreen);
+    if(hud)$('caddieResponse')?.after(hud);
+   }
   }
  }
  const tracerScreen=$('playShotTracer');if(tracerScreen)tracerScreen.classList.add('gg-compact-tracer');
@@ -498,7 +534,7 @@ function decorate(){
  const screen=document.querySelector('#nativeAiCaddieScreen .caddie-screen')||document.getElementById('nativeAiCaddieScreen');
  if(screen&&!screen.querySelector('.gg-caddie-art-v529')){
   const hero=document.createElement('div');hero.className='gg-caddie-art-v529';
-  const intro=screen.querySelector('.caddie-intro');if(intro)intro.after(hero);else screen.prepend(hero);
+  screen.append(hero);
   mount(hero,'ai-caddie-hero.png','caddie');
  }
  const caddieTile=document.querySelector('.gg-caddie-tile-v531');

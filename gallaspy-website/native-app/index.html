@@ -1128,12 +1128,10 @@
 
       <div class="native-screen" id="nativeAiCaddieScreen" hidden>
         <section class="caddie-screen">
-          <button type="button" id="caddieBackHome">
-            ← BACK TO HOME
-          </button>
-
-          <p class="intro-label">THE GALLASPY / ON-COURSE ASSISTANT</p>
-          <h2>AI CADDIE.</h2>
+          <header class="gallaspy-tool-header">
+            <button type="button" id="caddieBackHome" class="gallaspy-tool-back" aria-label="Back to Clubhouse">←</button>
+            <h2>AI Caddie</h2>
+          </header>
           <p class="caddie-intro">
             Your next shot starts with a better decision. Use advice for practice and casual play; check competition rules before using it during a round.
           </p>
@@ -1297,9 +1295,9 @@
           <p>Capture your swing. Trace your ball flight.</p>
           <div class="gallaspy-shot-tracer">
             <div class="gallaspy-shot-capture-choices">
-              <label for="shotTracerCaptureVideo">● RECORD A SHOT</label>
+              <label for="shotTracerCaptureVideo">Record a shot</label>
               <input id="shotTracerCaptureVideo" type="file" accept="video/*" capture="environment">
-              <label for="shotTracerVideo">↑ IMPORT VIDEO</label>
+              <label for="shotTracerVideo">Choose video</label>
               <input id="shotTracerVideo" type="file" accept="video/*">
             </div>
             <p class="gallaspy-shot-capture-note">Record from behind the golfer with the ball and sky in view. Review and adjust the suggested trajectory before saving your video.</p>

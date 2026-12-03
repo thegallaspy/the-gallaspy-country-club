@@ -37,11 +37,31 @@
   }
   const passport=q('.gg18-passport');
   if(passport){
-    const notebook=el('section','gg19-panel'),select=el('select',''),category=el('select',''),note=el('textarea',''),list=el('div','gg19-list'),status=el('p','gg19-note');status.setAttribute('role','status');select.setAttribute('aria-label','Course');category.setAttribute('aria-label','Tip category');note.setAttribute('aria-label','Course note');note.placeholder='Your observation, e.g. green speed or tee strategy';note.maxLength=280;
+    const notebook=el('section','gg19-panel gg-course-notebook'),select=el('select',''),category=el('select',''),note=el('textarea',''),list=el('div','gg19-list'),status=el('p','gg19-note');status.setAttribute('role','status');select.setAttribute('aria-label','Course');category.setAttribute('aria-label','Tip category');note.setAttribute('aria-label','Course note');note.placeholder='Your observation, e.g. green speed or tee strategy';note.maxLength=280;
     for(const c of ['Conditions','Course strategy','Practice facilities','Clubhouse']){const o=el('option','',c);category.append(o);}
     const KEY='gg-r19-notes',entries=()=>{const a=read(KEY,[]);return Array.isArray(a)?a:[];};
     const render=()=>{list.replaceChildren();for(const n of entries().filter(n=>n.course===select.value).slice().reverse()){const row=el('article','gg19-note-card');row.append(el('small','gg19-kicker',n.category+' · '+n.date.slice(0,10)),el('p','',n.note),btn('Delete note',()=>{if(confirm('Delete this personal note?')){save(KEY,entries().filter(x=>x.id!==n.id));render();}}));list.append(row);}if(!list.children.length)list.append(el('p','gg19-note','No personal notes for this course yet.'));};
-    const refresh=()=>{const old=select.value;select.replaceChildren();const names=new Map(rounds().map(r=>[normalize(r.course),r.course.trim()]));for(const [k,v] of names){const o=el('option','',v);o.value=k;select.append(o);}if(names.has(old))select.value=old;if(!names.size){const o=el('option','','Complete a round to select a course');o.value='';select.append(o);}for(const field of [select,category,note,notebook.querySelector('button')])if(field)field.disabled=!names.size;render();if(!names.size)list.replaceChildren(el('p','gg19-note','Your course notes unlock after your first completed scorecard.'));};
+    const refresh=()=>{
+      const previousCourse=select.value;
+      const courses=new Map(rounds().map(round=>[normalize(round.course),round.course.trim()]));
+      select.replaceChildren();
+      for(const [key,name] of courses){
+        const option=el('option','',name);
+        option.value=key;
+        select.append(option);
+      }
+      if(courses.has(previousCourse))select.value=previousCourse;
+      const empty=courses.size===0;
+      for(const field of [select,category,note,notebook.querySelector('button')]){
+        field.disabled=empty;
+        field.hidden=empty;
+      }
+      if(empty){
+        list.replaceChildren(el('p','gg19-note','Your course notes unlock after your first completed scorecard.'));
+      }else{
+        render();
+      }
+    };
     select.addEventListener('change',render);notebook.append(el('small','gg19-kicker','COURSE INTEL / PRIVATE'),el('h3','','Course notebook'),el('p','gg19-note','Keep personal course observations. Not live or verified course conditions.'),select,category,note,btn('Save course note',()=>{const value=note.value.trim();if(!select.value||!value){status.textContent='Choose a played course and enter a note.';return;}if(save(KEY,[...entries(),{id:Date.now()+'-'+Math.random(),course:select.value,category:category.value,note:value,date:new Date().toISOString()}])){note.value='';status.textContent='Private note saved.';render();}else status.textContent='Unable to save note.';}),status,list);passport.after(notebook);
     window.addEventListener(
       'gallaspy:personal-storage-changed',

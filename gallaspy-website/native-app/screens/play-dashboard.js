@@ -48,13 +48,14 @@
   };
 
   const featureHeader = document.createElement("header");
-  featureHeader.className = "gallaspy-play-page-header";
+  featureHeader.className = "gallaspy-play-page-header gallaspy-tool-header";
   featureHeader.hidden = true;
 
   const backButton = document.createElement("button");
   backButton.type = "button";
-  backButton.className = "gallaspy-play-back";
-  backButton.textContent = "← BACK TO PLAY";
+  backButton.className = "gallaspy-play-back gallaspy-tool-back";
+  backButton.textContent = "←";
+  backButton.setAttribute("aria-label", "Back to Play");
 
   const pageTitle = document.createElement("h2");
   pageTitle.className = "gallaspy-play-page-title";
