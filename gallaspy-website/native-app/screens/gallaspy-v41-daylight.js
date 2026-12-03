@@ -225,11 +225,11 @@ function init(){
      if(!await tween(410,t=>{facePose(dx-40*Math.min(1,t*1.6),dy-12*t,22*t,1-Math.max(0,t-.65)/.35);paint(ballMotion,fx*t,fy*t-30*Math.sin(Math.PI*t),0,1-.8*t,1-t);shadow.style.opacity=String(1-t);},token))return;
     }
     if(token===epoch)await Promise.resolve(startRound());
-   }catch(error){console.warn('Tee off failed',error);}finally{if(token===epoch){reset();ignoreClick=performance.now()+650;}}
+   }catch(error){console.warn('Tee off failed',error);}finally{if(token===epoch){reset();ignoreClick=window.performance.now()+650;}}
   }
   function begin(id,cx,cy){if(busy||gesture)return;gesture={id,x:cx,y:cy};p=0;}
   function move(id,cx){if(gesture?.id!==id)return;p=Math.max(0,Math.min(1,(cx-gesture.x)/Math.max(30,Math.min(55,tee.clientWidth*.15))));pose(p);}
-  function finish(id,cx,cy){if(gesture?.id!==id)return;const tap=Math.hypot(cx-gesture.x,cy-gesture.y)<6;move(id,cx);gesture=null;ignoreClick=performance.now()+650;if(p>=.65||tap){void swing(tap);}else{const from=p,token=++epoch;busy=true;void tween(180,t=>pose(from*(1-t)),token).then(ok=>{if(ok)reset();});}}
+  function finish(id,cx,cy){if(gesture?.id!==id)return;const tap=Math.hypot(cx-gesture.x,cy-gesture.y)<6;move(id,cx);gesture=null;ignoreClick=window.performance.now()+650;if(p>=.65||tap){void swing(tap);}else{const from=p,token=++epoch;busy=true;void tween(180,t=>pose(from*(1-t)),token).then(ok=>{if(ok)reset();});}}
   surface.addEventListener('touchstart',e=>{if(e.touches.length!==1||busy)return;e.preventDefault();const t=e.changedTouches[0];begin(t.identifier,t.clientX,t.clientY);},{passive:false});
   surface.addEventListener('touchmove',e=>{if(!gesture)return;e.preventDefault();for(const t of e.changedTouches)move(t.identifier,t.clientX);},{passive:false});
   surface.addEventListener('touchend',e=>{e.preventDefault();for(const t of e.changedTouches)finish(t.identifier,t.clientX,t.clientY);},{passive:false});
@@ -238,7 +238,7 @@ function init(){
   surface.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e.pointerId,e.clientX);});
   surface.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')finish(e.pointerId,e.clientX,e.clientY);});
   surface.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')reset();});
-  surface.addEventListener('click',()=>{if(performance.now()>=ignoreClick)void swing(true);});
+  surface.addEventListener('click',()=>{if(window.performance.now()>=ignoreClick)void swing(true);});
   for(const node of [driver,ball,turf])node.addEventListener('load',place);
   if(typeof ResizeObserver==='function')new ResizeObserver(place).observe(tee);
   requestAnimationFrame(place);
@@ -544,7 +544,7 @@ for(const type of ['pointerup','pointercancel','lostpointercapture'])document.ad
 document.addEventListener('scroll',()=>{for(const id of active.keys())clear(id);},{passive:true,capture:true});
 window.addEventListener('blur',()=>{for(const id of active.keys())clear(id);});
 let last=0;
-document.addEventListener('click',e=>{const b=target(e);if(!e.isTrusted||!b||b.disabled||b.closest('[aria-disabled=true],.gg-strike-hero')||performance.now()-last<100)return;last=performance.now();try{Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({style:'LIGHT'})).catch(()=>{});}catch{}},{capture:true,passive:true});
+document.addEventListener('click',e=>{const b=target(e);if(!e.isTrusted||!b||b.disabled||b.closest('[aria-disabled=true],.gg-strike-hero')||window.performance.now()-last<100)return;last=window.performance.now();try{Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({style:'LIGHT'})).catch(()=>{});}catch{}},{capture:true,passive:true});
 function init(){
  preload();
  const coin=document.querySelector('.topbar .gg41-coin'),credential=document.getElementById('myPlayerIdentity');
