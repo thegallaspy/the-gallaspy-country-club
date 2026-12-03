@@ -3,7 +3,16 @@
   const $=id=>document.getElementById(id), q=(s,r=document)=>r?.querySelector(s);
   const set=(n,t)=>{if(n&&n.textContent!==t)n.textContent=t;};
   const el=(tag,cls,text)=>{const n=document.createElement(tag);n.className=cls;if(text)n.textContent=text;return n;};
-  const read=()=>{try {const d=JSON.parse(window.gallaspyGolfStorage.getItem('gallaspy-golf-draft-v1'));return d&&typeof d==='object'&&d.id&&[9,18].includes(d.holeCount)?d:null;}catch{return null;}};
+  const read=()=>{try {
+    const storage=window.gallaspyGolfStorage,owner=storage?.owner();
+    if(!owner||!storage.available())return null;
+    const d=JSON.parse(storage.getItem('gallaspy-golf-draft-v1'));
+    if(!d||typeof d.id!=='string'||!d.id||typeof d.course!=='string'||!d.course.trim()||!/^\d{4}-\d{2}-\d{2}$/.test(d.date||'')||![9,18].includes(d.holeCount)||!Number.isInteger(d.selectedHole)||d.selectedHole<0||d.selectedHole>=d.holeCount||!Array.isArray(d.pars)||d.pars.length!==d.holeCount||!d.pars.every(p=>Number.isInteger(p)&&p>=3&&p<=6)||!Array.isArray(d.strokes)||d.strokes.length!==d.holeCount||!d.strokes.every(v=>v===null||Number.isInteger(v)&&v>=1&&v<=20))return null;
+    if(d.courseSnapshot?.owner&&String(d.courseSnapshot.owner).toLowerCase()!==owner.toLowerCase())return null;
+    const history=JSON.parse(storage.getItem('gallaspy-golf-rounds-v1')||'[]');
+    if(!Array.isArray(history)||history.some(r=>r?.id===d.id))return null;
+    return d;
+  }catch{return null;}};
   const watch=(n,fn,opts={childList:true,subtree:true,characterData:true})=>{if(n)new MutationObserver(fn).observe(n,opts);};
   function init(){
     const nav=q('#nativePlayScreen .play-dashboard-nav'), score=q('[data-play-target="playScorecardLaunch"]',nav);
@@ -19,7 +28,7 @@
     let previousCourse='';
     function render(){
       const d=read(), next=window.gallaspyNextRound?.();
-      set(title,d?'Resume round':'Start round');set(description,d?'Continue your saved scorecard':'Open your personal scorecard');
+      set(title,d?'Resume round':'Start a round');set(description,d?'Continue your saved scorecard':'Open your personal scorecard');
       set(meta,d?((d.course||'Course not selected')+' · Hole '+(Number.isInteger(d.selectedHole)?Math.min(d.holeCount,Math.max(1,d.selectedHole+1)):1)):next?.course||'Choose your course and round length');
       if(picker&&next?.course&&(previousCourse!==next.course||![...picker.options].some(o=>o.value===next.course))){
         if(![...picker.options].some(o=>o.value===next.course)){const o=el('option','',next.course);o.value=next.course;picker.append(o);}
@@ -34,10 +43,11 @@
       const d=read();
       if(!window.openGallaspyPlayFeature?.('playScorecardLaunch'))return false;
       if(d){$('playContinueScorecard')?.click();return true;}
+      if(!window.gallaspyGolfStorage?.available()){ $('playStartScorecard')?.click();return true; }
       if(window.gallaspyFirstTee?.open)window.gallaspyFirstTee.open(next?.course||'');else $('playStartScorecard')?.click();
       return true;
     }
-    window.gallaspyJourney={start};
+    window.gallaspyJourney={start,resumable:read};
     if(score)score.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const next=window.gallaspyNextRound?.();const now=new Date();const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');start(next?.roundDate===today?next:null);},true);
     for(const event of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:next-round-changed','gallaspy:auth-changed','gallaspy:personal-storage-changed'])window.addEventListener(event,render);
     watch($('nativePlayScreen'),render,{attributes:true,attributeFilter:['hidden']});watch(nav,render,{attributes:true,attributeFilter:['hidden']});
