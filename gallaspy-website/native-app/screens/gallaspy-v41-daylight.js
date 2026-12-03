@@ -186,14 +186,14 @@ function init(){
    try{
     if(reduced()||typeof handle.animate!=='function'){lightImpact();await new Promise(resolve=>setTimeout(resolve,100));}
     else{
-     const h=handle.getBoundingClientRect(),face=(driver.hidden?fallback:driver).getBoundingClientRect(),b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect(),base=progress*travel(),lift=dragged&&progress>0?-3:0;
+     const face=(driver.hidden?fallback:driver).getBoundingClientRect(),b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect(),base=progress*travel(),lift=dragged&&progress>0?-3:0;
      // The cropped driver face is near the right edge, lower half of the artwork.
-     const dx=b.left+b.width*.11-(face.left+face.width*(driver.hidden?.90:.94)),dy=b.top+b.height*.71-(face.top+face.height*(driver.hidden?.79:.69));
+     const dx=b.left+b.width*.11-(face.left+face.width*(driver.hidden ? .90 : .94)),dy=b.top+b.height*.71-(face.top+face.height*(driver.hidden ? .79 : .69));
      const transform=(a,c)=>'translate('+a+'px,'+c+'px)';
      await animate(handle,[{transform:transform(base,lift)},{transform:transform(base+dx*.5,lift+dy-14)+' rotate(-12deg)',offset:.55},{transform:transform(base+dx,lift+dy)}],{duration:160,easing:'ease-in-out',fill:'forwards'});
      if(token!==generation)return;
      lightImpact();
-     const fx=Math.max(20,r.right-b.right-5),fy=-Math.min(72,b.top-r.top+24);
+     const fx=Math.max(12,r.right-b.right-5),fy=-Math.min(72,Math.max(20,b.top-r.top+24));
      const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;
      trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx*.45)+' '+(by+fy*1.4)+' '+(bx+fx)+' '+(by+fy));line.setAttribute('pathLength','1');
      await Promise.all([
@@ -210,10 +210,11 @@ function init(){
   handle.addEventListener('pointerdown',e=>{if(locked||pointer!==null||e.button!==0||performance.now()<ignoreClickUntil)return;pointer=e.pointerId;x=e.clientX;y=e.clientY;dragged=false;try{handle.setPointerCapture?.(e.pointerId);}catch{}});
   handle.addEventListener('pointermove',e=>{if(locked||pointer!==e.pointerId)return;const dx=e.clientX-x,dy=e.clientY-y;if(!dragged){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){abort();return;}if(Math.abs(dx)<7)return;dragged=true;handle.setPointerCapture?.(e.pointerId);tee.classList.add('gg-strike-dragging');}progress=Math.max(0,Math.min(1,dx/travel()));draw();if(progress>=.9){void launch();}});
   handle.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;if(dragged)ignoreClickUntil=performance.now()+700;abort();});
-  handle.addEventListener('pointercancel',abort);handle.addEventListener('lostpointercapture',abort);handle.addEventListener('pointerleave',()=>{if(!dragged)abort();});
+  const cancelPointer=e=>{if(pointer===e.pointerId)abort();};handle.addEventListener('pointercancel',cancelPointer);handle.addEventListener('lostpointercapture',cancelPointer);handle.addEventListener('pointerleave',()=>{if(!dragged)abort();});
   handle.addEventListener('click',e=>{if(locked||performance.now()<ignoreClickUntil)return;if(e.detail===0)void launch();});
   handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)void launch();}});
   window.addEventListener('pagehide',reset);document.addEventListener('visibilitychange',()=>{if(document.hidden)reset();});
+  const screenObserver=new MutationObserver(()=>{if(home.hidden||tee.hidden)reset();});screenObserver.observe(home,{attributes:true,attributeFilter:['hidden']});screenObserver.observe(tee,{attributes:true,attributeFilter:['hidden']});
   const copy=q('.gd-pulse-copy',hero)||hero;
   const edition=q('.gg4-edition',hero);if(edition)edition.textContent='Clubhouse';
   const heading=q('h1',copy);
