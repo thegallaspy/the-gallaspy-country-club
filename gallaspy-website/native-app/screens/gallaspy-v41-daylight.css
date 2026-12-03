@@ -1784,7 +1784,7 @@ html body[data-gg41][data-gg4] #nativeContent .gallaspy-tool-header > h2 {
   letter-spacing: -.035em !important;
   overflow-wrap: anywhere;
 }
-html body[data-gg41][data-gg4] #nativeContent .gallaspy-tool-header > button.gallaspy-tool-back {
+html body[data-gg41][data-gg4] #nativeContent :is(#nativePlayScreen, #nativeAiCaddieScreen) .gallaspy-tool-header > button.gallaspy-tool-back {
   display: grid !important;
   place-items: center;
   align-self: center;
@@ -1913,4 +1913,16 @@ html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v5
   padding-block: 6px !important;
   font-size: 12px !important;
   line-height: 1.2 !important;
+}
+
+/* Keep the saved-round shortcut clear of the raised Play tab. */
+html body[data-gg41][data-gg4].gg-has-live-round {
+  --gg-live-round-clearance: calc(116px + env(safe-area-inset-bottom, 0px));
+}
+html body[data-gg41][data-gg4].gg-has-live-round .gg-live-round-pill:not([hidden]) {
+  bottom: var(--gg-live-round-clearance);
+}
+html body[data-gg41][data-gg4].gg-has-live-round:not(.gg54-active) .app #nativeContent {
+  padding-bottom: calc(var(--gg-live-round-clearance) + 64px) !important;
+  scroll-padding-bottom: calc(var(--gg-live-round-clearance) + 64px) !important;
 }
