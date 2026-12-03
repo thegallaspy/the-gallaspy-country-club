@@ -135,11 +135,10 @@ function init(){
  const teeArt=()=>{
   const turf=el('div','gg41-turf gg43-tee-art');turf.setAttribute('aria-hidden','true');
   const scene=el('img','gg43-tee-scene');scene.src='./assets/gallaspy-tee-platform.svg';scene.alt='';
-  const mark=el('img','gg43-tee-mark');mark.src='./assets/falcon-G.png';mark.alt='';
-  turf.append(scene,mark);
+  turf.append(scene);
   // Use the photographic asset only after it loads; retain original official-mark fallback.
   // Never display a generated approximation of the club mark.
-  mark.hidden=true;
+  const grass=el('div','gg-ref-photo-grass');const tee=el('span','gg-ref-wood-tee');const texture=new Image();texture.onload=()=>{turf.append(grass,tee);turf.classList.add('gg-ref-grass-ready');};texture.src='./assets/3d/turf-tee-hero.png';
   const ball=el('img','gg-unbranded-hero-ball');ball.alt='';ball.src='./assets/3d/golf-ball-slider-thumb.png';
   ball.onload=()=>{turf.classList.add('gg-unbranded-turf');turf.append(ball);};
   // The original scene remains the fallback; the plain photographic ball covers its ball.
@@ -258,7 +257,7 @@ function init(){
     back.append(el('h3','','Event information'));
     if(view==='overview'){for(const term of ['sponsor','vendor','visitor']){const original=[...($('ggHomeCompete')?.querySelectorAll('button')||[])].find(b=>b.textContent.toLowerCase().includes(term));if(original)back.append(button('gg41-info-link',original.textContent,()=>original.click()));}}
     else back.append(el('p','','Explore official event details for participation and guest information.'),button('gg41-info-link','View official event →',()=>openEvent(view)));
-    const faces=el('div','gg412-major-faces');faces.append(front,back);card.append(faces,flip);front.classList.add('gg412-tappable');front.addEventListener('click',e=>{if(!e.target.closest('button,a'))openEvent(view);});majors.append(card);
+    const faces=el('div','gg412-major-faces');faces.append(front,back);card.append(faces,flip);front.classList.add('gg412-tappable');front.addEventListener('click',e=>{if(!e.target.closest('button,a'))flip.click();});majors.append(card);
    }choose(mode);
   }
  }
@@ -329,7 +328,7 @@ function init(){
    'Forest Green':'forest-green-falcon-mens-polo.webp',
    White:'white-falcon-mens-polo.webp'
   };
-  const localPolo='./assets/gallaspy-events/'+poloImages.Navy;
+  const localPolo='./assets/gallaspy-events/'+poloImages.Navy; if(image){image.classList.add('gg-ref-floating-polo');const stage=el('span','gg-ref-orbit');stage.setAttribute('aria-hidden','true');image.after(stage);}
   if(image)image.src=localPolo;
   const swatches=el('div','gg41-swatches'),price=el('p','gg41-mono gg41-price');swatches.setAttribute('role','group');swatches.setAttribute('aria-label','Featured polo color');if(cta)cta.before(price,swatches);
   fetch('./data/apparel-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{const products=(data.products||[]).filter(p=>p.collection==='men'&&p.mark==='Falcon'&&p.name==='Falcon Performance Polo'&&typeof p.image==='string'&&p.image.startsWith('/images/'));if(!products.length)return;for(const category of categories?.querySelectorAll('[data-shop-landing-category]')||[]){const count=(data.products||[]).filter(p=>p.collection===category.dataset.shopLandingCategory).length;const copy=q('.gg-collection-copy',category);if(copy&&count){const label=q('small',copy)||el('small');label.textContent=count+' ITEMS';if(!label.parentElement)copy.append(label);}}let featured;const quickAdd=button('gg415-quick-add','Quick add →',()=>{if(featured&&window.gallaspyShopCatalog?.open(featured.slug)){landing.hidden=true;$('nativeShopCatalog').hidden=false;$('nativeShopDetail')?.scrollIntoView({block:'start'});$('nativeShopSize')?.focus({preventScroll:true});}});cta?.after(quickAdd);const select=p=>{featured=p;if(image){const url=poloImages[p.color]?'./assets/gallaspy-events/'+poloImages[p.color]:'https://thegallaspy.com'+p.image;const preloader=new Image();preloader.onload=()=>{if(featured!==p)return;image.src=url;image.alt=p.name+' · '+p.color;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&image.animate){image.getAnimations?.().forEach(a=>a.cancel());image.animate([{opacity:.35},{opacity:1}],{duration:240,easing:'ease-out'});}};preloader.onerror=()=>{if(featured===p){image.alt=p.name+' · '+p.color+' — image unavailable';image.removeAttribute('src');}};preloader.src=url;}if(heading)heading.textContent=p.name;price.textContent=p.price+' · '+p.color;for(const b of swatches.children)b.setAttribute('aria-pressed',String(b.dataset.color===p.color));};for(const p of products){const b=button('gg41-swatch','',()=>{lightImpact();select(p);});b.dataset.color=p.color;b.setAttribute('aria-label',p.color);b.style.setProperty('--swatch',({'Navy':'#0b1221','Forest Green':'#185a37','White':'#fff'})[p.color]||'#aaa');swatches.append(b);}select(products.find(p=>p.color==='Navy')||products[0]);}).catch(()=>{swatches.hidden=true;price.hidden=true;});
