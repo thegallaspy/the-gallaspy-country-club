@@ -125,7 +125,7 @@ dialog.append(header,body,launch);document.body.append(dialog);
 dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault();});dialog.addEventListener('close',()=>{generation++;});
 window.addEventListener('gallaspy:personal-storage-changed',()=>{generation++;if(dialog.open)dialog.close();owner=null;});
 window.gallaspyFirstTee={async open(prefill=''){if(dialog.open||busy)return;const token=await window.gallaspyAuth?.getCheckoutAccessToken?.();owner=tokenOwner(token||'');if(!owner||!window.gallaspyGolfStorage?.available()){window.showNativeScreen?.('my-gallaspy');return;}generation++;details.open=false;count=18;format='stroke';guestRows=[];carry=true;validation=false;autoPress=false;resetCourse();results.replaceChildren();search.value=prefill;manual.value=prefill;status.textContent='Choose your course or enter manual details.';mark(gameRow,gameRow.firstChild);renderPlayers();renderSettings();dialog.showModal();if(prefill)void find(prefill);}};
-const hud=el('p','gg56-game-hud');const form=$('playScorecard');form?.querySelector('.gg-round-toolbar')?.after(hud);
+const hud=el('p','gg56-game-hud');const form=$('playScorecard');form?.querySelector('.gg-tour-extras')?.append(hud);
 function syncHud(){let d;try{d=JSON.parse(window.gallaspyGolfStorage.getItem('gallaspy-golf-draft-v1'));}catch{}const b=d?.briefing;hud.hidden=!b;if(b)hud.textContent=({stroke:'Stroke Play',skins:'Skins setup',nassau:'Nassau setup'})[b.format]+' · '+(1+(b.guests?.length||0))+' listed golfer(s) · Personal scoring only';}
 for(const event of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed'])window.addEventListener(event,syncHud);syncHud();
 })();

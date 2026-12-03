@@ -1903,3 +1903,14 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #gallaspyRulesCo
   color: #0B1320 !important;
   -webkit-text-fill-color: #0B1320 !important;
 }
+
+/* Keep the score and hole navigation in the first viewport. */
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-stamp-copy > small:first-child,
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-stamp-copy > [hidden] {
+  display: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gallaspy-hole-navigation button {
+  padding-block: 6px !important;
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+}
