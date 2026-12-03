@@ -1725,3 +1725,43 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg4-play-prefer
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail .gg-v532-primary-buy{grid-row:8!important;align-self:start!important;justify-self:stretch!important;max-width:100%!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail .gg-polish-explore{grid-row:9!important;align-self:start!important;justify-self:stretch!important;max-width:100%!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail .gg-ref-floating-polo{object-fit:contain!important}
+
+/* V5.34: compact active scoring; retain existing controls and storage. */
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active{padding:6px!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active>.intro-label,html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active>h3{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gallaspy-scoreboard{padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;min-width:0!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-stamp{padding:8px 10px!important;margin:4px 0!important;gap:6px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-stamp-copy{gap:2px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-ribbon{margin:4px 0!important;padding:5px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gallaspy-hole-editor{padding:8px!important;gap:4px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active #scoreboardHoleLabel,html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gallaspy-hole-par{font-size:14px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active #ggHoleJumper.gg-tour-ruler{padding:2px 0 7px!important;scroll-snap-type:x proximity}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gallaspy-score-controls{grid-template-columns:48px minmax(0,1fr) 48px!important;gap:6px!important;max-width:250px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gallaspy-score-controls button:not(.gg-tour-dial){width:48px!important;height:48px!important;min-height:48px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gallaspy-score-controls button.gg-tour-dial{width:88px!important;height:88px!important;min-height:88px!important;justify-self:center!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-dial #scoreboardSelectedScore{font-size:34px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active #ggStrokeReceipt{font-size:11px!important;line-height:1.3!important;margin:0!important;text-align:center!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active #ggStrokeReceipt:empty{display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg55-stats{padding:0!important;gap:4px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-target-pad{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-green{gap:4px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-fairway,html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-gir{padding:0!important;background:transparent!important;border:0!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg55-stat-group:not([hidden]){display:grid!important;grid-template-columns:minmax(54px,.65fr) minmax(0,2fr)!important;align-items:center!important;gap:5px!important;margin:0!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg55-stat-label{font-size:11px!important;line-height:1.2!important;margin:0!important;overflow-wrap:normal!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg55-stat-row,html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-fairway .gg55-stat-row,html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-green .gg55-stat-row{display:grid!important;grid-template-columns:repeat(3,minmax(44px,1fr))!important;grid-auto-flow:row!important;gap:3px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-green .gg55-stat-group:last-child .gg55-stat-row{grid-template-columns:repeat(4,minmax(44px,1fr))!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg55-stat-button{min-height:44px!important;min-width:44px!important;width:100%!important;padding:2px!important;font-size:11px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg55-summary,html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg55-feedback{margin:0!important;font-size:10px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gallaspy-hole-navigation{gap:6px!important;margin:0!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gallaspy-hole-navigation button{min-height:44px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-extras{margin:6px 0!important;padding:0 10px!important;background:#fff!important;color:#0B192C!important;border:1px solid #d8e1e7!important;border-radius:12px!important;min-width:0!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-extras>summary{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:44px!important;color:#0B192C!important;-webkit-text-fill-color:#0B192C!important;font:700 13px/1.3 var(--display)!important;list-style:none!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-extras>summary::-webkit-details-marker{display:none}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-extras>summary::after{content:'+'}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-extras[open]>summary::after{content:'−'}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-extras:not([open])>:not(summary){display:none!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-sign{margin:4px 0!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .play-actions{margin:4px 0!important;gap:6px!important}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active #playDiscardDraft{min-height:44px!important;padding:6px!important;font-size:12px!important}
+@media(max-width:360px){html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg55-stat-group:not([hidden]){grid-template-columns:1fr!important}}
+html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v534-active.gg-round-day .gg-tour-extras,html body[data-gg41][data-gg4].gg-sunlight-v530 #nativeContent #playScorecard[data-gg-tour].gg-v534-active .gg-tour-extras{background:#fff!important;border:2px solid #0B192C!important}
