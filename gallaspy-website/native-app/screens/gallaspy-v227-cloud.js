@@ -100,6 +100,43 @@
     return result;
   }
 
+  // A signed scorecard is explicitly owned by the golfer completing the gesture.
+  // Use the existing verified legacy import contract and the same persisted IDs as manual imports.
+  // The caller must capture the storage session before completing the local round.
+  const pendingSigned = new Map();
+  async function syncSignedRound(roundId, access) {
+    if (!access?.owner || typeof roundId !== "string" || !roundId) throw new Error("Sign in to synchronize your scorecard.");
+    const key = access.owner + ":" + roundId;
+    if (pendingSigned.has(key)) return pendingSigned.get(key);
+    const operation = (async () => {
+      const local = JSON.parse(access.getItem(LOCAL_KEY) || "[]");
+      const round = Array.isArray(local) ? local.find(r => r?.id === roundId) : null;
+      if (!valid(round)) throw new Error("Completed personal scorecard unavailable.");
+      const accessToken = await token();
+      access.getItem(LOCAL_KEY);
+      const verified = await request("/history?offset=0", accessToken);
+      if (typeof verified.account_id !== "string" || verified.account_id.toLowerCase() !== access.owner) throw new Error("Account changed. Synchronization cancelled.");
+      const raw = JSON.parse(access.getItem(IMPORT_KEY) || "{}");
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new Error("Cloud import identity unavailable.");
+      if (!raw[key]) {
+        raw[key] = { operation_id: uuid(), round_id: uuid(), device_id: uuid() };
+        access.setItem(IMPORT_KEY, JSON.stringify(raw));
+      }
+      access.getItem(LOCAL_KEY);
+      const result = await request("/import", accessToken, {
+        contract_version: 1,
+        ...raw[key],
+        ownership_confirmed: true,
+        payload: {id:round.id,course:round.course.trim(),date:round.date,holeCount:round.holeCount??18,pars:round.pars,scores:round.scores}
+      });
+      access.getItem(LOCAL_KEY);
+      return result;
+    })();
+    pendingSigned.set(key, operation);
+    try { return await operation; } finally { pendingSigned.delete(key); }
+  }
+  window.gallaspyScorecardCloud = Object.freeze({ syncSignedRound });
+
   function initialize() {
     const golf = $("myRecentRounds")?.closest(".my-panel");
 
