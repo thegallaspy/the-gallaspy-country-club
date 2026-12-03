@@ -309,9 +309,9 @@ function init(){
   const daily=q('.gg-schedule-list',hub), next=q('.gg319-next',hub), heading=q('.gg-schedule-heading',hub), upcoming=q('.gg-schedule-upcoming',hub);
   if(daily&&heading){
    const tabs=el('div','gg41-segments'),majors=el('section','gg41-majors');majors.hidden=true;
-   let mode='daily';const choose=v=>{mode=v;daily.hidden=v!=='daily';majors.hidden=false;majorsTitle.hidden=false;if(upcoming)upcoming.classList.toggle('gg41-schedule-suppressed',v==='majors');d.setAttribute('aria-pressed',String(v==='daily'));m.setAttribute('aria-pressed',String(v==='majors'));if(next)next.classList.add('gg41-schedule-suppressed');if(v==='daily')loadTickets();};
+   let mode='daily';const choose=v=>{mode=v;daily.hidden=v!=='daily';majors.hidden=v!=='majors';majorsTitle.hidden=v!=='majors';if(upcoming)upcoming.classList.toggle('gg41-schedule-suppressed',v==='majors');d.setAttribute('aria-pressed',String(v==='daily'));m.setAttribute('aria-pressed',String(v==='majors'));if(next)next.classList.add('gg41-schedule-suppressed');if(v==='daily')loadTickets();};
    const tickets=el('section','gg412-tickets');tickets.append(el('h3','','Upcoming club rounds'));const ticketList=el('div','gg412-ticket-list');tickets.append(ticketList);
-   const host=q('[data-gg-schedule-action=host]',daily);if(host){
+   const host=q('[data-gg-schedule-action=host]',daily);if(host){host.classList.add('gg-compact-host');
     const copy=q('.gg-schedule-copy',host);if(copy)copy.replaceChildren(el('strong','','+ Host a round (+200 PTS)'));
     host.setAttribute('aria-label','Host a round. Earn 200 points after approved verified completion.');
     const actions=el('div','gg415-schedule-actions');
@@ -329,7 +329,7 @@ function init(){
     const img=el('img');img.src='./assets/gallaspy-events/'+asset;img.alt='';front.append(img,el('h3','',name),el('p','gg41-mono',date),button('gg41-primary','Explore event →',()=>openEvent(view)));
     const flip=button('gg41-flip','Event information ↻',()=>{const showing=!card.classList.contains('gg41-flipped');front.inert=showing;back.inert=!showing;front.setAttribute('aria-hidden',String(showing));back.setAttribute('aria-hidden',String(!showing));flip.setAttribute('aria-expanded',String(showing));flip.textContent=showing?'Return to event ↻':'Event information ↻';card.classList.toggle('gg41-flipped',showing);});flip.setAttribute('aria-expanded','false');
     back.append(el('h3','','Event information'));
-    if(view==='overview'){for(const term of ['sponsor','vendor','visitor']){const original=[...($('ggHomeCompete')?.querySelectorAll('button')||[])].find(b=>b.textContent.toLowerCase().includes(term));if(original)back.append(button('gg41-info-link',original.textContent,()=>original.click()));}}
+    if(view==='overview'){for(const [target,label] of [['championship','Player registration & rules'],['sponsors','Sponsorship'],['vendors','Vendor opportunities'],['visitors','Visitor information']])back.append(button('gg41-info-link',label,()=>openEvent(target)));}
     else back.append(el('p','','Explore official event details for participation and guest information.'),button('gg41-info-link','View official event →',()=>openEvent(view)));
     const faces=el('div','gg412-major-faces');faces.append(front,back);card.append(faces,flip);front.classList.add('gg412-tappable');front.addEventListener('click',e=>{if(!e.target.closest('button,a'))flip.click();});majors.append(card);
    }choose(mode);
@@ -360,6 +360,7 @@ function init(){
  }
  const tracerScreen=$('playShotTracer');if(tracerScreen)tracerScreen.classList.add('gg-compact-tracer');
  const settings=$('myOpenSettings');if(settings){settings.textContent='⚙';settings.setAttribute('aria-label','Open player settings');}
+ const playerIdentity=$('myPlayerIdentity');if(playerIdentity)playerIdentity.classList.add('gg-compact-identity');const setup=q('.gg322-setup');if(setup)setup.classList.add('gg-compact-setup');
  const directory=$('myDashboardNavigation'),intro=$('myClubhouseIntro');
  if(directory&&intro){
   directory.classList.add('gg414-bento-directory');
