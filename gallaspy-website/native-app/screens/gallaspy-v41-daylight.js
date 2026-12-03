@@ -289,7 +289,7 @@ function init(){
     b.append(el('small','gg43-preview-label','Illustrative flight path'));
    }grid.append(b);}
   const carry=el('section','gg41-carry');carry.append(el('h3','','Club gapping'));const rail=el('div','gg41-carry-rail');rail.tabIndex=0;rail.setAttribute('aria-label','Saved club carry distances');const carryHeading=q('h3',carry);const calibrate=button('gg-ref-calibrate','Calibrate clubs →',openBag);carryHeading?.after(calibrate);carry.append(rail);grid.after(carry);
-  function renderCarry(){const bag=window.gallaspyCarry?.bag?.()||{};rail.replaceChildren();for(const club of ['DR','3W','5I','6I','7I','8I','9I','PW','56°','PT']){if(!Number.isFinite(bag[club])||bag[club]<=0)continue;const card=el('div','gg41-club');const names={DR:'Driver','3W':'3 Wood','5I':'5 Iron','6I':'6 Iron','7I':'7 Iron','8I':'8 Iron','9I':'9 Iron',PW:'Pitching Wedge','56°':'Sand Wedge',PT:'Putter'};card.append(el('small','',club),el('span','',names[club]||club),el('strong','gg41-mono',bag[club]+' yd'));rail.append(card);}const setup=button('gg-ref-bag-setup',rail.children.length?'Edit My Bag →':'Set up My Bag →',openBag);rail.append(setup);}
+  function renderCarry(){const bag=window.gallaspyCarry?.bag?.()||{};rail.replaceChildren();for(const club of ['DR','3W','5I','6I','7I','8I','9I','PW','56°','PT']){if(!Number.isFinite(bag[club])||bag[club]<=0)continue;const card=el('div','gg41-club');const names={DR:'Driver','3W':'3 Wood','5I':'5 Iron','6I':'6 Iron','7I':'7 Iron','8I':'8 Iron','9I':'9 Iron',PW:'Pitching Wedge','56°':'Sand Wedge',PT:'Putter'};card.append(el('small','',club),el('span','',names[club]||club),el('strong','gg41-mono',bag[club]+' yd'));rail.append(card);}const hasClubs=rail.children.length>0;calibrate.textContent=hasClubs?'Edit My Bag →':'Set up My Bag →';if(!hasClubs)rail.append(el('small','gg-compact-carry-empty','Add your carry distances for personalized club suggestions.'));}
   renderCarry();window.addEventListener('gallaspy:practice-changed',renderCarry);window.addEventListener('gallaspy:auth-changed',renderCarry);
  }
  if(hub){
@@ -332,6 +332,21 @@ function init(){
   nav.append(shortcuts);
   for(const b of nav.querySelectorAll(':scope > button'))if((/^(Host (your own |a )?round|Find a round|Gallaspy rounds|My rounds|Calendar|Championship I|The Gallaspy Cup|My progress)$/i.test((q('span:not(.ng4-icon)',b)?.textContent||[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')).trim())||['playFoursomes','playClubRounds','playGolfCalendar','playProgressSection'].includes(b.dataset.playTarget)))b.classList.add('gg414-retired');
  }
+ // Keep native form controls and existing click listeners; group fields for compact mobile entry.
+ const caddieScreen=$('nativeAiCaddieScreen'), caddieBack=$('caddieBackHome');
+ if(caddieBack){caddieBack.textContent='←';caddieBack.setAttribute('aria-label','Back');}
+ if(caddieScreen){
+  caddieScreen.classList.add('gg-compact-caddie');
+  const fields=['caddieDistance','caddieLie','caddieWind'].map(id=>({input:$(id),label:q('label[for="'+id+'"]',caddieScreen)}));
+  const parent=fields[0].input?.parentElement;
+  if(parent&&fields.every(({input,label})=>input?.parentElement===parent&&label?.parentElement===parent)){
+   const grid=el('div','gg-compact-caddie-fields');
+   fields[0].label.before(grid);
+   for(const {input,label} of fields){const field=el('div','gg-compact-caddie-field');field.append(label,input);grid.append(field);}
+  }
+ }
+ const tracerScreen=$('playShotTracer');if(tracerScreen)tracerScreen.classList.add('gg-compact-tracer');
+ const settings=$('myOpenSettings');if(settings){settings.textContent='⚙';settings.setAttribute('aria-label','Open player settings');}
  const directory=$('myDashboardNavigation'),intro=$('myClubhouseIntro');
  if(directory&&intro){
   directory.classList.add('gg414-bento-directory');
