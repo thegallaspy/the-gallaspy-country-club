@@ -512,3 +512,31 @@ function start(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
+
+/* V5.30: additive surface effects; no navigation, storage or action mutations. */
+(() => {
+'use strict';
+const assets=['./assets/falcon-G.png',...['ai-caddie-hero','my-bag-clubs','golf-passport-crest','practice-launch-monitor','flight-log-trophy','clubhouse-turf-tee','clubhouse-tee-ball','clubhouse-driver'].map(n=>'./assets/3d/'+n+'.png')];
+const cache=[];
+function preload(){
+ for(const src of assets){const img=new Image();img.decoding='async';img.src=src;cache.push(img);if(img.decode)img.decode().catch(()=>{});}
+}
+const selector='#nativeContent :is(.gg41-bento>button,.gg414-tile,.gg415-swatch,.gg-major-row-v528,.gg-compact-register,.gg-compact-portal,.gg-state-round-lead,.gg-compact-host,.gg415-quick-add,.gg-polish-explore,.gg41-segments>button,.gg23-tabs>button,.gg412-key-action,.native-shop-bag-trigger,.native-shop-product),.tabbar button.tab';
+const target=e=>e.target instanceof Element?e.target.closest(selector):null;
+const active=new Map();
+const clear=id=>{const b=active.get(id);if(b){b.classList.remove('gg-tactile-down');active.delete(id);}};
+document.addEventListener('pointerdown',e=>{const b=target(e);if(!b||b.disabled||b.closest('[aria-disabled=true],.gg-strike-hero')||e.button!==0)return;clear(e.pointerId);active.set(e.pointerId,b);b.classList.add('gg-tactile-down');},{passive:true,capture:true});
+for(const type of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,e=>clear(e.pointerId),true);
+document.addEventListener('scroll',()=>{for(const id of active.keys())clear(id);},{passive:true,capture:true});
+window.addEventListener('blur',()=>{for(const id of active.keys())clear(id);});
+let last=0;
+document.addEventListener('click',e=>{const b=target(e);if(!e.isTrusted||!b||b.disabled||b.closest('[aria-disabled=true],.gg-strike-hero')||performance.now()-last<100)return;last=performance.now();try{Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({style:'LIGHT'})).catch(()=>{});}catch{}},{capture:true,passive:true});
+function init(){
+ preload();
+ const coin=document.querySelector('.topbar .gg41-coin'),credential=document.getElementById('myPlayerIdentity');
+ for(const node of [coin,credential])if(node&&!node.querySelector(':scope > .gg-metal-sheen-v530')){const sheen=document.createElement('span');sheen.className='gg-metal-sheen-v530';sheen.setAttribute('aria-hidden','true');node.append(sheen);}
+ const sun=document.querySelector('#playScorecard .gg-round-mode');
+ if(sun){const sync=()=>document.body.classList.toggle('gg-sunlight-v530',sun.getAttribute('aria-pressed')==='true');new MutationObserver(sync).observe(sun,{attributes:true,attributeFilter:['aria-pressed']});sync();}
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
