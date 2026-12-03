@@ -174,6 +174,8 @@ function init(){
   const shadow=el('span','gg-strike-shadow');const trace=document.createElementNS('http://www.w3.org/2000/svg','svg');trace.classList.add('gg-strike-trace');trace.setAttribute('aria-hidden','true');const line=document.createElementNS(trace.namespaceURI,'path');trace.append(line);
   const ballMotion=el('span','gg-strike-ball-motion');ballMotion.append(ball);art.append(turf,shadow,ballMotion);tee.append(trace);
   let pointer=null,x=0,y=0,progress=0,locked=false,dragged=false,ignoreClickUntil=0,animations=[],generation=0;
+  const diagnostic=el('p','gg-swing-diagnostic','SWING TEST 5.23.3 · READY');diagnostic.style.cssText='font:600 10px/1.3 monospace;color:#185a37;text-align:center;margin:2px 0;position:relative;z-index:30;pointer-events:none;';tee.after(diagnostic);
+  const report=message=>{diagnostic.textContent='SWING TEST 5.23.3 · '+message;};
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const maxAngle=38,threshold=.65,pullDistance=()=>Math.max(32,Math.min(54,tee.clientWidth*.14));
   const transform=(a=0,b=0,angle=0)=>'translate('+a+'px,'+b+'px) rotate('+angle+'deg)';
@@ -188,13 +190,13 @@ function init(){
    handle.style.setProperty('--gg-swing-left',(desiredX-trackRect.left-w*.04)+'px');
    handle.style.setProperty('--gg-swing-top',(desiredY-trackRect.top-h*.57)+'px');
   }
-  const draw=()=>{clubMotion.style.transform=pose(progress);label.style.opacity=String(1-progress*.6);};
+  const draw=()=>{clubMotion.style.setProperty('transform',pose(progress),'important');label.style.opacity=String(1-progress*.6);report('PULL '+Math.round(progress*100)+'% · '+Math.round(maxAngle*progress)+'°');};
   function release(){const id=pointer;pointer=null;if(typeof id==='number'&&handle.hasPointerCapture?.(id))handle.releasePointerCapture(id);}
   function reset(){generation++;touchId=null;release();for(const a of animations)a.cancel();animations=[];progress=0;locked=false;dragged=false;handle.style.transform='';clubMotion.style.transform='';label.style.opacity='';handle.removeAttribute('aria-disabled');tee.classList.remove('gg-strike-dragging','gg-strike-playing');line.removeAttribute('d');place();}
   function abort(){if(locked)return;release();progress=0;dragged=false;tee.classList.remove('gg-strike-dragging');draw();place();}
   async function launch(automatic=false){
    if(locked||(performance.now()<ignoreClickUntil&&pointer===null))return;
-   locked=true;const token=++generation;release();handle.setAttribute('aria-disabled','true');tee.classList.remove('gg-strike-dragging');tee.classList.add('gg-strike-playing');label.style.opacity='.25';
+   locked=true;report('STRIKE');const token=++generation;release();handle.setAttribute('aria-disabled','true');tee.classList.remove('gg-strike-dragging');tee.classList.add('gg-strike-playing');label.style.opacity='.25';
    try{
     if(reduced()||typeof clubMotion.animate!=='function'){
      lightImpact();if(typeof ballMotion.animate==='function')await animate(ballMotion,[{opacity:1},{opacity:.12}],{duration:120,fill:'forwards'});else await new Promise(resolve=>setTimeout(resolve,120));
@@ -203,7 +205,7 @@ function init(){
      // Measure the unrotated frame without changing the on-screen frame between paints.
      const initial=pose(progress);
      for(const a of animations)a.cancel();animations=[];
-     clubMotion.style.transform='none';
+     clubMotion.style.removeProperty('transform');clubMotion.style.transform='none';
      const face=(driver.hidden?fallback:driver).getBoundingClientRect(),b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect();
      const mirror=driver.hidden||driver.dataset.mirrorFallback;
      const ax=mirror ? .06 : .04,ay=mirror ? .69 : .57;
@@ -211,7 +213,7 @@ function init(){
      clubMotion.style.transform=initial;
      await animate(clubMotion,[{transform:initial},{transform:transform(dx,dy,0)}],{duration:190,easing:'cubic-bezier(.5,.04,.8,.45)',fill:'forwards'});
      if(token!==generation)return;
-     lightImpact();
+     report('IMPACT');lightImpact();
      const fx=-Math.max(12,b.left-r.left-10),fy=-Math.min(92,Math.max(32,b.top-r.top+30));
      const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;
      trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx*.42)+' '+(by+fy*1.4)+' '+(bx+fx)+' '+(by+fy));line.setAttribute('pathLength','1');
@@ -222,21 +224,21 @@ function init(){
       animate(line,[{strokeDashoffset:1,opacity:1},{strokeDashoffset:0,opacity:1,offset:.7},{strokeDashoffset:0,opacity:0}],{duration:420,fill:'forwards'})
      ]);
     }
-    if(token===generation)await Promise.resolve(startRound());
-   }catch(error){console.warn('Tee-off action unavailable',error);}finally{if(token===generation){reset();ignoreClickUntil=performance.now()+500;}}
+    if(token===generation){report('OPENING ROUND');await Promise.resolve(startRound());}
+   }catch(error){report('ERROR '+String(error?.message||error).slice(0,90));console.warn('Tee-off action unavailable',error);}finally{if(token===generation){reset();ignoreClickUntil=performance.now()+500;}}
   }
   // iOS uses an explicit touch stream. Capture on the document so a moving
   // artwork or WebKit's implicit pointer capture cannot interrupt the drag.
-  const hit=(cx,cy)=>{const r=handle.getBoundingClientRect();return r.width>0&&r.height>0&&cx>=r.left-8&&cx<=r.right+8&&cy>=r.top-8&&cy<=r.bottom+8;};
-  function begin(id,cx,cy){if(locked||pointer!==null||performance.now()<ignoreClickUntil)return false;pointer=id;x=cx;y=cy;dragged=false;progress=0;return true;}
+  const hit=(cx,cy)=>{const r=clubMotion.getBoundingClientRect();return r.width>0&&r.height>0&&cx>=r.left-16&&cx<=r.right+16&&cy>=r.top-16&&cy<=r.bottom+16;};
+  function begin(id,cx,cy){if(locked||pointer!==null||performance.now()<ignoreClickUntil)return false;pointer=id;x=cx;y=cy;dragged=false;progress=0;report('GRAB '+Math.round(cx)+','+Math.round(cy));return true;}
   function move(cx,cy){const dx=cx-x,dy=cy-y;if(!dragged){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){abort();return false;}if(Math.abs(dx)<5)return false;dragged=true;tee.classList.add('gg-strike-dragging');}progress=Math.max(0,Math.min(1,dx/pullDistance()));draw();return true;}
   function finish(cx,cy){if(dragged){progress=Math.max(0,Math.min(1,(cx-x)/pullDistance()));draw();if(progress>=threshold){void launch();return;}}else if(Math.abs(cx-x)<7&&Math.abs(cy-y)<7){void launch(true);return;}ignoreClickUntil=performance.now()+350;abort();}
   let touchId=null;
   const visible=()=>!home.hidden&&!tee.hidden&&tee.getClientRects().length>0;
-  document.addEventListener('touchstart',e=>{if(!visible()||e.touches.length!==1||touchId!==null)return;const t=e.changedTouches[0];if(!t||!hit(t.clientX,t.clientY))return;if(begin('touch',t.clientX,t.clientY))touchId=t.identifier;},{capture:true,passive:true});
+  document.addEventListener('touchstart',e=>{if(!visible()||e.touches.length!==1||touchId!==null)return;const t=e.changedTouches[0];if(!t)return;const bounds=tee.getBoundingClientRect();if(!hit(t.clientX,t.clientY)){if(t.clientY>=bounds.top&&t.clientY<=bounds.bottom)report('TOUCH OUTSIDE CLUB');return;}if(begin('touch',t.clientX,t.clientY))touchId=t.identifier;},{capture:true,passive:true});
   document.addEventListener('touchmove',e=>{if(pointer!=='touch'||touchId===null)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===touchId);if(!t)return;if(move(t.clientX,t.clientY)&&e.cancelable)e.preventDefault();if(pointer===null)touchId=null;},{capture:true,passive:false});
   document.addEventListener('touchend',e=>{if(touchId===null)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===touchId);if(!t)return;touchId=null;if(pointer==='touch'){if(e.cancelable)e.preventDefault();finish(t.clientX,t.clientY);}},{capture:true,passive:false});
-  document.addEventListener('touchcancel',()=>{if(pointer==='touch')abort();touchId=null;},{capture:true,passive:true});
+  document.addEventListener('touchcancel',()=>{if(pointer==='touch'){abort();report('TOUCH CANCELLED');}touchId=null;},{capture:true,passive:true});
   document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!visible()||e.button!==0||!hit(e.clientX,e.clientY))return;begin(e.pointerId,e.clientX,e.clientY);},true);
   document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&pointer===e.pointerId)move(e.clientX,e.clientY);},true);
   document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'&&pointer===e.pointerId)finish(e.clientX,e.clientY);},true);
