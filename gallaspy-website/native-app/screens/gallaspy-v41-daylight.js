@@ -166,39 +166,39 @@ function init(){
   const driver=el('img','gg-strike-image');driver.alt='';
   const fallback=el('span','gg-strike-fallback');fallback.setAttribute('aria-hidden','true');
   fallback.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="ggDriverMetal" x2="0" y2="1"><stop stop-color="#aab7c5"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#536273"/></linearGradient></defs><path d="M18 5L65 69" stroke="#172638" stroke-width="7" stroke-linecap="round"/><path d="M43 63Q68 49 87 65L91 83Q76 97 47 87Q34 78 43 63" fill="#101d2d" stroke="#8194a5" stroke-width="2"/><path d="M81 62Q93 67 92 83L83 88Z" fill="url(#ggDriverMetal)"/></svg>';
-  driver.hidden=true;driver.addEventListener('load',()=>{driver.hidden=false;fallback.hidden=true;});driver.addEventListener('error',()=>{driver.hidden=true;fallback.hidden=false;});driver.src='./assets/3d/clubhouse-driver.png';
-  handle.append(fallback,driver);track.append(label,handle);tee.append(track);hero.after(tee);
+  driver.hidden=true;driver.addEventListener('load',()=>{driver.hidden=false;fallback.hidden=true;});driver.addEventListener('error',()=>{driver.hidden=true;fallback.hidden=false;});driver.src='./assets/3d/clubhouse-driver-left.png';
+  const clubMotion=el('span','gg-strike-club-motion');clubMotion.append(fallback,driver);handle.append(clubMotion);track.append(label,handle);tee.append(track);hero.after(tee);
   const ball=el('img','gg-strike-ball');ball.alt='';ball.addEventListener('error',()=>{if(!ball.dataset.fallback){ball.dataset.fallback='1';ball.src='./assets/3d/golf-ball-slider-thumb.png';}});ball.src='./assets/3d/clubhouse-tee-ball.png';
   const turf=el('img','gg-strike-turf');turf.alt='';turf.hidden=true;
   turf.addEventListener('load',()=>{turf.hidden=false;art.classList.add('gg-strike-custom-turf');});turf.src='./assets/3d/clubhouse-turf-tee.png';
   const shadow=el('span','gg-strike-shadow');const trace=document.createElementNS('http://www.w3.org/2000/svg','svg');trace.classList.add('gg-strike-trace');trace.setAttribute('aria-hidden','true');const line=document.createElementNS(trace.namespaceURI,'path');trace.append(line);
-  art.append(turf,shadow,ball);tee.append(trace);
+  const ballMotion=el('span','gg-strike-ball-motion');ballMotion.append(ball);art.append(turf,shadow,ballMotion);tee.append(trace);
   let pointer=null,x=0,y=0,progress=0,locked=false,dragged=false,ignoreClickUntil=0,animations=[],generation=0;
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
   const travel=()=>Math.max(1,track.clientWidth-handle.offsetWidth);
   const animate=(node,frames,options)=>{const a=node.animate(frames,options);animations.push(a);return a.finished.catch(()=>{});};
   const draw=()=>{handle.style.transform='translate('+progress*travel()+'px,'+(dragged&&progress>0?-3:0)+'px)';};
-  function reset(){generation++;release();for(const a of animations)a.cancel();animations=[];pointer=null;progress=0;locked=false;dragged=false;handle.style.transform='';handle.removeAttribute('aria-disabled');tee.classList.remove('gg-strike-dragging','gg-strike-playing');line.removeAttribute('d');}
+  function reset(){generation++;release();for(const a of animations)a.cancel();animations=[];pointer=null;progress=0;locked=false;dragged=false;handle.style.transform='';clubMotion.style.transform='';handle.removeAttribute('aria-disabled');tee.classList.remove('gg-strike-dragging','gg-strike-playing');line.removeAttribute('d');}
   function release(){const id=pointer;pointer=null;if(id!==null&&handle.hasPointerCapture?.(id))handle.releasePointerCapture(id);}
   function abort(){if(locked)return;release();progress=0;dragged=false;tee.classList.remove('gg-strike-dragging');draw();}
   async function launch(){
    if(locked||performance.now()<ignoreClickUntil&&pointer===null)return;locked=true;const token=++generation;release();handle.setAttribute('aria-disabled','true');tee.classList.remove('gg-strike-dragging');tee.classList.add('gg-strike-playing');
    try{
-    if(reduced()||typeof handle.animate!=='function'){lightImpact();await new Promise(resolve=>setTimeout(resolve,100));}
+    if(reduced()||typeof handle.animate!=='function'){lightImpact();if(typeof ballMotion.animate==='function')await animate(ballMotion,[{opacity:1},{opacity:.15}],{duration:100,fill:'forwards'});else await new Promise(resolve=>setTimeout(resolve,100));}
     else{
-     const face=(driver.hidden?fallback:driver).getBoundingClientRect(),b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect(),base=progress*travel(),lift=dragged&&progress>0?-3:0;
-     // The cropped driver face is near the right edge, lower half of the artwork.
-     const dx=b.left+b.width*.11-(face.left+face.width*(driver.hidden ? .90 : .94)),dy=b.top+b.height*.71-(face.top+face.height*(driver.hidden ? .79 : .69));
+     const face=(driver.hidden?fallback:driver).getBoundingClientRect(),b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect();
+     // Supplied left-facing face: visible leading edge at roughly 4%, 57% of artwork.
+     const dx=b.left+b.width*.88-(face.left+face.width*(driver.hidden?.10:.04)),dy=b.top+b.height*.72-(face.top+face.height*.57);
      const transform=(a,c)=>'translate('+a+'px,'+c+'px)';
-     await animate(handle,[{transform:transform(base,lift)},{transform:transform(base+dx*.5,lift+dy-14)+' rotate(-12deg)',offset:.55},{transform:transform(base+dx,lift+dy)}],{duration:160,easing:'ease-in-out',fill:'forwards'});
+     await animate(clubMotion,[{transform:transform(0,0)},{transform:transform(dx*.38,dy*.45-12)+' rotate(10deg)',offset:.45},{transform:transform(dx,dy)}],{duration:160,easing:'ease-in-out',fill:'forwards'});
      if(token!==generation)return;
      lightImpact();
-     const fx=Math.max(12,r.right-b.right-5),fy=-Math.min(72,Math.max(20,b.top-r.top+24));
+     const fx=-Math.max(12,b.left-r.left-8),fy=-Math.min(72,Math.max(20,b.top-r.top+24));
      const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;
      trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx*.45)+' '+(by+fy*1.4)+' '+(bx+fx)+' '+(by+fy));line.setAttribute('pathLength','1');
      await Promise.all([
-      animate(handle,[{transform:transform(base+dx,lift+dy)},{transform:transform(base+dx+24,lift+dy-18)+' rotate(12deg)',opacity:.65},{transform:transform(base+dx+38,lift+dy-22)+' rotate(20deg)',opacity:0}],{duration:250,fill:'forwards',easing:'ease-out'}),
-      animate(ball,[{transform:'translate(0,0) scale(1)',opacity:1},{transform:transform(fx*.45,fy*.8)+' scale(.62)',offset:.45},{transform:transform(fx,fy)+' scale(.12)',opacity:0}],{duration:440,fill:'forwards',easing:'ease-out'}),
+      animate(clubMotion,[{transform:transform(dx,dy)},{transform:transform(dx-24,dy-18)+' rotate(-12deg)',opacity:.65},{transform:transform(dx-38,dy-22)+' rotate(-20deg)',opacity:0}],{duration:250,fill:'forwards',easing:'ease-out'}),
+      animate(ballMotion,[{transform:'translate(0,0) scale(1)',opacity:1},{transform:transform(fx*.45,fy*.8)+' scale(.62)',offset:.45},{transform:transform(fx,fy)+' scale(.12)',opacity:0}],{duration:440,fill:'forwards',easing:'ease-out'}),
       animate(shadow,[{opacity:.7},{opacity:0}],{duration:130,fill:'forwards'}),
       animate(line,[{strokeDashoffset:1,opacity:1},{strokeDashoffset:0,opacity:1,offset:.7},{strokeDashoffset:0,opacity:0}],{duration:440,fill:'forwards'})
      ]);
