@@ -363,7 +363,7 @@
 
   function renderPost(post) {
     const article = document.createElement("article");
-    article.className = "home-club-card community-post";
+    article.className = "home-club-card community-post gg-compact-social-post";
 
     const header = document.createElement("div");
     header.className = "community-post-header";
@@ -405,6 +405,11 @@
     const date = document.createElement("p");
     date.className = "community-post-time";
     date.textContent = relativeTime(post.created_at);
+    const created = new Date(post.created_at);
+    if (Number.isFinite(created.getTime())) {
+      date.title = created.toLocaleString();
+      date.setAttribute("aria-label", created.toLocaleString());
+    }
 
     const text = document.createElement("p");
     text.className = "community-post-body";
@@ -525,9 +530,11 @@
     const submitReport = socialButton("Submit report", "gallaspy-social-send");
     reporting.append(reportReason, submitReport);
     const update = () => {
-      like.textContent = `${article.classList.contains("gg415-round-recap") ? "🦅 " : ""}${liked ? "Liked" : "Like"} · ${likesCount}`;
+      like.textContent = `${liked ? "♥" : "♡"} ${likesCount}`;
+      like.setAttribute("aria-label", `${liked ? "Unlike" : "Like"} post, ${likesCount} likes`);
       like.setAttribute("aria-pressed", String(liked));
-      comments.textContent = `💬 Comments · ${commentCount}`;
+      comments.textContent = `Comments · ${commentCount}`;
+      comments.setAttribute("aria-label", `View ${commentCount} comments`);
     };
     update();
     // Keep moderation available without crowding primary engagement buttons.
