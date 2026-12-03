@@ -183,13 +183,15 @@ function init(){
    node.style.setProperty('transform','translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg) scale('+scale+')','important');
    node.style.setProperty('opacity',String(opacity),'important');
   };
-  function pose(t){paint(handle,32*t,-30*t,24*t);label.style.opacity=String(1-t*.5);}
+  function pose(t){paint(handle,24*t,0,-28*t);label.style.opacity=String(1-t*.5);}
   function place(){
    if(busy||gesture||home.hidden||tee.hidden)return;
    const b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect(),w=handle.offsetWidth,h=handle.offsetHeight;
    if(!b.width||!w||!h)return;
-   handle.style.setProperty('left',(b.right+7-r.left-w*.04)+'px','important');
-   handle.style.setProperty('top',(b.top+b.height*.7+8-r.top-h*.57)+'px','important');
+   const face=(driver.hidden?fallback:driver).getBoundingClientRect(),mirror=driver.hidden||driver.dataset.mirrorFallback;
+   const hr=handle.getBoundingClientRect(),ax=face.left-hr.left+face.width*(mirror ? .06 : .04),ay=face.top-hr.top+face.height*(mirror ? .69 : .57);
+   handle.style.setProperty('left',(b.right+7-r.left-ax)+'px','important');
+   handle.style.setProperty('top',(b.top+b.height*.62-r.top-ay)+'px','important');
    handle.style.setProperty('bottom','auto','important');
    surface.style.setProperty('left',Math.max(0,b.left-r.left-10)+'px','important');
    surface.style.setProperty('top',Math.max(0,b.top-r.top-35)+'px','important');
@@ -208,10 +210,11 @@ function init(){
      const mirror=driver.hidden||driver.dataset.mirrorFallback;
      const dx=b.right-2-(face.left+face.width*(mirror ? .06 : .04)),dy=b.top+b.height*.62-(face.top+face.height*(mirror ? .69 : .57));
      pose(from);
-     if(!await tween(200,t=>{const k=t*t;paint(handle,32*from*(1-k)+dx*k,-30*from*(1-k)+dy*k,24*from*(1-k));},token))return;
+     if(!await tween(200,t=>{const k=t*t;paint(handle,24*from*(1-k)+dx*k,dy*k,-28*from*(1-k));},token))return;
+     if(!await tween(50,()=>paint(handle,dx,dy),token))return;
      lightImpact();const fx=-Math.min(125,Math.max(30,b.left-r.left-8)),fy=-90;
      trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx*.4)+' '+(by-120)+' '+(bx+fx)+' '+(by+fy));
-     if(!await tween(410,t=>{paint(handle,dx-28*Math.min(1,t*1.6),dy-12*t,-25*t,1,1-Math.max(0,t-.65)/.35);paint(ballMotion,fx*t,fy*t-30*Math.sin(Math.PI*t),0,1-.8*t,1-t);shadow.style.opacity=String(1-t);},token))return;
+     if(!await tween(410,t=>{paint(handle,dx-40*Math.min(1,t*1.6),dy-12*t,22*t,1,1-Math.max(0,t-.65)/.35);paint(ballMotion,fx*t,fy*t-30*Math.sin(Math.PI*t),0,1-.8*t,1-t);shadow.style.opacity=String(1-t);},token))return;
     }
     if(token===epoch)await Promise.resolve(startRound());
    }catch(error){console.warn('Tee off failed',error);}finally{if(token===epoch){reset();ignoreClick=performance.now()+650;}}
@@ -282,7 +285,7 @@ function init(){
   const gpsPanel=courseGpsPanel((state,values)=>{gpsState.textContent=state;distances.replaceChildren();for(const [label,value] of values){const item=el('span','gg-ref-gps-distance');item.append(el('b','gg41-mono',value),el('small','',label));distances.append(item);}distances.hidden=!values.length;});
   const green=el('img','gg43-green-art');green.src='./assets/gallaspy-green-preview.svg';green.alt='';gps.append(el('strong','','Live GPS'),green,gpsState,distances);grid.append(gps);
   window.addEventListener('gallaspy:personal-storage-changed',()=>{if(gpsPanel.open)gpsPanel.close();gpsState.textContent='Choose course · Enable location';distances.replaceChildren();distances.hidden=true;});
-  for(const [b,kind] of [[caddie,'radar'],[tracer,'arc']])if(b){if(kind==='score'){b.classList.add('gg41-score-tile');grid.append(b);continue;}b.classList.add('gg41-tech');const graphic=kind==='arc'?el('img','gg43-flight-art'):radar();if(kind==='arc'){graphic.src='./assets/gallaspy-flight-preview.svg';graphic.alt='';}graphic.setAttribute('aria-hidden','true');b.prepend(graphic);if(kind==='radar'){
+  for(const [b,kind] of [[caddie,'radar'],[tracer,'arc']])if(b){if(kind==='score'){b.classList.add('gg41-score-tile');grid.append(b);continue;}b.classList.add('gg41-tech');const graphic=kind==='arc'?el('img','gg43-flight-art'):radar();if(kind==='radar')b.classList.add('gg-caddie-tile-v531');if(kind==='arc'){graphic.src='./assets/gallaspy-flight-preview.svg';graphic.alt='';}graphic.setAttribute('aria-hidden','true');b.prepend(graphic);if(kind==='radar'){
     const recommendation=el('small','gg412-chart-state','Open Caddie for a recommendation');
     b.append(recommendation);
     const answer=$('caddieAnswer');
@@ -483,12 +486,14 @@ function mount(target,file,kind,placement='prepend',fallback=null){
  target[placement](img);img.src=root+file;
 }
 function decorate(){
- const screen=document.querySelector('#nativeAiCaddieScreen .caddie-screen');
+ const screen=document.querySelector('#nativeAiCaddieScreen .caddie-screen')||document.getElementById('nativeAiCaddieScreen');
  if(screen&&!screen.querySelector('.gg-caddie-art-v529')){
   const hero=document.createElement('div');hero.className='gg-caddie-art-v529';
   const intro=screen.querySelector('.caddie-intro');if(intro)intro.after(hero);else screen.prepend(hero);
   mount(hero,'ai-caddie-hero.png','caddie');
  }
+ const caddieTile=document.querySelector('.gg-caddie-tile-v531');
+ mount(caddieTile,'ai-caddie-hero.png','caddie-tile');
  const bagTile=document.querySelector('.gg-state-bag');
  mount(bagTile,'my-bag-clubs.png','tile', 'prepend',bagTile?.querySelector('.gg-bag-symbol-v528'));
  const files={bag:'my-bag-clubs.png',passport:'golf-passport-crest.png',practice:'practice-launch-monitor.png',flight:'flight-log-trophy.png'};
