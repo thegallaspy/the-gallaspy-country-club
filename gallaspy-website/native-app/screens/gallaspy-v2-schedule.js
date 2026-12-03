@@ -18,7 +18,7 @@
   const list=make('div','gg-schedule-list');for(const [key,label,detail,target,sub,symbol] of entries){const b=make('button','gg-schedule-entry');b.type='button';b.dataset.ggScheduleAction=key;const col=make('span','gg-schedule-copy');col.append(make('strong','',label),make('small','',detail));b.append(icon(symbol),col,make('span','gg-schedule-arrow','↗'));b.addEventListener('click',()=>open(target,sub));list.append(b);}hub.append(list);
   // Retain shortcut nodes and their handlers for other screens; the hub exposes three primary actions.
   for(const key of ['calendar','partners']){const shortcut=list.querySelector('[data-gg-schedule-action='+key+']');if(shortcut)shortcut.classList.add('gg-secondary-schedule-shortcut');}
-  hub.append(make('p','gg-schedule-note','Coordinate golf rounds and invitations. Tee times and green fees remain arranged with the course; this is not a tee-time booking service.'));
+  hub.append(make('p','gg-schedule-note','Arrange tee times and green fees directly with the course.'));
   nav.before(hub);
   const choose=(next,event)=>{event.preventDefault();event.stopImmediatePropagation();mode=next;window.showNativeScreen?.('play');back.click();sync();document.getElementById('nativeContent')?.scrollTo({top:0,behavior:'auto'});};
   scheduleTab.addEventListener('click',event=>choose('schedule',event),true);playTab.addEventListener('click',event=>choose('play',event),true);

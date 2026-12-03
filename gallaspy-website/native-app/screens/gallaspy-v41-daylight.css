@@ -1972,3 +1972,220 @@ html body[data-gg41][data-gg4] #nativeContent #nativeEventScreen[data-portal="di
 html body[data-gg41][data-gg4] #nativeContent #nativeEventScreen .gg315-card strong {
   font-family: var(--display) !important;
 }
+
+/* Five-tab landing layouts. Keep task screens and the scorecard independent. */
+html body[data-gg41][data-gg4] #nativeContent :is(#nativeHomeScreen .gg4-editorial-hero,
+  #ggScheduleHub .gg-schedule-heading, #nativePlayScreen .play-heading,
+  #nativeShopScreen > .my-heading, #nativeMyGallaspyScreen .my-heading) {
+  padding-block: 4px 6px !important;
+  margin-block: 0 8px !important;
+  min-height: 0 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent :is(#nativeHomeScreen .gg4-editorial-hero .gg42-welcome,
+  #ggScheduleHub #ggScheduleTitle, #nativePlayScreen .play-heading h2,
+  #nativeShopScreen .native-shop-heading-row h2, #nativeMyGallaspyScreen .my-heading h2) {
+  font: 800 clamp(24px, 6.8vw, 33px)/1.12 var(--display) !important;
+  letter-spacing: -.035em !important;
+  margin-block: 0 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent :is(#nativeHomeScreen .gg4-editorial-hero .gg4-edition,
+  #ggScheduleHub .gg-schedule-heading > p, #nativePlayScreen .play-heading > p,
+  #nativeShopScreen > .my-heading > p, #nativeMyGallaspyScreen .my-heading > p) {
+  display: none !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg23-tabs {
+  margin: 4px 0 8px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .home-club-card [data-home-play] {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+  font: 750 12px/1.2 var(--display) !important;
+  min-width: 82px !important;
+  min-height: 44px !important;
+  padding: 6px 9px !important;
+  white-space: normal !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomeCompete .gg-compact-championship::before {
+  aspect-ratio: 4 / 1;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #ggScheduleHub .gg415-schedule-actions > button.gg-schedule-entry[data-gg-schedule-action] {
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  justify-content: flex-start !important;
+  gap: 7px !important;
+  min-height: 48px !important;
+  height: auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 7px 9px !important;
+  border-radius: 12px !important;
+  text-align: left !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions > button.gg-schedule-entry:not(.gg-compact-host) {
+  background: #fff !important;
+  border: 1px solid #D0DAE1 !important;
+  color: #0B1320 !important;
+  -webkit-text-fill-color: #0B1320 !important;
+  box-shadow: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions > button.gg-schedule-entry:not(.gg-compact-host) .gg-schedule-copy strong {
+  color: #0B1320 !important;
+  -webkit-text-fill-color: #0B1320 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions .gg-schedule-copy strong {
+  font: 750 13px/1.2 var(--display) !important;
+  overflow-wrap: normal !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions :is(.gg-schedule-copy small,.gg-schedule-arrow) {
+  display: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #ggScheduleHub .gg415-schedule-actions > button.gg-schedule-entry svg {
+  width: 17px !important;
+  height: 17px !important;
+  flex: 0 0 17px;
+  padding: 0 !important;
+  color: #185A37 !important;
+  background: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-schedule-list > [hidden] {
+  display: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-round-disclosure > button[data-gg-schedule-action="club"] {
+  width: 100%;
+  min-height: 44px !important;
+  margin-top: 6px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528 > button.gg-major-row-v528 {
+  min-height: 90px !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento.gg-state-bento > button {
+  min-height: 114px !important;
+  padding: 10px !important;
+  border-radius: 15px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento.gg-state-bento > .gg-play-range-tile {
+  background: linear-gradient(180deg,#0B13201A 18%,#0B1320 100%),
+    url('../assets/3d/practice-launch-monitor.png') 84% 22% / 58% auto no-repeat #122638 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento > button > small {
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts {
+  grid-template-columns: minmax(0, 1fr) !important;
+  margin-block: 4px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg414-play-shortcuts > button {
+  min-height: 44px !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-play-utilities {
+  border: 1px solid #D0DAE1;
+  border-radius: 12px;
+  background: #fff;
+  padding: 0 9px;
+  color: #0B1320;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-play-utilities > summary {
+  min-height: 44px;
+  align-content: center;
+  font-weight: 750;
+  cursor: pointer;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-play-utilities[open] {
+  padding-bottom: 8px;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-play-utilities:not([open]) > :not(summary) {
+  display: none !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .shop-landing-categories {
+  gap: 6px !important;
+  margin-bottom: 6px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .shop-landing-categories > button[data-shop-landing-category] {
+  aspect-ratio: 1 / 1 !important;
+  min-height: 88px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail {
+  grid-template-columns: minmax(0, 1fr) minmax(0, .74fr) !important;
+  grid-template-rows: repeat(4, auto) !important;
+  align-content: start !important;
+  min-height: 0 !important;
+  padding: 10px !important;
+  gap: 4px 8px !important;
+  margin-block: 6px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail > p:first-child {
+  display: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail > h3 {
+  grid-area: 1 / 1 !important;
+  font: 800 clamp(16px, 5vw, 22px)/1.12 var(--display) !important;
+  margin: 0 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail > .gg41-price {
+  grid-area: 2 / 1 !important;
+  margin: 0 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail > .gg41-swatches {
+  grid-area: 3 / 1 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail > .gg-ref-floating-polo {
+  grid-area: 1 / 2 / 4 / 3 !important;
+  width: 100% !important;
+  height: clamp(78px, 28vw, 134px) !important;
+  align-self: center !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail > .gg-v532-primary-buy {
+  grid-area: 4 / 1 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail > .gg-polish-explore {
+  grid-area: 4 / 2 !important;
+  min-width: 0 !important;
+  padding-inline: 5px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail > .gg-polish-explore > span:first-child {
+  white-space: normal !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-compact-retail > .gg-ref-orbit {
+  display: none !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen:has(#myDashboardNavigation [data-gg414-tile="points"]) .ng3-profile-rewards {
+  display: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button:has(> .gg-ref-tile):not([hidden]) {
+  min-height: 72px !important;
+  padding: 8px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button.gg-has-art-journey:has(> .gg-ref-tile):not([hidden]) {
+  min-height: 72px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button.gg-has-art-journey:has(> .gg-ref-tile) > .gg-art-journey:not([hidden]) {
+  height: 46px !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #ggScheduleHub .gg415-schedule-actions > .gg-compact-host svg {
+  color: #fff !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button.gg-has-art-journey:has(> .gg-ref-tile):not([hidden]) {
+  grid-template-columns: minmax(0, 1fr) minmax(28px, 24%) !important;
+  grid-template-rows: auto !important;
+  align-content: center !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory .gg-ref-tile > small {
+  overflow-wrap: break-word !important;
+}

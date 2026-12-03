@@ -67,7 +67,13 @@
       const url = new URL(href, 'https://thegallaspy.com');
       if (url.searchParams.get('round')) selectedRegistration = href;
     }
-    if (roundButton) roundButton.textContent = selectedRegistration ? (status === 'WAITLIST AVAILABLE' ? 'Join waitlist →' : 'Register for round →') : 'View club rounds →';
+    if (roundButton) {
+      const label = selectedRegistration
+        ? (status === 'WAITLIST AVAILABLE' ? 'Join waitlist' : 'Register')
+        : 'View club rounds';
+      roundButton.textContent = label;
+      roundButton.setAttribute('aria-label', label);
+    }
   }
 
   async function loadNextRound() {
