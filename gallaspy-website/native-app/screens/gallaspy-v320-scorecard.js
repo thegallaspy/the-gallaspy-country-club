@@ -67,7 +67,8 @@ function stop(){serial++;if(watcher!==null)navigator.geolocation?.clearWatch(wat
 async function start(){if(!active())return;const d=draft(),id=d?.courseSnapshot?.courseId;if(!id||d.courseSnapshot.provisional||d.courseSnapshot.courseName!==d.course){status.textContent='Select a published course and tees to enable GPS.';return;}if(!navigator.geolocation){status.textContent='Location unavailable.';return;}stop();const generation=serial;locate.disabled=true;status.textContent='Loading verified course coordinates…';try{const response=await fetch('https://thegallaspy.com/api/mobile/course-map?course_id='+encodeURIComponent(id));const data=await response.json();if(generation!==serial||!active())return;if(!response.ok||!data.success||data.course?.id!==id||!Array.isArray(data.holes))throw Error('Verified course mapping unavailable.');map=data;loadedId=id;watcher=navigator.geolocation.watchPosition(p=>{if(generation!==serial||!active())return;position={latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy,time:p.timestamp};if(!Number.isFinite(position.accuracy)||position.accuracy>35){clear();resetTarget();status.textContent='GPS accuracy too low. Move into open sky.';return;}paint();},()=>{if(generation===serial){stop();status.textContent='GPS unavailable. Check location permission.';}},{enableHighAccuracy:true,maximumAge:0,timeout:15000});locate.textContent='Stop GPS';status.textContent='Getting location…';}catch(e){if(generation===serial)status.textContent=e.message||'GPS unavailable.';}finally{locate.disabled=false;}}
 const locate=btn('gg54-locate','Enable GPS',()=>{if(watcher!==null){stop();status.textContent='GPS paused.';}else void start();});
 head.append(title,locate);panel.append(head,course,art,targetPanel,advice,status);
-const editor=form.querySelector('.gallaspy-hole-editor');editor?.before(panel);
+const editor=form.querySelector('.gallaspy-hole-editor');
+const gpsDisclosure=el('details','gg-compact-gps');gpsDisclosure.append(el('summary','','GPS & target planner'),panel);if(editor)editor.after(gpsDisclosure);
 const header=form.querySelector('.gg-round-toolbar');const pause=header?.querySelector('.gg-round-pause');if(pause){pause.textContent='↓';pause.setAttribute('aria-label','Minimize round and return to Play');}
 const table=form.querySelector('.gallaspy-horizontal-scroll'),nine=form.querySelector('.gallaspy-nine-navigation'),total=form.querySelector('.gallaspy-scoreboard-total');
 if(table&&nine&&total){const sheet=el('details','gg54-score-sheet');sheet.append(el('summary','','Full scorecard & totals ↑'));nine.before(sheet);sheet.append(nine,table,total);}
@@ -126,6 +127,24 @@ panel.append(summary,feedback);
 const editor=form.querySelector('.gallaspy-hole-editor');
 editor?.querySelector('.gallaspy-hole-navigation')?.before(panel);
 if(!panel.isConnected)editor?.append(panel);
+if(editor){
+ const nav=editor.querySelector('.gallaspy-hole-navigation'),next=$('scoreboardNext');
+ if(next){next.textContent='Next hole →';next.setAttribute('aria-label','Next hole');}
+ const advanced=el('details','gg-compact-advanced');advanced.append(el('summary','','Advanced shot details'));
+ const selectors='.gg-hole-telemetry,.gg-tactical-yardages,.gg-shot-capture,.gg18-pace,.gg19-panel,.gg-sidegame';
+ // Keep legacy statistics and tools reachable: their existing saved-data handlers are unchanged.
+ const relocate=()=>{for(const node of form.querySelectorAll(selectors)){if(node.closest('.gg-compact-advanced'))continue;advanced.append(node);}};
+ if(nav)nav.after(advanced);else editor.append(advanced);
+ relocate();
+ new MutationObserver(records=>{if(records.some(record=>Array.from(record.addedNodes).some(node=>node.nodeType===1&&(node.matches(selectors)||node.querySelector(selectors)))))relocate();}).observe(form,{childList:true,subtree:true});
+ const basic=el('div','gg-compact-basic-stats'),optional=el('details','gg-compact-optional-stats');optional.append(el('summary','','Fairway · GIR · penalties'));
+ const statGroups=Array.from(panel.querySelectorAll('.gg55-stat-group'));
+ if(statGroups[0])basic.append(statGroups[0]);for(const group of statGroups.slice(1))optional.append(group);
+ panel.prepend(basic,optional);
+ // Preserve round summary and full sheet while keeping hole entry first.
+ form.classList.add('gg-compact-scorecard');
+}
+
 function gir(d,i){
  const x=d.holeStats?.[i]||{},s=d.strokes?.[i],p=d.pars?.[i];
  if(!Number.isInteger(s)||!Number.isInteger(p))return null;
