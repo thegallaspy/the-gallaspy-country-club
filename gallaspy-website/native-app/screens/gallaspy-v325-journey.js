@@ -25,7 +25,7 @@
         if(![...picker.options].some(o=>o.value===next.course)){const o=el('option','',next.course);o.value=next.course;picker.append(o);}
         picker.value=next.course;previousCourse=next.course;pocket.hidden=false;
       }else if(!next)previousCourse='';
-      if(sun){const on=sun.getAttribute('aria-pressed')==='true';toggle.setAttribute('aria-pressed',String(on));set(toggle,'Scorecard Sunlight Mode · '+(on?'On':'Off'));}
+      if(sun){const on=sun.getAttribute('aria-pressed')==='true';toggle.setAttribute('aria-pressed',String(on));set(toggle,'Sunlight Mode');toggle.setAttribute('aria-label','Sunlight Mode, '+(on?'On':'Off'));}
       const loc=$('weatherLocation'), time=loc?.dataset.forecastTime;
       const display=time&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(time)?time.slice(0,10)+' · '+time.slice(11,16)+' local':'Forecast time unavailable';
       set(forecast,(next?.course?'Next round: '+next.course+' · ':'')+'Regional forecast: '+(loc?.textContent||'Location unavailable')+' · '+display+' · Not a course/tee-time forecast');
