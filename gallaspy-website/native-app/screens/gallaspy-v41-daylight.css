@@ -1958,9 +1958,6 @@ html body[data-gg41][data-gg4] #nativeContent :is(
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528 > button.gg-major-row-v528 {
   background-size: auto, cover !important;
 }
-html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-row-v528[data-event="cup"] > .gg-major-mark-v528 {
-  visibility: hidden;
-}
 html body[data-gg41][data-gg4] #nativeContent #nativeEventScreen[data-portal="directory"] .gg315-intro :is(h1, span) {
   color: #0B1320 !important;
   -webkit-text-fill-color: #0B1320 !important;
@@ -2233,4 +2230,15 @@ html body[data-gg41][data-gg4] #nativeContent #communityTimelineView .gg-feed-di
 }
 html body[data-gg41][data-gg4] #nativeContent #communityTimelineView .gg-feed-dialog > :is(.community-composer,.gg229-inline-search) > h3 {
   display: none !important;
+}
+
+/* The supplied photorealistic marks use white studio backdrops. */
+html body[data-gg41][data-gg4] #nativeContent img[src$="-logo-3d.jpeg"] {
+  background-color: #fff;
+  border-radius: 8px;
+  object-fit: contain !important;
+  box-sizing: border-box;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomeCompete .ng3-championship.gg-compact-championship .ng3-championship-header img[src$="-logo-3d.jpeg"] {
+  height: 44px !important;
 }

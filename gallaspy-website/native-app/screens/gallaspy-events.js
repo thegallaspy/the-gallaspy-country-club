@@ -18,7 +18,7 @@
 
     <article class="gallaspy-event-feature" data-event-date="2027-06-21" aria-label="The Gallaspy Championship and Summer Festival">
       <img class="gallaspy-signature-event-logo"
-        src="./assets/gallaspy-events/the-gallaspy-championship.png"
+        src="./assets/gallaspy-events/championship-logo-3d.jpeg"
         alt="Official The Gallaspy Championship logo"
         loading="lazy" />
       <span class="gallaspy-signature-event-title">THE GALLASPY™</span>
@@ -39,7 +39,7 @@
 
     <article class="gallaspy-cup-feature" aria-label="The Gallaspy Cup team match play competition">
       <img class="gallaspy-signature-cup-logo"
-        src="./assets/gallaspy-events/the-gallaspy-cup.png"
+        src="./assets/gallaspy-events/cup-logo-3d.jpeg"
         alt="Official The Gallaspy Cup logo"
         loading="lazy" />
       <span class="gallaspy-signature-cup-heading">THE GALLASPY CUP™</span>
@@ -68,7 +68,7 @@
       </div>
     </article>
     <article class="gallaspy-gala-feature">
-      <img class="gallaspy-signature-event-logo" src="./assets/gallaspy-events/night-at-the-nest.png" alt="Official Night at the Nest logo" loading="lazy" />
+      <img class="gallaspy-signature-event-logo" src="./assets/gallaspy-events/gala-logo-3d.jpeg" alt="Official Night at the Nest logo" loading="lazy" />
       <span class="gallaspy-signature-cup-heading">NIGHT AT THE NEST</span>
       <span class="gallaspy-signature-event-detail">DECEMBER 11, 2027 · END-OF-YEAR GALA</span>
       <div class="gallaspy-event-direct-actions">
@@ -101,7 +101,7 @@
           </span>
           <img
             id="gallaspyHubMark"
-            src="./assets/gallaspy-events/the-gallaspy-championship.png"
+            src="./assets/gallaspy-events/championship-logo-3d.jpeg"
             alt="Official The Gallaspy Championship logo"
             width="150"
             height="74"
@@ -157,7 +157,7 @@
             <strong>THE CHAMPIONSHIP</strong>
             <img
               class="gallaspy-hub-card-logo"
-              src="./assets/gallaspy-events/the-gallaspy-championship.png"
+              src="./assets/gallaspy-events/championship-logo-3d.jpeg"
               alt=""
               loading="lazy"
             />
@@ -212,7 +212,7 @@
 
         <img
           class="gallaspy-hub-championship-mark"
-          src="./assets/gallaspy-events/the-gallaspy-championship.png"
+          src="./assets/gallaspy-events/championship-logo-3d.jpeg"
           alt="Official The Gallaspy Championship logo"
           loading="lazy"
         />
@@ -341,7 +341,7 @@
         <h2>THE GALLASPY CUP.</h2>
         <img
           class="gallaspy-hub-championship-mark"
-          src="./assets/gallaspy-events/the-gallaspy-cup.png"
+          src="./assets/gallaspy-events/cup-logo-3d.jpeg"
           alt="Official The Gallaspy Cup logo"
           loading="lazy"
         />
@@ -417,7 +417,7 @@
     const view = views.has(target) ? target : "overview";
     const cup = view === "cup";
     const gala = view === "gala";
-    mark.src = "./assets/gallaspy-events/" + (cup ? "the-gallaspy-cup.png" : gala ? "night-at-the-nest.png" : "the-gallaspy-championship.png");
+    mark.src = "./assets/gallaspy-events/" + (cup ? "cup-logo-3d.jpeg" : gala ? "gala-logo-3d.jpeg" : "championship-logo-3d.jpeg");
     mark.alt = cup ? "Official The Gallaspy Cup logo" : gala ? "Official Night at the Nest logo" : "Official The Gallaspy Championship logo";
     mark.dataset.mark = cup ? "cup" : gala ? "gala" : "championship";
 
