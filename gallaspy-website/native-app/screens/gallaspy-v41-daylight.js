@@ -178,15 +178,15 @@ function init(){
   const maxAngle=38,threshold=.65,pullDistance=()=>Math.max(45,Math.min(78,tee.clientWidth*.19));
   const transform=(a=0,b=0,angle=0)=>'translate('+a+'px,'+b+'px) rotate('+angle+'deg)';
   const animate=(node,frames,options)=>{const a=node.animate(frames,options);animations.push(a);return a.finished.catch(()=>{});};
-  const pose=p=>transform(0,0,-maxAngle*p);
+  const pose=p=>transform(0,-24*p,-maxAngle*p);
   function place(){
    if(locked||dragged||home.hidden||tee.hidden)return;
    const ballRect=ball.getBoundingClientRect(),trackRect=track.getBoundingClientRect(),w=clubMotion.offsetWidth,h=clubMotion.offsetHeight;
    if(!ballRect.width||!w||!h)return;
    // Position the head to the right and slightly below the ball; reserve room for the arc.
    const desiredX=ballRect.right+9,desiredY=ballRect.top+ballRect.height*.78+12;
-   handle.style.left=(desiredX-trackRect.left-w*.04)+'px';
-   handle.style.top=(desiredY-trackRect.top-h*.57)+'px';
+   handle.style.setProperty('--gg-swing-left',(desiredX-trackRect.left-w*.04)+'px');
+   handle.style.setProperty('--gg-swing-top',(desiredY-trackRect.top-h*.57)+'px');
   }
   const draw=()=>{clubMotion.style.transform=reduced()?pose(0):pose(progress);label.style.opacity=String(1-progress*.6);};
   function release(){const id=pointer;pointer=null;if(id!==null&&handle.hasPointerCapture?.(id))handle.releasePointerCapture(id);}
@@ -206,7 +206,7 @@ function init(){
      clubMotion.style.transform='none';
      const face=(driver.hidden?fallback:driver).getBoundingClientRect(),b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect();
      const mirror=driver.hidden||driver.dataset.mirrorFallback;
-     const ax=mirror?.06:.04,ay=mirror?.69:.57;
+     const ax=mirror ? .06 : .04,ay=mirror ? .69 : .57;
      const dx=b.left+b.width*.94-(face.left+face.width*ax),dy=b.top+b.height*.66-(face.top+face.height*ay);
      clubMotion.style.transform=initial;
      await animate(clubMotion,[{transform:initial},{transform:transform(dx,dy,0)}],{duration:190,easing:'cubic-bezier(.5,.04,.8,.45)',fill:'forwards'});
