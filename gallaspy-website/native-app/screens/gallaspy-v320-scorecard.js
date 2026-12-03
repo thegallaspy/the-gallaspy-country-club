@@ -137,10 +137,13 @@ if(editor){
  if(nav)nav.after(advanced);else editor.append(advanced);
  relocate();
  new MutationObserver(records=>{if(records.some(record=>Array.from(record.addedNodes).some(node=>node.nodeType===1&&(node.matches(selectors)||node.querySelector(selectors)))))relocate();}).observe(form,{childList:true,subtree:true});
- const basic=el('div','gg-compact-basic-stats'),optional=el('details','gg-compact-optional-stats');optional.append(el('summary','','Fairway · GIR · penalties'));
+ const pad=el('div','gg-tour-target-pad'),green=el('div','gg-tour-green'),optional=el('details','gg-compact-optional-stats');optional.append(el('summary','','Penalties'));
  const statGroups=Array.from(panel.querySelectorAll('.gg55-stat-group'));
- if(statGroups[0])basic.append(statGroups[0]);for(const group of statGroups.slice(1))optional.append(group);
- panel.prepend(basic,optional);
+ const [putt,fairway,gir,penalty]=statGroups;
+ if(fairway){fairway.classList.add('gg-tour-fairway');fairway.querySelectorAll('button').forEach((b,i)=>{b.textContent=['↖ Left','● Fairway','↗ Right'][i];});pad.append(fairway);}
+ if(gir){gir.classList.add('gg-tour-gir');gir.querySelector('.gg55-stat-label').textContent='Green in regulation';green.append(gir);}
+ if(putt)green.append(putt);
+ pad.append(green);if(penalty)optional.append(penalty);panel.prepend(pad,optional);
  // Preserve round summary and full sheet while keeping hole entry first.
  form.classList.add('gg-compact-scorecard');
 }
@@ -172,4 +175,91 @@ function render(){
 }
 for(const name of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed'])window.addEventListener(name,render);
 new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hidden']});render();
+})();
+
+/* V5.24 Tour Caddie Telemetry Cockpit. Existing play.js owns all score mutations. */
+(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id),form=$('playScorecard'),play=$('nativePlayScreen');
+ if(!form||!play||form.dataset.ggTour)return;
+ form.dataset.ggTour='true';
+ const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+ const button=(cls,txt,fn)=>{const n=el('button',cls,txt);n.type='button';n.addEventListener('click',fn);return n;};
+ const read=()=>{try{return JSON.parse(window.gallaspyGolfStorage.getItem('gallaspy-golf-draft-v1'));}catch{return null;}};
+ const haptic=()=>{try{Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({style:'LIGHT'})).catch(()=>{});}catch{}};
+ const editor=form.querySelector('.gallaspy-hole-editor'),selector=form.querySelector('.gg-v310-course-selector'),details=form.querySelector('.gallaspy-round-details');
+ const score=$('scoreboardSelectedScore'),controls=form.querySelector('.gallaspy-score-controls'),save=$('playSaveRound');
+ if(!editor||!score||!controls||!save)return;
+ const stamp=el('section','gg-tour-stamp'),stampCopy=el('div','gg-tour-stamp-copy'),course=el('strong','','Choose course'),holeData=el('span','','—'),wind=el('small','','Wind forecast unavailable');
+ stampCopy.append(el('small','','COURSE INTELLIGENCE'),course,holeData,wind);
+ const edit=button('gg-tour-edit','Edit ✎',()=>{if(!selector)return;selector.hidden=!selector.hidden;edit.setAttribute('aria-expanded',String(!selector.hidden));if(!selector.hidden){if(details)details.open=true;selector.querySelector('input')?.focus({preventScroll:true});}});
+ edit.setAttribute('aria-label','Edit course selection');edit.setAttribute('aria-expanded','false');stamp.append(stampCopy,edit);
+ if(selector)selector.before(stamp);else editor.before(stamp);
+ const ribbon=el('div','gg-tour-ribbon'),ribbonValues={};
+ for(const [key,label] of [['relative','TO PAR'],['holes','HOLES'],['timer','ELAPSED']]){const cell=el('div','gg-tour-ribbon-cell'),v=el('strong','','—');cell.append(el('small','',label),v);ribbon.append(cell);ribbonValues[key]=v;}
+ stamp.after(ribbon);
+ const dial=button('gg-tour-dial','',()=>{if(read()?.strokes?.[read()?.selectedHole]==null)$('scoreboardPlus')?.click();});
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 112 112');svg.setAttribute('aria-hidden','true');
+ for(const [cls,stroke] of [['gg-tour-ring-base','#cbd5e1'],['gg-tour-ring-live','currentColor']]){const c=document.createElementNS(ns,'circle');c.setAttribute('class',cls);c.setAttribute('cx','56');c.setAttribute('cy','56');c.setAttribute('r','49');c.setAttribute('fill','none');c.setAttribute('stroke',stroke);c.setAttribute('stroke-width','5');svg.append(c);}
+ score.before(dial);dial.append(svg,score);
+ const badge=$('scoreboardHoleResult');if(badge)badge.classList.add('gg-tour-result');
+ const nav=$('ggHoleJumper');
+ if(nav){nav.classList.add('gg-tour-ruler');nav.addEventListener('click',e=>{if(e.target.closest('button'))haptic();});
+  let startX=null,startScroll=0,swipe=false,timer;
+  const begin=e=>{startX=e.clientX;startScroll=nav.scrollLeft;swipe=false;};
+  nav.addEventListener('pointerdown',begin,{passive:true});
+  nav.addEventListener('pointermove',e=>{if(startX!==null&&Math.abs(e.clientX-startX)>12)swipe=true;},{passive:true});
+  nav.addEventListener('scroll',()=>{if(startX!==null&&Math.abs(nav.scrollLeft-startScroll)>12)swipe=true;if(!swipe)return;clearTimeout(timer);timer=setTimeout(()=>{if(!swipe)return;swipe=false;startX=null;const r=nav.getBoundingClientRect(),cx=(r.left+r.right)/2;const candidate=[...nav.children].reduce((best,b)=>{const q=b.getBoundingClientRect(),distance=Math.abs((q.left+q.right)/2-cx);return !best||distance<best.distance?{b,distance}:best;},null);if(candidate&&candidate.b.getAttribute('aria-current')!=='step')candidate.b.click();},160);},{passive:true});
+  nav.addEventListener('pointerup',()=>{startX=null;});nav.addEventListener('pointercancel',()=>{startX=null;});
+ }
+ // Sign only by explicit completed drag or accessible confirmed activation.
+ const sign=el('section','gg-tour-sign'),track=el('div','gg-tour-sign-track'),label=el('span','gg-tour-sign-label','Slide to Sign Scorecard →');
+ const thumb=button('gg-tour-sign-thumb','✦',()=>{});thumb.setAttribute('aria-label','Sign completed scorecard');track.append(label,thumb);
+ const note=el('small','gg-tour-sign-note','Complete every hole before signing.');note.setAttribute('role','status');sign.append(track,note);save.before(sign);save.classList.add('gg-tour-native-save');
+ let signed=false,signPointer=null,startSignX=0,signProgress=0,activeId=null,courseKey=null;
+ const setProgress=p=>{signProgress=p;track.style.setProperty('--gg-sign-progress',String(p));};
+ const cancelSign=()=>{signPointer=null;setProgress(0);};
+ function confirmSign(){if(signed||save.disabled||!read())return;signed=true;cancelSign();haptic();save.click();if(read())signed=false;}
+ function startSign(cx){if(save.disabled||signed)return false;startSignX=cx;setProgress(0);return true;}
+ function moveSign(cx){setProgress(Math.max(0,Math.min(1,(cx-startSignX)/Math.max(1,track.clientWidth-thumb.offsetWidth-8))));}
+ thumb.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0||!startSign(e.clientX))return;signPointer=e.pointerId;try{thumb.setPointerCapture(e.pointerId);}catch{}});
+ thumb.addEventListener('pointermove',e=>{if(signPointer===e.pointerId)moveSign(e.clientX);});
+ thumb.addEventListener('pointerup',e=>{if(signPointer!==e.pointerId)return;moveSign(e.clientX);if(signProgress>=.92)confirmSign();else cancelSign();});
+ thumb.addEventListener('pointercancel',cancelSign);
+ thumb.addEventListener('touchstart',e=>{if(e.touches.length!==1||!startSign(e.touches[0].clientX))return;signPointer='touch';},{passive:true});
+ thumb.addEventListener('touchmove',e=>{if(signPointer!=='touch')return;if(e.cancelable)e.preventDefault();moveSign(e.touches[0].clientX);},{passive:false});
+ thumb.addEventListener('touchend',e=>{if(signPointer!=='touch')return;if(e.cancelable)e.preventDefault();moveSign(e.changedTouches[0].clientX);if(signProgress>=.92)confirmSign();else cancelSign();},{passive:false});
+ thumb.addEventListener('touchcancel',cancelSign);
+ thumb.addEventListener('click',e=>{if(e.detail===0&&!save.disabled&&!signed&&confirm('Sign and save this completed scorecard?'))confirmSign();});
+ thumb.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat&&!save.disabled&&!signed&&confirm('Sign and save this completed scorecard?'))confirmSign();}});
+ function timerPaint(d){const created=Number(String(d?.id||'').split('-')[0]);const seconds=Number.isFinite(created)&&created>946684800000&&created<=Date.now()?Math.floor((Date.now()-created)/1000):null;ribbonValues.timer.textContent=seconds===null?'—':Math.floor(seconds/3600).toString().padStart(2,'0')+':'+Math.floor(seconds%3600/60).toString().padStart(2,'0');}
+ function render(){
+  const d=read();if(!d||form.hidden||play.hidden){cancelSign();activeId=null;courseKey=null;signed=false;return;}
+  if(activeId!==d.id){activeId=d.id;signed=false;cancelSign();}
+  const i=d.selectedHole||0,v=d.strokes?.[i],par=d.pars?.[i],diff=Number.isInteger(v)&&Number.isInteger(par)?v-par:null;
+  course.textContent=d.course||'Choose course';
+  if(selector&&courseKey!==d.course){courseKey=d.course;selector.hidden=!!d.course;edit.setAttribute('aria-expanded',String(!selector.hidden));}
+  const teeData=$('ggV311TeeData'),yards=teeData&&!teeData.hidden?teeData.textContent.match(/(\d+) yd/)?.[1]:null;
+  holeData.textContent='HOLE '+(i+1)+' · '+(yards?yards+' YD · ':'')+'PAR '+(par||'—');
+  const region=$('weatherLocation'),forecast=region?.dataset.forecastTime,raw=$('weatherWind')?.textContent||'';
+  const dir=raw.trim().match(/\b(NNE|ENE|ESE|SSE|SSW|WSW|WNW|NNW|NE|SE|SW|NW|N|E|S|W)$/i)?.[1]?.toUpperCase();
+  const arrows={N:'↑',NNE:'↗',NE:'↗',ENE:'↗',E:'→',ESE:'↘',SE:'↘',SSE:'↘',S:'↓',SSW:'↙',SW:'↙',WSW:'↙',W:'←',WNW:'↖',NW:'↖',NNW:'↖'};
+  wind.textContent=forecast&&dir?'Regional forecast · '+arrows[dir]+' '+raw+' ('+region.textContent+')':'Wind forecast unavailable';
+  const entered=(d.strokes||[]).map((n,j)=>({n,p:d.pars?.[j]})).filter(x=>Number.isInteger(x.n)&&Number.isInteger(x.p));
+  const relative=entered.reduce((sum,x)=>sum+x.n-x.p,0);
+  ribbonValues.relative.textContent=entered.length?(relative===0?'E':relative>0?'+'+relative:String(relative)):'—';
+  ribbonValues.relative.dataset.result=relative<0?'under':relative>0?'over':'par';
+  ribbonValues.holes.textContent=entered.length+'/'+d.holeCount;timerPaint(d);
+  dial.dataset.result=diff===null?'unset':diff<=-2?'eagle':diff===-1?'birdie':diff===0?'par':'over';
+  dial.setAttribute('aria-label',diff===null?'Set score to par '+par:'Recorded '+v+' strokes');
+  if(badge){const text=diff===null?'TAP TO SET PAR':diff<=-2?'EAGLE':diff===-1?'BIRDIE':diff===0?'PAR':diff===1?'BOGEY':'DOUBLE+';if(badge.textContent!==text)badge.textContent=text;badge.dataset.result=dial.dataset.result;}
+  const girGroup=form.querySelector('.gg-tour-gir');
+  if(girGroup){const x=d.holeStats?.[i]||{},auto=typeof x.gir!=='boolean',g=auto&&Number.isInteger(v)&&Number.isInteger(x.putts)&&x.putts<=v?v-x.putts<=par-2:x.gir;girGroup.dataset.target=g===true?'hit':g===false?'miss':'unset';}
+  thumb.disabled=save.disabled||signed;track.setAttribute('aria-disabled',String(thumb.disabled));note.textContent=save.disabled?'Complete every hole before signing.':'Sign to save your personal scorecard. Verified club activity earns points separately.';
+ }
+ for(const e of ['gallaspy:draft-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed','gallaspy:auth-changed'])window.addEventListener(e,render);
+ for(const n of [form,play])new MutationObserver(render).observe(n,{attributes:true,attributeFilter:['hidden']});
+ new MutationObserver(render).observe(save,{attributes:true,attributeFilter:['disabled']});
+ const teeData=$('ggV311TeeData');if(teeData)new MutationObserver(render).observe(teeData,{attributes:true,attributeFilter:['hidden'],childList:true,characterData:true,subtree:true});
+ setInterval(()=>{if(!form.hidden&&!play.hidden)render();},1000);render();
 })();
