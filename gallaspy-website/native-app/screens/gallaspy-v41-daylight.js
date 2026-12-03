@@ -174,91 +174,60 @@ function init(){
   turf.addEventListener('load',()=>{turf.hidden=false;art.classList.add('gg-strike-custom-turf');});turf.src='./assets/3d/clubhouse-turf-tee.png';
   const shadow=el('span','gg-strike-shadow');const trace=document.createElementNS('http://www.w3.org/2000/svg','svg');trace.classList.add('gg-strike-trace');trace.setAttribute('aria-hidden','true');const line=document.createElementNS(trace.namespaceURI,'path');trace.append(line);
   const ballMotion=el('span','gg-strike-ball-motion');ballMotion.append(ball);art.append(turf,shadow,ballMotion);tee.append(trace);
-  let pointer=null,x=0,y=0,progress=0,locked=false,dragged=false,ignoreClickUntil=0,animations=[],generation=0;
-  const report=message=>{if(message.startsWith('ERROR'))console.warn('Tee-off:',message);};
+  // One gesture surface and one renderer. No animation of legacy wrappers.
+  const surface=el('button','gg-swing-surface');surface.type='button';surface.setAttribute('aria-label','Pull back and release to tee off');tee.append(surface);
+  handle.tabIndex=-1;handle.setAttribute('aria-hidden','true');
+  let gesture=null,busy=false,epoch=0,p=0,ignoreClick=0;
   const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const maxAngle=38,threshold=.65,pullDistance=()=>Math.max(32,Math.min(54,tee.clientWidth*.14));
-  const transform=(a=0,b=0,angle=0)=>'translate('+a+'px,'+b+'px) rotate('+angle+'deg)';
-  const animate=(node,frames,options)=>{
-   const token=generation, duration=options.duration||200;
-   node.style.removeProperty('transform');
-   const nums=t=>Array.from(String(t||'').matchAll(/-?\d+(?:\.\d+)?/g),m=>Number(m[0]));
-   const parsed=frames.map((f,i)=>({ ...f,offset:f.offset??i/(frames.length-1)}));
-   return new Promise(resolve=>{let began=null;function tick(now){
-    if(token!==generation){resolve();return;}began??=now;const p=Math.min(1,(now-began)/duration);
-    let k=0;while(k<parsed.length-2&&p>parsed[k+1].offset)k++;
-    const a=parsed[k],b=parsed[k+1],t=Math.max(0,Math.min(1,(p-a.offset)/Math.max(.001,b.offset-a.offset))),lerp=(x,y)=>x+(y-x)*t;
-    if(a.transform||b.transform){const get=f=>{const str=f.transform||'',tr=str.match(/translate\(([^)]+)\)/),rot=str.match(/rotate\(([^)]+)\)/),sc=str.match(/scale\(([^)]+)\)/);return [...(tr?nums(tr[1]):[0,0]),rot?nums(rot[1])[0]:0,sc?nums(sc[1])[0]:1];};const u=get(a),v=get(b);node.style.setProperty('transform',transform(lerp(u[0],v[0]),lerp(u[1],v[1]),lerp(u[2],v[2]))+' scale('+lerp(u[3],v[3])+')','important');}
-    if(a.opacity!==undefined||b.opacity!==undefined)node.style.setProperty('opacity',String(lerp(a.opacity??1,b.opacity??1)),'important');
-    if(a.strokeDashoffset!==undefined||b.strokeDashoffset!==undefined)node.style.strokeDashoffset=String(lerp(a.strokeDashoffset??1,b.strokeDashoffset??0));
-    if(p<1)requestAnimationFrame(tick);else resolve();
-   }requestAnimationFrame(tick);});
+  const paint=(node,x,y,angle=0,scale=1,opacity=1)=>{
+   node.style.setProperty('transform','translate3d('+x+'px,'+y+'px,0) rotate('+angle+'deg) scale('+scale+')','important');
+   node.style.setProperty('opacity',String(opacity),'important');
   };
-  const pose=p=>transform(28*p,-24*p,maxAngle*p);
+  function pose(t){paint(handle,32*t,-30*t,24*t);label.style.opacity=String(1-t*.5);}
   function place(){
-   if(locked||dragged||home.hidden||tee.hidden)return;
-   const ballRect=ball.getBoundingClientRect(),trackRect=tee.getBoundingClientRect(),w=clubMotion.offsetWidth,h=clubMotion.offsetHeight;
-   if(!ballRect.width||!w||!h)return;
-   // Position the head to the right and slightly below the ball; reserve room for the arc.
-   const desiredX=ballRect.right+9,desiredY=ballRect.top+ballRect.height*.78+12;
-   handle.style.setProperty('--gg-swing-left',(desiredX-trackRect.left-w*.04)+'px');
-   handle.style.setProperty('--gg-swing-top',(desiredY-trackRect.top-h*.57)+'px');
+   if(busy||gesture||home.hidden||tee.hidden)return;
+   const b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect(),w=handle.offsetWidth,h=handle.offsetHeight;
+   if(!b.width||!w||!h)return;
+   handle.style.setProperty('left',(b.right+7-r.left-w*.04)+'px','important');
+   handle.style.setProperty('top',(b.top+b.height*.7+8-r.top-h*.57)+'px','important');
+   handle.style.setProperty('bottom','auto','important');
+   surface.style.setProperty('left',Math.max(0,b.left-r.left-10)+'px','important');
+   surface.style.setProperty('top',Math.max(0,b.top-r.top-35)+'px','important');
+   surface.style.setProperty('right','0','important');surface.style.setProperty('bottom','0','important');
   }
-  const draw=()=>{clubMotion.style.setProperty('transform',pose(progress),'important');label.style.opacity=String(1-progress*.6);report('PULL '+Math.round(progress*100)+'% · '+Math.round(maxAngle*progress)+'°');};
-  function release(){const id=pointer;pointer=null;if(typeof id==='number'&&handle.hasPointerCapture?.(id))handle.releasePointerCapture(id);}
-  function reset(){generation++;touchId=null;release();for(const a of animations)a.cancel();animations=[];progress=0;locked=false;dragged=false;handle.style.transform='';clubMotion.style.removeProperty('transform');clubMotion.style.removeProperty('opacity');ballMotion.style.removeProperty('transform');ballMotion.style.removeProperty('opacity');shadow.style.removeProperty('opacity');line.style.removeProperty('opacity');line.style.removeProperty('stroke-dashoffset');label.style.opacity='';handle.removeAttribute('aria-disabled');tee.classList.remove('gg-strike-dragging','gg-strike-playing');line.removeAttribute('d');place();}
-  function abort(){if(locked)return;release();progress=0;dragged=false;tee.classList.remove('gg-strike-dragging');draw();place();}
-  async function launch(automatic=false){
-   if(locked||(performance.now()<ignoreClickUntil&&pointer===null))return;
-   locked=true;report('STRIKE');const token=++generation;release();handle.setAttribute('aria-disabled','true');tee.classList.remove('gg-strike-dragging');tee.classList.add('gg-strike-playing');label.style.opacity='.25';
+  function reset(){epoch++;gesture=null;busy=false;p=0;pose(0);paint(ballMotion,0,0);shadow.style.removeProperty('opacity');line.removeAttribute('d');surface.removeAttribute('aria-disabled');place();}
+  const tween=(duration,fn,token)=>new Promise(resolve=>{let start;function frame(now){if(token!==epoch){resolve(false);return;}start??=now;const t=Math.min(1,(now-start)/duration);fn(t);if(t<1)requestAnimationFrame(frame);else resolve(true);}requestAnimationFrame(frame);});
+  async function swing(auto=false){
+   if(busy)return;busy=true;gesture=null;surface.setAttribute('aria-disabled','true');const token=++epoch;
    try{
-    if(reduced()){
-     lightImpact();if(typeof ballMotion.animate==='function')await animate(ballMotion,[{opacity:1},{opacity:.12}],{duration:120,fill:'forwards'});else await new Promise(resolve=>setTimeout(resolve,120));
-    }else{
-     if(automatic){await animate(clubMotion,[{transform:pose(0)},{transform:pose(.85)}],{duration:220,easing:'ease-out',fill:'forwards'});if(token!==generation)return;progress=.85;}
-     // Measure the unrotated frame without changing the on-screen frame between paints.
-     const initial=pose(progress);
-     for(const a of animations)a.cancel();animations=[];
-     clubMotion.style.removeProperty('transform');clubMotion.style.transform='none';
+    if(reduced()){lightImpact();if(!await tween(130,t=>paint(ballMotion,0,0,0,1,1-t),token))return;}
+    else{
+     if(auto){if(!await tween(240,t=>pose(t*.9),token))return;p=.9;}
+     const from=p;pose(0);
      const face=(driver.hidden?fallback:driver).getBoundingClientRect(),b=ball.getBoundingClientRect(),r=tee.getBoundingClientRect();
      const mirror=driver.hidden||driver.dataset.mirrorFallback;
-     const ax=mirror ? .06 : .04,ay=mirror ? .69 : .57;
-     const dx=b.left+b.width*.94-(face.left+face.width*ax),dy=b.top+b.height*.66-(face.top+face.height*ay);
-     clubMotion.style.transform=initial;
-     await animate(clubMotion,[{transform:initial},{transform:transform(dx,dy,0)}],{duration:190,easing:'cubic-bezier(.5,.04,.8,.45)',fill:'forwards'});
-     if(token!==generation)return;
-     report('IMPACT');lightImpact();
-     const fx=-Math.max(12,b.left-r.left-10),fy=-Math.min(92,Math.max(32,b.top-r.top+30));
-     const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;
-     trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx*.42)+' '+(by+fy*1.4)+' '+(bx+fx)+' '+(by+fy));line.setAttribute('pathLength','1');
-     await Promise.all([
-      animate(clubMotion,[{transform:transform(dx,dy,0)},{transform:transform(dx-18,dy+7,18)},{transform:transform(dx-29,dy-14,32),opacity:0}],{duration:240,easing:'ease-out',fill:'forwards'}),
-      animate(ballMotion,[{transform:'translate(0,0) scale(1)',opacity:1},{transform:transform(fx*.45,fy*.8)+' scale(.62)',offset:.45},{transform:transform(fx,fy)+' scale(.12)',opacity:0}],{duration:420,easing:'ease-out',fill:'forwards'}),
-      animate(shadow,[{opacity:.7},{opacity:0}],{duration:130,fill:'forwards'}),
-      animate(line,[{strokeDashoffset:1,opacity:1},{strokeDashoffset:0,opacity:1,offset:.7},{strokeDashoffset:0,opacity:0}],{duration:420,fill:'forwards'})
-     ]);
+     const dx=b.right-2-(face.left+face.width*(mirror ? .06 : .04)),dy=b.top+b.height*.62-(face.top+face.height*(mirror ? .69 : .57));
+     pose(from);
+     if(!await tween(200,t=>{const k=t*t;paint(handle,32*from*(1-k)+dx*k,-30*from*(1-k)+dy*k,24*from*(1-k));},token))return;
+     lightImpact();const fx=-Math.min(125,Math.max(30,b.left-r.left-8)),fy=-90;
+     trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx*.4)+' '+(by-120)+' '+(bx+fx)+' '+(by+fy));
+     if(!await tween(410,t=>{paint(handle,dx-28*Math.min(1,t*1.6),dy-12*t,-25*t,1,1-Math.max(0,t-.65)/.35);paint(ballMotion,fx*t,fy*t-30*Math.sin(Math.PI*t),0,1-.8*t,1-t);shadow.style.opacity=String(1-t);},token))return;
     }
-    if(token===generation){report('OPENING ROUND');await Promise.resolve(startRound());}
-   }catch(error){report('ERROR '+String(error?.message||error).slice(0,90));console.warn('Tee-off action unavailable',error);}finally{if(token===generation){reset();ignoreClickUntil=performance.now()+500;}}
+    if(token===epoch)await Promise.resolve(startRound());
+   }catch(error){console.warn('Tee off failed',error);}finally{if(token===epoch){reset();ignoreClick=performance.now()+650;}}
   }
-  // iOS uses an explicit touch stream. Capture on the document so a moving
-  // artwork or WebKit's implicit pointer capture cannot interrupt the drag.
-  const hit=(cx,cy)=>{const r=tee.getBoundingClientRect(),b=ball.getBoundingClientRect();return r.width>0&&cx>=r.left&&cx<=r.right&&cy>=Math.min(b.top-30,r.top)&&cy<=r.bottom;};
-  function begin(id,cx,cy){if(locked||pointer!==null||performance.now()<ignoreClickUntil)return false;pointer=id;x=cx;y=cy;dragged=false;progress=0;report('GRAB '+Math.round(cx)+','+Math.round(cy));return true;}
-  function move(cx,cy){const dx=cx-x,dy=cy-y;if(!dragged){if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx)){abort();return false;}if(Math.abs(dx)<3)return false;dragged=true;tee.classList.add('gg-strike-dragging');}progress=Math.max(0,Math.min(1,dx/pullDistance()));draw();return true;}
-  function finish(cx,cy){if(dragged){progress=Math.max(0,Math.min(1,(cx-x)/pullDistance()));draw();if(progress>=threshold){void launch();return;}}else if(Math.abs(cx-x)<7&&Math.abs(cy-y)<7){void launch(true);return;}ignoreClickUntil=performance.now()+350;abort();}
-  let touchId=null;
-  const visible=()=>!home.hidden&&!tee.hidden&&tee.getClientRects().length>0;
-  document.addEventListener('touchstart',e=>{if(!visible()||e.touches.length!==1||touchId!==null)return;const t=e.changedTouches[0];if(!t)return;const bounds=tee.getBoundingClientRect();if(!hit(t.clientX,t.clientY)){if(t.clientY>=bounds.top&&t.clientY<=bounds.bottom)report('TOUCH OUTSIDE CLUB');return;}if(begin('touch',t.clientX,t.clientY))touchId=t.identifier;},{capture:true,passive:true});
-  document.addEventListener('touchmove',e=>{if(pointer!=='touch'||touchId===null)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===touchId);if(!t)return;if(move(t.clientX,t.clientY)&&e.cancelable)e.preventDefault();if(pointer===null)touchId=null;},{capture:true,passive:false});
-  document.addEventListener('touchend',e=>{if(touchId===null)return;const t=Array.from(e.changedTouches).find(t=>t.identifier===touchId);if(!t)return;touchId=null;if(pointer==='touch'){if(e.cancelable)e.preventDefault();finish(t.clientX,t.clientY);}},{capture:true,passive:false});
-  document.addEventListener('touchcancel',()=>{if(pointer==='touch'){abort();report('TOUCH CANCELLED');}touchId=null;},{capture:true,passive:true});
-  document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||!visible()||e.button!==0||!hit(e.clientX,e.clientY))return;begin(e.pointerId,e.clientX,e.clientY);},true);
-  document.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'&&pointer===e.pointerId)move(e.clientX,e.clientY);},true);
-  document.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'&&pointer===e.pointerId)finish(e.clientX,e.clientY);},true);
-  document.addEventListener('pointercancel',e=>{if(pointer===e.pointerId)abort();},true);
-  handle.addEventListener('click',e=>{if(!locked&&pointer===null&&performance.now()>=ignoreClickUntil)void launch(true);});
-  handle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)void launch(true);}});
+  function begin(id,cx,cy){if(busy||gesture)return;gesture={id,x:cx,y:cy};p=0;}
+  function move(id,cx){if(gesture?.id!==id)return;p=Math.max(0,Math.min(1,(cx-gesture.x)/Math.max(30,Math.min(55,tee.clientWidth*.15))));pose(p);}
+  function finish(id,cx,cy){if(gesture?.id!==id)return;const tap=Math.hypot(cx-gesture.x,cy-gesture.y)<6;move(id,cx);gesture=null;ignoreClick=performance.now()+650;if(p>=.65||tap){void swing(tap);}else{const from=p,token=++epoch;busy=true;void tween(180,t=>pose(from*(1-t)),token).then(ok=>{if(ok)reset();});}}
+  surface.addEventListener('touchstart',e=>{if(e.touches.length!==1||busy)return;e.preventDefault();const t=e.changedTouches[0];begin(t.identifier,t.clientX,t.clientY);},{passive:false});
+  surface.addEventListener('touchmove',e=>{if(!gesture)return;e.preventDefault();for(const t of e.changedTouches)move(t.identifier,t.clientX);},{passive:false});
+  surface.addEventListener('touchend',e=>{e.preventDefault();for(const t of e.changedTouches)finish(t.identifier,t.clientX,t.clientY);},{passive:false});
+  surface.addEventListener('touchcancel',reset);
+  surface.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button!==0)return;begin(e.pointerId,e.clientX,e.clientY);try{surface.setPointerCapture(e.pointerId);}catch{}});
+  surface.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e.pointerId,e.clientX);});
+  surface.addEventListener('pointerup',e=>{if(e.pointerType!=='touch')finish(e.pointerId,e.clientX,e.clientY);});
+  surface.addEventListener('pointercancel',e=>{if(e.pointerType!=='touch')reset();});
+  surface.addEventListener('click',()=>{if(performance.now()>=ignoreClick)void swing(true);});
   for(const node of [driver,ball,turf])node.addEventListener('load',place);
   if(typeof ResizeObserver==='function')new ResizeObserver(place).observe(tee);
   requestAnimationFrame(place);
@@ -471,7 +440,7 @@ function init(){
   const localPolo='./assets/gallaspy-events/'+poloImages.Navy; if(image){image.classList.add('gg-ref-floating-polo');const stage=el('span','gg-ref-orbit');stage.setAttribute('aria-hidden','true');image.after(stage);}
   if(image)image.src=localPolo;
   const swatches=el('div','gg41-swatches'),price=el('p','gg41-mono gg41-price');swatches.setAttribute('role','group');swatches.setAttribute('aria-label','Featured polo color');if(cta)cta.before(price,swatches);
-  fetch('./data/apparel-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{const products=(data.products||[]).filter(p=>p.collection==='men'&&p.mark==='Falcon'&&p.name==='Falcon Performance Polo'&&typeof p.image==='string'&&p.image.startsWith('/images/'));for(const category of categories?.querySelectorAll('[data-shop-landing-category]')||[]){const count=(data.products||[]).filter(p=>p.collection===category.dataset.shopLandingCategory).length;const copy=q('.gg-collection-copy',category);if(copy&&count){const label=q('small',copy)||el('small');label.textContent=count+' ITEMS';if(!label.parentElement)copy.append(label);}}if(!products.length)return;let featured;const quickAdd=button('gg415-quick-add','Quick add →',()=>{if(featured&&window.gallaspyShopCatalog?.open(featured.slug)){landing.hidden=true;$('nativeShopCatalog').hidden=false;$('nativeShopDetail')?.scrollIntoView({block:'start'});$('nativeShopSize')?.focus({preventScroll:true});}});cta?.after(quickAdd);const select=p=>{featured=p;if(image){const url=poloImages[p.color]?'./assets/gallaspy-events/'+poloImages[p.color]:'https://thegallaspy.com'+p.image;const preloader=new Image();preloader.onload=()=>{if(featured!==p)return;image.src=url;image.alt=p.name+' · '+p.color;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&image.animate){image.getAnimations?.().forEach(a=>a.cancel());image.animate([{opacity:.35},{opacity:1}],{duration:240,easing:'ease-out'});}};preloader.onerror=()=>{if(featured===p){image.alt=p.name+' · '+p.color+' — image unavailable';image.src='https://thegallaspy.com'+p.image;}};preloader.src=url;}if(heading)heading.textContent=p.name;price.textContent=p.price+' · '+p.color;quickAdd.setAttribute('aria-label','Choose size for '+p.name+' in '+p.color);for(const b of swatches.children)b.setAttribute('aria-pressed',String(b.dataset.color===p.color));};for(const p of products.filter((p,i,all)=>all.findIndex(item=>item.color===p.color)===i)){const b=button('gg41-swatch','',()=>{lightImpact();select(p);});b.dataset.color=p.color;b.setAttribute('aria-label',p.color);b.style.setProperty('--swatch',({'Navy':'#0b1221','Forest Green':'#185a37','White':'#fff'})[p.color]||'#aaa');swatches.append(b);}select(products.find(p=>p.color==='Navy')||products[0]);}).catch(()=>{swatches.hidden=true;price.hidden=true;});
+  fetch('./data/apparel-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{const products=(data.products||[]).filter(p=>p.collection==='men'&&p.mark==='Falcon'&&p.name==='Falcon Performance Polo'&&typeof p.image==='string'&&p.image.startsWith('/images/'));for(const category of categories?.querySelectorAll('[data-shop-landing-category]')||[]){const count=(data.products||[]).filter(p=>p.collection===category.dataset.shopLandingCategory).length;const copy=q('.gg-collection-copy',category);if(copy&&count){const label=q('small',copy)||el('small');label.textContent=count+' ITEMS';if(!label.parentElement)copy.append(label);}}if(!products.length)return;let featured;const quickAdd=button('gg415-quick-add','Choose size →',()=>{if(featured&&window.gallaspyShopCatalog?.open(featured.slug)){landing.hidden=true;$('nativeShopCatalog').hidden=false;$('nativeShopDetail')?.scrollIntoView({block:'start'});$('nativeShopSize')?.focus({preventScroll:true});}});cta?.before(quickAdd);const select=p=>{featured=p;if(image){const url=poloImages[p.color]?'./assets/gallaspy-events/'+poloImages[p.color]:'https://thegallaspy.com'+p.image;const preloader=new Image();preloader.onload=()=>{if(featured!==p)return;image.src=url;image.alt=p.name+' · '+p.color;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&image.animate){image.getAnimations?.().forEach(a=>a.cancel());image.animate([{opacity:.35},{opacity:1}],{duration:240,easing:'ease-out'});}};preloader.onerror=()=>{if(featured===p){image.alt=p.name+' · '+p.color+' — image unavailable';image.src='https://thegallaspy.com'+p.image;}};preloader.src=url;}if(heading)heading.textContent=p.name;price.textContent=p.price+' · '+p.color;quickAdd.textContent=(p.sizes?.length?'Choose size':'View product')+' →';quickAdd.setAttribute('aria-label',quickAdd.textContent+' '+p.name+' in '+p.color);for(const b of swatches.children)b.setAttribute('aria-pressed',String(b.dataset.color===p.color));};for(const p of products.filter((p,i,all)=>all.findIndex(item=>item.color===p.color)===i)){const b=button('gg41-swatch','',()=>{lightImpact();select(p);});b.dataset.color=p.color;b.setAttribute('aria-label',p.color);b.style.setProperty('--swatch',({'Navy':'#0b1221','Forest Green':'#185a37','White':'#fff'})[p.color]||'#aaa');swatches.append(b);}select(products.find(p=>p.color==='Navy')||products[0]);}).catch(()=>{swatches.hidden=true;price.hidden=true;});
  }
  const keys=[...(shop?.querySelectorAll('.native-shop-member-entry,.gg331-society-access')||[])];
  if(keys.length===2&&keys[0].parentElement===keys[1].parentElement){
