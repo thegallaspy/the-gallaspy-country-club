@@ -493,8 +493,8 @@ function init(){
   directory.classList.add('gg414-bento-directory');
   const originalBack=q('[data-my-view="overview"]',directory);
   if(originalBack)originalBack.classList.add('gg-journey-original-back');
-  const back=button('gg414-back','← Back to profile',()=>originalBack?.click());back.setAttribute('aria-label','Back to profile');intro.prepend(back);
-  const syncBack=()=>{const visible=!!originalBack&&directory.classList.contains('my-v3-detail-open');back.hidden=!visible;intro.classList.toggle('gg-journey-back-visible',visible);};
+  const back=button('gg414-back','← Profile',()=>originalBack?.click());back.setAttribute('aria-label','Back to profile');intro.prepend(back);
+  const syncBack=()=>{const visible=!!originalBack&&directory.classList.contains('my-v3-detail-open');back.hidden=!visible;intro.classList.toggle('gg-journey-back-visible',visible);directory.toggleAttribute('inert',visible);directory.style.setProperty('display',visible?'none':'',visible?'important':'');};
   new MutationObserver(syncBack).observe(directory,{attributes:true,attributeFilter:['class','hidden']});if(originalBack)new MutationObserver(syncBack).observe(originalBack,{attributes:true,attributeFilter:['hidden']});syncBack();
   const labels={golf:['My Golf','Scorecards & history'],passport:['Golf Passport','Courses & milestones'],bag:['My Bag','Club intelligence'],practice:['Practice','Range sessions'],points:['Club Points','Rewards & activity'],membership:['Membership','Club privileges'],flight:['Flight Log','Your year in golf']};
   const order=['flight','golf','passport','bag','practice','points','membership'];
