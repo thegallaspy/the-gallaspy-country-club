@@ -228,7 +228,7 @@
     resources.setAttribute("aria-label", "Account and privacy resources");
 
     const heading = document.createElement("h3");
-    heading.textContent = "ACCOUNT & PRIVACY";
+    heading.textContent = "Account & privacy";
 
     const feedback = document.createElement("p");
     feedback.setAttribute("role", "status");
@@ -268,7 +268,10 @@
     ]) {
       const button = document.createElement("button");
       button.type = "button";
-      button.textContent = label + " →";
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "›";
+      button.append(label, arrow);
       button.addEventListener("click", () => openResource(route));
       resources.append(button);
     }
@@ -280,45 +283,43 @@
   const settingsPanel = $("mySettingsPanel");
   const dashboardContent = document.querySelector(".my-dashboard-content");
   const cloudProfile = $("myCloudProfile");
+  const myScreen = $("nativeMyGallaspyScreen");
+  const settingsTrigger = $("myOpenSettings");
+  const settingsBack = $("myCloseSettings");
   let cloudProfileWasVisible = false;
 
   function setSettingsOpen(open) {
-    if (!settingsPanel || !dashboardContent) return;
+    if (!settingsPanel || !dashboardContent || settingsPanel.hidden === !open) return;
 
     if (open && cloudProfile) {
       cloudProfileWasVisible = !cloudProfile.hidden;
     }
 
     settingsPanel.hidden = !open;
+    myScreen.classList.toggle("my-settings-open", open);
+    settingsTrigger?.setAttribute("aria-expanded", String(open));
     dashboardContent.hidden = open;
 
     if (cloudProfile) {
       cloudProfile.hidden = open ? true : !cloudProfileWasVisible;
     }
 
+    $("nativeContent").scrollTop = 0;
     if (open) {
       loadProfile();
-      settingsPanel.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      settingsBack?.focus({ preventScroll: true });
     } else {
-      $("nativeMyGallaspyScreen")?.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      settingsTrigger?.focus({ preventScroll: true });
     }
   }
 
-  $("myOpenSettings")?.addEventListener("click", () => {
-    setSettingsOpen(true);
-  });
+  settingsTrigger?.setAttribute("aria-controls", "mySettingsPanel");
+  settingsTrigger?.setAttribute("aria-expanded", "false");
+  settingsTrigger?.addEventListener("click", () => setSettingsOpen(true));
+  settingsBack?.addEventListener("click", () => setSettingsOpen(false));
 
-  $("myCloseSettings")?.addEventListener("click", () => {
-    setSettingsOpen(false);
-  });
-
-  $("mySaveProfile")?.addEventListener("click", () => {
+  $("myProfileForm")?.addEventListener("submit", event => {
+    event.preventDefault();
     const name = nameInput.value.trim();
 
     if (!name) {

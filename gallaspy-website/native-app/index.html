@@ -1208,26 +1208,6 @@
 
         <!-- PLAY dashboard navigation -->
         <nav class="play-dashboard-nav" aria-label="Play features">
-          <button type="button" class="play-primary-action" data-play-target="playFoursomes" data-play-mode="find">
-            <span>FIND A ROUND</span>
-            <small>Browse open rounds</small>
-          </button>
-          <button type="button" class="play-primary-action" data-play-target="playFoursomes" data-play-mode="host">
-            <span>HOST A ROUND</span>
-            <small>+200 points after verified completion</small>
-          </button>
-          <button type="button" data-play-target="playClubRounds">
-            <span>GALLASPY ROUNDS</span>
-            <small>Organized club golf</small>
-          </button>
-          <button type="button" data-play-target="playFoursomes" data-play-mode="mine">
-            <span>MY ROUNDS</span>
-            <small>Manage your golf groups</small>
-          </button>
-          <button type="button" data-play-target="playGolfCalendar">
-            <span>CALENDAR</span>
-            <small>YOUR SCHEDULE</small>
-          </button>
           <button type="button" data-play-target="playGolfRules">
             <span>GOLF RULES</span>
             <small>ON-COURSE GUIDE</small>
@@ -1243,10 +1223,6 @@
           <button type="button" data-play-caddie>
             <span>AI CADDIE</span>
             <small>On-course advice</small>
-          </button>
-          <button type="button" data-play-target="playProgressSection">
-            <span>MY PROGRESS</span>
-            <small>STATS &amp; ROUND HISTORY</small>
           </button>
         </nav>
 
@@ -1850,18 +1826,18 @@
         </section>
 
         <section class="my-panel my-settings-panel" id="mySettingsPanel" hidden>
-          <button id="myCloseSettings" type="button"
-                  class="my-settings-back">
-            ← BACK TO MY GALLASPY
-          </button>
-          <p class="intro-label">PLAYER SETTINGS</p>
-          <h3>EDIT YOUR PROFILE.</h3>
-          <label for="myPlayerName">DISPLAY NAME</label>
-          <input id="myPlayerName" type="text"
-                 maxlength="60" placeholder="Enter your name">
-          <button id="mySaveProfile" type="button">
-            SAVE PROFILE
-          </button>
+          <header class="gallaspy-tool-header">
+            <button id="myCloseSettings" type="button" class="gallaspy-tool-back"
+                    aria-label="Back to My Gallaspy">←</button>
+            <h2>Settings</h2>
+          </header>
+          <h3>Profile</h3>
+          <form id="myProfileForm">
+            <label for="myPlayerName">Display name</label>
+            <input id="myPlayerName" type="text" maxlength="60"
+                   autocomplete="nickname" enterkeyhint="done" required>
+            <button id="mySaveProfile" type="submit">Save profile</button>
+          </form>
           <p id="myProfileMessage" role="status" aria-live="polite"></p>
         </section>
 
@@ -1908,11 +1884,6 @@
             <button type="button" data-my-round-mode="find">FIND A ROUND <small>Discover open groups</small></button>
             <button type="button" data-my-round-mode="mine">MY ROUNDS <small>Manage rounds &amp; invitations</small></button>
           </section>
-          <nav class="my-quick-nav" aria-label="My Gallaspy shortcuts">
-            <a href="#myClubPoints">CLUB POINTS</a>
-            <a href="#myGolfPassport">GOLF PASSPORT</a>
-            <a href="#myMembershipSection">MEMBERSHIP</a>
-          </nav>
 
 
         <section class="my-panel my-club-points" id="myClubPoints">

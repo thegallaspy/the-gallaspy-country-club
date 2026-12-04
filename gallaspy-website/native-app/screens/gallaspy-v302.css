@@ -13,7 +13,7 @@
   --gh-green:linear-gradient(180deg,#176347 0%,#0E3F2D 100%);
   --gh-depth:inset 0 1px 0 rgba(255,255,255,.06),0 8px 24px rgba(0,0,0,.18);
   --gh-green-depth:inset 0 1px 0 rgba(255,255,255,.20),0 8px 20px rgba(14,63,45,.35);
-  --gh-serif:Georgia,'Times New Roman',serif;
+  --gh-heading:var(--gg-ui-font, system-ui);
   --gh-sans:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
   --gg3-canvas:var(--gh-canvas);--gg3-surface:var(--gh-surface);
   --gg3-crimson:var(--gh-crimson);--gg3-readable:var(--gh-readable);
@@ -22,7 +22,7 @@
 body .app {font-family:var(--gh-sans);background:radial-gradient(ellipse at 50% 0,#101B30 0,transparent 42%),var(--gh-canvas)!important;}
 body .app #nativeContent {background:transparent!important;overscroll-behavior-y:contain;}
 body .app .topbar {background:rgba(8,14,26,.88)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-bottom:1px solid var(--gh-line)!important;z-index:4;}
-body .app .topbar .identity .eyebrow {color:var(--gh-champagne)!important;font-family:var(--gh-serif)!important;letter-spacing:.12em!important;}
+body .app .topbar .identity .eyebrow {color:var(--gh-champagne)!important;font-family:var(--gh-heading)!important;letter-spacing:.12em!important;}
 body .app .topbar .identity .club-name {font-weight:650!important;}
 body .app .tabbar {background:rgba(8,14,26,.82)!important;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border-top:.5px solid rgba(255,255,255,.12)!important;}
 body .app .tabbar .tabs > button.tab svg {stroke-width:1.5!important;}
@@ -37,7 +37,7 @@ body .app .topbar .gg301-member-pill {background:var(--gh-nested)!important;bord
 #nativeContent #nativeHomeScreen .gg-brand-lockup .gg-compete {color:var(--gh-white)!important;background:var(--gh-green)!important;border:1px solid #ffffff33;border-radius:8px;padding:0 6px 3px;box-shadow:var(--gh-green-depth);}
 #nativeContent #nativeHomeScreen .gg-brand-lockup .gg-gather {color:var(--gh-crimson)!important;text-shadow:0 1px 0 #ffffff22;}
 #nativeContent #nativeHomeScreen #ggHomeCompete .ng3-championship {background:linear-gradient(145deg,var(--gh-nested),var(--gh-surface))!important;border:1px solid var(--gh-line)!important;border-top:1px solid #D4AF3766!important;border-radius:20px!important;box-shadow:var(--gh-depth)!important;}
-#nativeContent #nativeHomeScreen .ng3-championship-copy h2 {font-family:var(--gh-serif)!important;font-weight:600!important;letter-spacing:-.02em!important;}
+#nativeContent #nativeHomeScreen .ng3-championship-copy h2 {font-family:var(--gh-heading)!important;font-weight:600!important;letter-spacing:-.02em!important;}
 #nativeContent #nativeHomeScreen .ng3-event-actions button:first-child {background:var(--gh-white)!important;color:var(--gh-canvas)!important;}
 #nativeContent #nativeHomeScreen .ng3-event-actions button:not(:first-child) {background:var(--gh-nested)!important;color:var(--gh-white)!important;border:1px solid var(--gh-line)!important;border-radius:999px!important;}
 /* Selected card families only: never invert status chips, input states or scorecard controls. */
@@ -73,7 +73,7 @@ body .app .topbar .gg301-member-pill {background:var(--gh-nested)!important;bord
 #nativeContent #ggScheduleHub .gg-schedule-arrow {color:var(--gh-crimson)!important;}
 #nativeContent #nativePlayScreen .play-dashboard-nav[data-command-ready]>button.gg18-launch::after {display:block!important;content:'→'!important;position:absolute;top:14px;right:14px;color:var(--gh-crimson)!important;}
 #nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial {background:var(--gh-white)!important;border-radius:20px!important;box-shadow:var(--gh-depth)!important;}
-#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial h3 {font-family:var(--gh-serif)!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1.05!important;}
+#nativeContent #nativeShopScreen[data-proshop-ready] .shop-editorial h3 {font-family:var(--gh-heading)!important;font-weight:600!important;letter-spacing:-.035em!important;line-height:1.05!important;}
 #nativeContent #nativeShopScreen[data-proshop-ready] :is(.shop-editorial img,.shop-landing-categories button img,.native-shop-product .native-shop-cutout) {background:radial-gradient(ellipse at 50% 35%,#EEF2F6,#CBD5E1)!important;border-radius:12px!important;object-fit:contain!important;}
 #nativeContent #nativeShopScreen[data-proshop-ready] .shop-landing-categories button .gg-collection-copy {width:100%;min-width:0;overflow-wrap:anywhere;}
 #nativeContent #nativeShopScreen[data-proshop-ready] :is(.gg-collection-copy small,.native-shop-product-info strong) {color:var(--gh-champagne)!important;font-variant-numeric:tabular-nums;}

@@ -270,33 +270,6 @@
   100% { opacity: 0; }
 }
 
-.shop-entrance-enter {
-  position: absolute;
-  top: 58%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  min-height: 48px;
-  padding: 12px 24px;
-  white-space: nowrap;
-  border: 1px solid #fff0c2;
-  border-radius: 999px;
-  background: #e3c477;
-  color: #0b192c;
-  box-shadow: 0 6px 26px #050913b3;
-  font-weight: 800;
-}
-
-.shop-entrance-enter:focus-visible {
-  outline: 2px solid white;
-  outline-offset: 4px;
-}
-
-.shop-entrance[data-opening] .shop-entrance-enter {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 130ms ease-out;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .shop-entrance[data-opening] { display: none; }
 }

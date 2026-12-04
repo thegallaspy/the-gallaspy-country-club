@@ -1,33 +1,35 @@
-
 .gg227-cloud {
-  padding: 16px;
-  margin: 12px 0;
-  background: #101D33;
-  border: 1px solid #38465B;
-  border-radius: 12px;
-  color: white;
-  display: grid;
-  gap: 12px;
+  padding: var(--gg-ui-space);
+  margin-block: var(--gg-ui-space);
+  background: var(--circadian-surface);
+  border: 1px solid var(--circadian-border);
+  border-radius: var(--gg-ui-radius);
+  color: var(--circadian-ink);
 }
 
-.gg227-cloud h3,
-.gg227-cloud h4 {
-  margin: 0;
-  color: white !important;
+.gg227-cloud summary {
+  min-height: var(--gg-ui-touch);
+  align-content: center;
+  color: var(--circadian-ink);
+  font-weight: 800;
+  cursor: pointer;
 }
 
-.gg227-cloud p,
-.gg227-cloud small {
-  color: #C1CDDC !important;
+.gg227-cloud :is(h4, .gg227-round strong) {
+  color: var(--circadian-ink) !important;
+}
+
+.gg227-cloud :is(p, small) {
+  color: var(--circadian-muted) !important;
   line-height: 1.5;
 }
 
 .gg227-cloud button {
-  min-height: 44px;
-  border: 1px solid #39755F;
-  background: #133C2D;
+  min-height: var(--gg-ui-touch);
+  border: 1px solid var(--circadian-border);
+  background: var(--circadian-canvas);
   border-radius: 8px;
-  color: white !important;
+  color: var(--circadian-ink) !important;
   padding: 10px 14px;
   font-weight: 700;
 }
@@ -35,16 +37,13 @@
 .gg227-round {
   display: grid;
   gap: 7px;
-  padding: 13px 0;
-  border-bottom: 1px solid #38465B;
-}
-
-.gg227-round strong {
-  color: white !important;
+  padding-block: var(--gg-ui-space);
+  border-bottom: 1px solid var(--circadian-border);
 }
 
 .gg227-round b {
-  color: #B4E1CC !important;
+  color: var(--circadian-accent) !important;
+  font-family: var(--gg-ui-mono);
 }
 
 .gg227-status {

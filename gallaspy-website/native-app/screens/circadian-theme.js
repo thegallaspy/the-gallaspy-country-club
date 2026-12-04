@@ -126,7 +126,6 @@
     const badges = [
       makeBadge(toolbar, toolbar?.lastElementChild),
     ].filter(Boolean);
-    const heading = document.querySelector("#nativeMyGallaspyScreen .my-heading");
     const picker = make("div", "appearance-picker");
     picker.setAttribute("role", "group");
     const appearance = make("div", "appearance-control");
@@ -135,7 +134,7 @@
     picker.setAttribute("aria-labelledby", appearanceLabel.id);
     appearance.append(appearanceLabel, picker);
     const buttons = modes.map(mode => {
-      const button = make("button", "", { auto: "Auto", sun: "Sun", moon: "Moon" }[mode]);
+      const button = make("button", "", { auto: "Auto", sun: "Day", moon: "Night" }[mode]);
       button.type = "button";
       button.addEventListener("click", () => {
         preference = mode;
@@ -146,7 +145,7 @@
       picker.append(button);
       return button;
     });
-    heading?.after(appearance);
+    document.getElementById("myProfileMessage")?.after(appearance);
 
     let state;
     let transitionTimer;

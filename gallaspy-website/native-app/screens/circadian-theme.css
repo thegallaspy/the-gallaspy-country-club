@@ -2,7 +2,10 @@
   --gg-ui-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --gg-ui-radius: 18px;
   --gg-ui-touch: 44px;
-  --circadian-canvas: #F8F9FA;
+  --gg-ui-space: 12px;
+  --gg-ui-elevation: 0 8px 22px rgb(11 25 44 / 12%);
+  --gg-ui-mono: "JetBrains Mono", ui-monospace, monospace;
+  --circadian-canvas: #F8F7F3;
   --circadian-surface: #FFFFFF;
   --circadian-ink: #0B1320;
   --circadian-muted: #526174;
@@ -316,8 +319,8 @@ html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeSho
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 12px;
-  margin-block: 0 12px;
+  gap: 6px var(--gg-ui-space);
+  margin-block: var(--gg-ui-space);
 }
 .appearance-control .appearance-picker { margin: 0; }
 .appearance-label {
@@ -615,7 +618,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityR
 /* Shared presentation for the five-tab shell and its primary actions. */
 :root {
   --gg-editorial: var(--gg-ui-font);
-  --gg-shell-gutter: 130px;
+  --gg-shell-gutter: 140px;
   --gg-hairline: #c9d4dd;
   --gg-primary-fill: #185a37;
   --gg-primary-ink: #fff;
@@ -872,7 +875,7 @@ html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyG
   border-color: var(--circadian-border) !important;
   color: var(--gg-settings-copy) !important;
 }
-html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel :is(h3, h4) {
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel :is(h2, h3, h4) {
   color: var(--gg-settings-heading) !important;
   -webkit-text-fill-color: var(--gg-settings-heading) !important;
 }
@@ -903,13 +906,6 @@ html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyG
   -webkit-text-fill-color: var(--gg-settings-heading) !important;
 }
 
-/* The shell is the scroll container for all four views. Live rounds retain their larger inset. */
-html body[data-gg41][data-gg4]:not(.gg54-active, .gg-has-live-round) .app #nativeContent:has(
-  #nativeHomeScreen:not([hidden]), #nativePlayScreen:not([hidden]),
-  #nativeMyGallaspyScreen:not([hidden]) #mySettingsPanel:not([hidden])
-) {
-  --gg-shell-gutter: 140px;
-}
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel {
   scroll-margin-block-start: 12px;
 }

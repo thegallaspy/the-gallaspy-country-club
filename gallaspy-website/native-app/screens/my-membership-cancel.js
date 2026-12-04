@@ -128,7 +128,15 @@
     }
   }
 
+  function hasFounderAccess() {
+    return root.classList.contains("my-founder-account");
+  }
+
   async function refresh() {
+    if (hasFounderAccess()) {
+      stateReset();
+      return;
+    }
     if (pending) return;
     const version = ++generation;
     eligible = false;
@@ -205,6 +213,10 @@
   window.addEventListener("gallaspy:auth-changed", event => {
     if (event.detail?.signedIn) refresh();
     else stateReset();
+  });
+
+  window.addEventListener("gallaspy:club-access-updated", () => {
+    if (hasFounderAccess()) stateReset();
   });
 
   window.gallaspyMembershipCancellation = { refresh };

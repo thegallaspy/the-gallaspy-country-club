@@ -9,7 +9,7 @@
     const details=document.createElement('span');details.textContent='Your personal golf history, Passport and grip tracking reflect completed scorecards. Club Points require eligible, verified club activity. A personal scorecard is not an official handicap record.';
     receipt.append(headline,details);
     recap.querySelector('canvas')?.before(receipt);
-    const cloud=document.createElement('button');cloud.type='button';cloud.className='gg-r16-button gg320-cloud-link';cloud.textContent='View My Golf & cloud scorecards →';
+    const cloud=document.createElement('button');cloud.type='button';cloud.className='gg-r16-button gg320-cloud-link';cloud.textContent='View My Golf →';
     cloud.addEventListener('click',()=>{
       recap.close();
       document.querySelector('.tabbar [data-route="/my-gallaspy"]')?.click();
@@ -57,7 +57,7 @@ range.addEventListener('input',drawTarget);
 const clear=()=>{Object.values(slots).forEach(n=>n.textContent='—');advice.textContent='Carry-distance suggestion unavailable';};
 const distance=(a,b)=>{const rad=x=>x*Math.PI/180;const z=Math.sin(rad(b.latitude-a.latitude)/2)**2+Math.cos(rad(a.latitude))*Math.cos(rad(b.latitude))*Math.sin(rad(b.longitude-a.longitude)/2)**2;return 2*6371008.8*Math.asin(Math.sqrt(Math.min(1,Math.max(0,z))))/.9144;};
 function paint(){clear();resetTarget();const d=draft();if(!active()||!position||position.accuracy>35||Date.now()-position.time>30000||!map||d?.courseSnapshot?.courseId!==loadedId)return;
-const hole=map.holes?.find(h=>h.number===d.selectedHole+1);if(!hole)return;
+const hole=map.holes?.find(h=>h.number===d.selectedHole+1);if(!hole){status.textContent="No verified coordinates for this hole.";return;}
 for(const name of Object.keys(slots)){const p=hole.features?.find(f=>f.feature_type==='green_'+name.toLowerCase()&&f.verified_at&&Number.isFinite(f.latitude)&&Number.isFinite(f.longitude));if(p)slots[name].textContent=Math.round(distance(position,p))+' yd';}
 const center=hole.features?.find(f=>f.feature_type==='green_center'&&f.verified_at&&Number.isFinite(f.latitude)&&Number.isFinite(f.longitude));
 if(center){const yd=distance(position,center);if(yd<=1500){targetContext={a:position,b:center};range.disabled=false;targetLabel.textContent='Drag along the player-to-green line · not a mapped safe landing area';drawTarget();}const bag=window.gallaspyCarry?.bag?.()||{},clubs=Object.entries(bag).filter(([k,v])=>Number.isFinite(v)&&v>0&&k!=='PT').sort((a,b)=>Math.abs(a[1]-yd)-Math.abs(b[1]-yd));if(clubs.length)advice.textContent='Nearest saved carry: '+clubs[0][0]+' · '+clubs[0][1]+' yd (straight-line distance, not plays-like)';status.textContent='GPS accuracy ±'+Math.round(position.accuracy)+' m · straight-line distances';}

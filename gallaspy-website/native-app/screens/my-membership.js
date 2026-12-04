@@ -52,7 +52,6 @@
     if (eyebrow) eyebrow.textContent = isFounder
       ? "OFFICIAL FOUNDER CREDENTIAL"
       : "GALLASPY PLAYER ID";
-    window.dispatchEvent(new Event("gallaspy:club-access-updated"));
     status.textContent = membershipStatus;
     $("myMembershipSection")?.classList.toggle(
       "my-app-account-only", membershipStatus === "GALLASPY PLAYER"
@@ -79,6 +78,13 @@
         (billing.plan === "annual" &&
           billing.renewal_amount_cents === 100000)
       );
+
+    const collectionMember = verified && (isFounder || membershipType === "FALCON SOCIETY");
+    for (const field of [recurringDues, periodEnd, renewal]) {
+      if (field?.parentElement) field.parentElement.hidden = !validBilling || collectionMember;
+    }
+    const standardOffer = $("myMembershipSection")?.querySelector(".membership-price");
+    if (standardOffer) standardOffer.hidden = verified || membershipStatus === "CHECKING";
 
     if (recurringDues) {
       recurringDues.textContent = validBilling
@@ -114,6 +120,7 @@
         : "—";
     }
     if (benefitsMessage) benefitsMessage.textContent = benefitsText;
+    window.dispatchEvent(new Event("gallaspy:club-access-updated"));
   }
 
   function signedOut() {

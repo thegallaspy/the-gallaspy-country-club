@@ -6,6 +6,8 @@
 
   if (!play || !nav) return;
 
+  const scheduleTargets = new Set(["playFoursomes", "playClubRounds", "playGolfCalendar"]);
+
   const panels = {
     playWeather: [document.getElementById("playWeather")],
     playClubRounds: [
@@ -117,6 +119,11 @@
 
   // Open a specific PLAY feature from anywhere in the native app.
   window.openGallaspyPlayFeature = function (target) {
+    if (target === "playProgressSection") {
+      window.showNativeScreen?.("my-gallaspy");
+      window.gallaspyMyDashboard?.showView("golf");
+      return true;
+    }
     if (!Object.prototype.hasOwnProperty.call(panels, target)) {
       return false;
     }
@@ -129,6 +136,7 @@
 
     active = target;
     render();
+    backButton.setAttribute("aria-label", scheduleTargets.has(target) ? "Back to Schedule" : "Back to Play");
 
     const first = panels[target].find(Boolean);
     if (first) {
@@ -162,11 +170,6 @@
 
     active = active === target ? null : target;
     render();
-
-    if (active === "playFoursomes") {
-      const tab = {find:"foursomeFind",host:"foursomeHost",mine:"foursomeMine"}[button.dataset.playMode];
-      if (tab) document.getElementById(tab)?.click();
-    }
 
     if (active) {
       const first = panels[active][0];

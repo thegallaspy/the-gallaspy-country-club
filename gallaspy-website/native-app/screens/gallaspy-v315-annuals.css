@@ -13,7 +13,7 @@
 #nativeContent #nativeEventScreen .gg315-card[data-event=gala]{background:radial-gradient(ellipse at top right,#5A482A55,transparent 65%),linear-gradient(135deg,#182339,#111A2E)!important;}
 #nativeContent #nativeEventScreen .gg315-card-top{display:grid;grid-template-columns:minmax(0,1fr) 68px;align-items:center;gap:12px;}
 #nativeContent #nativeEventScreen .gg315-card-top img{display:block;width:68px!important;height:42px!important;object-fit:contain!important;margin:0!important;}
-#nativeContent #nativeEventScreen .gg315-card strong{font-family:var(--gh-serif,Georgia,serif);font-size:1.4rem;line-height:1.15;letter-spacing:-.015em;color:#fff;overflow-wrap:anywhere;}
+#nativeContent #nativeEventScreen .gg315-card strong{font-family:var(--gg-ui-font,system-ui);font-size:1.4rem;line-height:1.15;letter-spacing:-.015em;color:#fff;overflow-wrap:anywhere;}
 #nativeContent #nativeEventScreen .gg315-date{font-size:.8rem;color:#F3D574;font-variant-numeric:tabular-nums;line-height:1.4;}
 #nativeContent #nativeEventScreen .gg315-desc{font-size:.875rem;color:#D4DDE9;line-height:1.4;}
 #nativeContent #nativeEventScreen .gg315-open{display:flex;justify-content:space-between;align-items:center;font-size:.875rem;font-weight:800;border-top:1px solid #ffffff20;padding-top:10px;color:#fff;}

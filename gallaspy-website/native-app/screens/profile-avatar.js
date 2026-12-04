@@ -45,8 +45,9 @@
   message.className = "gallaspy-avatar-status";
   actions.append(upload, remove);
   panel.append(title, description, chooser, preview, actions, message);
-  const existingLabel = settings.querySelector('label[for="myPlayerName"]');
-  settings.insertBefore(panel, existingLabel || settings.firstChild);
+  const profileStatus = document.getElementById("myProfileMessage");
+  if (profileStatus) profileStatus.after(panel);
+  else settings.append(panel);
 
   let busy = false;
   let stagedBlob = null;

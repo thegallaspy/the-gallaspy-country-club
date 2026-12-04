@@ -143,12 +143,12 @@
     if (!golf || $("gg227Cloud")) return;
 
     const panel = element(
-      "section", undefined, "gg227-cloud"
+      "details", undefined, "gg227-cloud"
     );
 
     panel.id = "gg227Cloud";
 
-    const title = element("h3", "Cloud scorecards");
+    const title = element("summary", "Synced scorecards");
 
     const description = element(
       "p",
@@ -418,7 +418,7 @@
       localList
     );
 
-    golf.prepend(panel);
+    golf.append(panel);
 
     window.addEventListener(
       "gallaspy:personal-storage-changed",
@@ -431,6 +431,7 @@
         list.replaceChildren();
         localList.replaceChildren();
         status.textContent = "";
+        panel.open = false;
       }
     );
   }

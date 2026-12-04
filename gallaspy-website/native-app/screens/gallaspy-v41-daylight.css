@@ -1782,7 +1782,7 @@ html body[data-gg41][data-gg4] #nativeContent .gallaspy-tool-header > h2 {
   letter-spacing: -.035em !important;
   overflow-wrap: anywhere;
 }
-html body[data-gg41][data-gg4] #nativeContent :is(#nativePlayScreen, #nativeAiCaddieScreen) .gallaspy-tool-header > button.gallaspy-tool-back {
+html body[data-gg41][data-gg4] #nativeContent .gallaspy-tool-header > button.gallaspy-tool-back {
   display: grid !important;
   place-items: center;
   align-self: center;

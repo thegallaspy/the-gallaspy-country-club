@@ -552,15 +552,45 @@
   margin-top: 12px;
 }
 
-.my-settings-back {
-  min-height: 44px;
-  padding: 12px 0;
-  border: 0;
-  background: transparent;
-  color: #ffd76a;
-  font-size: 12px;
-  font-weight: 800;
-  cursor: pointer;
+#nativeMyGallaspyScreen.my-settings-open > :not(#mySettingsPanel) {
+  display: none !important;
+}
+
+#myProfileForm {
+  display: grid;
+  gap: 8px;
+}
+
+#myProfileForm label {
+  color: var(--circadian-muted);
+}
+
+#myProfileForm :is(input, button) {
+  min-height: var(--gg-ui-touch, 44px);
+}
+
+#myPlayerName {
+  font-size: 16px;
+  scroll-margin-block: 16px;
+}
+
+#mySettingsPanel .gg339-account-resources > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gg-ui-space);
+  width: 100%;
+  min-height: var(--gg-ui-touch);
+  padding: 8px 12px;
+  text-align: start;
+  border: 1px solid var(--circadian-border);
+  border-radius: 8px;
+  background: var(--circadian-canvas);
+  color: var(--circadian-ink);
+}
+
+#mySettingsPanel .gg339-account-resources > button + button {
+  margin-block-start: 6px;
 }
 
 #mySettingsPanel[hidden],

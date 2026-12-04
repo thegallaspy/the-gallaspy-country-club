@@ -198,20 +198,41 @@
         error.status=response.status; throw error;
       }
       if(!Array.isArray(data.products))throw Error("Invalid collection response.");
-      for(const item of data.products){
-        const photo=await request({image:item.id});
-        if(!photo.ok)continue;
-        const blob=await photo.blob();
-        if(controller.signal.aborted)return;
-        const url=URL.createObjectURL(blob);urls.add(url);
-        const card=document.createElement("article"), image=document.createElement("img");
-        image.src=url; image.alt=item.name+" — "+item.color;
-        const title=document.createElement("strong");title.textContent=item.name;
-        const color=document.createElement("p");color.textContent=item.color;
-        card.append(image,title,color);grid.append(card);
+      let missingPhotos = 0;
+      for (const item of data.products) {
+        const card = document.createElement("article");
+        const title = document.createElement("strong");
+        title.textContent = item.name;
+        const color = document.createElement("p");
+        color.textContent = item.color;
+
+        try {
+          const photo = await request({ image: item.id });
+          if (!photo.ok) throw new Error("Image unavailable");
+          const blob = await photo.blob();
+          if (controller.signal.aborted) return;
+          if (!blob.type.startsWith("image/")) throw new Error("Invalid image response");
+          const url = URL.createObjectURL(blob);
+          urls.add(url);
+          const image = document.createElement("img");
+          image.src = url;
+          image.alt = item.name + " — " + item.color;
+          card.append(image);
+        } catch {
+          if (controller.signal.aborted) return;
+          missingPhotos++;
+        }
+
+        card.append(title, color);
+        grid.append(card);
       }
-      if(controller.signal.aborted)return;
-      form.hidden=true;status.textContent=grid.children.length?"Collection preview unlocked. Contact the club for purchasing inquiries.":"No collection items are currently available.";
+      if (controller.signal.aborted) return;
+      form.hidden = true;
+      status.textContent = !grid.children.length
+        ? "No collection items are currently available."
+        : missingPhotos
+          ? "Collection unlocked. Some product images are unavailable."
+          : "Collection preview unlocked. Contact the club for purchasing inquiries.";
     }catch(error){if(!controller.signal.aborted && active===controller){
       status.textContent=error.status?error.message:"Unable to load the collection. Check your connection and retry.";
       grid.replaceChildren();
