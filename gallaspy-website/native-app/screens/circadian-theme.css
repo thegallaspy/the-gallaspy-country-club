@@ -1,7 +1,10 @@
 :root {
+  --gg-ui-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --gg-ui-radius: 18px;
+  --gg-ui-touch: 44px;
   --circadian-canvas: #F8F9FA;
   --circadian-surface: #FFFFFF;
-  --circadian-ink: #0B192C;
+  --circadian-ink: #0B1320;
   --circadian-muted: #526174;
   --circadian-border: #D0DAE1;
   --circadian-accent: #185A37;
@@ -9,8 +12,8 @@
 
 :root[data-circadian="night"] {
   color-scheme: dark;
-  --circadian-canvas: #0B192C;
-  --circadian-surface: #132640;
+  --circadian-canvas: #0B1320;
+  --circadian-surface: #152033;
   --circadian-ink: #F8F9FA;
   --circadian-muted: #C4D1E4;
   --circadian-border: #40536B;
@@ -23,6 +26,7 @@ html[data-circadian] body[data-gg41][data-gg4] {
   --line: var(--circadian-border);
   --muted: var(--circadian-muted);
   color-scheme: inherit;
+  font-family: var(--gg-ui-font);
 }
 
 html[data-circadian="night"] body[data-gg41][data-gg4] {
@@ -38,7 +42,7 @@ html[data-circadian="night"] body[data-gg41][data-gg4] .app :is(.status-safe, .t
   color: var(--circadian-ink) !important;
 }
 html[data-circadian="night"] body[data-gg41][data-gg4] .app .tabbar {
-  background: #132640F5 !important;
+  background: #152033F5 !important;
   border-color: var(--circadian-border) !important;
   box-shadow: 0 8px 22px #0005 !important;
 }
@@ -610,7 +614,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityR
 
 /* Shared presentation for the five-tab shell and its primary actions. */
 :root {
-  --gg-editorial: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --gg-editorial: var(--gg-ui-font);
   --gg-shell-gutter: 130px;
   --gg-hairline: #c9d4dd;
   --gg-primary-fill: #185a37;
@@ -642,7 +646,7 @@ html body[data-gg41][data-gg4] #nativeContent :is(
   #nativeMyGallaspyScreen .my-heading h2, #nativeMyGallaspyScreen #myIdentityName,
   #nativeMyGallaspyScreen #myClubhouseIntro h3, #nativeCommunityScreen .community-feed-heading
 ) {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-family: var(--gg-ui-font) !important;
   font-weight: 800 !important;
   letter-spacing: -.025em !important;
   line-height: 1.12 !important;
@@ -997,7 +1001,7 @@ html[data-circadian] body[data-gg41][data-gg4] #nativeContent :is(.gg23-tabs,.gg
   gap: 4px !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] #nativeContent :is(.gg23-tabs,.gg41-segments) > button {
-  min-height: 44px !important;
+  min-height: var(--gg-ui-touch) !important;
   border-radius: 12px !important;
   color: var(--circadian-ink) !important;
   -webkit-text-fill-color: var(--circadian-ink) !important;
