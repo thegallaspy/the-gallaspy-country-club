@@ -18,8 +18,6 @@
       if(!composer.hidden)document.getElementById('communityPostBody')?.focus();
     });
   }
-  const shop=document.querySelector('#nativeShopScreen .shop-editorial img');
-  if(shop)shop.src='./assets/gallaspy-events/navy-falcon-mens-polo.png';
   const tools=home?.querySelectorAll('.course-home-tile');
   tools?.forEach(tile=>{
     if(tile.querySelector('.course-home-tile-icon'))return;

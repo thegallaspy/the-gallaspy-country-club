@@ -2263,3 +2263,31 @@ html body[data-gg41][data-gg4] #nativeContent img[src$="-logo-3d.webp"] {
   object-fit: contain !important;
   filter: drop-shadow(0 2px 3px #05091580);
 }
+
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding {
+  margin-block-end: 0 !important;
+  padding-block-end: 0 !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen :is(#nativeShopLanding > .intro-label,.gg-shop-locker-title) {
+  font-size: 12px !important;
+  margin: 0 0 6px !important;
+  color: var(--circadian-accent, #185A37) !important;
+  -webkit-text-fill-color: var(--circadian-accent, #185A37) !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen #nativeShopLanding .gg-compact-collections {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-shop-locker-title {
+  grid-column: 1 / -1;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg413-lockers {
+  margin-block: 18px 0 !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen:has(#nativeShopLanding[hidden]) .gg413-lockers {
+  display: none !important;
+}

@@ -553,28 +553,25 @@ function init(){
   const shortcuts=$('myRoundShortcuts');
   if(shortcuts){const rounds=el('details','gg-compact-round-shortcuts');rounds.append(el('summary','','Manage golf rounds'));shortcuts.before(rounds);rounds.append(shortcuts);const syncRounds=()=>{rounds.hidden=shortcuts.hidden;if(shortcuts.hidden)rounds.open=false;};new MutationObserver(syncRounds).observe(shortcuts,{attributes:true,attributeFilter:['hidden']});syncRounds();}
  }
- const editorial=q('.shop-editorial',shop);if(editorial){
-  const landing=$('nativeShopLanding'),categories=q('.shop-landing-categories',landing),label=categories?.previousElementSibling;
-  if(landing&&categories){categories.after(editorial);if(label?.matches('.intro-label'))categories.before(label);}
-
-  const image=q('img',editorial),heading=q('h3',editorial),cta=q('button[data-shop-landing-category]',editorial);if(cta){cta.classList.add('gg-polish-explore');cta.replaceChildren(el('span','','Explore collection'),el('span','gg-polish-explore-arrow','→'));}if(heading)heading.textContent='Falcon Performance Polo';
-  const poloImages={
-   Navy:'navy-falcon-mens-polo.png',
-   'Forest Green':'forest-green-falcon-mens-polo.webp',
-   White:'white-falcon-mens-polo.webp'
-  };
-  editorial.classList.add('gg-compact-retail');if(categories){categories.classList.add('gg-compact-collections');for(const b of categories.querySelectorAll('[data-shop-landing-category]')){const name={men:'Men',women:'Women',headwear:'Hats'}[b.dataset.shopLandingCategory];if(!name)continue;const old=q('.gg-collection-copy',b);if(old)old.hidden=true;const caption=el('span','gg-studio-caption-v528',name+' →');b.append(caption);b.setAttribute('aria-label','Shop '+name);}}
-  const localPolo='./assets/gallaspy-events/'+poloImages.Navy; if(image){image.classList.add('gg-ref-floating-polo');const stage=el('span','gg-ref-orbit');stage.setAttribute('aria-hidden','true');image.after(stage);}
-  if(image)image.src=localPolo;
-  const swatches=el('div','gg41-swatches'),price=el('p','gg41-mono gg41-price');swatches.setAttribute('role','group');swatches.setAttribute('aria-label','Featured polo color');if(cta)cta.before(price,swatches);
-  fetch('./data/apparel-catalog.json').then(r=>{if(!r.ok)throw Error('catalog');return r.json();}).then(data=>{const products=(data.products||[]).filter(p=>p.collection==='men'&&p.mark==='Falcon'&&p.name==='Falcon Performance Polo'&&typeof p.image==='string'&&p.image.startsWith('/images/'));for(const category of categories?.querySelectorAll('[data-shop-landing-category]')||[]){const count=(data.products||[]).filter(p=>p.collection===category.dataset.shopLandingCategory).length;const copy=q('.gg-collection-copy',category);if(copy&&count){const label=q('small',copy)||el('small');label.textContent=count+' ITEMS';if(!label.parentElement)copy.append(label);}}if(!products.length)return;let featured;const quickAdd=button('gg415-quick-add','Choose size →',()=>{if(featured&&window.gallaspyShopCatalog?.open(featured.slug)){landing.hidden=true;$('nativeShopCatalog').hidden=false;$('nativeShopDetail')?.scrollIntoView({block:'start'});$('nativeShopSize')?.focus({preventScroll:true});}});cta?.before(quickAdd);quickAdd.classList.add('gg-v532-primary-buy');const select=p=>{featured=p;if(image){const url=poloImages[p.color]?'./assets/gallaspy-events/'+poloImages[p.color]:'https://thegallaspy.com'+p.image;const preloader=new Image();preloader.onload=()=>{if(featured!==p)return;image.src=url;image.alt=p.name+' · '+p.color;if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&image.animate){image.getAnimations?.().forEach(a=>a.cancel());image.animate([{opacity:.35},{opacity:1}],{duration:240,easing:'ease-out'});}};preloader.onerror=()=>{if(featured===p){image.alt=p.name+' · '+p.color+' — image unavailable';image.src='https://thegallaspy.com'+p.image;}};preloader.src=url;}if(heading)heading.textContent=p.name;price.textContent=p.price+' · '+p.color;quickAdd.textContent=(p.sizes?.length?'Choose size':'View product')+' →';quickAdd.setAttribute('aria-label',quickAdd.textContent+' '+p.name+' in '+p.color);for(const b of swatches.children)b.setAttribute('aria-pressed',String(b.dataset.color===p.color));};for(const p of products.filter((p,i,all)=>all.findIndex(item=>item.color===p.color)===i)){const b=button('gg41-swatch','',()=>{lightImpact();select(p);});b.dataset.color=p.color;b.setAttribute('aria-label',p.color);b.style.setProperty('--swatch',({'Navy':'#0b1221','Forest Green':'#185a37','White':'#fff'})[p.color]||'#aaa');swatches.append(b);}select(products.find(p=>p.color==='Navy')||products[0]);}).catch(()=>{swatches.hidden=true;price.hidden=true;});
+ const categories=q('.shop-landing-categories',shop);
+ if(categories){
+  categories.classList.add('gg-compact-collections');
+  for(const b of categories.querySelectorAll('[data-shop-landing-category]')){
+   const name={men:'Men',women:'Women',headwear:'Hats'}[b.dataset.shopLandingCategory];
+   if(!name)continue;
+   const old=q('.gg-collection-copy',b);
+   if(old)old.hidden=true;
+   b.append(el('span','gg-studio-caption-v528',name+' →'));
+   b.setAttribute('aria-label','Shop '+name);
+  }
  }
  const bagButton=$('nativeShopViewBag'),bagCount=$('nativeShopBagCount');if(bagButton&&bagCount){const updateBagLabel=()=>{const count=Number(bagCount.textContent);bagButton.setAttribute('aria-label','Shopping bag, '+(Number.isFinite(count)?count:0)+' items');};new MutationObserver(updateBagLabel).observe(bagCount,{childList:true,subtree:true,characterData:true});updateBagLabel();}
  const settingsGlyphButton=$('myOpenSettings');if(settingsGlyphButton){settingsGlyphButton.replaceChildren();const glyph=document.createElementNS('http://www.w3.org/2000/svg','svg');glyph.setAttribute('viewBox','0 0 24 24');glyph.setAttribute('fill','none');glyph.setAttribute('stroke','currentColor');glyph.setAttribute('stroke-width','1.7');glyph.setAttribute('aria-hidden','true');glyph.innerHTML='<circle cx="12" cy="12" r="3"/><path d="M10 3h4l.8 3 2 .9 2.8-1.5 2 3.5-2.2 2.2v2l2.2 2.2-2 3.5-2.8-1.5-2 .9-.8 3h-4l-.8-3-2-.9-2.8 1.5-2-3.5 2.2-2.2v-2L2.4 8.9l2-3.5 2.8 1.5 2-.9z"/>';settingsGlyphButton.append(glyph);settingsGlyphButton.setAttribute('aria-label','Player settings');settingsGlyphButton.classList.add('gg-v529-settings');}
  const keys=[...(shop?.querySelectorAll('.native-shop-member-entry,.gg331-society-access')||[])];
  if(keys.length===2&&keys[0].parentElement===keys[1].parentElement){
-  const lockerRow=el('section','gg413-lockers');lockerRow.setAttribute('aria-label','Club collections');
-  keys[0].before(lockerRow);lockerRow.append(...keys);
+  const lockerRow=el('section','gg413-lockers');lockerRow.setAttribute('aria-labelledby','ggShopLockerTitle');
+  const lockerTitle=el('h3','intro-label gg-shop-locker-title','Private lockers');lockerTitle.id='ggShopLockerTitle';
+  keys[0].before(lockerRow);lockerRow.append(lockerTitle,...keys);
  }
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const reset=key=>{key.style.removeProperty('--tilt-x');key.style.removeProperty('--tilt-y');};

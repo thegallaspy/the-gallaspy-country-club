@@ -48,9 +48,6 @@
       const nodes=[...nav.children].filter(n=>n.matches('button')&&n!==score&&n!==weather&&n!==sun);
       for(const n of nodes)n.classList.add('gg4-tool-row');
     }
-    // Shop: collections are primary; feature editorial follows discovery.
-    const landing=$('nativeShopLanding'), editorial=q('.shop-editorial',landing), categories=q('.shop-landing-categories',landing);
-    if(editorial&&categories){categories.after(editorial);editorial.classList.add('gg4-retail-feature');}
     // Player HQ: retain navigation event delegation, reorganize tiles into compact rows.
     const dash=$('myDashboardNavigation');
     if(dash)dash.classList.add('gg4-player-directory');
