@@ -351,7 +351,6 @@ function init(){
   }
  }
  const clubName=q('.topbar .club-name');if(clubName)clubName.replaceChildren(el('span','','THE GALLASPY'),el('span','','GOLF CLUB'));
- const pill=q('.gg301-member-pill');if(pill){pill.classList.add('gg41-coin');const lid=el('span','gg41-coin-lid'),mark=el('img');mark.src='./assets/falcon-G.png';mark.alt='';lid.append(mark);lid.setAttribute('aria-hidden','true');pill.prepend(lid);}
  if(nav){
   const score=q('[data-play-target=playScorecardLaunch]',nav), caddie=q('[data-play-caddie]',nav),tracer=q('[data-play-target=playShotTracer]',nav),weather=q('.ng2-weather-launch',nav),prefs=q('.gg4-play-preferences',nav);
   const strip=el('div','gg41-conditions gg-ref-weather');const weatherControl=weather||q('.ng2-weather-launch',$('nativePlayScreen'));if(weatherControl){strip.append(weatherControl);const temp=q('.ng2-weather-preview',weatherControl),source=$('weatherWind');const wind=el('span','gg-ref-wind','Wind —');temp?.after(wind);const sync=()=>{const raw=source?.textContent.trim()||'—';const value=/^wind\b/i.test(raw)?raw:'Wind '+raw;if(wind.textContent!==value)wind.textContent=value;};if(source)new MutationObserver(sync).observe(source,{childList:true,subtree:true,characterData:true});sync();}nav.prepend(strip);if(prefs)strip.after(prefs);const sunlight=q('.gg325-sunlight',prefs||nav);if(sunlight){sunlight.classList.add('gg-state-sunlight');if(prefs)prefs.classList.add('gg-state-sunlight-row');}if(sunlight){sunlight.setAttribute('role','switch');const syncSun=()=>sunlight.setAttribute('aria-checked',String(sunlight.getAttribute('aria-pressed')==='true'));new MutationObserver(syncSun).observe(sunlight,{attributes:true,attributeFilter:['aria-pressed']});syncSun();}
@@ -375,7 +374,6 @@ function init(){
    }if(kind==='arc'){
     b.classList.add('gg415-tracer');
     q('.ng4-icon',b)?.remove();
-    b.append(el('small','gg43-preview-label','Illustrative flight path'));
    }grid.append(b);}
   const range=q('.gg18-launch',nav);
   if(range){
@@ -438,15 +436,14 @@ function init(){
    const d=button('','Rounds',()=>choose('daily')),m=button('','Club Majors',()=>choose('majors'));tabs.append(d,m);const majorsTitle=el('h3','gg413-eyebrow','The Gallaspy Majors');
    heading.after(tabs);if(next){next.classList.remove('gg41-schedule-suppressed');tabs.after(next);}daily.after(majorsTitle,majors);const guidance=q('.gg-schedule-note',hub);if(guidance){const actionRow=q('.gg415-schedule-actions',daily);if(actionRow)actionRow.after(guidance);}
    majors.className='gg-major-directory-v528';
-   for(const [view,name,date,asset,status] of [
-    ['overview','Championship I','June 21, 2027 · Metro Atlanta','championship-logo-3d.webp','Player registration & event details'],
-    ['cup','The Gallaspy Cup','October 23, 2027','cup-logo-3d.webp','Team match play · Details pending'],
-    ['gala','Night at the Nest','December 11, 2027','gala-logo-3d.webp','Venue & admission details pending']]){
+   for(const [view,name,date,status] of [
+    ['overview','Championship I','June 21, 2027 · Metro Atlanta','Player registration & event details'],
+    ['cup','The Gallaspy Cup','October 23, 2027','Team match play · Details pending'],
+    ['gala','Night at the Nest','December 11, 2027','Venue & admission details pending']]){
     const card=button('gg-major-row-v528','',()=>{window.gallaspyScheduleEventReturn=()=>{q('.tabbar .gg-schedule-tab')?.click();choose('majors');};openEvent(view);});
     card.dataset.event=view;
-    const image=el('img','gg-major-mark-v528');image.src='./assets/gallaspy-events/'+asset;image.alt='';
     const info=el('span','gg-major-copy-v528');info.append(el('strong','',name),el('span','',date),el('small','',status));
-    card.append(info,image,el('span','gg-major-open-v528','Explore event →'));majors.append(card);
+    card.append(info,el('span','gg-major-open-v528','Explore event →'));majors.append(card);
    }choose(mode);
   }
  }
@@ -497,7 +494,7 @@ function init(){
  if(directory&&intro){
   directory.classList.add('gg414-bento-directory');
   const originalBack=q('[data-my-view="overview"]',directory);
-  const back=button('gg414-back','←',()=>originalBack?.click());back.setAttribute('aria-label','Back to profile');intro.prepend(back);
+  const back=button('gg414-back','← Back to profile',()=>originalBack?.click());back.setAttribute('aria-label','Back to profile');intro.prepend(back);
   const syncBack=()=>{const visible=!!originalBack&&!originalBack.hidden&&directory.classList.contains('my-v3-detail-open');back.hidden=!visible;intro.classList.toggle('gg-journey-back-visible',visible);if(originalBack)originalBack.classList.toggle('gg-journey-original-back',visible);};
   new MutationObserver(syncBack).observe(directory,{attributes:true,attributeFilter:['class','hidden']});if(originalBack)new MutationObserver(syncBack).observe(originalBack,{attributes:true,attributeFilter:['hidden']});syncBack();
   const labels={golf:['My Golf','Scorecards & history'],passport:['Golf Passport','Courses & milestones'],bag:['My Bag','Club intelligence'],practice:['Practice','Range sessions'],points:['Club Points','Rewards & activity'],membership:['Membership','Club privileges'],flight:['Flight Log','Your year in golf']};
@@ -524,7 +521,7 @@ function init(){
   function refreshMetrics(){
    for(const [key,b] of Object.entries(tiles)){
     const old=q('.gg229-meta',b)?.textContent.trim(),metric=q('.gg414-metric',b);let value='—';
-    if(key==='points'){const raw=$('myAvailablePoints')?.textContent.trim();value=/^\d[\d,]*$/.test(raw||'')?raw.replace(/,/g,'').padStart(4,'0')+' PTS':'—';}
+    if(key==='points'){const raw=$('myAvailablePoints')?.textContent.trim();value=/^\d[\d,]*$/.test(raw||'')?raw+' PTS':'—';}
     else if(key==='membership')value=$('myMembershipStatus')?.textContent.trim()||'—';
     else if(key==='flight')value=/first round/i.test(old||'')?'Start round →':'View recap →';
     else if(old)value=old.split(' ')[0];
@@ -538,7 +535,22 @@ function init(){
   for(const event of ['gallaspy:auth-changed','gallaspy:practice-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed'])window.addEventListener(event,refreshMetrics);
   refreshMetrics();
  }
- if(directory){for(const tile of directory.querySelectorAll('.gg414-tile')){for(const icon of tile.querySelectorAll('svg'))icon.remove();if(tile.dataset.gg414Tile==='flight')continue;const title=q('.gg414-title',tile),metric=q('.gg414-metric',tile),desc=q('small',tile);if(!title||!metric||!desc)continue;const visual=el('span','gg-ref-tile');visual.append(title,desc,metric);for(const n of [...tile.children])n.classList.add('gg-ref-legacy');tile.append(visual);}}
+ if(directory){
+  for(const tile of directory.querySelectorAll('.gg414-tile')){
+   for(const icon of tile.querySelectorAll('svg'))icon.remove();
+   const title=q('.gg414-title',tile),metric=q('.gg414-metric',tile),description=q('small',tile);
+   if(!title||!metric||!description)continue;
+   const copy=el('span','gg-ref-tile');
+   copy.append(title,description);
+   if(tile.dataset.gg414Tile!=='flight')copy.append(metric);
+   for(const child of tile.children)child.classList.add('gg-ref-legacy');
+   tile.append(copy);
+   if(tile.dataset.gg414Tile==='flight'){
+    metric.classList.remove('gg-ref-legacy');
+    tile.append(metric);
+   }
+  }
+ }
  // V5.22: retain performance modules in their original node, below the primary navigation.
  const performance=$('myGolfPerformance');
  if(directory&&performance){
@@ -644,7 +656,7 @@ const cache=[];
 function preload(){
  for(const src of assets){const img=new Image();img.decoding='async';img.src=src;cache.push(img);if(img.decode)img.decode().catch(()=>{});}
 }
-const selector='#nativeContent :is(.gg41-bento>button,.gg414-tile,.gg415-swatch,.gg-major-row-v528,.gg-compact-register,.gg-compact-portal,.gg-state-round-lead,.gg-compact-host,.gg415-quick-add,.gg-polish-explore,.gg41-segments>button,.gg23-tabs>button,.gg412-key-action,.native-shop-bag-trigger,.native-shop-product),.tabbar button.tab';
+const selector='#nativeContent :is(.gg41-bento>button,.gg414-tile,.gg415-swatch,.gg-major-row-v528,.gg-compact-register,.gg-compact-portal,.gg-state-round-lead,.gg-compact-host,.gg415-quick-add,.gg-polish-explore,.gg41-segments>button,.gg23-tabs>button,.gg412-key-action,.native-shop-bag-trigger,.native-shop-product,.ng-compose-toggle,.gg301-search-toggle,.gallaspy-social-action-row>button,.gallaspy-community-media-filters>button,#communityRefreshPosts,.gg415-schedule-actions>button,.gg319-next>button,.gg-round-primary,#communityPublishButton,.gg56-launch,.gg56-pills>button,#nativeShopAddToBag,#nativeShopCheckout),.tabbar button.tab';
 const target=e=>e.target instanceof Element?e.target.closest(selector):null;
 const active=new Map();
 const clear=id=>{const b=active.get(id);if(b){b.classList.remove('gg-tactile-down');active.delete(id);}};
@@ -656,8 +668,8 @@ let last=0;
 document.addEventListener('click',e=>{const b=target(e);if(!e.isTrusted||!b||b.disabled||b.closest('[aria-disabled=true],.gg-strike-hero')||window.performance.now()-last<100)return;last=window.performance.now();try{Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({style:'LIGHT'})).catch(()=>{});}catch{}},{capture:true,passive:true});
 function init(){
  preload();
- const coin=document.querySelector('.topbar .gg41-coin'),credential=document.getElementById('myPlayerIdentity');
- for(const node of [coin,credential])if(node&&!node.querySelector(':scope > .gg-metal-sheen-v530')){const sheen=document.createElement('span');sheen.className='gg-metal-sheen-v530';sheen.setAttribute('aria-hidden','true');node.append(sheen);}
+ const credential=document.getElementById('myPlayerIdentity');
+ for(const node of [credential])if(node&&!node.querySelector(':scope > .gg-metal-sheen-v530')){const sheen=document.createElement('span');sheen.className='gg-metal-sheen-v530';sheen.setAttribute('aria-hidden','true');node.append(sheen);}
  const sun=document.querySelector('#playScorecard .gg-round-mode');
  if(sun){const sync=()=>document.body.classList.toggle('gg-sunlight-v530',sun.getAttribute('aria-pressed')==='true');new MutationObserver(sync).observe(sun,{attributes:true,attributeFilter:['aria-pressed']});sync();}
 }

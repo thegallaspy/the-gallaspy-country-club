@@ -727,7 +727,7 @@
   start.addEventListener("click", () => {
     if (!requireGolfer()) return;
     if(window.gallaspyFirstTee?.open){window.gallaspyFirstTee.open();return;}
-    message.textContent="First Tee Briefing is unavailable. Reload the app.";
+    message.textContent="Start a Round is unavailable. Reload the app.";
   });
   window.gallaspyLaunchBriefing=async function(config){
     if(!requireGolfer())return false;

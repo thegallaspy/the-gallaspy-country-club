@@ -6,16 +6,16 @@
   if(!inner||!hero||!tabs||!back||typeof original!=='function')return;
   screen.dataset.annuals='true';
   const events=[
-    ['overview','01 / CHAMPIONSHIP & FESTIVAL','The Gallaspy™','June 21, 2027 · Metro Atlanta','Championship I, summer festival, players and partners.','championship-logo-3d.webp','championship'],
-    ['cup','02 / TEAM MATCH PLAY','The Gallaspy Cup™','October 23, 2027','Team Crest vs. Team Falcon · 8 singles matches.','cup-logo-3d.webp','cup'],
-    ['gala','03 / END-OF-YEAR GALA','Night at the Nest™','December 11, 2027','Season celebration, recognition and community.','gala-logo-3d.webp','gala']
+    ['overview','01 / CHAMPIONSHIP & FESTIVAL','The Gallaspy™','June 21, 2027 · Metro Atlanta','Championship I, summer festival, players and partners.','championship'],
+    ['cup','02 / TEAM MATCH PLAY','The Gallaspy Cup™','October 23, 2027','Team Crest vs. Team Falcon · 8 singles matches.','cup'],
+    ['gala','03 / END-OF-YEAR GALA','Night at the Nest™','December 11, 2027','Season celebration, recognition and community.','gala']
   ];
   const directory=document.createElement('section');directory.className='gg315-directory';directory.hidden=true;
   directory.innerHTML='<header class="gg315-intro"><p>2027 / SIGNATURE EVENTS</p><h1 tabindex="-1">Club events.</h1><span>Three defining moments. One Gallaspy season.</span></header><div class="gg315-list"></div><button type="button" class="gg315-calendar">2027 Club Calendar →</button><p class="gg315-feedback" role="status"></p>';
   const list=directory.querySelector('.gg315-list');
-  for(const [view,kicker,title,date,desc,asset,style] of events){
+  for(const [view,kicker,title,date,desc,style] of events){
     const button=document.createElement('button');button.type='button';button.className='gg315-card';button.dataset.event=style;button.dataset.portal=view;
-    button.innerHTML='<div class="gg315-card-top"><span>'+kicker+'</span><img src="./assets/gallaspy-events/'+asset+'" alt=""></div><strong>'+title+'</strong><span class="gg315-date">'+date+'</span><span class="gg315-desc">'+desc+'</span><span class="gg315-open">Explore event <b aria-hidden="true">→</b></span>';
+    button.innerHTML='<div class="gg315-card-top"><span>'+kicker+'</span></div><strong>'+title+'</strong><span class="gg315-date">'+date+'</span><span class="gg315-desc">'+desc+'</span><span class="gg315-open">Explore event <b aria-hidden="true">→</b></span>';
     button.addEventListener('click',()=>openPortal(view));list.append(button);
   }
   back.after(directory);

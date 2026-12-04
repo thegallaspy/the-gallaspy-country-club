@@ -9,37 +9,20 @@
   };
   function init() {
     const header = document.querySelector('.topbar');
-    if (!header || header.querySelector('.gg301-member-pill')) return;
-    const pill = make('button','gg301-member-pill');
-    pill.type = 'button';
-    const avatar = make('span','gg301-avatar');
-    const fallback = make('span','','G');
-    const photo = make('img'); photo.alt = ''; photo.hidden = true;
-    avatar.append(fallback,photo);
-    const balance = make('span','gg301-balance');
+    if (!header || header.querySelector('.gg-header-points')) return;
+    const balance = make('span','gg-header-points');
     const points = make('strong','','—');
     balance.append(points,make('small','','PTS'));
-    pill.append(avatar,balance); header.append(pill);
-    pill.addEventListener('click', () => {
-      document.querySelector('.tabbar [data-route="/my-gallaspy"]')?.click();
-      if (!$('mySettingsPanel')?.hidden) $('myCloseSettings')?.click();
-      const ledger = document.querySelector('#myDashboardNavigation [data-my-view="points"]');
-      if (ledger) ledger.click(); else window.gallaspyMyDashboard?.showView('points');
-    });
+    header.append(balance);
+
     const source = $('myAvailablePoints');
-    const imageSource = document.querySelector('.my-identity-avatar');
     let signedOut = false;
     function sync() {
       const raw = signedOut ? '—' : source?.textContent.trim();
       points.textContent = /^\d[\d,]*$/.test(raw || '') ? raw.replace(/,/g,'').replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g,',') : '—';
-      pill.setAttribute('aria-label', 'Open Club Points ledger: ' + (points.textContent === '—' ? 'unavailable' : points.textContent));
-      const url = !signedOut && imageSource?.querySelector('img:not([hidden])')?.getAttribute('src');
-      if (url && photo.getAttribute('src') !== url) { photo.src = url; photo.hidden = false; fallback.hidden = true; }
-      else if (!url) { photo.hidden = true; fallback.hidden = false; photo.removeAttribute('src'); }
+      balance.setAttribute('aria-label', points.textContent === '—' ? 'Club Points unavailable' : points.textContent + ' Club Points');
     }
-    photo.addEventListener('error', () => { photo.hidden = true; fallback.hidden = false; });
     if (source) new MutationObserver(sync).observe(source,{childList:true,subtree:true,characterData:true});
-    if (imageSource) new MutationObserver(sync).observe(imageSource,{childList:true,subtree:true,attributes:true,attributeFilter:['src','hidden']});
     window.addEventListener('gallaspy:auth-changed', event => { signedOut = event.detail?.signedIn === false; sync(); });
     sync();
 
@@ -49,7 +32,7 @@
       const button = event.target.closest?.('button');
       if (!button || button.disabled || button.getAttribute('aria-disabled') === 'true') return;
       const tab = button.matches('.tabbar .tab:not(.active):not([aria-current="page"])');
-      const primary = button.matches('.gg301-member-pill,.gg301-next-round button,[data-gg-schedule-action="host"],[data-play-target="playScorecardLaunch"],.gg226-pocket-button,#communityPublishButton');
+      const primary = button.matches('.gg301-next-round button,[data-gg-schedule-action="host"],[data-play-target="playScorecardLaunch"],.gg226-pocket-button,#communityPublishButton');
       if ((!tab && !primary) || performance.now() - lastImpact < 100) return;
       lastImpact = performance.now();
       try { Promise.resolve(window.Capacitor?.Plugins?.Haptics?.impact({style:'LIGHT'})).catch(()=>{}); } catch {}

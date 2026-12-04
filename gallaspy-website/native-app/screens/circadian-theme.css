@@ -53,7 +53,7 @@ html[data-circadian="night"] body[data-gg41][data-gg4] .app .tabbar .tab:not([da
 
 html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent :is(
   #nativeHomeScreen .gg42-welcome, #ggScheduleHub #ggScheduleTitle,
-  #nativePlayScreen .play-heading h2, #nativeShopScreen .native-shop-heading-row h2,
+  #nativePlayScreen .play-heading:not(.live-sky-heading) h2, #nativeShopScreen .native-shop-heading-row h2,
   #nativeMyGallaspyScreen .my-heading h2, .gallaspy-tool-header > h2,
   #myClubhouseIntro h3, #nativeEventScreen[data-portal="directory"] .gg315-intro :is(h1, span),
   #nativeHomeScreen #ggHomeCompete > :is(h2, h3), #nativeHomeScreen .home-section-heading h2,
@@ -328,7 +328,7 @@ html[data-circadian="night"] .gg56-briefing .gg56-options > summary {
   -webkit-text-fill-color: var(--circadian-accent) !important;
 }
 
-.gg56-briefing .gg56-rail {
+.gg56-briefing .gg56-rail:not(:empty) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
@@ -508,4 +508,273 @@ html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(
 ),
 html[data-circadian] body[data-gg41][data-gg4].gg54-active .app #nativeContent {
   background: var(--circadian-canvas) !important;
+}
+
+/* Quiet surfaces for social browsing and round planning. */
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityFeed .gg-compact-social-post {
+  background: linear-gradient(115deg, var(--circadian-surface), color-mix(in srgb, var(--circadian-surface) 90%, var(--circadian-canvas))) !important;
+  border: 0 !important;
+  border-block-end: 1px solid var(--circadian-border) !important;
+  border-radius: 12px 12px 0 0 !important;
+  box-shadow: none !important;
+  margin-block-end: 8px !important;
+  padding: 10px 12px !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityFeed .gg-compact-social-post .gallaspy-social-action-row {
+  border-block-start-color: var(--circadian-border) !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityFeed .gg-compact-social-post :is(.gallaspy-social-action-row > button, .gallaspy-post-menu > summary, .gallaspy-social-reply, .gallaspy-social-feedback) {
+  color: var(--circadian-muted) !important;
+  -webkit-text-fill-color: var(--circadian-muted) !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityFeed .gg-compact-social-post .gallaspy-social-action-row > button[aria-pressed="true"] {
+  color: var(--circadian-accent) !important;
+  -webkit-text-fill-color: var(--circadian-accent) !important;
+  background: color-mix(in srgb, var(--circadian-accent) 12%, var(--circadian-surface)) !important;
+  border-radius: 999px;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityFeed .gg-compact-social-post :is(.gallaspy-post-menu-options, .gallaspy-post-menu-options button) {
+  background: var(--circadian-surface) !important;
+  border-color: var(--circadian-border) !important;
+  color: var(--circadian-ink) !important;
+  -webkit-text-fill-color: var(--circadian-ink) !important;
+  box-shadow: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityTimelineView dialog.gg-feed-dialog {
+  background: var(--circadian-surface) !important;
+  border-color: var(--circadian-border) !important;
+  color: var(--circadian-ink) !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityTimelineView .gg-feed-dialog :is(h2, h3, label) {
+  color: var(--circadian-ink) !important;
+  -webkit-text-fill-color: var(--circadian-ink) !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityTimelineView .gg-feed-dialog :is(textarea, input, .gg-feed-dialog-close) {
+  background: var(--circadian-canvas) !important;
+  color: var(--circadian-ink) !important;
+  -webkit-text-fill-color: var(--circadian-ink) !important;
+  border-color: var(--circadian-border) !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityTimelineView :is(.ng-compose-toggle, #communityPublishButton) {
+  background: #185A37 !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub :is(.gg319-next, .gg-round-disclosure) {
+  background: var(--circadian-surface) !important;
+  border: 1px solid var(--circadian-border) !important;
+  box-shadow: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-schedule-note {
+  margin-block: 8px !important;
+  padding: 6px 10px !important;
+  background: var(--circadian-surface) !important;
+  border-inline-start: 2px solid var(--circadian-border);
+  border-radius: 6px;
+  color: var(--circadian-muted) !important;
+  -webkit-text-fill-color: var(--circadian-muted) !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub:has(.gg415-schedule-actions [data-gg-schedule-action="find"]) .gg319-next[data-round-state="empty"] {
+  display: none !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg319-next[data-round-state="upcoming"] > p {
+  font-family: var(--mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityRefreshPosts {
+  color: var(--circadian-accent) !important;
+  -webkit-text-fill-color: var(--circadian-accent) !important;
+}
+#communityRefreshPosts[aria-busy="true"] {
+  opacity: .72;
+}
+.gg415-feed-pull:not([hidden]) {
+  background: var(--circadian-surface);
+  border: 1px solid var(--circadian-border);
+  color: var(--circadian-ink);
+}
+.gg415-feed-pull.gg-feed-pull-ready:not([hidden]) {
+  background: var(--circadian-accent);
+  color: var(--circadian-canvas);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gg415-feed-pull:not([hidden]) { animation: gg-pull-in 180ms ease-out both; }
+  @keyframes gg-pull-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  html body[data-gg41][data-gg4] #nativeContent :is(.ng-compose-toggle, .gg301-search-toggle, .gallaspy-social-action-row > button, .gallaspy-community-media-filters > button, #communityRefreshPosts, .gg415-schedule-actions > button, .gg319-next > button) {
+    transition: scale 180ms cubic-bezier(.22,1.2,.36,1), background-color 120ms ease !important;
+  }
+}
+
+/* Shared presentation for the five-tab shell and its primary actions. */
+:root {
+  --gg-editorial: "New York", Georgia, ui-serif, serif;
+  --gg-shell-gutter: 130px;
+  --gg-hairline: #c9d4dd;
+  --gg-primary-fill: #185a37;
+  --gg-primary-ink: #fff;
+}
+:root[data-circadian="night"] {
+  --gg-hairline: rgb(248 249 250 / 16%);
+  --gg-primary-fill: #d4af37;
+  --gg-primary-ink: #0b192c;
+}
+
+html body[data-gg41][data-gg4]:not(.gg54-active) .app #nativeContent {
+  margin-block-end: 0;
+  padding-bottom: calc(var(--gg-shell-gutter) + env(safe-area-inset-bottom, 0px)) !important;
+  scroll-padding-block: 12px calc(var(--gg-shell-gutter) + env(safe-area-inset-bottom, 0px)) !important;
+}
+html body[data-gg41][data-gg4].gg-has-live-round:not(.gg54-active) .app #nativeContent {
+  --gg-shell-gutter: 192px;
+  padding-bottom: calc(var(--gg-shell-gutter) + env(safe-area-inset-bottom, 0px)) !important;
+  scroll-padding-bottom: calc(var(--gg-shell-gutter) + env(safe-area-inset-bottom, 0px)) !important;
+}
+html body[data-gg41][data-gg4] .app #nativeContent {
+  font-variant-numeric: tabular-nums;
+}
+
+html body[data-gg41][data-gg4] #nativeContent :is(
+  #nativeHomeScreen .gg42-welcome, #ggScheduleHub #ggScheduleTitle,
+  #nativePlayScreen .live-sky-copy h2, #nativeShopScreen .native-shop-heading-row h2,
+  #nativeMyGallaspyScreen .my-heading h2, #nativeMyGallaspyScreen #myIdentityName,
+  #nativeMyGallaspyScreen #myClubhouseIntro h3, #nativeCommunityScreen .community-feed-heading
+) {
+  font-family: var(--gg-editorial) !important;
+  font-weight: 700 !important;
+  letter-spacing: -.025em !important;
+  line-height: 1.12 !important;
+  text-transform: none !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent :is(
+  #nativeHomeScreen .gg42-welcome, #ggScheduleHub .gg-schedule-heading,
+  #nativeShopScreen .native-shop-heading-row, #nativeMyGallaspyScreen .my-heading
+) {
+  background: linear-gradient(100deg, color-mix(in srgb, var(--circadian-surface) 80%, transparent), transparent 90%) !important;
+  border-block-end: 1px solid var(--gg-hairline);
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent :is(
+  #nativeMyGallaspyScreen #myDashboardNavigation .gg414-tile:not([data-gg414-tile="flight"]),
+  #nativeShopScreen #nativeShopGrid .native-shop-product,
+  #nativeHomeScreen .gg413-featured-round .home-club-card,
+  #ggScheduleHub .gg319-next, #ggScheduleHub .gg-round-disclosure,
+  #playFoursomes .foursome-card
+) {
+  border: 1px solid var(--gg-hairline) !important;
+  box-shadow: none !important;
+}
+html body[data-gg41][data-gg4] .app #nativeContent :is(
+  #nativeMyGallaspyScreen #myDashboardNavigation .gg414-tile:not([data-gg414-tile="flight"]),
+  #playFoursomes .foursome-card
+) {
+  background: color-mix(in srgb, var(--circadian-surface) 96%, var(--circadian-canvas)) !important;
+  color: var(--circadian-ink) !important;
+}
+html body[data-gg41][data-gg4] .app #nativeContent :is(
+  #nativeMyGallaspyScreen #myDashboardNavigation .gg-ref-tile > .gg414-title,
+  #nativeShopScreen .native-shop-product-info h4, #ggScheduleHub .gg-major-copy-v528 h3,
+  #ggScheduleHub .gg-schedule-copy strong, #playFoursomes .foursome-card h4,
+  #playFoursomes .foursome-spots
+) {
+  display: block !important;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+}
+html body[data-gg41][data-gg4] #nativeContent :is(
+  #communityPublishButton, #nativeShopAddToBag, #nativeShopCheckout,
+  #ggScheduleHub .gg319-next > button, #playFoursomes .gg-round-primary
+), html body[data-gg41][data-gg4] .gg56-briefing .gg56-launch {
+  min-height: 44px !important;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+  background: var(--gg-primary-fill) !important;
+  color: var(--gg-primary-ink) !important;
+  -webkit-text-fill-color: var(--gg-primary-ink) !important;
+  border-color: transparent !important;
+}
+.gg-round-tee-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+.gg-round-style {
+  color: var(--circadian-muted);
+  font-size: .8rem;
+}
+.gg-round-avatar-stack {
+  display: flex;
+  align-items: center;
+  padding-block: 4px;
+}
+.gg-round-avatar {
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  box-sizing: border-box;
+  border: 2px solid var(--circadian-surface);
+  border-radius: 50%;
+  background: var(--circadian-accent);
+  color: var(--circadian-canvas);
+  font-size: 10px;
+  font-weight: 800;
+}
+.gg-round-avatar + .gg-round-avatar { margin-inline-start: -5px; }
+html body[data-gg41][data-gg4] :is(.gg56-launch,.gg56-pills > button,#nativeShopAddToBag,#nativeShopCheckout,.gg-round-primary) {
+  transition: scale 220ms cubic-bezier(.22,1.4,.36,1);
+}
+html body[data-gg41][data-gg4] .app .topbar :is(.identity > img.falcon, .gg-metal-sheen-v530) {
+  animation: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html body[data-gg41][data-gg4] :is(.gg56-launch,.gg56-pills > button,#nativeShopAddToBag,#nativeShopCheckout,.gg-round-primary,.gg-tactile-down) {
+    scale: 1 !important;
+    transition: none !important;
+  }
+}
+
+html body[data-gg41][data-gg4] #nativeContent :is(
+  .gallaspy-community-media-filters > button, .gg-compact-register,
+  .gg-compact-portal, .gg412-key-action, .gg319-next > button,
+  .gg-major-copy-v528 .gg-major-action, .gg-ref-tile > .gg414-metric
+) {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap !important;
+}
+
+html body[data-gg41][data-gg4] .app .topbar .gg-header-points {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  gap: 5px;
+  margin-inline-start: auto;
+  color: var(--circadian-ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+html body[data-gg41][data-gg4] .app .topbar .gg-header-points > strong {
+  font: 700 16px/1 var(--mono) !important;
+  color: inherit !important;
+}
+html body[data-gg41][data-gg4] .app .topbar .gg-header-points > small {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--circadian-muted) !important;
+}
+html body[data-gg41][data-gg4] .app #nativeContent #ggScheduleHub .gg-major-directory-v528 > button.gg-major-row-v528 {
+  grid-template-columns: minmax(0, 1fr) !important;
+  background: linear-gradient(90deg, #0b1320 4%, #0b1320ed 46%, #0b132038 100%), var(--event-art) right center / cover, #0b1320 !important;
+  border: 1px solid rgb(212 175 55 / 42%) !important;
+  box-shadow: none !important;
 }

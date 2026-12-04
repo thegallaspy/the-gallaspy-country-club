@@ -52,9 +52,15 @@
   photoPostsButton?.addEventListener("click",()=>setMediaFilter("photos"));
   videoPostsButton?.addEventListener("click",()=>setMediaFilter("videos"));
   const refreshPosts = document.getElementById("communityRefreshPosts");
-  const refreshFeed = () => {
-    if (!posting && !loading) void loadPosts();
-  };
+  async function refreshFeed() {
+    if (posting || loading) return;
+    refreshPosts?.setAttribute("aria-busy", "true");
+    try {
+      await loadPosts();
+    } finally {
+      refreshPosts?.removeAttribute("aria-busy");
+    }
+  }
   refreshPosts?.addEventListener("click", refreshFeed);
   if (refreshPosts) {
     refreshPosts.textContent = "Refresh feed";
@@ -85,6 +91,7 @@
         return;
       }
       pullStart.ready = distance >= 80;
+      indicator.classList.toggle("gg-feed-pull-ready", pullStart.ready);
       indicator.textContent = pullStart.ready ? "Release to refresh" : "Pull to refresh";
       indicator.hidden = distance < 25;
     }, { passive: true });

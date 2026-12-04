@@ -58,6 +58,7 @@
       detail.textContent=selected?[selected.date.replace(/,?\s+\d{4}$/, ''),selected.time.replace(/^TEE TIME\s*·\s*/i,'')].filter(Boolean).join(' · '):'Find an open group or host your own.';
       state.textContent=selected?'YOUR NEXT ROUND · '+selected.status:'YOUR NEXT ROUND';
       window.dispatchEvent(new Event('gallaspy:next-round-changed'));
+      card.dataset.roundState=selected?'upcoming':'empty';
       action.textContent=selected?'Open Game Plan →':'Find a round →';
     }
     new MutationObserver(refresh).observe(list,{childList:true,subtree:true,characterData:true});refresh();

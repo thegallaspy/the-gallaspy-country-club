@@ -411,9 +411,8 @@
 
         card.append(
           element("h4", round.course_name || "Golf Round"),
-          element("p", formatDate(round.round_date)),
-          element("p", "TEE TIME: " + formatTime(round.tee_time)),
-          element("p", styles[round.playing_style] || "GOLF ROUND")
+          element("p", [formatDate(round.round_date), formatTime(round.tee_time)].filter(Boolean).join(" · "), "gg-round-tee-time"),
+          element("p", styles[round.playing_style] || "GOLF ROUND", "gg-round-style")
         );
 
         const isHost = round.host_player_id === result.player_id;
@@ -445,7 +444,7 @@
           button.addEventListener("click", () => tabs.mine.click());
           card.append(button);
         } else if (!isFull) {
-          const button = element("button", "REQUEST TO JOIN →");
+          const button = element("button", "Request to join →", "gg-round-primary");
           button.type = "button";
 
           button.addEventListener("click", async () => {
@@ -565,6 +564,27 @@
         const requests = Array.isArray(round.requests)
           ? round.requests
           : [];
+
+        const confirmedNames = requests
+          .filter(request => request.status === "approved" && typeof request.member_name === "string" && request.member_name.trim())
+          .map(request => request.member_name.trim());
+        if (confirmedNames.length) {
+          const stack = element("div", undefined, "gg-round-avatar-stack");
+          stack.setAttribute("role", "img");
+          stack.setAttribute("aria-label", "Confirmed golfers: " + confirmedNames.join(", "));
+          for (const name of confirmedNames.slice(0, 4)) {
+            const initials = name.split(/\s+/).slice(0, 2).map(part => Array.from(part)[0]).join("").toUpperCase();
+            const avatar = element("span", initials, "gg-round-avatar");
+            avatar.setAttribute("aria-hidden", "true");
+            stack.append(avatar);
+          }
+          if (confirmedNames.length > 4) {
+            const more = element("span", "+" + (confirmedNames.length - 4), "gg-round-avatar");
+            more.setAttribute("aria-hidden", "true");
+            stack.append(more);
+          }
+          card.append(stack);
+        }
 
         const pending = upcoming(round) && round.status === "open"
           ? requests.filter(

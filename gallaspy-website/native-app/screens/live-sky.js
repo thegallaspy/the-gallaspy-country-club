@@ -245,10 +245,18 @@
     function render() {
       const preview = previews[simulation];
       const now = Date.now() / 1000;
-      const golden = snapshot && (snapshot.condition === "clear-day" || snapshot.condition === "clear-night") &&
-        snapshot.solarTimes.some(time => Math.abs(time - now) <= 45 * 60);
-      trigger.dataset.sky = preview?.[0] || (golden ? "golden-hour" : snapshot?.condition || "cloudy");
-      icon.textContent = preview?.[2] || snapshot?.icon || "☁";
+      const localTime = new Date();
+      const localMinutes = localTime.getHours() * 60 + localTime.getMinutes();
+      const live = snapshot && snapshot.expiresAt > Date.now() && (source !== "current" || snapshot.local) ? snapshot : null;
+      const lastSolarTransition = live?.solarTransitions.find(event => event.time <= now);
+      const daylight = lastSolarTransition?.daylight ?? live?.isDay ??
+        (localMinutes >= 390 && localMinutes < 1110);
+      const golden = daylight && live &&
+        (snapshot.condition === "clear-day" || snapshot.condition === "clear-night") &&
+        snapshot.solarTransitions.some(event => Math.abs(event.time - now) <= 45 * 60);
+      const daytimeScene = snapshot?.condition === "clear-night" ? "clear-day" : snapshot?.condition || "cloudy";
+      trigger.dataset.sky = preview?.[0] || (daylight ? golden ? "golden-hour" : daytimeScene : "clear-night");
+      icon.textContent = preview?.[2] || (daylight ? snapshot?.icon === "☾" ? "☀" : snapshot?.icon || "☁" : "☾");
       const wind = Math.max(0, Math.min(45, preview?.[3] ?? snapshot?.windMph ?? 0));
       scene.style.setProperty("--cloud-speed", `${36 - wind * 0.62}s`);
       scene.style.setProperty("--rain-angle", `${7 + wind * 0.8}deg`);
@@ -333,8 +341,10 @@
           isDay: hourlyData.is_day?.[index] === 1
         })).filter(hour => Number.isFinite(hour.time) && Number.isFinite(hour.temp) &&
           hour.time > Date.now() / 1000).slice(0, 6) : [];
-        const solarTimes = [data.daily?.sunrise, data.daily?.sunset]
-          .flatMap(times => Array.isArray(times) ? times.filter(Number.isFinite) : []);
+        const solarTransitions = [
+          ...(data.daily?.sunrise || []).filter(Number.isFinite).map(time => ({ time, daylight: true })),
+          ...(data.daily?.sunset || []).filter(Number.isFinite).map(time => ({ time, daylight: false }))
+        ].sort((a, b) => b.time - a.time);
         if (controller.signal.aborted) return;
         let timeZone;
         try { timeZone = new Intl.DateTimeFormat("en", { timeZone: data.timezone }).resolvedOptions().timeZone; }
@@ -346,7 +356,7 @@
           windDeg: ((current.wind_direction_10m % 360) + 360) % 360,
           condition, label, isDay, icon: symbol, timeZone,
           location: (preset?.label || (coordinates === ATLANTA ? "East Atlanta fallback" : "Near your location")) + " · Open-Meteo",
-          hourly: hours, solarTimes,
+          hourly: hours, solarTransitions,
           expiresAt: Math.min(Date.now() + 2 * REFRESH_MS, current.time * 1000 + 2 * REFRESH_MS),
           local: selected === "current" && coordinates !== ATLANTA
         });
@@ -365,7 +375,7 @@
       if (document.hidden) return;
       if (!loading && ((!play.hidden && !heading.hidden) || lastAttempt) &&
           Date.now() - lastAttempt >= REFRESH_MS) refresh();
-      else if (!play.hidden && !heading.hidden && snapshot) render();
+      else if (!play.hidden && !heading.hidden) render();
     }
     const observer = new MutationObserver(refreshIfVisible);
     for (const node of [play, heading]) observer.observe(node, { attributes: true, attributeFilter: ["hidden"] });

@@ -1,6 +1,6 @@
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.live-sky-heading:not([hidden]) {
   --sky-gutter: 20px;
-  margin: 0 calc(-1 * var(--sky-gutter)) 12px !important;
+  margin: -12px calc(-1 * var(--sky-gutter)) 12px !important;
   padding: 0 !important;
 }
 
@@ -22,7 +22,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.li
   list-style: none;
   cursor: pointer;
   padding: 22px 20px 16px;
-  background: linear-gradient(155deg, var(--sky-top), var(--sky-bottom));
+  background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom) 63%, transparent);
   color: var(--sky-ink);
 }
 
@@ -34,7 +34,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.li
   --sky-glass: #102841c9;
 }
 .live-sky-hero[data-sky="rain"] { --sky-top: #324861; --sky-bottom: #142337; }
-.live-sky-hero[data-sky="clear-night"] { --sky-top: #0B192C; --sky-bottom: #203c60; }
+.live-sky-hero[data-sky="clear-night"] { --sky-top: #060E1A; --sky-bottom: #0B192C; }
 
 .live-sky-copy, .live-sky-pill, .live-sky-expand { position: relative; z-index: 1; }
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .live-sky-copy :is(h2,p) {
