@@ -1,7 +1,16 @@
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.live-sky-heading:not([hidden]) {
   --sky-gutter: 20px;
+  box-sizing: border-box;
+  inline-size: calc(100% + 2 * var(--sky-gutter)) !important;
+  max-inline-size: none !important;
   margin: -12px calc(-1 * var(--sky-gutter)) 12px !important;
   padding: 0 !important;
+}
+
+.live-sky-disclosure, .live-sky-hero {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
 }
 
 .live-sky-hero {
