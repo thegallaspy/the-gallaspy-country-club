@@ -47,6 +47,12 @@ const critical=[
   'screens/gallaspy-v4-layout.css',
   'screens/gallaspy-v41-daylight.js',
   'screens/gallaspy-v41-daylight.css',
+  'screens/circadian-theme.css',
+  'screens/live-sky.css',
+  'screens/live-sky.js',
+  'screens/profile-avatar.css',
+  'screens/profile-avatar.js',
+  'screens/my-gallaspy.js',
 ];
 const illustrations=['assets/gallaspy-tee-platform.svg','assets/gallaspy-green-preview.svg','assets/gallaspy-flight-preview.svg'];
 const daylight=readFileSync(join(source,'screens/gallaspy-v41-daylight.js'),'utf8');
@@ -64,6 +70,15 @@ for(const artwork of [bundledFairway,shopPortrait,...lookbookColors]){
 }
 assert.ok(readFileSync(join(source,'screens/gallaspy-v2-polish.js'),'utf8').includes('navy-falcon-womens-quarter-zip.webp'),'Bundled shop portrait is not loaded');
 
+const weatherScenes=['clear-day','partly-cloudy-day','overcast-day','rain-day','thunderstorm-day','clear-night','cloudy-night']
+  .map(name=>'assets/backgrounds/weather/'+name+'.webp');
+const restoredArtwork=['flight-log-trophy','golf-passport-crest','my-bag-clubs','practice-launch-monitor']
+  .map(name=>'assets/3d/'+name+'.webp');
+const environmentCSS=readFileSync(join(source,'screens/circadian-theme.css'),'utf8');
+for(const asset of weatherScenes)assert.ok(environmentCSS.includes('../'+asset),'Unconnected weather scene '+asset);
+for(const asset of [...weatherScenes,...restoredArtwork]){
+  assert.equal(readFileSync(join(source,asset)).toString('ascii',8,12),'WEBP','Invalid scene or feature artwork '+asset);
+}
 const fonts=['PlusJakartaSans-Variable.ttf','JetBrainsMono-Variable.ttf'].map(n=>'assets/fonts/'+n);
 const licenses=['PlusJakartaSans-OFL.txt','JetBrainsMono-OFL.txt'].map(n=>'assets/fonts/'+n);
 const daylightCSS=readFileSync(join(source,'screens/gallaspy-v41-daylight.css'),'utf8');
@@ -76,6 +91,9 @@ for(const font of fonts){
 }
 for(const license of licenses)assert.match(readFileSync(join(source,license),'utf8'),/SIL OPEN FONT LICENSE/);
 const html=readFileSync(join(source,'index.html'),'utf8');
+for(const [,asset] of html.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="\.\/([^"?]+\.(?:js|css))(?:\?[^"]*)?"/g)){
+  assert.ok(existsSync(join(source,asset)),'Missing script or stylesheet '+asset);
+}
 assert.doesNotMatch(html,/PREVIEW · V3\.\d+/,'Customer-facing build stamp must not be visible');
 assert.doesNotMatch(html,/PAYMENT COMING SOON|PLANNED STATUS PROGRAM|GHIN HANDICAP · PLANNED|Phone verification is coming soon/i,'Development copy remains in native shell');
 assert.match(html,/gallaspyNativeDesignAlert/,'Missing legacy layout recovery');
@@ -105,7 +123,7 @@ const verifyCopied=process.argv.includes('--ios');
 if(verifyCopied) {
   assert.ok(existsSync(target),'Capacitor iOS assets not synced: run npx cap copy ios');
   const hash=p=>createHash('sha256').update(readFileSync(p)).digest('hex');
-  for(const asset of [...critical,...illustrations,...fonts,...licenses,bundledFairway,shopPortrait,...lookbookColors]){
+  for(const asset of [...critical,...illustrations,...weatherScenes,...restoredArtwork,...fonts,...licenses,bundledFairway,shopPortrait,...lookbookColors]){
     const src=join(source,asset),dst=join(target,asset);
     assert.ok(existsSync(dst),'iOS bundle missing '+asset);
     assert.equal(hash(src),hash(dst),'STALE IOS BUNDLE: '+asset+' differs from native-app; run npx cap copy ios and rebuild');

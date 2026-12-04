@@ -23,7 +23,12 @@
   chooser.type = "file";
   chooser.accept = "image/*";
   chooser.id = "gallaspyAvatarChooser";
-  chooser.className = "gallaspy-avatar-file";
+  chooser.hidden = true;
+  const selectPhoto = document.createElement("button");
+  selectPhoto.type = "button";
+  selectPhoto.textContent = "Choose photo";
+  selectPhoto.disabled = true;
+  selectPhoto.addEventListener("click", () => chooser.click());
   chooser.setAttribute("aria-label", "Select a profile picture");
   const preview = document.createElement("img");
   preview.className = "gallaspy-avatar-preview";
@@ -43,7 +48,7 @@
   message.setAttribute("role", "status");
   message.setAttribute("aria-live", "polite");
   message.className = "gallaspy-avatar-status";
-  actions.append(upload, remove);
+  actions.append(selectPhoto, upload, remove);
   panel.append(title, description, chooser, preview, actions, message);
   const profileStatus = document.getElementById("myProfileMessage");
   if (profileStatus) profileStatus.after(panel);
@@ -55,6 +60,7 @@
   let signedIn = false;
   let sessionUserId = null;
   let previewUrl = null;
+  let savedAvatarUrl = null;
 
   async function currentSession() {
     const auth = window.gallaspyAuth;
@@ -91,17 +97,29 @@
   function setBusy(value) {
     busy = value;
     chooser.disabled = value || !signedIn;
+    selectPhoto.disabled = chooser.disabled;
     upload.disabled = value || !signedIn || !stagedBlob;
-    remove.disabled = value || !signedIn;
+    remove.disabled = value || !signedIn || !savedAvatarUrl;
+  }
+
+  function paintPreview() {
+    const source = previewUrl || savedAvatarUrl;
+    preview.hidden = !source;
+    preview.alt = previewUrl ? "Selected profile photo preview" : "Current profile photo";
+    if (source) preview.src = source;
+    else preview.removeAttribute("src");
   }
 
   function showAvatar(url) {
     const valid = typeof url === "string" && url.startsWith("https://");
+    savedAvatarUrl = valid ? url : null;
     image.hidden = !valid;
     if (valid) image.src = url;
     else image.removeAttribute("src");
     identity.classList.toggle("gallaspy-has-avatar", valid);
     image.onerror = () => showAvatar(null);
+    paintPreview();
+    setBusy(busy);
     window.dispatchEvent(new CustomEvent("gallaspy:avatar-updated", {
       detail: { hasAvatar: valid },
     }));
@@ -109,11 +127,10 @@
 
   function clearPreview() {
     chooser.value = "";
-    preview.hidden = true;
-    preview.removeAttribute("src");
     if (previewUrl) URLConstructor.revokeObjectURL(previewUrl);
     previewUrl = null;
     stagedBlob = null;
+    paintPreview();
     setBusy(false);
   }
 
@@ -178,6 +195,7 @@
 
   chooser.addEventListener("change", async () => {
     if (busy || !signedIn) return;
+    const started = generation;
     setBusy(true);
     message.textContent = "Preparing your photo...";
     try {
@@ -187,17 +205,19 @@
         message.textContent = "Choose a photo to continue.";
         return;
       }
-      stagedBlob = await makeSquareJpeg(file);
+      const blob = await makeSquareJpeg(file);
+      if (generation !== started) return;
+      stagedBlob = blob;
       if (previewUrl) URLConstructor.revokeObjectURL(previewUrl);
       previewUrl = URLConstructor.createObjectURL(stagedBlob);
-      preview.src = previewUrl;
-      preview.hidden = false;
+      paintPreview();
       message.textContent = "Preview ready. Save to use this photo across Gallaspy.";
     } catch (error) {
+      if (generation !== started) return;
       stagedBlob = null;
       message.textContent = error?.message || "Cannot prepare that photo.";
     } finally {
-      setBusy(false);
+      if (generation === started) setBusy(false);
     }
   });
 

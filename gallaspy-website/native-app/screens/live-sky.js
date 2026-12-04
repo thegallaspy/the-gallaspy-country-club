@@ -295,7 +295,7 @@
         "clear-night": "clear-night", "cloudy-night": "cloudy-night",
         rain: "rain", "night-rain": "rain", thunderstorm: "rain"
       };
-      trigger.toggleAttribute("data-local-scene", !preview && Boolean(live?.local && state?.environment));
+      trigger.toggleAttribute("data-local-scene", !preview && source === "current");
       trigger.dataset.sky = preview?.[0] || scenes[state?.environment] || "cloudy";
       icon.textContent = preview?.[2] || (live?.condition === "rain" || live?.condition === "cloudy" ? live.icon : daylight ? live?.icon === "☾" ? "☀" : live?.icon || "☁" : live ? "☾" : "☁");
       const wind = Math.max(0, Math.min(45, preview?.[3] ?? snapshot?.windMph ?? 0));
@@ -330,7 +330,19 @@
         advice.textContent = "";
         return;
       }
-      const clock = new Intl.DateTimeFormat("en-US", { hour: "numeric", timeZone: snapshot.timeZone });
+      const clock = new Intl.DateTimeFormat("en-US", {
+        hour: "numeric", minute: "2-digit", timeZone: snapshot.timeZone
+      });
+      const calendar = new Intl.DateTimeFormat("en-CA", {
+        year: "numeric", month: "2-digit", day: "2-digit", timeZone: snapshot.timeZone
+      });
+      const today = calendar.format(now * 1000);
+      const solar = snapshot.solarTransitions.filter(event => calendar.format(event.time * 1000) === today);
+      const sunrise = solar.find(event => event.daylight);
+      const sunset = solar.find(event => !event.daylight);
+      if (sunrise && sunset) {
+        location.textContent += ` · Sunrise ${clock.format(sunrise.time * 1000)} · Sunset ${clock.format(sunset.time * 1000)}`;
+      }
       for (const hour of snapshot.hourly) {
         const item = make("li", "live-sky-hour");
         const [, condition, symbol] = sky(hour.code, hour.isDay);
@@ -434,13 +446,14 @@
       document.documentElement.toggleAttribute("data-environment-paused", document.hidden);
       if (document.hidden) return;
       paintEnvironment();
-      if (!loading && ((!play.hidden && !heading.hidden) || lastAttempt) &&
+      if (!loading && (devicePoint || (!play.hidden && !heading.hidden) || lastAttempt) &&
           Date.now() - lastAttempt >= REFRESH_MS) refresh();
       else if (!play.hidden && !heading.hidden) render();
     }
     const observer = new MutationObserver(refreshIfVisible);
     for (const node of [play, heading]) observer.observe(node, { attributes: true, attributeFilter: ["hidden"] });
     document.addEventListener("visibilitychange", refreshIfVisible);
+    window.addEventListener("gallaspy:device-location-changed", refreshIfVisible);
     setInterval(refreshIfVisible, 60_000);
     refreshIfVisible();
   }

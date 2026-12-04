@@ -20,7 +20,6 @@
 #nativeMyGallaspyScreen .gallaspy-avatar-editor p {
   font-size: 13px; line-height: 1.5; color: #516471;
 }
-#nativeMyGallaspyScreen .gallaspy-avatar-file { max-width: 100%; font-size: 13px; }
 #nativeMyGallaspyScreen .gallaspy-avatar-preview {
   width: 110px; height: 110px; object-fit: cover; border-radius: 50%;
   border: 2px solid #164934;
@@ -35,6 +34,9 @@
   background: #fff; border-color: #cfdcdd; color: #19344a;
 }
 #nativeMyGallaspyScreen .gallaspy-avatar-actions button:disabled {
-  opacity: .45; cursor: not-allowed;
+  background: var(--circadian-surface, #f8f9fa);
+  color: var(--circadian-muted, #516471);
+  border-color: var(--circadian-border, #cfdcdd);
+  cursor: not-allowed;
 }
 #nativeMyGallaspyScreen .gallaspy-avatar-status { min-height: 20px; }

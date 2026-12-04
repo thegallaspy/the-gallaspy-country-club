@@ -809,12 +809,7 @@ html body[data-gg41][data-gg4] .app .topbar .gg-header-points > small {
   font-weight: 700;
   color: var(--circadian-muted) !important;
 }
-html body[data-gg41][data-gg4] .app #nativeContent #ggScheduleHub .gg-major-directory-v528 > button.gg-major-row-v528 {
-  grid-template-columns: minmax(0, 1fr) !important;
-  background: linear-gradient(90deg, #0b1320 4%, #0b1320ed 46%, #0b132038 100%), var(--event-art) right center / cover, #0b1320 !important;
-  border: 1px solid rgb(212 175 55 / 42%) !important;
-  box-shadow: none !important;
-}
+
 
 /* The Clubhouse preview renders its own author and action elements. */
 html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .home-community-section .gg-rich-post .gg-preview-author-copy > :is(strong, small) {
@@ -1039,7 +1034,7 @@ html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs {
   grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   align-items: stretch !important;
   gap: 2px !important;
-  min-height: 60px !important;
+  min-height: 52px !important;
   padding: 0 !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab:not([hidden]) {
@@ -1047,7 +1042,7 @@ html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab
   min-width: 0 !important;
   width: 100% !important;
   max-width: none !important;
-  min-height: 60px !important;
+  min-height: 52px !important;
   height: auto !important;
   padding: 6px 1px !important;
   gap: 3px !important;
@@ -1069,7 +1064,7 @@ html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab
 }
 html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[aria-current="page"] {
   color: var(--circadian-accent) !important;
-  box-shadow: inset 0 3px currentColor !important;
+  background: color-mix(in srgb, var(--circadian-surface), var(--circadian-accent) 10%) !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[data-route="/play"] > svg {
   box-sizing: content-box;

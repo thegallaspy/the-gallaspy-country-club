@@ -21,6 +21,9 @@
     }
   }
 
+  let profileEdited = false;
+  nameInput.addEventListener("input", () => { profileEdited = true; });
+
   function loadProfile() {
     let profile = {};
 
@@ -37,8 +40,11 @@
       ? profile.name.trim()
       : "";
 
-    nameInput.value = name;
-    const verifiedName = window.gallaspyVerifiedPlayerName;
+    const owner = window.gallaspyPersonalStorage?.owner();
+    const verifiedName = owner && owner === window.gallaspyVerifiedPlayerOwner
+      ? window.gallaspyVerifiedPlayerName
+      : null;
+    if (!profileEdited) nameInput.value = name || verifiedName || "";
 
     greeting.textContent = verifiedName
       ? `WELCOME, ${verifiedName.toUpperCase()}.`
@@ -306,6 +312,7 @@
 
     $("nativeContent").scrollTop = 0;
     if (open) {
+      profileEdited = false;
       loadProfile();
       settingsBack?.focus({ preventScroll: true });
     } else {
@@ -337,6 +344,7 @@
       }
 
       storage.writeJSON("player-profile", { name });
+      profileEdited = false;
       loadProfile();
 
       window.dispatchEvent(
@@ -372,6 +380,7 @@
   window.addEventListener(
     "gallaspy:personal-storage-changed",
     () => {
+      profileEdited = false;
       nameInput.value = "";
       const message = $("myProfileMessage");
       if (message) message.textContent = "";

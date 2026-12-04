@@ -68,6 +68,7 @@
     requestVersion++;
     document.getElementById("myMembershipSection")?.classList.remove("my-founder-account");
     window.gallaspyVerifiedPlayerName = null;
+    window.gallaspyVerifiedPlayerOwner = null;
     window.dispatchEvent(new Event("gallaspy:verified-player-updated"));
     updateIdentity({
       name: localDisplayName(),
@@ -84,6 +85,7 @@
 
   async function loadPlayer() {
     const version = ++requestVersion;
+    const owner = window.gallaspyPersonalStorage?.owner();
 
     panel.hidden = false;
     name.textContent = "LOADING PROFILE...";
@@ -121,6 +123,7 @@
       const greeting = document.getElementById("myPlayerGreeting");
 
       window.gallaspyVerifiedPlayerName = fullName || null;
+      window.gallaspyVerifiedPlayerOwner = owner === window.gallaspyPersonalStorage?.owner() ? owner : null;
       window.dispatchEvent(new Event("gallaspy:verified-player-updated"));
 
       if (greeting && fullName) {

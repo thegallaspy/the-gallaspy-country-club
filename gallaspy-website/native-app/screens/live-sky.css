@@ -40,7 +40,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.li
   --sky-glass: var(--circadian-surface);
   background: linear-gradient(transparent, var(--circadian-canvas) 115%);
 }
-.live-sky-hero[data-local-scene] :is(.live-sky-orb, .live-sky-stars) { display: none; }
+.live-sky-hero[data-local-scene] :is(.live-sky-orb, .live-sky-stars, .live-sky-cloud) { display: none; }
 
 .live-sky-hero::-webkit-details-marker { display: none; }
 .live-sky-hero:focus-visible { outline: 2px solid #D4AF37; outline-offset: -4px; }
@@ -124,7 +124,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .
     radial-gradient(circle at 89% 49%, #fff 0 1px, transparent 2px);
   animation: live-sky-pulse 7s ease-in-out infinite alternate;
 }
-:is([data-sky="cloudy"],[data-sky="rain"]) .live-sky-cloud {
+:is([data-sky="cloudy"],[data-sky="rain"]):not([data-local-scene]) .live-sky-cloud {
   display: block;
   position: absolute;
   top: 7%;
@@ -206,7 +206,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .
 .live-sky-cloud { translate: calc(var(--sky-tilt-x, 0px) * .65) calc(var(--sky-tilt-y, 0px) * .65); }
 .live-sky-cloud-back { translate: calc(var(--sky-tilt-x, 0px) * .35) calc(var(--sky-tilt-y, 0px) * .35); }
 .live-sky-rain { translate: calc(var(--sky-tilt-x, 0px) * 1.2) calc(var(--sky-tilt-y, 0px) * 1.2); }
-:is([data-sky="cloudy"],[data-sky="rain"]) .live-sky-cloud { animation-duration: var(--cloud-speed, 22s); }
+:is([data-sky="cloudy"],[data-sky="rain"]):not([data-local-scene]) .live-sky-cloud { animation-duration: var(--cloud-speed, 22s); }
 :is([data-sky="cloudy"],[data-sky="rain"]) .live-sky-cloud-back { animation-duration: calc(var(--cloud-speed, 22s) * 1.55); }
 
 .live-sky-pill .live-sky-insight {
@@ -273,16 +273,6 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.li
   --sky-top: #111d2c;
   --sky-bottom: #24374b;
 }
-[data-sky="cloudy-night"] .live-sky-cloud {
-  display: block;
-  position: absolute;
-  inset: 0 -12% auto auto;
-  width: 95%;
-  height: 72%;
-  background: radial-gradient(ellipse at 32% 45%, #687d9360, transparent 58%), radial-gradient(ellipse at 74% 32%, #91a0b34d, transparent 60%);
-  animation: live-sky-drift var(--cloud-speed, 22s) ease-in-out infinite alternate;
-}
-[data-sky="cloudy-night"] .live-sky-cloud-back { opacity: .5; top: -15%; animation-direction: alternate-reverse; }
 [data-sky="clear-night"] .live-sky-orb {
   box-shadow: none;
   background: radial-gradient(circle at 35% 30%, #a9a7a1 0 8%, transparent 20%), radial-gradient(circle at 64% 65%, #b9b7ae 0 9%, transparent 23%), radial-gradient(circle at 35% 35%, #f4f0dc, #c9c6ba 72%, #969b9e);
