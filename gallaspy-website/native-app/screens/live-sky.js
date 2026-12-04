@@ -1,7 +1,6 @@
 (() => {
   "use strict";
 
-  const ATLANTA = { latitude: 33.7490, longitude: -84.3880 };
   const courses = {
     yates: { label: "Charlie Yates", latitude: 33.743005, longitude: -84.315685 },
     holmes: { label: 'Alfred "Tup" Holmes', latitude: 33.70969, longitude: -84.46259 },
@@ -44,37 +43,38 @@
     return ["cloudy", "Conditions unavailable", "☁"];
   }
 
-  // Course forecasts and debug previews can change the Play card without changing
-  // the environment shared by the rest of the app.
-  function paintEnvironment(now = Date.now()) {
-    const root = document.documentElement;
-    if (!localSnapshot || localSnapshot.expiresAt <= now) {
-      delete root.dataset.environment;
-      delete root.dataset.environmentLight;
-      root.style.removeProperty("--gg-cloud-cover");
-      return;
-    }
-
-    const seconds = now / 1000;
-    const { code, condition, isDay, solarTransitions } = localSnapshot;
-    const lastTransition = solarTransitions.find(event => event.time <= seconds);
-    const daylight = lastTransition?.daylight ?? isDay;
-    const nearTransition = solarTransitions.some(event => Math.abs(event.time - seconds) <= 45 * 60);
+  function environmentFor(weather, seconds) {
+    const { code, condition, isDay, solarTransitions } = weather;
+    const daylight = solarTransitions.find(event => event.time <= seconds)?.daylight ?? isDay;
+    const solar = daylight && solarTransitions.find(event => event.daylight
+      ? seconds >= event.time && seconds - event.time <= 45 * 60
+      : seconds <= event.time && event.time - seconds <= 45 * 60);
 
     let environment;
-    if (condition === "rain") environment = "rain";
+    if ([95, 96, 99].includes(code)) environment = "thunderstorm";
+    else if (condition === "rain") environment = daylight ? "rain" : "night-rain";
     else if (code === 45 || code === 48) environment = "fog";
-    else if (code === 2 || code === 3) {
-      environment = !daylight ? "cloudy-night" : code === 2 ? "partly-cloudy" : "overcast";
-    } else if (code === 0 || code === 1) {
-      environment = !daylight ? "clear-night" : nearTransition ? "golden-hour" : "sunny";
-    } else {
+    else if ([71, 73, 75, 77, 85, 86].includes(code)) environment = "snow";
+    else if (code === 2 || code === 3) environment = daylight
+      ? code === 2 ? "partly-cloudy" : "overcast"
+      : "cloudy-night";
+    else if (code === 0 || code === 1) environment = !daylight ? "clear-night"
+      : solar ? solar.daylight ? "sunrise" : "sunset" : "sunny";
+    return { environment, daylight };
+  }
+
+  // Only fresh, authorized local weather controls the shared shell.
+  function paintEnvironment(now = Date.now()) {
+    const root = document.documentElement;
+    const state = localSnapshot?.expiresAt > now ? environmentFor(localSnapshot, now / 1000) : null;
+    if (!state?.environment) {
       delete root.dataset.environment;
       delete root.dataset.environmentLight;
       root.style.removeProperty("--gg-cloud-cover");
       return;
     }
 
+    const { environment, daylight } = state;
     root.dataset.environment = environment;
     root.dataset.environmentLight = daylight ? "day" : "night";
     if (Number.isFinite(localSnapshot.cloudCover)) {
@@ -99,15 +99,15 @@
   }
 
   function locate(fresh = false) {
-    if (document.hidden || !navigator.geolocation) return Promise.resolve(ATLANTA);
+    if (document.hidden || !navigator.geolocation) return Promise.resolve(null);
     if (pendingLocation) return pendingLocation;
     if (!fresh && Date.now() - devicePointTime < 10 * 60_000) {
-      return Promise.resolve(devicePoint || ATLANTA);
+      return Promise.resolve(devicePoint);
     }
     const complete = (resolve, point) => {
       devicePoint = point;
       devicePointTime = Date.now();
-      resolve(point || ATLANTA);
+      resolve(point);
       window.dispatchEvent(new Event("gallaspy:device-location-changed"));
     };
     pendingLocation = new Promise(resolve => {
@@ -192,7 +192,7 @@
       nearbyStatus.textContent = "Finding nearby courses…";
       try {
         const point = await locate(true);
-        if (point === ATLANTA) {
+        if (!point) {
           nearbyStatus.textContent = "Allow location access to find nearby courses, or choose an Atlanta preset.";
           return;
         }
@@ -287,18 +287,16 @@
       paintEnvironment();
       const preview = previews[simulation];
       const now = Date.now() / 1000;
-      const localTime = new Date();
-      const localMinutes = localTime.getHours() * 60 + localTime.getMinutes();
       const live = snapshot && snapshot.expiresAt > Date.now() && (source !== "current" || snapshot.local) ? snapshot : null;
-      const lastSolarTransition = live?.solarTransitions.find(event => event.time <= now);
-      const daylight = lastSolarTransition?.daylight ?? live?.isDay ??
-        (localMinutes >= 390 && localMinutes < 1110);
-      const golden = daylight && live &&
-        (snapshot.condition === "clear-day" || snapshot.condition === "clear-night") &&
-        snapshot.solarTransitions.some(event => Math.abs(event.time - now) <= 45 * 60);
-      const daytimeScene = snapshot?.condition === "clear-night" ? "clear-day" : snapshot?.condition || "cloudy";
-      trigger.toggleAttribute("data-local-scene", !preview && Boolean(live?.local && document.documentElement.dataset.environment));
-      trigger.dataset.sky = preview?.[0] || (daylight ? golden ? "golden-hour" : daytimeScene : live?.condition === "rain" ? "rain" : live?.condition === "cloudy" || !live ? "cloudy-night" : "clear-night");
+      const state = live && environmentFor(live, now);
+      const daylight = state?.daylight;
+      const scenes = {
+        sunny: "clear-day", sunrise: "golden-hour", sunset: "golden-hour",
+        "clear-night": "clear-night", "cloudy-night": "cloudy-night",
+        rain: "rain", "night-rain": "rain", thunderstorm: "rain"
+      };
+      trigger.toggleAttribute("data-local-scene", !preview && Boolean(live?.local && state?.environment));
+      trigger.dataset.sky = preview?.[0] || scenes[state?.environment] || "cloudy";
       icon.textContent = preview?.[2] || (live?.condition === "rain" || live?.condition === "cloudy" ? live.icon : daylight ? live?.icon === "☾" ? "☀" : live?.icon || "☁" : live ? "☾" : "☁");
       const wind = Math.max(0, Math.min(45, preview?.[3] ?? snapshot?.windMph ?? 0));
       scene.style.setProperty("--cloud-speed", `${36 - wind * 0.62}s`);
@@ -325,7 +323,8 @@
       windArrow.hidden = Boolean(preview) || !snapshot;
       retry.hidden = loading || Boolean(snapshot && !stale);
       if (snapshot) windArrow.style.transform = `rotate(${snapshot.windDeg + 180}deg)`;
-      location.textContent = snapshot?.location || "Hourly forecast unavailable";
+      location.textContent = snapshot?.location || (source === "current" && !loading && !devicePoint
+        ? "Allow location access or choose a course for its forecast." : "Hourly forecast unavailable");
       hourly.replaceChildren();
       if (!snapshot) {
         advice.textContent = "";
@@ -357,6 +356,11 @@
         const preset = courses[selected] || nearbyCourses.get(selected);
         const coordinates = preset || await locate();
         if (controller.signal.aborted) return;
+        if (!coordinates) {
+          if (selected === "current") localSnapshot = null;
+          snapshot = null;
+          return;
+        }
         const url = new URL("https://api.open-meteo.com/v1/forecast");
         for (const [key, value] of Object.entries({
           latitude: coordinates.latitude,
@@ -409,10 +413,10 @@
           windDeg: ((current.wind_direction_10m % 360) + 360) % 360,
           code: current.weather_code, cloudCover: current.cloud_cover, precipitation: current.precipitation,
           condition, label, isDay, icon: symbol, timeZone,
-          location: (preset?.label || (coordinates === ATLANTA ? "East Atlanta fallback" : "Near your location")) + " · Open-Meteo",
+          location: (preset?.label || "Near your location") + " · Open-Meteo",
           hourly: hours, solarTransitions,
           expiresAt: Math.min(Date.now() + 2 * REFRESH_MS, current.time * 1000 + 2 * REFRESH_MS),
-          local: selected === "current" && coordinates !== ATLANTA
+          local: selected === "current"
         });
         if (selected === "current") localSnapshot = snapshot.local ? snapshot : null;
       } catch {
@@ -427,6 +431,7 @@
     }
 
     function refreshIfVisible() {
+      document.documentElement.toggleAttribute("data-environment-paused", document.hidden);
       if (document.hidden) return;
       paintEnvironment();
       if (!loading && ((!play.hidden && !heading.hidden) || lastAttempt) &&

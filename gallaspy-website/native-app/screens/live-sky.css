@@ -178,6 +178,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .
 .live-sky-hourly { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; list-style: none; padding: 0; margin: 8px 0; }
 .live-sky-hour { display: grid; gap: 2px; padding: 5px; border-inline-start: 1px solid var(--circadian-border); }
 .live-sky-hour strong { font-size: 16px; }
+:root[data-environment-paused] .live-sky-scene * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .live-sky-scene *, .live-sky-scene *::before { animation: none !important; }
   .live-sky-wind-arrow { transition: none; }
@@ -244,6 +245,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .
   .live-sky-disclosure[open] .live-sky-drawer { animation: live-sky-enter 220ms ease-out both; }
   @keyframes live-sky-enter { from { opacity: 0; transform: translateY(-5px); } }
 }
+:root[data-environment-paused] .live-sky-scene * { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: reduce) {
   .live-sky-scene * { translate: none !important; }
 }
