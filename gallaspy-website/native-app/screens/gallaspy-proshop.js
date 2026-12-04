@@ -5,10 +5,9 @@
   if (!screen || !content) return;
   screen.dataset.proshopReady = "true";
 
-  let entered = false;
   let entranceVisible = false;
   window.playGallaspyShopEntrance = () => {
-    if (entered || entranceVisible || screen.hidden) return;
+    if (entranceVisible || screen.hidden) return;
     entranceVisible = true;
 
     const entrance = document.createElement("div");
@@ -64,7 +63,6 @@
     window.addEventListener("pagehide", finish, { once: true });
     enterButton.focus({ preventScroll: true });
     enterButton.addEventListener("click", () => {
-      entered = true;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
         finish();
         return;
