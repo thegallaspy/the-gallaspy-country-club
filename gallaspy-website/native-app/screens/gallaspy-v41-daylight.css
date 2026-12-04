@@ -1942,8 +1942,7 @@ html body[data-gg41][data-gg4].gg-has-live-round:not(.gg54-active) .app #nativeC
 }
 html body[data-gg41][data-gg4] #nativeContent :is(
     #nativeEventScreen[data-annuals] .gallaspy-hub-hero,
-    #nativeEventScreen[data-annuals] .gg315-card,
-    #nativeHomeScreen #ggHomeCompete .ng3-championship.gg-compact-championship
+    #nativeEventScreen[data-annuals] .gg315-card
 )::before {
   content: "";
   display: block;
@@ -2003,9 +2002,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .home-club-card 
   padding: 6px 9px !important;
   white-space: normal !important;
 }
-html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomeCompete .gg-compact-championship::before {
-  aspect-ratio: 4 / 1;
-}
+
 
 html body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg415-schedule-actions {
   display: grid !important;
@@ -2234,7 +2231,8 @@ html body[data-gg41][data-gg4] #nativeContent #communityTimelineView .gg-feed-di
 
 /* Place the 3D mark on the shaded left side of the fairway. */
 html body[data-gg41][data-gg4] #nativeContent #ggHomeCompete .ng3-championship.gg-compact-championship:has(.gg-championship-artwork)::before {
-  display: none;
+  content: none !important;
+  display: none !important;
 }
 
 html body[data-gg41][data-gg4] #nativeContent #ggHomeCompete .gg-championship-artwork {
@@ -2285,7 +2283,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg-shop-locker-
 }
 
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg413-lockers {
-  margin-block: 18px 0 !important;
+  margin-block: 10px 0 !important;
 }
 
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen:has(#nativeShopLanding[hidden]) .gg413-lockers {
@@ -2303,6 +2301,7 @@ html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen {
 
 html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories > button {
   display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto minmax(44px, auto);
   padding: 0 !important;
   aspect-ratio: auto !important;

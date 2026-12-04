@@ -114,7 +114,11 @@
     const heading = document.querySelector("#nativeMyGallaspyScreen .my-heading");
     const picker = make("div", "appearance-picker");
     picker.setAttribute("role", "group");
-    picker.setAttribute("aria-label", "App appearance");
+    const appearance = make("div", "appearance-control");
+    const appearanceLabel = make("span", "appearance-label", "Appearance");
+    appearanceLabel.id = "gallaspyAppearanceLabel";
+    picker.setAttribute("aria-labelledby", appearanceLabel.id);
+    appearance.append(appearanceLabel, picker);
     const buttons = modes.map(mode => {
       const button = make("button", "", { auto: "Auto", sun: "Sun", moon: "Moon" }[mode]);
       button.type = "button";
@@ -126,7 +130,7 @@
       picker.append(button);
       return button;
     });
-    heading?.after(picker);
+    heading?.after(appearance);
 
     let state;
     window.gallaspyTheme = Object.freeze({ get: () => state });

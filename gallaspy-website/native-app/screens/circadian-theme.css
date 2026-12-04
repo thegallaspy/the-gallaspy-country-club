@@ -310,3 +310,72 @@ html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeSho
   color: var(--circadian-accent) !important;
   -webkit-text-fill-color: var(--circadian-accent) !important;
 }
+
+.appearance-control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-block: 0 12px;
+}
+.appearance-control .appearance-picker { margin: 0; }
+.appearance-label {
+  color: var(--circadian-muted);
+  font: 700 12px/1.2 var(--display, system-ui);
+}
+
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen
+.home-community-section .home-section-heading [data-home-community],
+html[data-circadian="night"] .gg56-briefing .gg56-options > summary {
+  color: var(--circadian-accent) !important;
+  -webkit-text-fill-color: var(--circadian-accent) !important;
+}
+
+.gg56-briefing .gg56-rail {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gg56-briefing .gg56-course { overflow-wrap: anywhere; }
+
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeShopScreen
+.native-shop-color-filter > select#nativeShopColor {
+  background: var(--circadian-surface) !important;
+  color: var(--circadian-ink) !important;
+  -webkit-text-fill-color: var(--circadian-ink) !important;
+}
+
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativePlayScreen :is(
+  #playFoursomes.play-feature, #playGolfCalendar.play-feature,
+  #playGolfCalendar .gallaspy-calendar, #playGolfCalendar #golfCalendarList > p,
+  #playFoursomes .foursome-card, #playFoursomes #foursomeMyRounds > p,
+  #playGolfCalendar .golf-calendar-card
+) {
+  background: var(--circadian-surface) !important;
+  color: var(--circadian-ink) !important;
+  border-color: var(--circadian-border) !important;
+}
+
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativePlayScreen :is(
+  #playFoursomes .play-fields :is(input,select), #playFoursomes #foursomeClearFilters,
+  #playFoursomes .foursome-tabs button:not(.active):not([aria-pressed="true"]),
+  #playGolfCalendar #golfCalendarRefresh
+) {
+  background: var(--circadian-canvas) !important;
+  color: var(--circadian-ink) !important;
+  -webkit-text-fill-color: var(--circadian-ink) !important;
+  border-color: var(--circadian-border) !important;
+}
+
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativePlayScreen :is(
+  #playFoursomes .play-fields label, #playFoursomes .foursome-card :is(h4,p),
+  #playFoursomes .golf-join-reward, #playGolfCalendar #golfCalendarMonth,
+  #playGolfCalendar .golf-calendar-card :is(h5,p),
+  #playGolfCalendar #golfCalendarStatus
+) {
+  color: var(--circadian-ink) !important;
+  -webkit-text-fill-color: var(--circadian-ink) !important;
+}
+
+html[data-circadian="night"] #playGolfCalendar .gallaspy-calendar-eyebrow {
+  color: var(--circadian-accent);
+}
