@@ -104,7 +104,7 @@
 
     loading = true;
     refresh.disabled = true;
-    list.replaceChildren(make("p", "Loading your golf schedule..."));
+    list.replaceChildren(make("p", "Loading your golf schedule…", "gg-schedule-loading"));
     if (status) status.textContent = "";
 
     try {
@@ -177,8 +177,12 @@
 
     } catch (error) {
       if (generation !== calendarGeneration) return;
+      const retry = make("button", "Try again", "golf-calendar-action");
+      retry.type = "button";
+      retry.addEventListener("click", loadCalendar);
       list.replaceChildren(
-        make("p", error.message || "Unable to load your golf schedule.")
+        make("p", error.message || "Unable to load your golf schedule."),
+        retry
       );
     } finally {
       if (generation === calendarGeneration) {

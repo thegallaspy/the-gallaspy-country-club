@@ -368,7 +368,7 @@
     if (filterCount) filterCount.textContent = "";
 
     listings.replaceChildren(
-      element("p", "Loading available rounds...")
+      element("p", "Loading available rounds…", "gg-schedule-loading")
     );
 
     try {
@@ -519,7 +519,7 @@
     if (!myRounds) return;
 
     myRounds.replaceChildren(
-      element("p", "Loading your rounds...")
+      element("p", "Loading your rounds…", "gg-schedule-loading")
     );
 
     try {

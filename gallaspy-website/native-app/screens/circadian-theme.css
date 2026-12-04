@@ -379,3 +379,22 @@ html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativePla
 html[data-circadian="night"] #playGolfCalendar .gallaspy-calendar-eyebrow {
   color: var(--circadian-accent);
 }
+
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen
+#myClubhouseIntro:not(.gg-journey-back-visible) {
+  border-top: 1px solid var(--circadian-border);
+  padding-top: 14px !important;
+  margin-top: 14px !important;
+}
+
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen
+:is(#playFoursomes,#playGolfCalendar) .gg-schedule-loading {
+  padding: 8px 10px !important;
+  margin-block: 6px !important;
+  border: 0 !important;
+  border-inline-start: 2px solid var(--circadian-accent) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--circadian-muted) !important;
+  box-shadow: none !important;
+}
