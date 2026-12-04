@@ -278,3 +278,24 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.li
   filter: drop-shadow(0 0 14px #d7e1ef45);
 }
 [data-sky="clear-night"] .live-sky-stars { opacity: .55; animation: none; }
+
+/* Outdoor scene: photo layer independent of appearance, readable foreground. */
+html { --golf-photo: url("../assets/daylight-fairway.webp"); }
+html[data-golf-weather="clear-day"] { --golf-photo: url("../assets/backgrounds/gallaspy-sun.png"); }
+html[data-golf-weather="clear-night"], html[data-golf-weather="cloudy-night"] { --golf-photo: url("../assets/backgrounds/gallaspy-moon.png"); }
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero {
+  --sky-ink: #fff; --sky-glass: #0b1320c9;
+  min-height: 248px; padding: 24px 20px;
+  background: linear-gradient(0deg,#0b1320e8,transparent 90%),var(--golf-photo) center / cover no-repeat #152033 !important;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .live-sky-scene { opacity: .75; }
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .live-sky-pill { background: #0b1320d9 !important; }
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .live-sky-expand { min-height: 24px; }
+html[data-golf-weather="rain"] .live-sky-scene { background: #253d5c55; }
+html[data-golf-weather="golden-hour"] .live-sky-scene { background: #d88a3433; }
+html[data-golf-weather="cloudy"] .live-sky-scene { background: #8295a344; }
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .live-sky-cloud { filter: blur(12px); }
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .live-sky-insight { background: #185a37; }
+@media (prefers-reduced-motion: no-preference) {
+  .live-sky-hero { transition: background-color 350ms ease; }
+}
