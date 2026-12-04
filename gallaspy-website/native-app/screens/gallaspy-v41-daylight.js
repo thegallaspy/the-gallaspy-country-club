@@ -625,6 +625,10 @@ function decorate(){
  const caddieTile=document.querySelector('.gg-caddie-tile-v531');
  mount(caddieTile,'ai-caddie-hero.png','caddie-tile');
  const files={bag:'my-bag-clubs.png',passport:'golf-passport-crest.png',practice:'practice-launch-monitor.png',flight:'flight-log-trophy.png'};
+ for(const [key,file] of Object.entries(files)){
+  const tile=document.querySelector('#myDashboardNavigation [data-gg414-tile="'+key+'"]');
+  mount(tile,file,'journey','append');
+ }
  for(const node of document.querySelectorAll('#nativeMyGallaspyScreen .gg-bag'))mount(node,files.bag,'header');
  mount(document.getElementById('myGolfPassport'),files.passport,'header');
  mount(document.querySelector('.gg18-range'),files.practice,'header');
