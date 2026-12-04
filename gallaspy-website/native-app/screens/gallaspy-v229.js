@@ -129,17 +129,6 @@
 
       overview.classList.add("gg229-unified");
 
-      const hero = overview.querySelector(".gg21-hero");
-
-      if (hero) {
-
-        const heading = hero.querySelector("h3");
-
-        if (heading) {
-          heading.textContent = "Your golf. Your legacy.";
-        }
-      }
-
       if (telemetry) {
 
         overview.append(telemetry);
@@ -376,7 +365,7 @@
       );
 
       if (heading) {
-        heading.textContent = "Around the Club";
+        heading.textContent = "Community";
       }
     }
 

@@ -23,6 +23,11 @@
   function render(){report=M.season(rounds(),Number(years.value),window.gallaspyCarry.sessions(),read('gg-r16-round-stats',{}));progress.replaceChildren();for(let i=0;i<5;i++){const x=el('span','');x.dataset.done=String(i<=stage);progress.append(x);}
     slide.replaceChildren();slide.append(el('small','gg24-kicker','FLIGHT LOG / '+report.year+' / '+String(stage+1).padStart(2,'0')));
     if(stage===0){const img=el('img','gg24-stamp');img.src=brand.src;img.alt='Gallaspy Falcon';slide.append(img);const id=$('myIdentityGolfId')?.textContent.trim();if(id&&/^GGC[-–]\d+$/i.test(id))slide.append(el('small','gg24-kicker','PLAYER ID / '+id));}
+    if(stage===0&&!report.rounds){
+      slide.append(el('h2','','Your '+report.year+' Flight Log'),el('p','gg24-note','No completed personal rounds are recorded for this season.'));
+      flightStatus.textContent='';
+      return;
+    }
     slide.append(el('h2','',titles[stage]));const list=el('div','gg24-metrics');for(const [k,v] of detail()){const row=el('div','gg24-metric');row.append(el('small','',k),el('strong','',v));list.append(row);}slide.append(list);
     if(stage===1&&report.club?.samples.length){const bar=el('div','gg24-dispersion');bar.setAttribute('aria-label','Measured carry sample distribution');const max=Math.max(...report.club.samples.map(s=>s.carry));for(const s of report.club.samples.slice(-20)){const x=el('span','');x.style.height=(s.carry/max*100)+'%';x.title=s.carry+' yards';bar.append(x);}slide.append(bar,el('small','gg24-note','Measured range carry samples, not actual flight paths.'));}
     if(stage===2)slide.append(el('p','gg24-note','Map pins require verified course coordinates. Showing your recorded course list instead.'));
@@ -51,7 +56,7 @@
     if(typeof DataTransfer!=='function')throw Error();const dt=new DataTransfer();dt.items.add(f);photos.files=dt.files;photos.dispatchEvent(new Event('change',{bubbles:true}));body.value='My '+report.year+' Gallaspy Flight Log · '+titles[stage];body.dispatchEvent(new Event('input',{bubbles:true}));flight.close();window.showNativeScreen?.('community');const toggle=q('.ng-compose-toggle');if(q('.community-composer')?.hidden)toggle?.click();body.focus();}catch{flightStatus.textContent='Unable to attach image. Save it and upload manually.';}};
   foot.append(btn('← Previous',()=>go(-1)),btn('Next →',()=>go(1)),btn('Share card',shareCard),btn('Share to Clubhouse',community));flight.append(top,progress,slide,foot,flightStatus);document.body.append(flight);
   let x0=null;slide.addEventListener('pointerdown',e=>{x0=e.clientX;});slide.addEventListener('pointerup',e=>{if(x0===null)return;const diff=e.clientX-x0;x0=null;if(Math.abs(diff)>40)go(diff<0?1:-1);else{const rect=slide.getBoundingClientRect();go(e.clientX<rect.left+rect.width/2?-1:1);}});flight.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
-  const banner=btn('Your '+yearNow()+' Flight Log →',launchFlight);banner.classList.add('gg24-banner');$('myGolfPerformance')?.prepend(banner);
+  const banner=btn('Your '+yearNow()+' Flight Log →',launchFlight);banner.classList.add('gg24-banner');banner.hidden=true;$('myGolfPerformance')?.prepend(banner);
   const updateBanner=()=>{const now=new Date(),y=now.getFullYear(),last=M.season(rounds(),y-1),current=M.season(rounds(),y);banner.textContent=now.getMonth()===0&&last.rounds?'Your '+(y-1)+' Flight Log is ready →':current.rounds?'Your '+y+' Flight Log →':'Explore your '+y+' Flight Log →';};
   window.addEventListener('gallaspy:rounds-changed',updateBanner);updateBanner();
   // The personal season can always be opened. Verified-round milestones require a trusted server event.

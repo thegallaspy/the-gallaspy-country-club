@@ -151,55 +151,6 @@
           together in one summer event.
         </p>
 
-        <div class="gallaspy-hub-card-grid">
-          <button type="button" class="gallaspy-hub-card"
-            data-gallaspy-hub-view="championship">
-            <strong>THE CHAMPIONSHIP</strong>
-            <img
-              class="gallaspy-hub-card-logo"
-              src="./assets/gallaspy-events/championship-logo-3d.webp"
-              alt=""
-              loading="lazy"
-            />
-            <span>Players, entry, rules & The Golden Falcon</span>
-            <b aria-hidden="true">→</b>
-          </button>
-
-          <button type="button" class="gallaspy-hub-card"
-            data-gallaspy-hub-view="festival">
-            <strong>FESTIVAL EXPERIENCE</strong>
-            <span>Golf, culture & community</span>
-            <b aria-hidden="true">→</b>
-          </button>
-
-          <button type="button" class="gallaspy-hub-card"
-            data-gallaspy-hub-view="sponsors">
-            <strong>PARTNER WITH US</strong>
-            <span>Sponsorship inquiries</span>
-            <b aria-hidden="true">→</b>
-          </button>
-
-          <button type="button" class="gallaspy-hub-card"
-            data-gallaspy-hub-view="vendors">
-            <strong>BECOME A VENDOR</strong>
-            <span>Business participation updates</span>
-            <b aria-hidden="true">→</b>
-          </button>
-
-          <button type="button" class="gallaspy-hub-card"
-            data-gallaspy-hub-view="visitors">
-            <strong>PLAN YOUR VISIT</strong>
-            <span>Spectator information and announcements</span>
-            <b aria-hidden="true">→</b>
-          </button>
-
-          <button type="button" class="gallaspy-hub-card"
-            data-gallaspy-hub-view="cup">
-            <strong>THE GALLASPY CUP™</strong>
-            <span>Team Crest vs. Team Falcon</span>
-            <b aria-hidden="true">→</b>
-          </button>
-        </div>
         <div class="gallaspy-hub-actions">
           <button type="button" data-gallaspy-web-route="/calendar">2027 CLUB CALENDAR →</button>
         </div>

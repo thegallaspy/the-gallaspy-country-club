@@ -23,12 +23,14 @@
     golf: screen.querySelector(selectors.golf)?.closest(".my-panel")
   };
 
+  const performance = document.getElementById("myGolfPerformance");
+  const scheduleShortcuts = document.getElementById("myRoundShortcuts");
+  if (performance && sections.golf) sections.golf.append(performance);
+  if (scheduleShortcuts && sections.golf) sections.golf.append(scheduleShortcuts);
   const contentSections = [...dashboard.children];
 
   const overviewElements = [
-    document.getElementById("myPlayerGreeting"),
-    document.getElementById("myRoundShortcuts"),
-    document.getElementById("myGolfPerformance")
+    document.getElementById("myPlayerGreeting")
   ].filter(Boolean);
 
   const membershipElements = [
@@ -84,11 +86,6 @@
       window.gallaspyMembershipCancellation?.refresh();
     }
 
-    const performance = document.getElementById("myGolfPerformance");
-    if (performance) {
-      performance.hidden = view !== "overview";
-    }
-
     const identity = document.getElementById("myPlayerIdentity");
     if (identity) {
       identity.hidden = view !== "overview";
@@ -107,7 +104,7 @@
 
   buttons.forEach(button => {
     button.addEventListener("click", () => {
-      showView(button.dataset.myView);
+      window.gallaspyMyDashboard.showView(button.dataset.myView);
     });
   });
 

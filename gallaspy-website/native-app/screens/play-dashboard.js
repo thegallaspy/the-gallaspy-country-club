@@ -6,7 +6,7 @@
 
   if (!play || !nav) return;
 
-  const scheduleTargets = new Set(["playFoursomes", "playClubRounds", "playGolfCalendar"]);
+  const scheduleTargets = new Set(["playFoursomes", "playClubRounds"]);
 
   const panels = {
     playWeather: [document.getElementById("playWeather")],
@@ -15,9 +15,6 @@
     ],
     playFoursomes: [
       document.getElementById("playFoursomes")
-    ],
-    playGolfCalendar: [
-      document.getElementById("playGolfCalendar")
     ],
     playGolfRules: [
       document.getElementById("playGolfRules")
@@ -42,7 +39,6 @@
     playWeather: "PLAYING CONDITIONS",
     playClubRounds: "GALLASPY ROUNDS",
     playFoursomes: "GOLF PARTNERS",
-    playGolfCalendar: "GOLF CALENDAR",
     playGolfRules: "GOLF RULES",
     playShotTracer: "SHOT TRACER",
     playScorecardLaunch: "SCORECARD",
@@ -119,6 +115,11 @@
 
   // Open a specific PLAY feature from anywhere in the native app.
   window.openGallaspyPlayFeature = function (target) {
+    if (target === "playGolfCalendar") {
+      const opened = window.openGallaspyPlayFeature("playFoursomes");
+      if (opened) document.getElementById("foursomeMine")?.click();
+      return opened;
+    }
     if (target === "playProgressSection") {
       window.showNativeScreen?.("my-gallaspy");
       window.gallaspyMyDashboard?.showView("golf");

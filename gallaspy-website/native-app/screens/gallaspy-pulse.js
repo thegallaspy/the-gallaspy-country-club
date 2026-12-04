@@ -37,9 +37,6 @@
       // Use the established composer toggle; never bypass the community access gate.
       const toggle=document.querySelector('.ng-compose-toggle');
       if(toggle && toggle.getAttribute('aria-expanded')==='false')toggle.click();
-    }),button('Discover golfers','Find people to play with',()=>{
-      const open=community.querySelector('button[data-home-community]')||home.querySelector('[data-home-community]');open?.click();
-      const details=document.getElementById('communityGolferSearch')?.closest('details');if(details)details.open=true;
     }));
     community.append(actions);
   }

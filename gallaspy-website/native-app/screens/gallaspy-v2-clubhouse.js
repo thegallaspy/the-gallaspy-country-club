@@ -14,12 +14,12 @@
     const overview=q('[data-ng2-tab=today]',tabs);
     if(overview){overview.textContent='CLUBHOUSE';overview.setAttribute('aria-current','page');}
     for(const name of ['tools','club']){const old=q('[data-ng2-tab='+name+']',tabs);if(old)old.hidden=true;}
-    tabs.append(button('FEED',openFeed));overview?.click();
+    overview?.click();tabs.hidden=true;
   }
   const bar=document.createElement('nav');bar.className='gg23-tabs';bar.setAttribute('aria-label','Clubhouse navigation');
-  const active=button('FEED',()=>{});active.setAttribute('aria-current','page');bar.append(button('CLUBHOUSE',openHome),active);timeline.prepend(bar);
-  const title=q('.community-title',timeline);if(title)title.textContent='FEED';
-  const heading=q('.community-feed-heading',timeline);if(heading)heading.textContent='Around the Club';
+  bar.append(button('← Clubhouse',openHome));timeline.prepend(bar);
+  const title=q('.community-title',timeline);if(title)title.hidden=true;
+  const heading=q('.community-feed-heading',timeline);if(heading)heading.textContent='Community';
   const search=$('communityGolferSearch'),query=$('communityGolferQuery'),old=search?.closest('details');
   if(old){const panel=document.createElement('section');panel.className='gg23-discover';panel.setAttribute('aria-label','Find golfers');const label=document.createElement('h3');label.textContent='Find golfers';panel.append(label,search,$('communityGolferStatus'),$('communityGolferResults'));old.remove();
     const anchor=q('.gg-community-kicker',timeline)||q('.community-header',timeline)||bar;anchor.after(panel);

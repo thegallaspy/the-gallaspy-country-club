@@ -1,12 +1,12 @@
 /* V2.17: Signature luxury-tech surfaces. */
 #nativeContent #myPlayerIdentity.gg-holo-card{isolation:isolate;position:relative;overflow:hidden;--gg-holo-x:50%;--gg-holo-y:50%}
-.gg-holo-front[hidden],.gg-holo-back[hidden]{display:none!important}
 .gg-holo-front{position:relative;z-index:1}
 .gg-holo-sheen{position:absolute;inset:0;pointer-events:none;z-index:0;border:1px solid #ffffff25;border-radius:inherit;background:radial-gradient(ellipse at var(--gg-holo-x) var(--gg-holo-y),#ffffff22 0%,#C5A05913 22%,#18A56B0b 45%,transparent 72%)}
-.gg-holo-back{position:relative;z-index:1;display:grid;justify-items:center;gap:8px;text-align:center;padding:12px;color:white}
+.gg-holo-back{position:relative;z-index:1;display:grid;justify-items:center;gap:8px;text-align:center;padding:12px;color:var(--circadian-ink)}
 .gg-holo-mark{width:72px;height:72px;object-fit:contain}
-.gg-holo-tier{font:800 20px/1.2 var(--gg-font);color:#fff}
-.gg-holo-id{color:#fff!important;font:700 12px/1.4 var(--gg-mono)}
+.gg-holo-tier{font:800 20px/1.2 var(--gg-ui-font);color:var(--circadian-ink)}
+.gg-holo-id{color:var(--circadian-ink)!important;font:700 12px/1.4 var(--gg-ui-mono)}
+.gg-holo-back .gg-holo-note{color:var(--circadian-muted)!important}
 .gg-holo-note{font:400 11px/1.5 var(--gg-font)!important;color:#C1CDDC!important;margin:0}
 .gg-holo-flip,.gg-holo-motion{position:relative;z-index:2;background:transparent;color:white!important;border:1px solid #ffffff30;border-radius:6px;min-height:44px;padding:8px 12px;margin-top:8px;width:100%;font-weight:700}
 .gg-holo-motion{font-size:11px;color:#B5E5CA!important}

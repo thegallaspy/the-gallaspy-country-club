@@ -14,13 +14,12 @@
   if(typeof module==='object'&&module.exports){module.exports={summarize};return;}
   const $=id=>document.getElementById(id),q=(s,r=document)=>r?.querySelector(s);
   const el=(t,c,v)=>{const x=document.createElement(t);if(c)x.className=c;if(v!==undefined)x.textContent=v;return x;};
-  const btn=(v,fn)=>{const b=el('button','gg21-button',v);b.type='button';b.addEventListener('click',fn);return b;};
   const read=(k,d)=>{try{return JSON.parse(window.gallaspyGolfStorage.getItem(k))??d;}catch{return d;}};
   const rounds=()=>{const a=read('gallaspy-golf-rounds-v1',[]);return Array.isArray(a)?a.filter(valid):[];};
   const overview=$('myGolfPerformance'),season=$('mySeasonStats'),year=$('myGolfYear'),passport=$('myGolfPassport');
   if(!overview)return;
   const hero=el('section','gg21-hero'),heroStats=el('div','gg21-grid');
-  const analytics=btn('Explore season analytics →',()=>window.gallaspyMyDashboard?.showView('golf'));hero.append(el('small','gg21-kicker','THE GALLASPY / PLAYER HQ'),el('h3','','Your golf. Your legacy.'),heroStats,analytics);
+  hero.append(el('h3','','Performance summary'),heroStats);
   overview.prepend(hero);
   const firstScorecard = overview.querySelector(".ng5-first-round");
   if (firstScorecard) heroStats.before(firstScorecard);
@@ -46,7 +45,7 @@
         ) / eighteen.length * 10) / 10
       : null;
 
-    heroStats.hidden=s.rounds===0;analytics.hidden=s.rounds===0;overview.classList.toggle("gg-first-use",s.rounds===0);
+    heroStats.hidden=s.rounds===0;overview.classList.toggle("gg-first-use",s.rounds===0);
     metrics(heroStats,[
       ['Holes',s.holes],
       ['Courses',s.courses],

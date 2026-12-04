@@ -16,11 +16,13 @@
   };
 
   const message = $("foursomeMessage");
+  const calendar = $("playGolfCalendar");
 
   if (Object.values(tabs).some(value => !value) ||
       Object.values(panels).some(value => !value)) return;
 
   function showPanel(selected) {
+    if (calendar) calendar.hidden = selected !== "mine";
     Object.entries(panels).forEach(([key, panel]) => {
       panel.hidden = key !== selected;
     });

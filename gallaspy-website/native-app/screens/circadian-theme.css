@@ -121,13 +121,13 @@ html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent :is(#nativ
   -webkit-text-fill-color: var(--circadian-accent) !important;
 }
 
-html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg-strike-hero .gg-strike-custom-turf .gg-strike-turf {
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-strike-hero .gg-strike-custom-turf .gg-strike-turf {
   filter: brightness(.72) saturate(.88) drop-shadow(0 8px 7px #0007) !important;
 }
-html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg-strike-hero .gg-strike-club-motion {
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-strike-hero .gg-strike-club-motion {
   filter: brightness(.83) drop-shadow(0 3px 4px #0007);
 }
-html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg-strike-hero .gg-strike-ball {
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-strike-hero .gg-strike-ball {
   filter: brightness(.88);
 }
 

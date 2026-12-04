@@ -174,27 +174,17 @@
       "gallaspy:rounds-changed",fixNotebook
     );
 
-    const performanceContent = [...golf.children]
-      .filter(n => n !== equipment && n !== practiceSection);
-
-    let activeDetail = "golf";
+    function showGolfContent(detail) {
+      for (const node of golf.children) {
+        node.hidden = node === equipment ? detail !== "bag"
+          : node === practiceSection ? detail !== "practice"
+          : detail !== "golf";
+      }
+    }
 
     function displayDetail(detail) {
-      activeDetail = detail;
-
-      window.gallaspyMyDashboard?.showView("golf");
-
-      for (const n of performanceContent) {
-        n.hidden = detail !== "golf";
-      }
-
-      equipment.hidden = detail !== "bag";
-      practiceSection.hidden = detail !== "practice";
-
-      golf.scrollIntoView({
-        block:"start",
-        behavior:"smooth"
-      });
+      const overview = window.gallaspyMyDashboard?.showView;
+      overview?.("golf", detail);
     }
 
     const addDestination = (title,description,handler) => {
@@ -235,25 +225,12 @@
       flight.hidden = true;
     }
 
-    const golfButton = q('[data-my-view="golf"]',navigation);
-
-    golfButton?.addEventListener("click",() => {
-      displayDetail("golf");
-    });
-
     const oldDashboard = window.gallaspyMyDashboard;
-
     if (oldDashboard?.showView) {
       const original = oldDashboard.showView.bind(oldDashboard);
-
-      oldDashboard.showView = function(view) {
+      oldDashboard.showView = function(view, detail = "golf") {
         original(view);
-
-        if (view === "golf" && activeDetail === "golf") {
-          performanceContent.forEach(n => n.hidden = false);
-          equipment.hidden = true;
-          practiceSection.hidden = true;
-        }
+        if (view === "golf") showGolfContent(detail);
       };
     }
 
