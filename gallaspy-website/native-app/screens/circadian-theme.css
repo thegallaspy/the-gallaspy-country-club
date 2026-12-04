@@ -461,11 +461,7 @@ html body[data-gg41][data-gg4] .app .topbar button.gg41-coin .gg301-balance {
   white-space: nowrap;
 }
 
-html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-round-lead + .solar-weather {
-  grid-column: 1 / -1;
-  justify-self: start;
-  margin-block: 0;
-}
+
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento > button {
   position: relative !important;
   isolation: isolate;

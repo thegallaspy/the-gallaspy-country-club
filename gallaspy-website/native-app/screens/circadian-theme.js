@@ -105,10 +105,8 @@
   }
 
   function start() {
-    const roundLead = document.querySelector("#nativePlayScreen .gg-state-round-lead");
     const toolbar = document.querySelector("#playScorecard .gg-round-toolbar");
     const badges = [
-      makeBadge(roundLead?.parentElement, roundLead?.nextElementSibling),
       makeBadge(toolbar, toolbar?.lastElementChild),
     ].filter(Boolean);
     const heading = document.querySelector("#nativeMyGallaspyScreen .my-heading");
@@ -140,7 +138,10 @@
       const weather = window.gallaspyWeather?.snapshot();
       const period = currentPeriod(weather, now);
       const localForecast = sameTimeZone(weather);
-      const daylight = isDaylight(weather, now, period, localForecast);
+      const live = window.gallaspyLiveWeather?.snapshot();
+      const daylight = live?.expiresAt > now.getTime() &&
+        (live.local || sameTimeZone(live)) && typeof live.isDay === "boolean"
+        ? live.isDay : isDaylight(weather, now, period, localForecast);
       const theme = preference === "auto" ? (daylight ? "day" : "night")
         : preference === "sun" ? "day" : "night";
       if (!state || state.theme !== theme || state.preference !== preference || state.daylight !== daylight) {
@@ -162,7 +163,7 @@
         view.badge.title = [weather?.label, period?.conditions].filter(Boolean).join(" · ");
         const weatherText = conditions(period);
         view.current.textContent = weatherText
-          ? [view.badge.parentElement === roundLead?.parentElement ? weather?.label : null, weatherText].filter(Boolean).join(" · ")
+          ? [weather?.label, weatherText].filter(Boolean).join(" · ")
           : "Weather unavailable";
         view.morning.hidden = !next;
         if (next) {
@@ -175,7 +176,7 @@
       }
     }
 
-    for (const event of ["gallaspy:weather-changed", "gallaspy:next-round-changed", "pageshow", "focus"]) {
+    for (const event of ["gallaspy:weather-changed", "gallaspy:live-weather-changed", "gallaspy:next-round-changed", "pageshow", "focus"]) {
       window.addEventListener(event, render);
     }
     document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
