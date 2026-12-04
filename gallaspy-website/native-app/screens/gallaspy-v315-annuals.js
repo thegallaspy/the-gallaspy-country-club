@@ -6,9 +6,9 @@
   if(!inner||!hero||!tabs||!back||typeof original!=='function')return;
   screen.dataset.annuals='true';
   const events=[
-    ['overview','01 / CHAMPIONSHIP & FESTIVAL','The Gallaspy™','June 21, 2027 · Metro Atlanta','Championship I, summer festival, players and partners.','championship-logo-3d.jpeg','championship'],
-    ['cup','02 / TEAM MATCH PLAY','The Gallaspy Cup™','October 23, 2027','Team Crest vs. Team Falcon · 8 singles matches.','cup-logo-3d.jpeg','cup'],
-    ['gala','03 / END-OF-YEAR GALA','Night at the Nest™','December 11, 2027','Season celebration, recognition and community.','gala-logo-3d.jpeg','gala']
+    ['overview','01 / CHAMPIONSHIP & FESTIVAL','The Gallaspy™','June 21, 2027 · Metro Atlanta','Championship I, summer festival, players and partners.','championship-logo-3d.webp','championship'],
+    ['cup','02 / TEAM MATCH PLAY','The Gallaspy Cup™','October 23, 2027','Team Crest vs. Team Falcon · 8 singles matches.','cup-logo-3d.webp','cup'],
+    ['gala','03 / END-OF-YEAR GALA','Night at the Nest™','December 11, 2027','Season celebration, recognition and community.','gala-logo-3d.webp','gala']
   ];
   const directory=document.createElement('section');directory.className='gg315-directory';directory.hidden=true;
   directory.innerHTML='<header class="gg315-intro"><p>2027 / SIGNATURE EVENTS</p><h1 tabindex="-1">Club events.</h1><span>Three defining moments. One Gallaspy season.</span></header><div class="gg315-list"></div><button type="button" class="gg315-calendar">2027 Club Calendar →</button><p class="gg315-feedback" role="status"></p>';

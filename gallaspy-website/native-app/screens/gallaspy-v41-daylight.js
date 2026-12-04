@@ -328,6 +328,12 @@ function init(){
   const event=q('.ng3-championship',home);
   if(event){
    event.hidden=false;event.classList.remove('gg-majors-schedule-only');event.classList.add('gg-compact-championship');
+   const header=q('.ng3-championship-header',event),logo=q('img',header);
+   if(logo){
+    const artwork=el('div','gg-championship-artwork');
+    header.before(artwork);
+    artwork.append(logo);
+   }
    const copy=q('.ng3-championship-copy',event),headline=q('h2',copy),subtitle=q('p',copy);
    if(headline){headline.textContent='Championship I & Summer Festival';if(subtitle)subtitle.hidden=true;}
    if(copy&&!q('.gg413-event-brand',copy))copy.prepend(el('p','gg413-event-brand','THE GALLASPY™'));
@@ -432,9 +438,9 @@ function init(){
    heading.after(tabs);if(next){next.classList.remove('gg41-schedule-suppressed');tabs.after(next);}daily.after(majorsTitle,majors);const guidance=q('.gg-schedule-note',hub);if(guidance){const actionRow=q('.gg415-schedule-actions',daily);if(actionRow)actionRow.after(guidance);}
    majors.className='gg-major-directory-v528';
    for(const [view,name,date,asset,status] of [
-    ['overview','Championship I','June 21, 2027 · Metro Atlanta','championship-logo-3d.jpeg','Player registration & event details'],
-    ['cup','The Gallaspy Cup','October 23, 2027','cup-logo-3d.jpeg','Team match play · Details pending'],
-    ['gala','Night at the Nest','December 11, 2027','gala-logo-3d.jpeg','Venue & admission details pending']]){
+    ['overview','Championship I','June 21, 2027 · Metro Atlanta','championship-logo-3d.webp','Player registration & event details'],
+    ['cup','The Gallaspy Cup','October 23, 2027','cup-logo-3d.webp','Team match play · Details pending'],
+    ['gala','Night at the Nest','December 11, 2027','gala-logo-3d.webp','Venue & admission details pending']]){
     const card=button('gg-major-row-v528','',()=>{window.gallaspyScheduleEventReturn=()=>{q('.tabbar .gg-schedule-tab')?.click();choose('majors');};openEvent(view);});
     card.dataset.event=view;
     const image=el('img','gg-major-mark-v528');image.src='./assets/gallaspy-events/'+asset;image.alt='';
