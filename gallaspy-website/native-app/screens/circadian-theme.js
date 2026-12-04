@@ -10,11 +10,6 @@
   } catch {}
 
   const timestamp = value => typeof value === "string" ? Date.parse(value) : NaN;
-  const isoDate = date => [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, "0"),
-    String(date.getDate()).padStart(2, "0"),
-  ].join("-");
   const localTimeZone = () => new Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   function sameTimeZone(weather) {
@@ -35,18 +30,40 @@
     });
   }
 
-  function isDaylight(weather, now, period, localForecast) {
-    if (localForecast) {
-      const sunrise = timestamp(weather.solar?.sunrise);
-      const sunset = timestamp(weather.solar?.sunset);
-      if (sunrise < sunset && sunset - sunrise < 24 * 3_600_000 &&
-          isoDate(new Date(sunrise)) === isoDate(now)) {
-        return now >= sunrise && now < sunset;
-      }
-      if (typeof period?.isDaytime === "boolean") return period.isDaytime;
-    }
-    const minutes = now.getHours() * 60 + now.getMinutes();
-    return minutes >= 390 && minutes < 1110;
+  const DAY = 86_400_000;
+
+  function solarDay(point, now) {
+    if (!Number.isFinite(point?.latitude) || Math.abs(point.latitude) > 90 ||
+        !Number.isFinite(point.longitude) || Math.abs(point.longitude) > 180) return null;
+
+    // NOAA fractional-year calculation. UTC day anchors avoid device timezone and DST offsets.
+    const radians = Math.PI / 180;
+    const latitude = point.latitude * radians;
+    const midnight = Math.floor(now / DAY) * DAY;
+    const events = [-2, -1, 0, 1, 2].flatMap(offset => {
+      const date = new Date(midnight + offset * DAY);
+      const year = date.getUTCFullYear();
+      const jan1 = Date.UTC(year, 0, 1);
+      const daysInYear = (Date.UTC(year + 1, 0, 1) - jan1) / DAY;
+      const gamma = 2 * Math.PI * ((date.getTime() - jan1) / DAY) / daysInYear;
+      const equation = 229.18 * (0.000075 + 0.001868 * Math.cos(gamma) - 0.032077 * Math.sin(gamma) -
+        0.014615 * Math.cos(2 * gamma) - 0.040849 * Math.sin(2 * gamma));
+      const declination = 0.006918 - 0.399912 * Math.cos(gamma) + 0.070257 * Math.sin(gamma) -
+        0.006758 * Math.cos(2 * gamma) + 0.000907 * Math.sin(2 * gamma) -
+        0.002697 * Math.cos(3 * gamma) + 0.00148 * Math.sin(3 * gamma);
+      const angle = Math.acos((Math.cos(90.833 * radians) - Math.sin(latitude) * Math.sin(declination)) /
+        (Math.cos(latitude) * Math.cos(declination))) / radians;
+      if (!Number.isFinite(angle)) return [];
+      const noon = 720 - 4 * point.longitude - equation;
+      return [
+        { time: date.getTime() + Math.round((noon - 4 * angle) * 60_000), daylight: true },
+        { time: date.getTime() + Math.round((noon + 4 * angle) * 60_000), daylight: false }
+      ];
+    }).sort((a, b) => a.time - b.time);
+    const previous = events.filter(event => event.time <= now).at(-1);
+    const next = events.find(event => event.time > now);
+    return previous && next && next.time - previous.time < DAY
+      ? { daylight: previous.daylight, transition: next.time } : null;
   }
 
   function morningForecast(weather, now, localForecast) {
@@ -124,6 +141,7 @@
         preference = mode;
         try { localStorage.setItem(KEY, mode); } catch {}
         render();
+        if (mode === "auto") void window.gallaspyDeviceLocation?.refresh();
       });
       picker.append(button);
       return button;
@@ -131,6 +149,8 @@
     heading?.after(appearance);
 
     let state;
+    let transitionTimer;
+    const systemDark = matchMedia("(prefers-color-scheme: dark)");
     window.gallaspyTheme = Object.freeze({ get: () => state });
 
     function render() {
@@ -138,10 +158,12 @@
       const weather = window.gallaspyWeather?.snapshot();
       const period = currentPeriod(weather, now);
       const localForecast = sameTimeZone(weather);
-      const live = window.gallaspyLiveWeather?.snapshot();
-      const daylight = live?.expiresAt > now.getTime() &&
-        (live.local || sameTimeZone(live)) && typeof live.isDay === "boolean"
-        ? live.isDay : isDaylight(weather, now, period, localForecast);
+      const solar = preference === "auto" ? solarDay(window.gallaspyDeviceLocation?.snapshot(), now.getTime()) : null;
+      const daylight = solar?.daylight ?? !systemDark.matches;
+      clearTimeout(transitionTimer);
+      if (solar && !document.hidden) {
+        transitionTimer = setTimeout(render, Math.max(1, solar.transition - now.getTime()));
+      }
       const theme = preference === "auto" ? (daylight ? "day" : "night")
         : preference === "sun" ? "day" : "night";
       if (!state || state.theme !== theme || state.preference !== preference || state.daylight !== daylight) {
@@ -153,13 +175,14 @@
       }
       buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(modes[index] === preference)));
 
+      const forecastDaylight = period?.isDaytime ?? daylight;
       let next = null;
-      if (!daylight) {
+      if (!forecastDaylight) {
         try { next = morningForecast(weather, now, localForecast); } catch {}
       }
       for (const view of badges) {
-        view.badge.dataset.solar = daylight ? "sun" : "moon";
-        view.icon.textContent = daylight ? "☀" : "☾";
+        view.badge.dataset.solar = forecastDaylight ? "sun" : "moon";
+        view.icon.textContent = forecastDaylight ? "☀" : "☾";
         view.badge.title = [weather?.label, period?.conditions].filter(Boolean).join(" · ");
         const weatherText = conditions(period);
         view.current.textContent = weatherText
@@ -171,17 +194,27 @@
           const timeLabel = `${hour % 12 || 12}:${String(minute).padStart(2, "0")} ${hour < 12 ? "AM" : "PM"}`;
           view.morning.textContent = `${next.label} ${timeLabel} · ${conditions(next.period)}`;
         }
-        view.badge.setAttribute("aria-label", [daylight ? "Daylight" : "Night", "regional forecast",
+        view.badge.setAttribute("aria-label", [forecastDaylight ? "Daylight" : "Night", "regional forecast",
           weather?.label, period?.conditions, weatherText || "Weather unavailable"].filter(Boolean).join(", "));
       }
     }
 
-    for (const event of ["gallaspy:weather-changed", "gallaspy:live-weather-changed", "gallaspy:next-round-changed", "pageshow", "focus"]) {
+    function foreground() {
+      render();
+      if (!document.hidden && preference === "auto") void window.gallaspyDeviceLocation?.refresh(true);
+    }
+
+    for (const event of ["gallaspy:weather-changed", "gallaspy:device-location-changed", "gallaspy:next-round-changed"]) {
       window.addEventListener(event, render);
     }
-    document.addEventListener("visibilitychange", () => { if (!document.hidden) render(); });
-    setInterval(render, 30_000);
+    systemDark.addEventListener("change", render);
+    window.addEventListener("pageshow", foreground);
+    window.addEventListener("focus", foreground);
+    window.Capacitor?.Plugins?.App?.addListener?.("resume", foreground)?.catch(() => {});
+    document.addEventListener("visibilitychange", foreground);
     render();
+    if (preference === "auto") void window.gallaspyDeviceLocation?.refresh();
+
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });

@@ -490,3 +490,22 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
   gap: 2px;
 }
 #nativeContent #myGolfPassport .passport-stamp svg { width: 26px; height: 20px; }
+
+:root {
+  --gallaspy-shell-art: url("../assets/backgrounds/gallaspy-sun.png");
+}
+:root[data-circadian="night"] {
+  --gallaspy-shell-art: url("../assets/backgrounds/gallaspy-moon.png");
+}
+html[data-circadian] body[data-gg41][data-gg4] .app {
+  background: var(--gallaspy-shell-art) center / cover no-repeat var(--circadian-canvas) !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app :is(.status-safe,.topbar,#nativeContent) {
+  background: transparent !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(
+  #nativePlayScreen:not([hidden]) :is(#playScorecard,#playShotTracer):not([hidden])
+),
+html[data-circadian] body[data-gg41][data-gg4].gg54-active .app #nativeContent {
+  background: var(--circadian-canvas) !important;
+}

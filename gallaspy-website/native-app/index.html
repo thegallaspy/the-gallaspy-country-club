@@ -10,6 +10,16 @@
   <meta name="color-scheme" content="light dark" />
   <title>The Gallaspy</title>
 
+  <script>
+    // Resolve the saved appearance before the shell paints.
+    (() => {
+      let preference;
+      try { preference = localStorage.getItem("gallaspy-appearance"); } catch {}
+      const dark = preference === "moon" ||
+        (preference !== "sun" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.dataset.circadian = dark ? "night" : "day";
+    })();
+  </script>
   <style>
     :root {
       --navy: #10263F;

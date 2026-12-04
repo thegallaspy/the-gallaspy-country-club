@@ -17,7 +17,9 @@
   let snapshot = null;
   let lastAttempt = 0;
   let loading = false;
-  let deviceLocation;
+  let pendingLocation;
+  let devicePoint;
+  let devicePointTime = 0;
   let activeRequest;
   let source = "current";
   let simulation = "live";
@@ -55,16 +57,32 @@
     return { label, select };
   }
 
-  function locate() {
-    return new Promise(resolve => {
-      if (!navigator.geolocation) return resolve(ATLANTA);
+  function locate(fresh = false) {
+    if (document.hidden || !navigator.geolocation) return Promise.resolve(ATLANTA);
+    if (pendingLocation) return pendingLocation;
+    if (!fresh && Date.now() - devicePointTime < 10 * 60_000) {
+      return Promise.resolve(devicePoint || ATLANTA);
+    }
+    const complete = (resolve, point) => {
+      devicePoint = point;
+      devicePointTime = Date.now();
+      resolve(point || ATLANTA);
+      window.dispatchEvent(new Event("gallaspy:device-location-changed"));
+    };
+    pendingLocation = new Promise(resolve => {
       navigator.geolocation.getCurrentPosition(
-        ({ coords }) => resolve({ latitude: coords.latitude, longitude: coords.longitude }),
-        () => resolve(ATLANTA),
-        { enableHighAccuracy: false, timeout: 7_000, maximumAge: 10 * 60_000 }
+        ({ coords }) => complete(resolve, { latitude: coords.latitude, longitude: coords.longitude }),
+        () => complete(resolve, null),
+        { enableHighAccuracy: false, timeout: 7_000, maximumAge: fresh ? 0 : 10 * 60_000 }
       );
-    });
+    }).finally(() => { pendingLocation = null; });
+    return pendingLocation;
   }
+
+  window.gallaspyDeviceLocation = Object.freeze({
+    refresh: locate,
+    snapshot: () => devicePoint
+  });
 
   function start() {
     const play = document.getElementById("nativePlayScreen");
@@ -132,9 +150,8 @@
       nearbyButton.disabled = true;
       nearbyStatus.textContent = "Finding nearby courses…";
       try {
-        const point = await (deviceLocation ??= locate());
+        const point = await locate(true);
         if (point === ATLANTA) {
-          deviceLocation = undefined;
           nearbyStatus.textContent = "Allow location access to find nearby courses, or choose an Atlanta preset.";
           return;
         }
@@ -277,7 +294,7 @@
       render();
       try {
         const preset = courses[selected] || nearbyCourses.get(selected);
-        const coordinates = preset || await (deviceLocation ??= locate());
+        const coordinates = preset || await locate();
         if (controller.signal.aborted) return;
         const url = new URL("https://api.open-meteo.com/v1/forecast");
         for (const [key, value] of Object.entries({
