@@ -489,27 +489,41 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
   --gg-dark-course: url("../assets/backgrounds/gallaspy-moon.webp");
   --gallaspy-shell-art: none;
 }
+:root[data-environment-light="day"]:where(:not([data-environment="snow"])) { --gallaspy-shell-art: var(--gg-light-course); }
+:root[data-environment-light="night"]:where(:not([data-environment="snow"])) { --gallaspy-shell-art: var(--gg-dark-course); }
 :root[data-environment="sunny"] {
   --gg-weather-tint: #dbb469;
+  --gallaspy-shell-art: url("../assets/backgrounds/weather/clear-day.webp");
 }
 :root[data-environment="sunrise"] { --gg-weather-tint: #e4ae83; }
 :root[data-environment="sunset"] { --gg-weather-tint: #d69853; }
-:root[data-environment="partly-cloudy"] { --gg-weather-tint: #9ab5ca; }
-:root[data-environment="overcast"] { --gg-weather-tint: #a1a7ad; }
-:root[data-environment="rain"] { --gg-weather-tint: #718b8e; }
+:root[data-environment="partly-cloudy"] {
+  --gg-weather-tint: #9ab5ca;
+  --gallaspy-shell-art: url("../assets/backgrounds/weather/partly-cloudy-day.webp");
+}
+:root[data-environment="overcast"] {
+  --gg-weather-tint: #a1a7ad;
+  --gallaspy-shell-art: url("../assets/backgrounds/weather/overcast-day.webp");
+}
+:root[data-environment="rain"] {
+  --gg-weather-tint: #718b8e;
+  --gallaspy-shell-art: url("../assets/backgrounds/weather/rain-day.webp");
+}
 :root[data-environment="thunderstorm"] { --gg-weather-tint: #68777d; }
+:root[data-environment="thunderstorm"][data-environment-light="day"] {
+  --gallaspy-shell-art: url("../assets/backgrounds/weather/thunderstorm-day.webp");
+}
 :root[data-environment="night-rain"] { --gg-weather-tint: #74819c; }
-:root[data-environment="snow"] { --gallaspy-shell-art: none; --gg-weather-tint: #b4c4cd; }
+:root[data-environment="snow"] { --gg-weather-tint: #b4c4cd; }
 :root[data-environment="fog"] { --gg-weather-tint: #c6c8bd; }
+:root:is([data-environment="cloudy-night"], [data-environment="night-rain"], [data-environment="thunderstorm"][data-environment-light="night"]) {
+  --gallaspy-shell-art: url("../assets/backgrounds/weather/cloudy-night.webp");
+}
 :root[data-environment="cloudy-night"] { --gg-weather-tint: #776e8b; }
 :root[data-environment="clear-night"] {
   --gg-weather-tint: #889acf;
+  --gallaspy-shell-art: url("../assets/backgrounds/weather/clear-night.webp");
 }
-:root[data-environment-light="night"]:is([data-environment="rain"], [data-environment="fog"]) {
-  --gg-weather-tint: #74819c;
-}
-:root[data-environment-light="day"]:not([data-environment="snow"]) { --gallaspy-shell-art: var(--gg-light-course); }
-:root[data-environment-light="night"]:not([data-environment="snow"]) { --gallaspy-shell-art: var(--gg-dark-course); }
 html[data-circadian] body[data-gg41][data-gg4] .app {
   background: linear-gradient(
     color-mix(in srgb, var(--circadian-canvas) 84%, var(--gg-weather-tint)),

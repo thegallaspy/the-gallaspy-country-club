@@ -6,21 +6,21 @@ The development branch starts from the iPhone review snapshot `f8a9521`. The rol
 
 `live-sky.js` owns the Open-Meteo forecast, location selection and scene mapping. The app shell in `circadian-theme.css` renders a single landscape under all five tabs. `live-sky.css` shows the shared scene through the local header and pauses its effects in the background. Manual theme selection remains in the existing circadian controller. Selected course forecasts affect their own header and do not replace the local shell environment.
 
-| Environment | Expected scene file under native-app/assets/backgrounds/weather/ | Current fallback |
+| Environment | Scene file under native-app/assets/backgrounds/weather/ | Rendering |
 | --- | --- | --- |
-| Clear day | clear-day.webp | Existing daylight landscape |
-| Partly cloudy | partly-cloudy-day.webp | Daylight landscape and cooler tint |
-| Overcast | overcast-day.webp | Daylight landscape and neutral tint |
-| Rain | rain-day.webp | Daylight landscape and existing rain treatment |
-| Thunderstorm | thunderstorm-day.webp | Lighting for the actual time of day, storm tint and shelter guidance |
-| Clear night | clear-night.webp | Existing night landscape |
-| Cloudy night | cloudy-night.webp | Night landscape and cloud tint |
+| Clear day | clear-day.webp | Supplied clear-day artwork |
+| Partly cloudy | partly-cloudy-day.webp | Supplied portrait artwork and cooler tint |
+| Overcast | overcast-day.webp | Supplied overcast artwork and neutral tint |
+| Rain | rain-day.webp | Supplied rain artwork and existing rain treatment |
+| Thunderstorm | thunderstorm-day.webp | Supplied storm art by day and cloudy-night art after dark, with shelter guidance |
+| Clear night | clear-night.webp | Supplied clear-night artwork |
+| Cloudy night | cloudy-night.webp | Supplied cloudy-night artwork and cloud tint |
 | Sunrise and sunset | Separate artwork needed | Warm daylight tint |
-| Fog and nighttime rain | Separate artwork needed | Time-appropriate landscape and tint |
+| Fog and nighttime rain | Separate artwork needed | Original landscape for fog, cloudy-night art and rain treatment for nighttime rain |
 | Snow or unrecognized weather | Separate artwork needed | Neutral canvas and provider condition text |
 
-The archive and its guide are absent from the shared workspace. The file names above are expected inputs. The current build references only existing artwork.
+All seven supplied WebP scenes are installed. Six are 506 × 506 and the partly cloudy portrait is 1086 × 1448. The original artwork remains available for fallback scenarios. The scenes are illustrative landscapes. Review cropping and sharpness on iPhone.
 
 ## Remaining verification
 
-Baseline and updated native release checks run in the worktree. Follow-up work includes the full route, stylesheet, asset and animation inventory, joining the weather asset collection to the shell, visual reviews, and the Clubhouse and Play redesigns. Verify geolocation, reduced motion, safe areas, signing and live flows on iPhone before release. The last Mac log stopped during CocoaPods initialization, and a subsequent device install has not been confirmed.
+Baseline and updated native release checks run in the worktree. Follow-up work includes the full route, stylesheet, asset and animation inventory, visual reviews and scene crossfades, and the Clubhouse and Play redesigns. Verify geolocation, reduced motion, safe areas, signing and live flows on iPhone before release. The last Mac log stopped during CocoaPods initialization, and a subsequent device install has not been confirmed.
