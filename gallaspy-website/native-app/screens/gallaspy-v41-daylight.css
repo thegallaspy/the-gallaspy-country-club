@@ -567,3 +567,21 @@ html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg51-vault-stag
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory .gg5-tile-content{min-height:120px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight]>small{color:#d1dbe6!important;-webkit-text-fill-color:#d1dbe6!important}
 @media(prefers-reduced-motion:reduce){html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg51-vault-stage>.gg41-keycard{transform:none!important}}
+
+/* Feature headers sit on the light app canvas. */
+html body[data-gg41] #nativeContent #nativePlayScreen .gallaspy-play-page-title {
+  color: var(--ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Keep the floating Play button clear of the scrollable content. */
+html body[data-gg41][data-gg4] .app > .tabbar {
+  position: relative !important;
+  inset: auto !important;
+  flex: 0 0 auto;
+  margin: 24px 16px calc(16px + env(safe-area-inset-bottom));
+}
+html body[data-gg41][data-gg4] .app #nativeContent {
+  padding-bottom: 16px !important;
+  scroll-padding-bottom: 16px !important;
+}
