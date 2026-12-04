@@ -2,12 +2,25 @@
   "use strict";
 
   const ATLANTA = { latitude: 33.7490, longitude: -84.3880 };
+  const courses = {
+    yates: { label: "Charlie Yates", latitude: 33.743005, longitude: -84.315685 },
+    holmes: { label: 'Alfred "Tup" Holmes', latitude: 33.70969, longitude: -84.46259 },
+    jones: { label: "Bobby Jones", latitude: 33.81731, longitude: -84.40119 }
+  };
+  const previews = {
+    sun: ["clear-day", "Sun preview", "☀", 8],
+    cloud: ["cloudy", "Cloud preview", "☁", 13],
+    rain: ["rain", "Rain preview", "☂", 22],
+    night: ["clear-night", "Night preview", "☾", 5]
+  };
   const REFRESH_MS = 15 * 60_000;
   let snapshot = null;
   let lastAttempt = 0;
   let loading = false;
-  let locationRequested = false;
-  let coordinates = ATLANTA;
+  let deviceLocation;
+  let activeRequest;
+  let source = "current";
+  let simulation = "live";
   window.gallaspyLiveWeather = Object.freeze({ snapshot: () => snapshot });
 
   function make(tag, className, copy) {
@@ -30,6 +43,16 @@
 
   function direction(degrees) {
     return ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(degrees / 45) % 8];
+  }
+
+  function selectField(id, text, options) {
+    const label = make("label", "live-sky-field", text);
+    label.htmlFor = id;
+    const select = make("select", "");
+    select.id = id;
+    for (const [value, caption] of options) select.add(new Option(caption, value));
+    label.append(select);
+    return { label, select };
   }
 
   function locate() {
@@ -80,29 +103,100 @@
     const windArrow = make("span", "live-sky-wind-arrow", "↑");
     windArrow.hidden = true;
     windArrow.setAttribute("aria-hidden", "true");
-    pill.append(icon, telemetry, windArrow);
+    const insight = make("span", "live-sky-insight");
+    pill.append(icon, telemetry, windArrow, insight);
     trigger.append(scene, titles, pill, make("span", "live-sky-expand", "Hourly & wind impact"));
 
     const drawer = make("div", "live-sky-drawer");
     const location = make("p", "live-sky-location");
+    const course = selectField("liveSkyCourse", "Forecast location", [
+      ["current", "Current Location"], ...Object.entries(courses).map(([key, value]) => [key, value.label])
+    ]);
+    course.select.addEventListener("change", () => {
+      source = course.select.value;
+      snapshot = null;
+      window.dispatchEvent(new Event("gallaspy:live-weather-changed"));
+      void refresh();
+    });
     const hourly = make("ul", "live-sky-hourly");
-    hourly.setAttribute("aria-label", "Next four hours");
+    hourly.setAttribute("aria-label", "Next six hours");
     const advice = make("p", "live-sky-advice");
     const retry = make("button", "live-sky-retry", "Retry weather");
     retry.type = "button";
     retry.addEventListener("click", refresh);
-    drawer.append(location, hourly, advice, retry);
+    const motion = make("button", "live-sky-retry", "Enable tilt");
+    motion.type = "button";
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => { motion.hidden = reduced.matches || !window.DeviceOrientationEvent; };
+    syncMotion();
+    reduced.addEventListener("change", syncMotion);
+    let tiltEnabled = false;
+    let baseline;
+    window.addEventListener("deviceorientation", ({ beta, gamma }) => {
+      if (!tiltEnabled || reduced.matches || play.hidden || heading.hidden ||
+          !Number.isFinite(beta) || !Number.isFinite(gamma)) return;
+      baseline ??= { beta, gamma };
+      const shift = delta => Math.max(-8, Math.min(8, delta / 3));
+      scene.style.setProperty("--sky-tilt-x", `${shift(gamma - baseline.gamma)}px`);
+      scene.style.setProperty("--sky-tilt-y", `${shift(beta - baseline.beta)}px`);
+    });
+    motion.addEventListener("click", async () => {
+      if (!tiltEnabled && typeof window.DeviceOrientationEvent.requestPermission === "function") {
+        try {
+          if (await window.DeviceOrientationEvent.requestPermission() !== "granted") {
+            motion.textContent = "Tilt unavailable";
+            return;
+          }
+        } catch {
+          motion.textContent = "Tilt unavailable";
+          return;
+        }
+      }
+      tiltEnabled = !tiltEnabled;
+      baseline = undefined;
+      scene.style.removeProperty("--sky-tilt-x");
+      scene.style.removeProperty("--sky-tilt-y");
+      motion.textContent = tiltEnabled ? "Disable tilt" : "Enable tilt";
+      motion.setAttribute("aria-pressed", String(tiltEnabled));
+    });
+    motion.setAttribute("aria-pressed", "false");
+    drawer.append(course.label, location, hourly, advice, retry, motion);
     disclosure.append(trigger, drawer);
     heading.replaceChildren(disclosure);
     heading.classList.add("live-sky-heading");
 
+    const settings = document.getElementById("mySettingsPanel");
+    if (settings) {
+      const field = selectField("liveSkySimulation", "Sky Simulation", [
+        ["live", "Live"], ["sun", "Sun"], ["cloud", "Cloud"], ["rain", "Rain"], ["night", "Night"]
+      ]);
+      settings.append(field.label);
+      field.select.addEventListener("change", () => {
+        simulation = field.select.value;
+        render();
+      });
+    }
+
     function render() {
-      trigger.dataset.sky = snapshot?.condition || "cloudy";
-      icon.textContent = snapshot?.icon || "☁";
-      telemetry.textContent = snapshot
-        ? `${snapshot.tempF}°F · ${snapshot.windMph} mph ${direction(snapshot.windDeg)} · ${snapshot.label}`
-        : loading ? "Loading weather…" : "Weather unavailable";
-      windArrow.hidden = !snapshot;
+      const preview = previews[simulation];
+      const now = Date.now() / 1000;
+      const golden = snapshot && (snapshot.condition === "clear-day" || snapshot.condition === "clear-night") &&
+        snapshot.solarTimes.some(time => Math.abs(time - now) <= 45 * 60);
+      trigger.dataset.sky = preview?.[0] || (golden ? "golden-hour" : snapshot?.condition || "cloudy");
+      icon.textContent = preview?.[2] || snapshot?.icon || "☁";
+      const wind = Math.max(0, Math.min(45, preview?.[3] ?? snapshot?.windMph ?? 0));
+      scene.style.setProperty("--cloud-speed", `${36 - wind * 0.62}s`);
+      scene.style.setProperty("--rain-angle", `${7 + wind * 0.8}deg`);
+      scene.style.setProperty("--rain-drift", `${-10 - wind * 1.2}px`);
+      insight.textContent = !preview && snapshot
+        ? snapshot.condition === "rain" ? "Softer greens likely"
+          : snapshot.windMph >= 12 ? "Headwind? Club up" : "Light wind"
+        : "";
+      insight.hidden = !insight.textContent;
+      telemetry.textContent = preview?.[1] || (snapshot
+        ? `${snapshot.tempF}°F · ${snapshot.windMph} mph ${direction(snapshot.windDeg)} · ${golden ? "Golden hour" : snapshot.label}`
+        : loading ? "Loading weather…" : "Weather unavailable");
+      windArrow.hidden = Boolean(preview) || !snapshot;
       retry.hidden = loading || Boolean(snapshot);
       if (snapshot) windArrow.style.transform = `rotate(${snapshot.windDeg + 180}deg)`;
       location.textContent = snapshot?.location || "Hourly forecast unavailable";
@@ -114,29 +208,36 @@
       const clock = new Intl.DateTimeFormat("en-US", { hour: "numeric", timeZone: snapshot.timeZone });
       for (const hour of snapshot.hourly) {
         const item = make("li", "live-sky-hour");
+        const [, condition, symbol] = sky(hour.code, hour.isDay);
+        const chance = Number.isFinite(hour.rain) ? `${Math.round(hour.rain)}% rain` : "Rain chance —";
+        item.setAttribute("aria-label", `${clock.format(hour.time * 1000)}, ${condition}, ${Math.round(hour.temp)} degrees, ${chance}`);
         item.append(make("span", "", clock.format(hour.time * 1000)),
-          make("strong", "", `${Math.round(hour.temp)}°`),
-          make("span", "", `${Math.round(hour.wind)} mph ${direction(hour.deg)}`));
+          make("span", "", symbol), make("strong", "", `${Math.round(hour.temp)}°`),
+          make("span", "", chance));
         hourly.append(item);
       }
       advice.textContent = "Into the wind, consider clubbing up. With the wind, consider clubbing down. Check your target line and gusts before choosing.";
     }
 
     async function refresh() {
-      if (loading) return;
+      activeRequest?.abort();
+      const controller = new AbortController();
+      activeRequest = controller;
+      const selected = source;
       loading = true;
       lastAttempt = Date.now();
       render();
       try {
-        if (!locationRequested) {
-          locationRequested = true;
-          coordinates = await locate();
-        }
+        const preset = courses[selected];
+        const coordinates = preset || await (deviceLocation ??= locate());
+        if (controller.signal.aborted) return;
         const url = new URL("https://api.open-meteo.com/v1/forecast");
         for (const [key, value] of Object.entries({
-          ...coordinates,
+          latitude: coordinates.latitude,
+          longitude: coordinates.longitude,
           current: "temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day",
-          hourly: "temperature_2m,wind_speed_10m,wind_direction_10m",
+          hourly: "temperature_2m,weather_code,precipitation_probability,is_day",
+          daily: "sunrise,sunset",
           temperature_unit: "fahrenheit",
           wind_speed_unit: "mph",
           timezone: "auto",
@@ -144,7 +245,6 @@
           forecast_days: 2
         })) url.searchParams.set(key, String(value));
 
-        const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 9_000);
         let data;
         try {
@@ -164,8 +264,13 @@
         const hourlyData = data.hourly;
         const hours = Array.isArray(hourlyData?.time) ? hourlyData.time.map((time, index) => ({
           time, temp: hourlyData.temperature_2m?.[index],
-          wind: hourlyData.wind_speed_10m?.[index], deg: hourlyData.wind_direction_10m?.[index]
-        })).filter(hour => Object.values(hour).every(Number.isFinite) && hour.time > current.time).slice(0, 4) : [];
+          code: hourlyData.weather_code?.[index], rain: hourlyData.precipitation_probability?.[index],
+          isDay: hourlyData.is_day?.[index] === 1
+        })).filter(hour => Number.isFinite(hour.time) && Number.isFinite(hour.temp) &&
+          hour.time > Date.now() / 1000).slice(0, 6) : [];
+        const solarTimes = [data.daily?.sunrise, data.daily?.sunset]
+          .flatMap(times => Array.isArray(times) ? times.filter(Number.isFinite) : []);
+        if (controller.signal.aborted) return;
         let timeZone;
         try { timeZone = new Intl.DateTimeFormat("en", { timeZone: data.timezone }).resolvedOptions().timeZone; }
         catch { timeZone = undefined; }
@@ -175,23 +280,27 @@
           windMph: Math.round(current.wind_speed_10m),
           windDeg: ((current.wind_direction_10m % 360) + 360) % 360,
           condition, label, isDay, icon: symbol, timeZone,
-          location: coordinates === ATLANTA ? "Atlanta, GA · Open-Meteo" : "Near your location · Open-Meteo",
-          hourly: hours,
+          location: (preset?.label || (coordinates === ATLANTA ? "East Atlanta fallback" : "Near your location")) + " · Open-Meteo",
+          hourly: hours, solarTimes,
           expiresAt: Math.min(Date.now() + 2 * REFRESH_MS, current.time * 1000 + 2 * REFRESH_MS),
-          local: coordinates !== ATLANTA
+          local: selected === "current" && coordinates !== ATLANTA
         });
       } catch {
-        snapshot = null;
+        if (activeRequest === controller) snapshot = null;
       } finally {
-        loading = false;
-        render();
-        window.dispatchEvent(new Event("gallaspy:live-weather-changed"));
+        if (activeRequest === controller) {
+          loading = false;
+          render();
+          window.dispatchEvent(new Event("gallaspy:live-weather-changed"));
+        }
       }
     }
 
     function refreshIfVisible() {
-      if (!document.hidden && ((!play.hidden && !heading.hidden) || locationRequested) &&
+      if (document.hidden) return;
+      if (!loading && ((!play.hidden && !heading.hidden) || lastAttempt) &&
           Date.now() - lastAttempt >= REFRESH_MS) refresh();
+      else if (!play.hidden && !heading.hidden && snapshot) render();
     }
     const observer = new MutationObserver(refreshIfVisible);
     for (const node of [play, heading]) observer.observe(node, { attributes: true, attributeFilter: ["hidden"] });
