@@ -125,9 +125,10 @@
       list.replaceChildren();
       const now = new Date();
       const rounds = payload.rounds.filter(Boolean);
+      const byDate = (a, b) => (a.date || "9999-12-31").localeCompare(b.date || "9999-12-31");
       for (const [heading, items] of [
-        ["Upcoming Rounds", rounds.filter(round => !isArchived(round, now))],
-        ["Round History", rounds.filter(round => isArchived(round, now))]
+        ["Upcoming Rounds", rounds.filter(round => !isArchived(round, now)).sort(byDate)],
+        ["Round History", rounds.filter(round => isArchived(round, now)).sort((a, b) => byDate(b, a))]
       ]) {
         if (!items.length) continue;
         const h = document.createElement("h3");
@@ -159,7 +160,7 @@
   window.showNativeScreen = show;
 
   document.querySelectorAll("[data-route]").forEach((element) => {
-    element.addEventListener("click", () => {
+    element.addEventListener("click", event => {
       const route = element.dataset.route;
       if (route === "/rounds" || route === "/play") show("play");
       else if (route === "/shop") {

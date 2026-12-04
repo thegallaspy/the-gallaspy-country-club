@@ -482,18 +482,57 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
 }
 #nativeContent #myGolfPassport .passport-stamp svg { width: 26px; height: 20px; }
 
+/* Weather comes from Live Sky's unexpired local forecast. Appearance still sets contrast. */
 :root {
-  --gallaspy-shell-art: url("../assets/backgrounds/gallaspy-sun.png");
+  --gg-weather-tint: transparent;
+  --gg-light-course: url("../assets/backgrounds/gallaspy-sun.webp");
+  --gg-dark-course: url("../assets/backgrounds/gallaspy-moon.webp");
+  --gallaspy-shell-art: none;
 }
-:root[data-circadian="night"] {
-  --gallaspy-shell-art: url("../assets/backgrounds/gallaspy-moon.png");
+:root[data-environment="sunny"] {
+  --gg-weather-tint: #dbb469;
 }
-html[data-circadian] body[data-gg41][data-gg4] .app,
-html[data-circadian] body[data-gg41][data-gg4] .app :is(.status-safe, .topbar, #nativeContent) {
+:root[data-environment="golden-hour"] {
+  --gg-weather-tint: #d69853;
+}
+:root[data-environment="partly-cloudy"] { --gg-weather-tint: #9ab5ca; }
+:root[data-environment="overcast"] { --gg-weather-tint: #a1a7ad; }
+:root[data-environment="rain"] { --gg-weather-tint: #718b8e; }
+:root[data-environment="fog"] { --gg-weather-tint: #c6c8bd; }
+:root[data-environment="cloudy-night"] { --gg-weather-tint: #776e8b; }
+:root[data-environment="clear-night"] {
+  --gg-weather-tint: #889acf;
+}
+:root[data-environment-light="night"]:is([data-environment="rain"], [data-environment="fog"]) {
+  --gg-weather-tint: #74819c;
+}
+:root[data-environment-light="day"] { --gallaspy-shell-art: var(--gg-light-course); }
+:root[data-environment-light="night"] { --gallaspy-shell-art: var(--gg-dark-course); }
+html[data-circadian] body[data-gg41][data-gg4] .app {
+  background: linear-gradient(
+    color-mix(in srgb, var(--circadian-canvas) 84%, var(--gg-weather-tint)),
+    color-mix(in srgb, var(--circadian-canvas) calc(32% + var(--gg-cloud-cover, 0) * 42%), transparent)
+  ), var(--gallaspy-shell-art) center top / cover no-repeat var(--circadian-canvas) !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent {
   background: var(--circadian-canvas) !important;
 }
-html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(> #nativeHomeScreen:not([hidden])) {
-  background: var(--gallaspy-shell-art) center top / cover no-repeat var(--circadian-canvas) !important;
+html[data-circadian] body[data-gg41][data-gg4] .app :is(.status-safe, .topbar) {
+  background: color-mix(in srgb, var(--circadian-canvas), var(--gg-weather-tint) 14%) !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(
+  > #nativeHomeScreen:not([hidden]),
+  > #nativePlayScreen:not([hidden]):not(.gg-schedule-mode) .live-sky-heading:not([hidden]),
+  > #nativePlayScreen:not([hidden]) #ggScheduleHub:not([hidden]),
+  > #nativeShopScreen:not([hidden]) #nativeShopLanding:not([hidden]),
+  > #nativeMyGallaspyScreen:not([hidden]) #myPlayerIdentity:not([hidden])
+) {
+  background: linear-gradient(transparent 32px, var(--circadian-canvas) 460px) !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(
+  > #nativeMyGallaspyScreen:not([hidden]) #mySettingsPanel:not([hidden])
+) {
+  background: var(--circadian-canvas) !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app:has(
   #nativePlayScreen:not([hidden]) .gallaspy-tool-header:not([hidden]),
@@ -974,7 +1013,7 @@ html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar {
   border: 0 !important;
   border-top: 1px solid var(--circadian-border) !important;
   padding: 0 8px env(safe-area-inset-bottom, 0px) !important;
-  background: var(--circadian-surface) !important;
+  background: color-mix(in srgb, var(--circadian-surface), var(--gg-weather-tint) 12%) !important;
   box-shadow: none !important;
   filter: none !important;
   backdrop-filter: none !important;
@@ -1016,12 +1055,18 @@ html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab
   color: var(--circadian-accent) !important;
   box-shadow: inset 0 3px currentColor !important;
 }
-html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[data-route="/play"]:not([hidden]) {
-  background: var(--gg-green) !important;
-  color: white !important;
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[data-route="/play"] > svg {
+  box-sizing: content-box;
+  padding: 5px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--circadian-accent) !important;
 }
-html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[data-route="/play"][aria-current="page"] {
-  box-shadow: inset 0 3px var(--gg-gold) !important;
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[data-route="/play"][aria-current="page"] > svg {
+  border-color: transparent;
+  background: var(--gg-green);
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab::after {
   content: none !important;

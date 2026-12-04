@@ -15,6 +15,7 @@
   };
   const REFRESH_MS = 15 * 60_000;
   let snapshot = null;
+  let localSnapshot = null;
   let lastAttempt = 0;
   let loading = false;
   let pendingLocation;
@@ -33,7 +34,7 @@
   }
 
   function sky(code, isDay) {
-    if (code >= 95) return ["rain", "Thunderstorms", "ϟ"];
+    if ([95, 96, 99].includes(code)) return ["rain", "Thunderstorms", "ϟ"];
     if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) return ["rain", "Rain", "☂"];
     if ([71, 73, 75, 77, 85, 86].includes(code)) return ["cloudy", "Snow", "❄"];
     if (code === 45 || code === 48) return ["cloudy", "Fog", "☁"];
@@ -41,6 +42,46 @@
     if (code === 0 || code === 1) return [isDay ? "clear-day" : "clear-night",
       code === 1 ? "Mostly clear" : isDay ? "Clear sky" : "Clear night", isDay ? "☀" : "☾"];
     return ["cloudy", "Conditions unavailable", "☁"];
+  }
+
+  // Course forecasts and debug previews can change the Play card without changing
+  // the environment shared by the rest of the app.
+  function paintEnvironment(now = Date.now()) {
+    const root = document.documentElement;
+    if (!localSnapshot || localSnapshot.expiresAt <= now) {
+      delete root.dataset.environment;
+      delete root.dataset.environmentLight;
+      root.style.removeProperty("--gg-cloud-cover");
+      return;
+    }
+
+    const seconds = now / 1000;
+    const { code, condition, isDay, solarTransitions } = localSnapshot;
+    const lastTransition = solarTransitions.find(event => event.time <= seconds);
+    const daylight = lastTransition?.daylight ?? isDay;
+    const nearTransition = solarTransitions.some(event => Math.abs(event.time - seconds) <= 45 * 60);
+
+    let environment;
+    if (condition === "rain") environment = "rain";
+    else if (code === 45 || code === 48) environment = "fog";
+    else if (code === 2 || code === 3) {
+      environment = !daylight ? "cloudy-night" : code === 2 ? "partly-cloudy" : "overcast";
+    } else if (code === 0 || code === 1) {
+      environment = !daylight ? "clear-night" : nearTransition ? "golden-hour" : "sunny";
+    } else {
+      delete root.dataset.environment;
+      delete root.dataset.environmentLight;
+      root.style.removeProperty("--gg-cloud-cover");
+      return;
+    }
+
+    root.dataset.environment = environment;
+    root.dataset.environmentLight = daylight ? "day" : "night";
+    if (Number.isFinite(localSnapshot.cloudCover)) {
+      root.style.setProperty("--gg-cloud-cover", String(Math.max(0, Math.min(100, localSnapshot.cloudCover)) / 100));
+    } else {
+      root.style.removeProperty("--gg-cloud-cover");
+    }
   }
 
   function direction(degrees) {
@@ -243,6 +284,7 @@
     }
 
     function render() {
+      paintEnvironment();
       const preview = previews[simulation];
       const now = Date.now() / 1000;
       const localTime = new Date();
@@ -255,22 +297,33 @@
         (snapshot.condition === "clear-day" || snapshot.condition === "clear-night") &&
         snapshot.solarTransitions.some(event => Math.abs(event.time - now) <= 45 * 60);
       const daytimeScene = snapshot?.condition === "clear-night" ? "clear-day" : snapshot?.condition || "cloudy";
+      trigger.toggleAttribute("data-local-scene", !preview && Boolean(live?.local && document.documentElement.dataset.environment));
       trigger.dataset.sky = preview?.[0] || (daylight ? golden ? "golden-hour" : daytimeScene : live?.condition === "rain" ? "rain" : live?.condition === "cloudy" || !live ? "cloudy-night" : "clear-night");
       icon.textContent = preview?.[2] || (live?.condition === "rain" || live?.condition === "cloudy" ? live.icon : daylight ? live?.icon === "☾" ? "☀" : live?.icon || "☁" : live ? "☾" : "☁");
       const wind = Math.max(0, Math.min(45, preview?.[3] ?? snapshot?.windMph ?? 0));
       scene.style.setProperty("--cloud-speed", `${36 - wind * 0.62}s`);
-      scene.style.setProperty("--rain-angle", `${7 + wind * 0.8}deg`);
-      scene.style.setProperty("--rain-drift", `${-10 - wind * 1.2}px`);
-      insight.textContent = !preview && snapshot
+      const lateralWind = preview ? -wind : -wind * Math.sin((snapshot?.windDeg ?? 0) * Math.PI / 180);
+      scene.style.setProperty("--rain-angle", `${-lateralWind * .8}deg`);
+      scene.style.setProperty("--rain-drift", `${lateralWind * 1.2}px`);
+      scene.style.setProperty("--cloud-travel", `${lateralWind / 2}%`);
+      const cloudCover = snapshot?.cloudCover;
+      scene.style.setProperty("--sky-cloud-opacity", Number.isFinite(cloudCover) ? Math.max(.2, Math.min(1, cloudCover / 100)) : 1);
+      const precipitation = snapshot?.precipitation;
+      scene.style.setProperty("--sky-rain-opacity", Number.isFinite(precipitation) ? Math.max(.25, Math.min(.85, precipitation / 4)) : .65);
+      const stale = snapshot && snapshot.expiresAt <= Date.now();
+      const thunderstorm = !preview && !stale && [95, 96, 99].includes(snapshot?.code);
+      insight.textContent = thunderstorm
+        ? "Thunderstorm reported. Leave the course and seek shelter indoors."
+        : !preview && snapshot && !stale
         ? snapshot.condition === "rain" ? "Softer greens likely"
           : snapshot.windMph >= 12 ? "Headwind? Club up" : "Light wind"
         : "";
       insight.hidden = !insight.textContent;
       telemetry.textContent = preview?.[1] || (snapshot
-        ? `${snapshot.tempF}°F · ${snapshot.windMph} mph ${direction(snapshot.windDeg)} · ${golden ? "Golden hour" : snapshot.label}`
+        ? `${snapshot.tempF}°F · ${snapshot.windMph} mph ${direction(snapshot.windDeg)} · ${snapshot.label}${stale ? " · Last update" : ""}`
         : loading ? "Loading weather…" : "Weather unavailable");
       windArrow.hidden = Boolean(preview) || !snapshot;
-      retry.hidden = loading || Boolean(snapshot);
+      retry.hidden = loading || Boolean(snapshot && !stale);
       if (snapshot) windArrow.style.transform = `rotate(${snapshot.windDeg + 180}deg)`;
       location.textContent = snapshot?.location || "Hourly forecast unavailable";
       hourly.replaceChildren();
@@ -289,7 +342,7 @@
           make("span", "", chance));
         hourly.append(item);
       }
-      advice.textContent = "Into the wind, consider clubbing up. With the wind, consider clubbing down. Check your target line and gusts before choosing.";
+      advice.textContent = thunderstorm ? "If you hear thunder, get inside a substantial building or a hard-topped vehicle. Wait 30 minutes after the last thunder before returning." : "Into the wind, consider clubbing up. With the wind, consider clubbing down. Check your target line and gusts before choosing.";
     }
 
     async function refresh() {
@@ -308,7 +361,7 @@
         for (const [key, value] of Object.entries({
           latitude: coordinates.latitude,
           longitude: coordinates.longitude,
-          current: "temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,is_day",
+          current: "temperature_2m,weather_code,cloud_cover,precipitation,wind_speed_10m,wind_direction_10m,is_day",
           hourly: "temperature_2m,weather_code,precipitation_probability,is_day",
           daily: "sunrise,sunset",
           temperature_unit: "fahrenheit",
@@ -354,12 +407,14 @@
           tempF: Math.round(current.temperature_2m),
           windMph: Math.round(current.wind_speed_10m),
           windDeg: ((current.wind_direction_10m % 360) + 360) % 360,
+          code: current.weather_code, cloudCover: current.cloud_cover, precipitation: current.precipitation,
           condition, label, isDay, icon: symbol, timeZone,
           location: (preset?.label || (coordinates === ATLANTA ? "East Atlanta fallback" : "Near your location")) + " · Open-Meteo",
           hourly: hours, solarTransitions,
           expiresAt: Math.min(Date.now() + 2 * REFRESH_MS, current.time * 1000 + 2 * REFRESH_MS),
           local: selected === "current" && coordinates !== ATLANTA
         });
+        if (selected === "current") localSnapshot = snapshot.local ? snapshot : null;
       } catch {
         if (activeRequest === controller) snapshot = null;
       } finally {
@@ -373,6 +428,7 @@
 
     function refreshIfVisible() {
       if (document.hidden) return;
+      paintEnvironment();
       if (!loading && ((!play.hidden && !heading.hidden) || lastAttempt) &&
           Date.now() - lastAttempt >= REFRESH_MS) refresh();
       else if (!play.hidden && !heading.hidden) render();

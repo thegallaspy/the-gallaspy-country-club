@@ -40,7 +40,7 @@
       });
     }
   }
-  function openDirectory(){screen.dataset.portal='directory';hero.hidden=true;tabs.hidden=true;panels.forEach(p=>p.hidden=true);directory.hidden=false;back.textContent='← Back to Clubhouse';window.showNativeScreen('events');directory.querySelector('h1').focus({preventScroll:true});reset();}
+  function openDirectory(){if(typeof window.openGallaspyClubMajors==='function'){window.openGallaspyClubMajors();return;}screen.dataset.portal='directory';hero.hidden=true;tabs.hidden=true;panels.forEach(p=>p.hidden=true);directory.hidden=false;back.textContent='← Back to Clubhouse';window.showNativeScreen('events');directory.querySelector('h1').focus({preventScroll:true});reset();}
   window.openGallaspyEventHub=(view)=>view==='annuals'?openDirectory():openPortal(view||'overview');
   screen.addEventListener('click',e=>{const button=e.target.closest('button');if(!button)return;if(button===back){e.preventDefault();e.stopImmediatePropagation();if(typeof window.gallaspyScheduleEventReturn==='function'){const restore=window.gallaspyScheduleEventReturn;window.gallaspyScheduleEventReturn=null;restore();}else if(screen.dataset.portal==='directory')window.showNativeScreen('home');else openDirectory();return;}if(button.dataset.gallaspyHubView){e.preventDefault();e.stopImmediatePropagation();openPortal(button.dataset.gallaspyHubView);}},true);
   document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.closest('#ggHomeCompete')&&/explore all club (events|annuals)|view club events/i.test(b.textContent)){e.preventDefault();e.stopImmediatePropagation();openDirectory();}else if(!screen.contains(b)&&b.dataset.gallaspyHubView){e.preventDefault();e.stopImmediatePropagation();openPortal(b.dataset.gallaspyHubView);}},true);

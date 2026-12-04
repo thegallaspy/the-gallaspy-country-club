@@ -7,7 +7,6 @@
   home.dataset.gg23='true';
   const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);return b;};
   const openHome=()=>{window.showNativeScreen?.('home');q('[data-ng2-tab=today]',home)?.click();};
-  const openFeed=()=>{window.showNativeScreen?.('community');const back=$('communityPublicProfileBack');if(back&&!back.closest('[hidden]'))back.click();};
   const tabs=q('.ng2-segments',home);
   if(tabs){
     tabs.classList.add('gg23-tabs');tabs.setAttribute('aria-label','Clubhouse navigation');
@@ -25,8 +24,6 @@
     const anchor=q('.gg-community-kicker',timeline)||q('.community-header',timeline)||bar;anchor.after(panel);
     query.placeholder='Search by @username';query.setAttribute('autocapitalize','none');query.setAttribute('spellcheck','false');
   }
-  const partner=q('#ggScheduleHub [data-gg-schedule-action=partners]');
-  if(partner){const detail=q('small',partner);if(detail)detail.textContent='Search golfer profiles';partner.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();openFeed();requestAnimationFrame(()=>query?.scrollIntoView({block:'center'}));},true);}
   const schedule=q('#ggScheduleHub .gg-schedule-list'),host=q('[data-gg-schedule-action=host]',schedule);if(host)schedule.prepend(host);
   const compete=$('ggHomeCompete');if(compete){const link=[...compete.querySelectorAll('button')].find(b=>b.textContent.trim()==='Explore all club events →');if(link){link.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();window.openGallaspyEventHub?.('overview');},true);}}
   const gather=$('ggHomeGather');if(gather)gather.hidden=true;

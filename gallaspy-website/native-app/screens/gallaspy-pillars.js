@@ -6,11 +6,7 @@
     if (!lockup) return;
 
     const anchors = [
-      "#nativeHomeScreen .gg42-welcome",
-      "#nativeEventScreen .gallaspy-hub-hero h1",
-      "#nativeShopLanding > h3",
-      "#myMembershipSection > h3",
-      ".gg322-dialog > h2"
+      "#nativeHomeScreen .gg42-welcome"
     ];
 
     for (const selector of anchors) {

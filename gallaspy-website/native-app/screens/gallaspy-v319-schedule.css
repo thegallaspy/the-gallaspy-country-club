@@ -12,7 +12,7 @@
 .gg319-plan p,.gg319-plan-panel {color:#CBD5E1;}
 .gg319-plan-panel {padding:14px;border:1px solid #475569;background:#131D31;border-radius:12px;}
 .gg319-plan button:first-child {align-self:flex-start;background:#131D31;border-color:#475569;}
-#nativeContent #playFoursomes .foursome-tabs {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+#nativeContent #playFoursomes .foursome-tabs:not([hidden]) {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
 #nativeContent #playFoursomes .foursome-tabs button {min-width:0;min-height:48px!important;white-space:normal!important;line-height:1.25;padding:8px!important;}
 #nativeContent #playFoursomes .foursome-card {overflow-wrap:anywhere;font-variant-numeric:tabular-nums;}
 #nativeContent #playFoursomes .foursome-card button {min-height:44px!important;white-space:normal!important;}

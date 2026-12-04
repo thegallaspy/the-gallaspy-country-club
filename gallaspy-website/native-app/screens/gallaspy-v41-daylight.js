@@ -24,9 +24,8 @@ function spotlightCountdown(event){
  countdown.classList.add('gg415-legacy-countdown');
  update();setInterval(()=>{if(!document.hidden)update();},1000);
 }
-function ticketDate(round){const raw=round.date||'';if(/^\d{4}-\d{2}-\d{2}$/.test(raw)){const d=new Date(raw+'T12:00:00Z');if(Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===raw)return new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}).format(d).toUpperCase();}return 'DATE TBD';}
 function courseGpsPanel(onState=()=>{}){
- const endpoint='https://thegallaspy.com/api/mobile/course-map';
+ const gps=window.gallaspyGps;
  const dialog=el('dialog','gg415-gps-dialog');
  dialog.setAttribute('aria-label','Live GPS yardages');
  const course=el('select'),hole=el('select'),status=el('p','gg415-gps-status');
@@ -38,16 +37,10 @@ function courseGpsPanel(onState=()=>{}){
   cell.append(el('dt','',name),value);values.append(cell);
   return [name,value];
  }));
- let holes=[],revision=0,locationRevision=0,loading=false;
+ let holes=[],locationRevision=0,loading=false,mapRequest;
+ const retry=button('gg415-close','Retry maps',()=>{if(course.value)void loadMap();else void loadCourses();});retry.hidden=true;
  function option(value,name){
   const item=el('option','',name);item.value=value;return item;
- }
- async function request(url){
-  const response=await fetch(url,{headers:{Accept:'application/json'}});
-  if(!response.ok)throw Error('Course maps unavailable.');
-  const result=await response.json();
-  if(!result.success)throw Error('Course maps unavailable.');
-  return result;
  }
  function clear(){
   for(const value of slots.values())value.textContent='—';
@@ -62,58 +55,68 @@ function courseGpsPanel(onState=()=>{}){
  }
  async function loadCourses(){
   if(loading||course.options.length>1)return;
+  retry.hidden=true;
   loading=true;course.disabled=true;status.textContent='Loading verified courses…';
   try{
-   const result=await request(endpoint);
-   for(const item of result.courses||[]){
+   const courses=await gps.request();
+   for(const item of courses){
     if(typeof item.id==='string'&&typeof item.name==='string')course.append(option(item.id,[item.name,item.city,item.state].filter(Boolean).join(' · ')));
    }
    status.textContent=course.options.length>1?'Choose a course to see available holes.':'No verified GPS courses are available.';
-  }catch{status.textContent='Course maps are temporarily unavailable.';}
+  }catch(error){status.textContent=error.message;retry.hidden=false;}
   finally{loading=false;course.disabled=false;}
  }
  const locate=button('gg415-locate','Update yardages',()=>{
   if(!navigator.geolocation){status.textContent='Location is unavailable on this device.';return;}
   const active=holes.find(item=>String(item.number)===hole.value);
   if(!active)return;
-  const capture=++locationRevision;clear();status.textContent='Getting your location…';onState('Getting location…',[]);
-  navigator.geolocation.getCurrentPosition(({coords})=>{
+  const capture=++locationRevision;clear();locate.disabled=true;status.textContent='Getting your location…';onState('Getting location…',[]);
+  navigator.geolocation.getCurrentPosition(({coords,timestamp})=>{
    if(!dialog.open||capture!==locationRevision)return;
-   const radians=degrees=>degrees*Math.PI/180;
-   if(!Number.isFinite(coords.accuracy)||coords.accuracy>50){
-    clear();status.textContent='GPS accuracy is too low. Move into the open and try again.';return;
-   }
+   locate.disabled=false;
+   const issue=gps.fixIssue(coords,timestamp);
+   if(issue){status.textContent=issue;onState(issue,[]);return;}
    for(const [name,value] of slots){
-    const point=active.features.find(item=>item.feature_type==='green_'+name.toLowerCase());
-    if(!point||!Number.isFinite(point.latitude)||!Number.isFinite(point.longitude))continue;
-    const a=Math.sin(radians(point.latitude-coords.latitude)/2)**2+
-      Math.cos(radians(point.latitude))*Math.cos(radians(coords.latitude))*Math.sin(radians(point.longitude-coords.longitude)/2)**2;
-    value.textContent=Math.round(2*6371008.8*Math.asin(Math.sqrt(Math.min(1,a)))/0.9144)+' yd';
+    const point=gps.greenPoint(active,'green_'+name.toLowerCase());
+    if(point)value.textContent=Math.round(gps.distance(coords,point))+' yd';
    }
-   status.textContent='Hole '+active.number+' · Par '+active.par+' · GPS accuracy ±'+Math.round(coords.accuracy)+' m';onState('Hole '+active.number+' · Measured just now',[...slots].filter(([,v])=>v.textContent!=='—').map(([name,v])=>[name,v.textContent]));
+   status.textContent='Hole '+active.number+' · GPS accuracy ±'+Math.round(coords.accuracy)+' m · Straight-line distances';
+   onState('Hole '+active.number+' · Measured just now',[...slots].filter(([,v])=>v.textContent!=='—').map(([name,v])=>[name,v.textContent]));
   },error=>{
-   if(dialog.open&&capture===locationRevision){clear();status.textContent=error?.code===1?'Location permission denied. Enable location in Settings.':error?.code===3?'Location request timed out. Try again.':'Location unavailable. Try again.';onState(error?.code===1?'Location permission denied':'GPS unavailable',[]);}
+   if(dialog.open&&capture===locationRevision){
+    locate.disabled=false;
+    status.textContent=gps.locationError(error);
+    onState(status.textContent,[]);
+   }
   },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
  });
  locate.disabled=true;hole.disabled=true;course.append(option('','Choose a course'));hole.append(option('','Choose a hole'));
- course.addEventListener('change',async()=>{
-  const requestId=++revision;
+ async function loadMap(){
+  mapRequest?.abort();
+  const controller=new AbortController();
+  mapRequest=controller;
+  retry.hidden=true;
   holes=[];hole.replaceChildren(option('','Choose a hole'));hole.disabled=true;locate.disabled=true;locationRevision++;clear();
   if(!course.value){status.textContent='Choose a course to see available holes.';return;}
   status.textContent='Loading verified holes…';
   try{
-   const result=await request(endpoint+'?course_id='+encodeURIComponent(course.value));
-   if(requestId!==revision)return;
-   holes=(result.holes||[]).filter(item=>Number.isInteger(item.number)&&Array.isArray(item.features));
+   const result=await gps.request(course.value,controller.signal);
+   if(controller.signal.aborted)return;
+   holes=result.holes;
    for(const item of holes)hole.append(option(String(item.number),'Hole '+item.number));
    hole.disabled=!holes.length;
    if(holes.length){hole.value=String(holes[0].number);updateHole();}
    else status.textContent='No verified holes for this course.';
-  }catch{if(requestId===revision)status.textContent='Unable to load this course map.';}
- });
+  }catch(error){
+   if(controller.signal.aborted)return;
+   status.textContent=error.message;
+   retry.hidden=false;
+  }
+ }
+ course.addEventListener('change',loadMap);
  hole.addEventListener('change',updateHole);
  dialog.addEventListener('close',()=>{locationRevision++;clear();if(hole.value)updateHole();});
- dialog.append(button('gg415-close','Close',()=>dialog.close()),el('h2','','Live GPS yardages'),course,hole,values,status,locate,
+ dialog.append(button('gg415-close','Close',()=>dialog.close()),el('h2','','Live GPS yardages'),course,hole,values,status,locate,retry,
   button('gg415-close','Open scorecard →',()=>{dialog.close();startRound();}));
  document.body.append(dialog);
  // Load the public course list only after the player opens the GPS tool.
@@ -177,6 +180,8 @@ function init(){
  if(document.body.dataset.gg41)return;document.body.dataset.gg41='true';
  const home=$('nativeHomeScreen'), nav=q('#nativePlayScreen .play-dashboard-nav'), hub=$('ggScheduleHub'), shop=$('nativeShopScreen');
  const hero=q('.gg4-editorial-hero',home), play=$('nativePlayScreen');
+ const roundHero=nav && el('section','gg-round-hero');
+ if(roundHero)nav.prepend(roundHero);
  const teeArt=()=>{
   const turf=el('div','gg41-turf gg43-tee-art');turf.setAttribute('aria-hidden','true');
   const scene=el('img','gg43-tee-scene');scene.src='./assets/gallaspy-tee-platform.svg';scene.alt='';
@@ -216,7 +221,7 @@ function init(){
   driver.addEventListener('load',()=>{driver.hidden=false;fallback.hidden=true;});
   driver.addEventListener('error',()=>{driver.hidden=true;fallback.hidden=false;});
   driver.src='./assets/3d/clubhouse-driver.png';
-  const clubMotion=el('span','gg-strike-club-motion');clubMotion.append(fallback,driver);handle.append(clubMotion);track.append(label);tee.append(track,handle);nav.before(tee);
+  const clubMotion=el('span','gg-strike-club-motion');clubMotion.append(fallback,driver);handle.append(clubMotion);track.append(label);tee.append(track,handle);roundHero.append(tee);
   const ball=el('img','gg-strike-ball');ball.alt='';ball.addEventListener('error',()=>{if(!ball.dataset.fallback){ball.dataset.fallback='1';ball.src='./assets/3d/golf-ball-slider-thumb.png';}});ball.src='./assets/3d/clubhouse-tee-ball.png';
   const turf=el('img','gg-strike-turf');turf.alt='';turf.hidden=true;
   turf.addEventListener('load',()=>{turf.hidden=false;art.classList.add('gg-strike-custom-turf');});turf.src='./assets/3d/clubhouse-turf-tee.png';
@@ -366,7 +371,7 @@ function init(){
  if(nav){
   const score=q('[data-play-target=playScorecardLaunch]',nav), caddie=q('[data-play-caddie]',nav),tracer=q('[data-play-target=playShotTracer]',nav),weather=q('.ng2-weather-launch',nav),prefs=q('.gg4-play-preferences',nav);
   const strip=el('div','gg41-conditions gg-ref-weather');const weatherControl=weather||q('.ng2-weather-launch',$('nativePlayScreen'));if(weatherControl){strip.append(weatherControl);const temp=q('.ng2-weather-preview',weatherControl),source=$('weatherWind');const wind=el('span','gg-ref-wind','Wind —');temp?.after(wind);const sync=()=>{const raw=source?.textContent.trim()||'—';const value=/^wind\b/i.test(raw)?raw:'Wind '+raw;if(wind.textContent!==value)wind.textContent=value;};if(source)new MutationObserver(sync).observe(source,{childList:true,subtree:true,characterData:true});sync();}nav.prepend(strip);if(prefs)strip.after(prefs);const sunlight=q('.gg325-sunlight',prefs||nav);if(sunlight){sunlight.classList.add('gg-state-sunlight');if(prefs)prefs.classList.add('gg-state-sunlight-row');}if(sunlight){sunlight.setAttribute('role','switch');const syncSun=()=>sunlight.setAttribute('aria-checked',String(sunlight.getAttribute('aria-pressed')==='true'));new MutationObserver(syncSun).observe(sunlight,{attributes:true,attributeFilter:['aria-pressed']});syncSun();}
-  const grid=el('div','gg41-bento gg-state-bento');(prefs||strip).after(grid);if(score){score.classList.add('gg-state-round-lead');nav.prepend(score);}
+  const grid=el('div','gg41-bento gg-state-bento');(prefs||strip).after(grid);if(score){score.classList.add('gg-state-round-lead');roundHero.prepend(score);nav.prepend(roundHero);}
   const gps=button('gg41-gps','',()=>gpsPanel.showModal()),gpsState=el('small','gg-state-gps-status','Choose course · Enable location'),distances=el('span','gg-ref-gps-placeholder');distances.hidden=true;
   const gpsPanel=courseGpsPanel((state,values)=>{gpsState.textContent=state;distances.replaceChildren();for(const [label,value] of values){const item=el('span','gg-ref-gps-distance');item.append(el('b','gg41-mono',value),el('small','',label));distances.append(item);}distances.hidden=!values.length;});
   const green=el('img','gg43-green-art');green.src='./assets/gallaspy-green-preview.svg';green.alt='';gps.append(el('strong','','Live GPS'),green,gpsState,distances);grid.append(gps);
@@ -412,8 +417,7 @@ function init(){
   const daily=q('.gg-schedule-list',hub), next=q('.gg319-next',hub), heading=q('.gg-schedule-heading',hub), upcoming=q('.gg-schedule-upcoming',hub);
   if(daily&&heading){
    const tabs=el('div','gg41-segments'),majors=el('section','gg41-majors');majors.hidden=true;majors.setAttribute('aria-label','The Gallaspy Majors');majors.tabIndex=0;
-   let mode='daily',majorScroll=0;majors.addEventListener('scroll',()=>{if(!majors.hidden&&majors.clientWidth)majorScroll=majors.scrollLeft;},{passive:true});const choose=v=>{mode=v;daily.hidden=v!=='daily';majors.hidden=v!=='majors';majorsTitle.hidden=v!=='majors';if(upcoming)upcoming.classList.toggle('gg41-schedule-suppressed',v==='majors');d.setAttribute('aria-pressed',String(v==='daily'));m.setAttribute('aria-pressed',String(v==='majors'));if(next)next.hidden=v!=='daily';if(v==='daily')loadTickets();else requestAnimationFrame(()=>{majors.scrollLeft=majorScroll;});};
-   const tickets=el('section','gg412-tickets');const disclosure=el('details','gg-round-disclosure');disclosure.open=true;disclosure.append(el('summary','','Upcoming club rounds'));const ticketList=el('div','gg412-ticket-list');disclosure.append(ticketList);tickets.append(disclosure);
+   let mode='daily',majorScroll=0;majors.addEventListener('scroll',()=>{if(!majors.hidden&&majors.clientWidth)majorScroll=majors.scrollLeft;},{passive:true});const choose=v=>{mode=v;daily.hidden=v!=='daily';majors.hidden=v!=='majors';majorsTitle.hidden=v!=='majors';if(upcoming)upcoming.classList.toggle('gg41-schedule-suppressed',v==='majors');d.setAttribute('aria-pressed',String(v==='daily'));m.setAttribute('aria-pressed',String(v==='majors'));if(next)next.hidden=v!=='daily';if(v==='majors')requestAnimationFrame(()=>{majors.scrollLeft=majorScroll;});};
    const host=q('[data-gg-schedule-action=host]',daily);if(host){host.classList.add('gg-compact-host');
     const copy=q('.gg-schedule-copy',host);if(copy)copy.replaceChildren(el('strong','','Host a round'));
     const rows=q('.gg4-schedule-rows',daily);
@@ -427,23 +431,15 @@ function init(){
     }
     daily.prepend(actions);
     const club=q('[data-gg-schedule-action=club]',rows);
-    if(club)disclosure.append(club);
+    if(club)daily.append(club);
     const previousHeading=rows?.previousElementSibling;
     if(previousHeading?.matches('h3'))previousHeading.hidden=true;
     rows?.remove();
-    const filter=el('select','gg415-filter');
-    filter.setAttribute('aria-label','Filter club rounds');
-    for(const [v,t] of [['all','All rounds'],['REGISTRATION_OPEN','Open'],['WAITLIST','Waitlist']]){
-     const option=el('option','',t);option.value=v;filter.append(option);
-    }
-    filter.addEventListener('change',()=>{for(const ticket of ticketList.querySelectorAll('.gg412-ticket'))ticket.hidden=filter.value!=='all'&&ticket.dataset.roundStatus!==filter.value;});
-    disclosure.insertBefore(filter,ticketList);
-    ticketList.addEventListener('gg-ref-tickets-loaded',()=>filter.dispatchEvent(new Event('change')));
-    daily.append(tickets);
    }
-   let loading=false;async function loadTickets(){if(loading)return;loading=true;ticketList.replaceChildren(el('p','','Loading rounds…'));try{const response=await fetch('https://thegallaspy.com/api/mobile/rounds',{cache:'no-store'});if(!response.ok)throw Error('rounds');const payload=await response.json();if(payload.success!==true||!Array.isArray(payload.rounds))throw Error('rounds');ticketList.replaceChildren();for(const round of payload.rounds.filter(r=>r&&typeof window.gallaspyIsArchivedRound==='function'&&!window.gallaspyIsArchivedRound(r)).sort((a,b)=>String(a.date||'9999').localeCompare(String(b.date||'9999')))){const ticket=el('article','gg412-ticket'),date=el('div','gg412-date',ticketDate(round)),info=el('div','gg412-ticket-copy');info.append(el('h4','',round.name||'Gallaspy Round'),el('small','',[round.venue?.name,round.venue?.city].filter(Boolean).join(' · ')),el('span','gg413-ticket-tags'));const tags=q('.gg413-ticket-tags',info);if(round.status)tags.append(el('span','gg413-tag'+(round.status==='REGISTRATION_OPEN'?' gg413-open':''),String(round.status).replaceAll('_',' ')));
-    tags.append(el('span','gg413-tag',typeof round.teeTime==='string'&&round.teeTime.trim()?round.teeTime:'TEE TIME TBD'));ticket.dataset.roundStatus=String(round.status||'');ticket.append(date,info);const href=round.registrationHref;if(['REGISTRATION_OPEN','WAITLIST'].includes(round.status)&&typeof href==='string'&&href.startsWith('/')&&!href.startsWith('//'))ticket.append(button('gg412-register',round.status==='WAITLIST'?'Waitlist →':'Register →',()=>window.openClubRoute(href)));else ticket.append(el('small','gg412-register-state',String(round.status||'Details pending').replaceAll('_',' ')));ticketList.append(ticket);}if(!ticketList.children.length)ticketList.append(el('p','','No upcoming club rounds listed.'));ticketList.dispatchEvent(new Event('gg-ref-tickets-loaded'));}catch{ticketList.replaceChildren(el('p','','Unable to load rounds.'),button('gg412-retry','Retry',loadTickets));}finally{loading=false;}}
-   new MutationObserver(()=>{if(!hub.hidden&&!daily.hidden)loadTickets();}).observe(hub,{attributes:true,attributeFilter:['hidden']});if(!hub.hidden)loadTickets();
+   window.openGallaspyClubMajors = () => {
+    q('.tabbar .gg-schedule-tab')?.click();
+    choose('majors');
+   };
    const d=button('','Rounds',()=>choose('daily')),m=button('','Club Majors',()=>choose('majors'));tabs.append(d,m);const majorsTitle=el('h3','gg413-eyebrow','The Gallaspy Majors');
    heading.after(tabs);if(next){next.classList.remove('gg41-schedule-suppressed');tabs.after(next);}daily.after(majorsTitle,majors);const guidance=q('.gg-schedule-note',hub);if(guidance){const actionRow=q('.gg415-schedule-actions',daily);if(actionRow)actionRow.after(guidance);}
    majors.className='gg-major-directory-v528';
@@ -451,11 +447,13 @@ function init(){
     ['overview','Championship I','June 21, 2027 · Metro Atlanta','Player registration & event details'],
     ['cup','The Gallaspy Cup','October 23, 2027','Team match play · Details pending'],
     ['gala','Night at the Nest','December 11, 2027','Venue & admission details pending']]){
-    const card=button('gg-major-row-v528','',()=>{window.gallaspyScheduleEventReturn=()=>{q('.tabbar .gg-schedule-tab')?.click();choose('majors');};openEvent(view);});
+    const card=button('gg-major-row-v528','',()=>{window.gallaspyScheduleEventReturn=window.openGallaspyClubMajors;openEvent(view);});
     card.dataset.event=view;
     const info=el('span','gg-major-copy-v528');info.append(el('strong','',name),el('span','',date),el('small','',status));
     card.append(info,el('span','gg-major-open-v528','Explore event →'));majors.append(card);
-   }choose(mode);
+   }
+   majors.append(button('gg315-calendar','View club calendar →',()=>window.openGallaspyClubCalendar?.()));
+   choose(mode);
   }
  }
  // V4.14: retain original controls in their original navigation context.

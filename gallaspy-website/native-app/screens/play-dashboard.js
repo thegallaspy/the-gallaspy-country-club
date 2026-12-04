@@ -55,6 +55,8 @@
   backButton.textContent = "←";
   backButton.setAttribute("aria-label", "Back to Play");
 
+  const scheduleWorkflow = document.getElementById("playFoursomes");
+  const workflowTitles = { find: "Find a round", host: "Host a round", mine: "My schedule" };
   const pageTitle = document.createElement("h2");
   pageTitle.className = "gallaspy-play-page-title";
 
@@ -62,6 +64,19 @@
   nav.before(featureHeader);
 
   let active = null;
+
+  function updateTitle() {
+    pageTitle.textContent = active === "playFoursomes"
+      ? workflowTitles[scheduleWorkflow?.dataset.workflow] || workflowTitles.find
+      : featureNames[active] || "";
+  }
+
+  if (scheduleWorkflow) {
+    new MutationObserver(updateTitle).observe(scheduleWorkflow, {
+      attributes: true,
+      attributeFilter: ["data-workflow"]
+    });
+  }
 
   function render() {
     const insideFeature = active !== null;
@@ -71,9 +86,7 @@
     if (heading) heading.hidden = insideFeature;
     if (weather) weather.hidden = active !== "playWeather";
 
-    pageTitle.textContent = insideFeature
-      ? featureNames[active] || "PLAY"
-      : "";
+    updateTitle();
 
     for (const button of buttons) {
       const selected = button.dataset.playTarget === active;

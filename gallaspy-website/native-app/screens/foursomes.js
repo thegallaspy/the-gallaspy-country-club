@@ -22,6 +22,7 @@
       Object.values(panels).some(value => !value)) return;
 
   function showPanel(selected) {
+    document.getElementById("playFoursomes").dataset.workflow = selected;
     if (calendar) calendar.hidden = selected !== "mine";
     Object.entries(panels).forEach(([key, panel]) => {
       panel.hidden = key !== selected;

@@ -35,7 +35,8 @@ const art=el('div','gg54-gps-art'),caption=el('small','','Illustrative green · 
 for(const name of ['BACK','CENTER','FRONT']){const cell=el('div','gg54-yard'),v=el('strong','','—');cell.append(el('small','',name),v);values.append(cell);slots[name]=v;}
 art.append(values,caption);
 const advice=el('p','gg54-advice','Carry-distance suggestion unavailable');
-let watcher=null,serial=0,loadedId=null,map=null,position=null;
+let watcher=null,serial=0,loadedId=null,map=null,position=null,mapRequest;
+const gps = window.gallaspyGps;
 const targetPanel=el('section','gg55-target'),targetTitle=el('strong','','Layup planner'),targetLabel=el('p','','Enable GPS to plan a straight-line target.');
 const range=el('input');range.type='range';range.min='0';range.max='100';range.value='50';range.disabled=true;range.setAttribute('aria-label','Target position along player-to-green line');
 const targetRead=el('div','gg55-target-read'),from=el('strong','','—'),to=el('strong','','—');
@@ -55,16 +56,60 @@ function drawTarget(){
 }
 range.addEventListener('input',drawTarget);
 const clear=()=>{Object.values(slots).forEach(n=>n.textContent='—');advice.textContent='Carry-distance suggestion unavailable';};
-const distance=(a,b)=>{const rad=x=>x*Math.PI/180;const z=Math.sin(rad(b.latitude-a.latitude)/2)**2+Math.cos(rad(a.latitude))*Math.cos(rad(b.latitude))*Math.sin(rad(b.longitude-a.longitude)/2)**2;return 2*6371008.8*Math.asin(Math.sqrt(Math.min(1,Math.max(0,z))))/.9144;};
-function paint(){clear();resetTarget();const d=draft();if(!active()||!position||position.accuracy>35||Date.now()-position.time>30000||!map||d?.courseSnapshot?.courseId!==loadedId)return;
+const distance=gps.distance;
+function paint(){clear();resetTarget();const d=draft();if(!active()||!position||!map||d?.courseSnapshot?.courseId!==loadedId)return;
+const issue=gps.fixIssue(position,position.time);if(issue){status.textContent=issue;return;}
 const hole=map.holes?.find(h=>h.number===d.selectedHole+1);if(!hole){status.textContent="No verified coordinates for this hole.";return;}
-for(const name of Object.keys(slots)){const p=hole.features?.find(f=>f.feature_type==='green_'+name.toLowerCase()&&f.verified_at&&Number.isFinite(f.latitude)&&Number.isFinite(f.longitude));if(p)slots[name].textContent=Math.round(distance(position,p))+' yd';}
-const center=hole.features?.find(f=>f.feature_type==='green_center'&&f.verified_at&&Number.isFinite(f.latitude)&&Number.isFinite(f.longitude));
+for(const name of Object.keys(slots)){const p=gps.greenPoint(hole,'green_'+name.toLowerCase());if(p)slots[name].textContent=Math.round(distance(position,p))+' yd';}
+const center=gps.greenPoint(hole,'green_center');
 if(center){const yd=distance(position,center);if(yd<=1500){targetContext={a:position,b:center};range.disabled=false;targetLabel.textContent='Drag along the player-to-green line · not a mapped safe landing area';drawTarget();}const bag=window.gallaspyCarry?.bag?.()||{},clubs=Object.entries(bag).filter(([k,v])=>Number.isFinite(v)&&v>0&&k!=='PT').sort((a,b)=>Math.abs(a[1]-yd)-Math.abs(b[1]-yd));if(clubs.length)advice.textContent='Nearest saved carry: '+clubs[0][0]+' · '+clubs[0][1]+' yd (straight-line distance, not plays-like)';status.textContent='GPS accuracy ±'+Math.round(position.accuracy)+' m · straight-line distances';}
 else status.textContent='No verified green center for this hole.';
 }
-function stop(){serial++;if(watcher!==null)navigator.geolocation?.clearWatch(watcher);watcher=null;position=null;map=null;loadedId=null;clear();resetTarget();locate.textContent='Enable GPS';}
-async function start(){if(!active())return;const d=draft(),id=d?.courseSnapshot?.courseId;if(!id||d.courseSnapshot.provisional||d.courseSnapshot.courseName!==d.course){status.textContent='Select a published course and tees to enable GPS.';return;}if(!navigator.geolocation){status.textContent='Location unavailable.';return;}stop();const generation=serial;locate.disabled=true;status.textContent='Loading verified course coordinates…';try{const response=await fetch('https://thegallaspy.com/api/mobile/course-map?course_id='+encodeURIComponent(id));const data=await response.json();if(generation!==serial||!active())return;if(!response.ok||!data.success||data.course?.id!==id||!Array.isArray(data.holes))throw Error('Verified course mapping unavailable.');map=data;loadedId=id;watcher=navigator.geolocation.watchPosition(p=>{if(generation!==serial||!active())return;position={latitude:p.coords.latitude,longitude:p.coords.longitude,accuracy:p.coords.accuracy,time:p.timestamp};if(!Number.isFinite(position.accuracy)||position.accuracy>35){clear();resetTarget();status.textContent='GPS accuracy too low. Move into open sky.';return;}paint();},()=>{if(generation===serial){stop();status.textContent='GPS unavailable. Check location permission.';}},{enableHighAccuracy:true,maximumAge:0,timeout:15000});locate.textContent='Stop GPS';status.textContent='Getting location…';}catch(e){if(generation===serial)status.textContent=e.message||'GPS unavailable.';}finally{locate.disabled=false;}}
+function stop(){
+  serial++;
+  mapRequest?.abort();
+  mapRequest=null;
+  if(watcher!==null)navigator.geolocation?.clearWatch(watcher);
+  watcher=null;position=null;map=null;loadedId=null;
+  clear();resetTarget();
+  locate.disabled=false;locate.textContent='Enable GPS';
+}
+async function start(){
+  if(!active())return;
+  const d=draft(),id=d?.courseSnapshot?.courseId;
+  if(!id||d.courseSnapshot.provisional||d.courseSnapshot.courseName!==d.course){
+    status.textContent='Select a published course and tees to enable GPS.';
+    return;
+  }
+  if(!navigator.geolocation){status.textContent='Location unavailable.';return;}
+  stop();
+  const generation=serial;
+  const controller=new AbortController();
+  mapRequest=controller;
+  locate.disabled=true;
+  status.textContent='Loading verified course coordinates…';
+  try {
+    const data=await gps.request(id,controller.signal);
+    if(generation!==serial||!active()||draft()?.courseSnapshot?.courseId!==id)return;
+    map=data;
+    loadedId=id;
+    status.textContent='Getting location…';
+    watcher=navigator.geolocation.watchPosition(({coords,timestamp})=>{
+      if(generation!==serial||!active())return;
+      position={latitude:coords.latitude,longitude:coords.longitude,accuracy:coords.accuracy,time:timestamp};
+      paint();
+    },error=>{
+      if(generation!==serial)return;
+      stop();
+      status.textContent=gps.locationError(error);
+    },{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+    locate.textContent='Stop GPS';
+  } catch(error) {
+    if(generation===serial)status.textContent=error.message;
+  } finally {
+    if(generation===serial){locate.disabled=false;mapRequest=null;}
+  }
+}
 const locate=btn('gg54-locate','Enable GPS',()=>{if(watcher!==null){stop();status.textContent='GPS paused.';}else void start();});
 head.append(title,locate);panel.append(head,course,art,targetPanel,advice,status);
 const editor=form.querySelector('.gallaspy-hole-editor');
