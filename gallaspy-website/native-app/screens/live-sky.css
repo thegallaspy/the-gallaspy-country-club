@@ -38,7 +38,11 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.li
 .live-sky-hero[data-local-scene] {
   --sky-ink: var(--circadian-ink);
   --sky-glass: var(--circadian-surface);
-  background: linear-gradient(transparent, var(--circadian-canvas) 115%);
+  background: linear-gradient(
+    color-mix(in srgb, var(--circadian-canvas) 72%, transparent),
+    color-mix(in srgb, var(--circadian-canvas) 50%, transparent) 72%,
+    transparent
+  );
 }
 .live-sky-hero[data-local-scene] :is(.live-sky-orb, .live-sky-stars, .live-sky-cloud) { display: none; }
 

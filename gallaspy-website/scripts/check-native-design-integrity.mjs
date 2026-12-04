@@ -50,6 +50,7 @@ const critical=[
   'screens/circadian-theme.css',
   'screens/live-sky.css',
   'screens/live-sky.js',
+  'screens/build-diagnostics.js',
   'screens/profile-avatar.css',
   'screens/profile-avatar.js',
   'screens/my-gallaspy.js',

@@ -526,8 +526,9 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
 }
 html[data-circadian] body[data-gg41][data-gg4] .app {
   background: linear-gradient(
-    color-mix(in srgb, var(--circadian-canvas) 84%, var(--gg-weather-tint)),
-    color-mix(in srgb, var(--circadian-canvas) calc(32% + var(--gg-cloud-cover, 0) * 42%), transparent)
+    color-mix(in srgb, var(--gg-weather-tint) 22%, transparent),
+    color-mix(in srgb, var(--circadian-canvas) 20%, transparent) 42%,
+    var(--circadian-canvas) 100%
   ), var(--gallaspy-shell-art) center top / cover no-repeat var(--circadian-canvas) !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent {
@@ -543,7 +544,7 @@ html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(
   > #nativeShopScreen:not([hidden]) #nativeShopLanding:not([hidden]),
   > #nativeMyGallaspyScreen:not([hidden]) #myPlayerIdentity:not([hidden])
 ) {
-  background: linear-gradient(transparent 32px, var(--circadian-canvas) 460px) !important;
+  background: linear-gradient(transparent 120px, var(--circadian-canvas) 540px) !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(
   > #nativeMyGallaspyScreen:not([hidden]) #mySettingsPanel:not([hidden])

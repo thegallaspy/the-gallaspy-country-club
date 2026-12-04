@@ -23,7 +23,20 @@
   let activeRequest;
   let source = "current";
   let simulation = "live";
-  window.gallaspyLiveWeather = Object.freeze({ snapshot: () => snapshot });
+  let initialized = false;
+  let locationStatus = "Not requested";
+  window.gallaspyLiveWeather = Object.freeze({
+    snapshot: () => snapshot,
+    diagnostics: () => {
+      const fresh = snapshot && snapshot.expiresAt > Date.now();
+      return {
+        initialized,
+        location: locationStatus,
+        condition: simulation !== "live" ? "Developer preview" : fresh ? snapshot.label : "Unavailable",
+        source: loading ? "Fetching" : fresh ? snapshot.local ? "Open-Meteo · device location" : "Open-Meteo · selected course" : snapshot ? "Stale" : "Unavailable"
+      };
+    }
+  });
 
   function make(tag, className, copy) {
     const node = document.createElement(tag);
@@ -99,12 +112,17 @@
   }
 
   function locate(fresh = false) {
-    if (document.hidden || !navigator.geolocation) return Promise.resolve(null);
+    if (document.hidden) return Promise.resolve(null);
+    if (!navigator.geolocation) {
+      locationStatus = "Unavailable";
+      return Promise.resolve(null);
+    }
     if (pendingLocation) return pendingLocation;
     if (!fresh && Date.now() - devicePointTime < 10 * 60_000) {
       return Promise.resolve(devicePoint);
     }
-    const complete = (resolve, point) => {
+    const complete = (resolve, point, status) => {
+      locationStatus = status;
       devicePoint = point;
       devicePointTime = Date.now();
       resolve(point);
@@ -112,8 +130,8 @@
     };
     pendingLocation = new Promise(resolve => {
       navigator.geolocation.getCurrentPosition(
-        ({ coords }) => complete(resolve, { latitude: coords.latitude, longitude: coords.longitude }),
-        () => complete(resolve, null),
+        ({ coords }) => complete(resolve, { latitude: coords.latitude, longitude: coords.longitude }, "Granted"),
+        error => complete(resolve, null, error.code === 1 ? "Denied" : "Permission unknown · location fix unavailable"),
         { enableHighAccuracy: false, timeout: 7_000, maximumAge: fresh ? 0 : 10 * 60_000 }
       );
     }).finally(() => { pendingLocation = null; });
@@ -270,10 +288,11 @@
     disclosure.append(trigger, drawer);
     heading.replaceChildren(disclosure);
     heading.classList.add("live-sky-heading");
+    initialized = true;
 
     const settings = document.getElementById("mySettingsPanel");
     if (settings) {
-      const field = selectField("liveSkySimulation", "Sky Simulation", [
+      const field = selectField("liveSkySimulation", "Developer weather preview", [
         ["live", "Live"], ["sun", "Sun"], ["cloud", "Cloud"], ["rain", "Rain"], ["night", "Night"]
       ]);
       settings.append(field.label);
