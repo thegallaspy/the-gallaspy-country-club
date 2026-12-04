@@ -35,6 +35,7 @@
     if (play) play.hidden = screen !== "play";
     if (shop) shop.hidden = screen !== "shop";
     if (screen === "shop") window.gallaspyShopCatalog?.load();
+    else window.cancelGallaspyShopEntrance?.();
     if (checkout) checkout.hidden = screen !== "checkout";
     if (my) my.hidden = screen !== "my-gallaspy";
     document.querySelectorAll(".tab").forEach((tab) => {
@@ -161,7 +162,12 @@
     element.addEventListener("click", () => {
       const route = element.dataset.route;
       if (route === "/rounds" || route === "/play") show("play");
-      else if (route === "/shop") show("shop");
+      else if (route === "/shop") {
+        const enteringFromTab = event.isTrusted && shop?.hidden && checkout?.hidden &&
+          element.matches(".tabbar .tab");
+        show("shop");
+        if (enteringFromTab) window.playGallaspyShopEntrance?.();
+      }
       else if (route === "/my-gallaspy") show("my-gallaspy");
       else window.openClubRoute(route);
     });
