@@ -254,3 +254,27 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.li
 .live-sky-hero:is([data-sky="rain"], [data-sky="clear-night"]) {
   --sky-ink: #F8FAFC;
 }
+
+/* V4.2.3 — atmospheric night conditions, not a forced clear sky. */
+.live-sky-hero[data-sky="cloudy-night"] {
+  --sky-ink: #F8FAFC;
+  --sky-glass: #102841e6;
+  --sky-top: #111d2c;
+  --sky-bottom: #24374b;
+}
+[data-sky="cloudy-night"] .live-sky-cloud {
+  display: block;
+  position: absolute;
+  inset: 0 -12% auto auto;
+  width: 95%;
+  height: 72%;
+  background: radial-gradient(ellipse at 32% 45%, #687d9360, transparent 58%), radial-gradient(ellipse at 74% 32%, #91a0b34d, transparent 60%);
+  animation: live-sky-drift var(--cloud-speed, 22s) ease-in-out infinite alternate;
+}
+[data-sky="cloudy-night"] .live-sky-cloud-back { opacity: .5; top: -15%; animation-direction: alternate-reverse; }
+[data-sky="clear-night"] .live-sky-orb {
+  box-shadow: none;
+  background: radial-gradient(circle at 35% 30%, #a9a7a1 0 8%, transparent 20%), radial-gradient(circle at 64% 65%, #b9b7ae 0 9%, transparent 23%), radial-gradient(circle at 35% 35%, #f4f0dc, #c9c6ba 72%, #969b9e);
+  filter: drop-shadow(0 0 14px #d7e1ef45);
+}
+[data-sky="clear-night"] .live-sky-stars { opacity: .55; animation: none; }
