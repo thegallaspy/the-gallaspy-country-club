@@ -142,6 +142,8 @@
       if (!state || state.theme !== theme || state.preference !== preference || state.daylight !== daylight) {
         state = Object.freeze({ theme, preference, daylight });
         document.documentElement.dataset.circadian = theme;
+        window.Capacitor?.Plugins?.GallaspyAppearance?.setTheme?.({ theme })
+          ?.catch(error => console.warn("Unable to apply native appearance", error));
         window.dispatchEvent(new CustomEvent("gallaspy:theme-changed", { detail: state }));
       }
       buttons.forEach((button, index) => button.setAttribute("aria-pressed", String(modes[index] === preference)));

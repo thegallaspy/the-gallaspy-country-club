@@ -267,9 +267,10 @@ function init(){
      const mirror=driver.hidden||driver.dataset.mirrorFallback;
      const dx=b.right-2-(face.left+face.width*(mirror ? .06 : .04)),dy=b.top+b.height*.62-(face.top+face.height*(mirror ? .69 : .57));
      pose(from);
-     if(!await tween(200,t=>{const k=t*t;facePose(44*from*(1-k)+dx*k,-14*from*from*(1-k)+dy*k,-28*from*(1-k));},token))return;
+     if(!await tween(280,t=>{const k=t*t;facePose(44*from*(1-k)+dx*k,-14*from*from*(1-k)+dy*k,-28*from*(1-k));},token))return;
      label.textContent='Teeing off';
      lightImpact();
+     if(!await tween(65,()=>{},token))return;
      const bx=b.left+b.width/2-r.left,by=b.top+b.height/2-r.top;
      // Keep the tracer inside the scene and draw it behind the moving ball.
      const fx=-Math.min(125,bx-12),fy=-Math.min(90,Math.max(0,by-12));
@@ -278,13 +279,14 @@ function init(){
      trace.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
      line.setAttribute('d','M'+bx+' '+by+' Q'+(bx+fx/2)+' '+(by+fy/2-2*lift)+' '+(bx+fx)+' '+(by+fy));
      line.style.strokeDashoffset='1';
-     if(!await tween(400,t=>{
+     if(!await tween(560,t=>{
       const through=1-Math.pow(1-t,3);
       facePose(dx-carry*through,dy-25*through,38*through,1-Math.max(0,t-.72)/.28);
       paint(ballMotion,fx*t,fy*t-4*lift*t*(1-t),0,1-.64*t,1-Math.max(0,t-.65)/.35);
       line.style.strokeDashoffset=String(1-t);
       shadow.style.opacity=String(1-t);
      },token))return;
+     if(!await tween(120,()=>{},token))return;
     }
     if(token===epoch)await Promise.resolve(startRound());
    }catch(error){console.warn('Tee off failed',error);}finally{if(token===epoch){reset();ignoreClick=window.performance.now()+650;}}
@@ -317,7 +319,7 @@ function init(){
   if(round){
    round.classList.add('gg413-featured-round');
    const roundCard=q('.home-club-card',round);
-   roundCard?.prepend(el('p','gg413-eyebrow','Next round'));if(roundCard){const flag=el('span','gg-ref-round-flag','⚑');flag.setAttribute('aria-hidden','true');roundCard.prepend(flag);}
+   roundCard?.prepend(el('p','gg413-eyebrow','Next round'));
    const personal=q('.gg301-next-round',home);
    if(personal)round.before(personal);
   }

@@ -195,11 +195,43 @@ public class GallaspyPaymentPlugin: CAPPlugin, CAPBridgedPlugin,
     }
 }
 
+@objc(GallaspyAppearancePlugin)
+final class GallaspyAppearancePlugin: CAPPlugin, CAPBridgedPlugin {
+    let identifier = "GallaspyAppearancePlugin"
+    let jsName = "GallaspyAppearance"
+    let pluginMethods = [CAPPluginMethod(name: "setTheme", returnType: CAPPluginReturnPromise)]
+
+    @objc func setTheme(_ call: CAPPluginCall) {
+        guard let theme = call.getString("theme"), theme == "day" || theme == "night" else {
+            call.reject("Invalid appearance")
+            return
+        }
+
+        DispatchQueue.main.async {
+            guard let controller = self.bridge?.viewController as? GallaspyPaymentBridgeController else {
+                call.reject("Appearance controller unavailable")
+                return
+            }
+            controller.updateStatusBar(night: theme == "night")
+            call.resolve()
+        }
+    }
+}
+
 @objc(GallaspyPaymentBridgeController)
 class GallaspyPaymentBridgeController: CAPBridgeViewController {
 
-    // The flagship shell is always light, even when the device uses dark appearance.
-    override var preferredStatusBarStyle: UIStatusBarStyle { .darkContent }
+    private var nightAppearance = false
+
+    override var preferredStatusBarStyle: UIStatusBarStyle {
+        nightAppearance ? .lightContent : .darkContent
+    }
+
+    func updateStatusBar(night: Bool) {
+        guard nightAppearance != night else { return }
+        nightAppearance = night
+        setNeedsStatusBarAppearanceUpdate()
+    }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -210,6 +242,7 @@ class GallaspyPaymentBridgeController: CAPBridgeViewController {
         bridge?.registerPluginInstance(
             GallaspyPaymentPlugin()
         )
+        bridge?.registerPluginInstance(GallaspyAppearancePlugin())
 
         #if DEBUG
         if #available(iOS 16.4, *) {
