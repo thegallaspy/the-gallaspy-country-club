@@ -6,7 +6,7 @@
   let closeEntrance;
   window.cancelGallaspyShopEntrance = () => closeEntrance?.();
   window.playGallaspyShopEntrance = () => {
-    if (closeEntrance || screen.hidden) return;
+    if (closeEntrance || screen.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const entrance = document.createElement("div");
     entrance.className = "shop-entrance";
@@ -22,6 +22,7 @@
 
     const enterButton = entrance.querySelector("button");
     let fallback;
+    let autoOpen;
     const wasInert = screen.inert;
     const observer = new MutationObserver(() => {
       if (screen.hidden) finish();
@@ -38,6 +39,7 @@
     function finish() {
       const restoreFocus = !screen.hidden && document.activeElement === enterButton;
       clearTimeout(fallback);
+      clearTimeout(autoOpen);
       closeEntrance = undefined;
       observer.disconnect();
       window.removeEventListener("resize", position);
@@ -61,7 +63,9 @@
     window.addEventListener("resize", position);
     window.addEventListener("pagehide", finish, { once: true });
     enterButton.focus({ preventScroll: true });
-    enterButton.addEventListener("click", () => {
+    function openDoors() {
+      if (entrance.hasAttribute("data-opening") || !entrance.isConnected) return;
+      clearTimeout(autoOpen);
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
         finish();
         return;
@@ -69,7 +73,9 @@
       enterButton.setAttribute("aria-disabled", "true");
       entrance.dataset.opening = "";
       fallback = setTimeout(finish, 1270);
-    }, { once: true });
+    }
+    enterButton.addEventListener("click", openDoors, { once: true });
+    autoOpen = setTimeout(openDoors, 180);
     entrance.addEventListener("animationend", event => {
       if (event.target === entrance) finish();
     });
