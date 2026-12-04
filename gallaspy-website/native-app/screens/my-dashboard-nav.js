@@ -48,7 +48,18 @@
 
   const adminPanel = document.getElementById("myRoundAdmin");
 
-  function showView(view) {
+  const titles = {
+    overview: "Player HQ",
+    golf: "My Golf",
+    points: "Club Points",
+    passport: "Golf Passport",
+    membership: "Membership",
+    bag: "My Bag",
+    practice: "Practice"
+  };
+  const detailHeading = screen.querySelector("#myClubhouseIntro h3");
+
+  function showView(view, detail = view) {
     if (!["overview", "golf", "points", "passport", "membership"].includes(view)) {
       return;
     }
@@ -80,6 +91,7 @@
     });
 
     navigation.classList.toggle("my-v3-detail-open", view !== "overview");
+    if (detailHeading) detailHeading.textContent = titles[detail] || titles[view];
 
     if (view === "membership") {
       window.gallaspyMembership?.refresh();
@@ -96,10 +108,8 @@
       heading.classList.toggle("my-v3-detail-heading", view !== "overview");
     }
 
-    screen.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    const content = document.getElementById("nativeContent");
+    if (content) content.scrollTop = 0;
   }
 
   buttons.forEach(button => {

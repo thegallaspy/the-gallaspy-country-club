@@ -1,26 +1,36 @@
 :root {
   --gg-ui-font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --gg-ui-radius: 18px;
+  --gg-navy: #0B1320;
+  --gg-slate: #152033;
+  --gg-green: #185A37;
+  --gg-gold: #D4AF37;
+  --gg-alabaster: #F8F9FA;
+  --gg-editorial-cream: #E8E0D0;
+  --gg-ui-gutter: clamp(16px, 4vw, 20px);
+  --gg-ui-card-padding: 16px;
+  --gg-ui-section-space: 24px;
+  --gg-ui-feedback: 160ms;
+  --gg-ui-radius: 12px;
   --gg-ui-touch: 44px;
   --gg-ui-space: 12px;
   --gg-ui-elevation: 0 8px 22px rgb(11 25 44 / 12%);
   --gg-ui-mono: "JetBrains Mono", ui-monospace, monospace;
-  --circadian-canvas: #F8F7F3;
+  --circadian-canvas: var(--gg-alabaster);
   --circadian-surface: #FFFFFF;
-  --circadian-ink: #0B1320;
+  --circadian-ink: var(--gg-navy);
   --circadian-muted: #526174;
   --circadian-border: #D0DAE1;
-  --circadian-accent: #185A37;
+  --circadian-accent: var(--gg-green);
 }
 
 :root[data-circadian="night"] {
   color-scheme: dark;
-  --circadian-canvas: #0B1320;
-  --circadian-surface: #152033;
+  --circadian-canvas: var(--gg-navy);
+  --circadian-surface: var(--gg-slate);
   --circadian-ink: #F8F9FA;
   --circadian-muted: #C4D1E4;
   --circadian-border: #40536B;
-  --circadian-accent: #D4AF37;
+  --circadian-accent: var(--gg-gold);
 }
 
 html[data-circadian] body[data-gg41][data-gg4] {
@@ -44,20 +54,6 @@ html[data-circadian="night"] body[data-gg41][data-gg4] .app :is(.status-safe, .t
   background-color: var(--circadian-canvas) !important;
   color: var(--circadian-ink) !important;
 }
-html[data-circadian="night"] body[data-gg41][data-gg4] .app .tabbar {
-  background: #152033F5 !important;
-  border-color: var(--circadian-border) !important;
-  box-shadow: 0 8px 22px #0005 !important;
-}
-html[data-circadian="night"] body[data-gg41][data-gg4] .app :is(.topbar .club-name span, .tabbar .tab:not([data-route="/play"]) .tab-label) {
-  color: var(--circadian-ink) !important;
-  -webkit-text-fill-color: var(--circadian-ink) !important;
-}
-html[data-circadian="night"] body[data-gg41][data-gg4] .app .tabbar .tab:not([data-route="/play"])[aria-current="page"] :is(svg, .tab-label) {
-  color: var(--circadian-accent) !important;
-  -webkit-text-fill-color: var(--circadian-accent) !important;
-}
-
 html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent :is(
   #nativeHomeScreen .gg42-welcome, #ggScheduleHub #ggScheduleTitle,
   #nativePlayScreen .play-heading:not(.live-sky-heading) h2, #nativeShopScreen .native-shop-heading-row h2,
@@ -223,18 +219,6 @@ html[data-circadian="night"] body[data-gg41][data-gg4]:not(.gg-sunlight-v530) #n
 html[data-circadian="night"] body[data-gg41][data-gg4]:not(.gg-sunlight-v530) #nativeContent #playScorecard[data-gg-tour]:not(.gg-round-day) :is(.gg-tour-extras > summary,#scoreboardHoleLabel,.gallaspy-hole-par,.gg-tour-ribbon-cell > small) {
   color: var(--circadian-ink) !important;
   -webkit-text-fill-color: var(--circadian-ink) !important;
-}
-
-/* Keep the scrolling viewport above the floating dock and its raised Play control. */
-html body[data-gg41][data-gg4]:not(.gg54-active) .app #nativeContent {
-  margin-block-end: calc(112px + env(safe-area-inset-bottom, 0px));
-  padding-bottom: 16px !important;
-  scroll-padding-block: 12px 16px !important;
-}
-
-html body[data-gg41][data-gg4].gg-has-live-round:not(.gg54-active) .app #nativeContent {
-  padding-bottom: 96px !important;
-  scroll-padding-bottom: 96px !important;
 }
 
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay .gg413-featured-round .home-club-card button {
@@ -504,17 +488,19 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
 :root[data-circadian="night"] {
   --gallaspy-shell-art: url("../assets/backgrounds/gallaspy-moon.png");
 }
-html[data-circadian] body[data-gg41][data-gg4] .app {
-  background: var(--gallaspy-shell-art) center / cover no-repeat var(--circadian-canvas) !important;
-}
-html[data-circadian] body[data-gg41][data-gg4] .app :is(.status-safe,.topbar,#nativeContent) {
-  background: transparent !important;
-}
-html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(
-  #nativePlayScreen:not([hidden]) :is(#playScorecard,#playShotTracer):not([hidden])
-),
-html[data-circadian] body[data-gg41][data-gg4].gg54-active .app #nativeContent {
+html[data-circadian] body[data-gg41][data-gg4] .app,
+html[data-circadian] body[data-gg41][data-gg4] .app :is(.status-safe, .topbar, #nativeContent) {
   background: var(--circadian-canvas) !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(> #nativeHomeScreen:not([hidden])) {
+  background: var(--gallaspy-shell-art) center top / cover no-repeat var(--circadian-canvas) !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app:has(
+  #nativePlayScreen:not([hidden]) .gallaspy-tool-header:not([hidden]),
+  #nativeAiCaddieScreen:not([hidden]) .gallaspy-tool-header:not([hidden]),
+  #nativeMyGallaspyScreen:not([hidden]) :is(.gg-journey-back-visible, #mySettingsPanel:not([hidden]))
+) > .topbar {
+  display: none !important;
 }
 
 /* Quiet surfaces for social browsing and round planning. */
@@ -618,7 +604,6 @@ html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityR
 /* Shared presentation for the five-tab shell and its primary actions. */
 :root {
   --gg-editorial: var(--gg-ui-font);
-  --gg-shell-gutter: 140px;
   --gg-hairline: #c9d4dd;
   --gg-primary-fill: #185a37;
   --gg-primary-ink: #fff;
@@ -629,16 +614,6 @@ html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityR
   --gg-primary-ink: #0b192c;
 }
 
-html body[data-gg41][data-gg4]:not(.gg54-active) .app #nativeContent {
-  margin-block-end: 0;
-  padding-bottom: calc(var(--gg-shell-gutter) + env(safe-area-inset-bottom, 0px)) !important;
-  scroll-padding-block: 12px calc(var(--gg-shell-gutter) + env(safe-area-inset-bottom, 0px)) !important;
-}
-html body[data-gg41][data-gg4].gg-has-live-round:not(.gg54-active) .app #nativeContent {
-  --gg-shell-gutter: 192px;
-  padding-bottom: calc(var(--gg-shell-gutter) + env(safe-area-inset-bottom, 0px)) !important;
-  scroll-padding-bottom: calc(var(--gg-shell-gutter) + env(safe-area-inset-bottom, 0px)) !important;
-}
 html body[data-gg41][data-gg4] .app #nativeContent {
   font-variant-numeric: tabular-nums;
 }
@@ -980,15 +955,81 @@ html[data-circadian] body[data-gg41][data-gg4] .app .topbar .identity-copy {
   border-inline-start: 0 !important;
   padding-inline-start: 0 !important;
 }
-html[data-circadian] body[data-gg41][data-gg4] .app .tabbar {
-  left: 12px !important;
-  right: 12px !important;
-  bottom: calc(8px + env(safe-area-inset-bottom, 0px)) !important;
-  border-radius: 28px !important;
+/* The dock and round-resume control occupy separate rows outside the scroll viewport. */
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent {
+  margin-block-end: 0;
+  padding-inline: var(--gg-ui-gutter) !important;
+  padding-block-end: var(--gg-ui-section-space) !important;
+  scroll-padding-block: 12px var(--gg-ui-section-space) !important;
 }
-html[data-circadian] body[data-gg41][data-gg4] .app .tabbar .tabs > button.tab[data-route="/play"]:not([hidden]) {
-  transform: translateY(-8px) !important;
-  background: radial-gradient(circle at 32% 24%, #29844f, #185A37 65%, #104329) !important;
+html[data-circadian] body[data-gg41][data-gg4]:is(.gg-on-course, .gg-caddie-in-round) .app #nativeContent {
+  padding-block-end: calc(var(--gg-ui-section-space) + env(safe-area-inset-bottom, 0px)) !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar {
+  position: static !important;
+  flex: none;
+  inset: auto !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+  border-top: 1px solid var(--circadian-border) !important;
+  padding: 0 8px env(safe-area-inset-bottom, 0px) !important;
+  background: var(--circadian-surface) !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  align-items: stretch !important;
+  gap: 2px !important;
+  min-height: 60px !important;
+  padding: 0 !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab:not([hidden]) {
+  justify-content: center !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 60px !important;
+  height: auto !important;
+  padding: 6px 1px !important;
+  gap: 3px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--circadian-muted) !important;
+  background: transparent !important;
+  transform: none !important;
+  box-shadow: none !important;
+  transition: background-color var(--gg-ui-feedback), color var(--gg-ui-feedback);
+}
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab :is(svg, .tab-label) {
+  color: inherit !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab .tab-label {
+  font: 700 clamp(9px, 2.8vw, 11px)/1.2 var(--gg-ui-font) !important;
+  white-space: nowrap;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[aria-current="page"] {
+  color: var(--circadian-accent) !important;
+  box-shadow: inset 0 3px currentColor !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[data-route="/play"]:not([hidden]) {
+  background: var(--gg-green) !important;
+  color: white !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[data-route="/play"][aria-current="page"] {
+  box-shadow: inset 0 3px var(--gg-gold) !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab::after {
+  content: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab {
+    transition: none;
+  }
 }
 html[data-circadian] body[data-gg41][data-gg4] #nativeContent :is(.gg23-tabs,.gg41-segments) {
   background: var(--circadian-surface) !important;

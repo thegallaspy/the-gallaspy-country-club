@@ -229,7 +229,7 @@
     if (oldDashboard?.showView) {
       const original = oldDashboard.showView.bind(oldDashboard);
       oldDashboard.showView = function(view, detail = "golf") {
-        original(view);
+        original(view, view === "golf" ? detail : view);
         if (view === "golf") showGolfContent(detail);
       };
     }

@@ -155,10 +155,9 @@ html,body,.app,.status-safe,.topbar{background:#08101E!important}
 #nativeContent #nativeMyGallaspyScreen #myPlayerIdentity .gd-identity-mark{opacity:.07!important}
 /* V2.16: round continuity and real personal golf telemetry. */
 .gg-live-round-pill[hidden],.gg-preround[hidden],.gg-bag-edit[hidden]{display:none!important}
-.gg-live-round-pill:not([hidden]){position:fixed;bottom:calc(var(--gg-tab-height) + env(safe-area-inset-bottom,0px) + 12px);left:16px;right:16px;z-index:50;min-height:48px;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:12px;border-radius:8px;border:1px solid #38465B;background:#101D33;color:white;font:800 10px/1.3 var(--gg-mono);box-shadow:0 8px 24px #0005}
+.app > .gg-live-round-pill:not([hidden]){position:static;flex:none;margin:0 var(--gg-ui-gutter) 6px;min-height:48px;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:12px;border-radius:8px;border:1px solid #38465B;background:#101D33;color:white;font:800 10px/1.3 var(--gg-mono);box-shadow:0 8px 24px #0005}
 .gg-live-dot{width:9px;height:9px;border-radius:50%;background:#E62E2D;flex:none;animation:gg-live 1.7s infinite}
 @keyframes gg-live{0%,100%{box-shadow:0 0 0 0 #E62E2D60}50%{box-shadow:0 0 0 6px #E62E2D00}}
-body.gg-has-live-round #nativeContent{padding-bottom:calc(var(--gg-tab-height) + env(safe-area-inset-bottom,0px) + 96px)!important}
 .gg-preround,.gg-bag{display:grid;gap:12px;background:#101D33;border:1px solid #38465B;border-radius:12px;padding:16px;color:#fff}
 .gg-preround{border-top:3px solid #E62E2D}
 .gg-preround h3,.gg-bag h3{margin:0!important;font:850 22px/1.2 var(--gg-font)!important;color:#fff!important}

@@ -118,7 +118,7 @@
   const currentHole=()=>Math.max(0,Math.min(17,(Number(hole.textContent.match(/\d+/)?.[0])||1)-1));
   const relative=n=>n===0?'E':n>0?'+'+n:String(n);
   const resume=()=>{if(window.openGallaspyPlayFeature?.('playScorecardLaunch')){const resumeButton=$('playContinueScorecard');if(resumeButton&&!resumeButton.hidden)resumeButton.click();else if(!draft())start.click();requestAnimationFrame(()=>card.scrollIntoView({block:'start'}));}};
-  const pill=btn('',resume,'gg-live-round-pill');pill.hidden=true;const dot=make('span','gg-live-dot');const pillText=make('span','');pill.replaceChildren(dot,pillText,make('span','','Resume →'));document.body.append(pill);
+  const pill=btn('',resume,'gg-live-round-pill');pill.hidden=true;const dot=make('span','gg-live-dot');const pillText=make('span','');pill.replaceChildren(dot,pillText,make('span','','Resume →'));q('.app > .tabbar')?.before(pill);
   function syncRound(){
     const d=validDraft(),visible=!play.hidden&&!card.hidden;
     pill.hidden=!d||visible||document.body.classList.contains('gg-caddie-in-round');

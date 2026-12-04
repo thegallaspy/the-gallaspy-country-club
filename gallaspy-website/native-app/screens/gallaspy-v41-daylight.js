@@ -211,7 +211,11 @@ function init(){
   const driver=el('img','gg-strike-image');driver.alt='';
   const fallback=el('span','gg-strike-fallback');fallback.setAttribute('aria-hidden','true');
   fallback.innerHTML='<svg viewBox="0 0 100 100" width="100%" height="100%"><defs><linearGradient id="ggDriverMetal" x2="0" y2="1"><stop stop-color="#aab7c5"/><stop offset=".45" stop-color="#f1f5f9"/><stop offset="1" stop-color="#536273"/></linearGradient></defs><path d="M18 5L65 69" stroke="#172638" stroke-width="7" stroke-linecap="round"/><path d="M43 63Q68 49 87 65L91 83Q76 97 47 87Q34 78 43 63" fill="#101d2d" stroke="#8194a5" stroke-width="2"/><path d="M81 62Q93 67 92 83L83 88Z" fill="url(#ggDriverMetal)"/></svg>';
-  driver.hidden=true;driver.addEventListener('load',()=>{driver.hidden=false;fallback.hidden=true;});driver.addEventListener('error',()=>{if(!driver.dataset.mirrorFallback){driver.dataset.mirrorFallback='true';driver.src='./assets/3d/clubhouse-driver.png';return;}driver.hidden=true;fallback.hidden=false;});driver.src='./assets/3d/clubhouse-driver-left.png';
+  driver.hidden=true;
+  driver.dataset.mirrorFallback='true';
+  driver.addEventListener('load',()=>{driver.hidden=false;fallback.hidden=true;});
+  driver.addEventListener('error',()=>{driver.hidden=true;fallback.hidden=false;});
+  driver.src='./assets/3d/clubhouse-driver.png';
   const clubMotion=el('span','gg-strike-club-motion');clubMotion.append(fallback,driver);handle.append(clubMotion);track.append(label);tee.append(track,handle);nav.before(tee);
   const ball=el('img','gg-strike-ball');ball.alt='';ball.addEventListener('error',()=>{if(!ball.dataset.fallback){ball.dataset.fallback='1';ball.src='./assets/3d/golf-ball-slider-thumb.png';}});ball.src='./assets/3d/clubhouse-tee-ball.png';
   const turf=el('img','gg-strike-turf');turf.alt='';turf.hidden=true;
@@ -501,7 +505,7 @@ function init(){
   directory.classList.add('gg414-bento-directory');
   const originalBack=q('[data-my-view="overview"]',directory);
   if(originalBack)originalBack.classList.add('gg-journey-original-back');
-  const back=button('gg414-back','← Profile',()=>originalBack?.click());back.setAttribute('aria-label','Back to profile');intro.prepend(back);
+  const back=button('gg414-back','←',()=>originalBack?.click());back.setAttribute('aria-label','Back to profile');intro.prepend(back);
   const syncBack=()=>{const visible=!!originalBack&&directory.classList.contains('my-v3-detail-open');back.hidden=!visible;intro.classList.toggle('gg-journey-back-visible',visible);directory.toggleAttribute('inert',visible);directory.style.setProperty('display',visible?'none':'',visible?'important':'');};
   new MutationObserver(syncBack).observe(directory,{attributes:true,attributeFilter:['class','hidden']});if(originalBack)new MutationObserver(syncBack).observe(originalBack,{attributes:true,attributeFilter:['hidden']});syncBack();
   const labels={golf:['My Golf','Scorecards & history'],passport:['Golf Passport','Courses & milestones'],bag:['My Bag','Club intelligence'],practice:['Practice','Range sessions'],points:['Club Points','Rewards & activity'],membership:['Membership','Club privileges'],flight:['Flight Log','Your year in golf']};

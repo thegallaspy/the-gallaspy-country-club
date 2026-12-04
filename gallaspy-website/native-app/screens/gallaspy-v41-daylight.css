@@ -16,13 +16,6 @@ html body[data-gg41] .app .topbar .gg41-coin{position:relative;isolation:isolate
 .gg41-coin-lid{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#fff0ae,#c6a047 55%,#9b7628);border:1px solid #e7c680;border-radius:50%;transform-origin:50% 0;transform:perspective(140px) rotateX(73deg);pointer-events:none;transition:transform .25s}
 .gg41-coin-lid img{width:25px;height:25px;object-fit:contain}.gg41-coin:active .gg41-coin-lid{transform:perspective(140px) rotateX(0deg)}
 html body[data-gg41] .app #nativeContent{background-color:var(--paper)!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='260' viewBox='0 0 320 260'%3E%3Cg fill='none' stroke='%230b1221' stroke-opacity='.035'%3E%3Cpath d='M-40 50Q70 -40 155 55T350 45M-40 70Q70 -20 155 75T350 65M-40 90Q70 0 155 95T350 85M-40 110Q70 20 155 115T350 105M-40 130Q70 40 155 135T350 125M-40 150Q70 60 155 155T350 145M-40 170Q70 80 155 175T350 165M-40 190Q70 100 155 195T350 185M-40 210Q70 120 155 215T350 205'/%3E%3C/g%3E%3C/svg%3E")!important;padding:12px 16px calc(116px + env(safe-area-inset-bottom))!important;color:var(--ink)!important}
-html body[data-gg41] .app .tabbar{position:absolute!important;left:10px!important;right:10px!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;width:auto!important;height:auto!important;min-height:0!important;padding:0!important;border:1px solid #fff!important;border-radius:42px!important;background:rgba(248,249,250,.91)!important;box-shadow:0 10px 28px #0b122126!important;backdrop-filter:blur(20px)!important;-webkit-backdrop-filter:blur(20px)!important;overflow:visible!important;z-index:100}
-html body[data-gg41] .app .tabbar .tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:4px 5px!important;align-items:center!important;overflow:visible!important}
-html body[data-gg41] .app .tabbar .tabs > button.tab{color:var(--ink)!important;background:transparent!important;box-shadow:none!important;border:0!important;min-height:52px!important}
-html body[data-gg41] .app .tabbar .tabs > button.tab:is(.active,[aria-current=page]){color:var(--emerald)!important}
-html body[data-gg41] .app .tabbar .tabs > button.tab[data-route='/play']{background:radial-gradient(circle at 35% 25%,#22c55e,#15803d 55%,#065f46)!important;border:1px solid #86efac!important;border-radius:50%!important;width:62px!important;height:62px!important;min-height:62px!important;justify-self:center;transform:translateY(-8px);color:#fff!important;box-shadow:0 5px 18px #15803d66,inset 0 1px 3px #ffffff90!important}
-html body[data-gg41] .app .tabbar .tabs > button.tab[data-route='/play'] *{color:#fff!important}
-html body[data-gg41] .app .tabbar .tabs > button.tab::after{content:none!important}
 html body[data-gg41] #nativeContent :is(.gg-schedule-heading,.play-heading,.my-heading,.native-shop-heading,.native-shop-heading-row){background:transparent!important;color:var(--ink)!important}
 html body[data-gg41] #nativeContent :is(.gg-schedule-heading,.play-heading,.my-heading,.native-shop-heading,.native-shop-heading-row) :is(h1,h2,p,span){color:var(--ink)!important}
 html body[data-gg41] #nativeContent :is(.gg-schedule-heading,.play-heading,.my-heading,.native-shop-heading-row) :is(h1,h2){font-size:clamp(30px,9vw,43px)!important;line-height:1.05!important}
@@ -152,8 +145,6 @@ html body[data-gg41] :is(.gg41-mono,.ng3-countdown,.gg301-balance,.gg315-date,.g
 
 
 /* V4.7 device regression corrections: explicit foreground/background pairs. */
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab[data-route="/play"]:not([hidden]){background:radial-gradient(circle at 35% 25%,#22c55e,#15803d 55%,#065f46)!important;color:#fff!important;border:1px solid #86efac!important;border-radius:50%!important;width:60px!important;height:60px!important;min-height:60px!important;box-shadow:0 5px 18px #15803d66!important;opacity:1!important}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab[data-route="/play"]:not([hidden]) :is(svg,span){color:#fff!important;stroke:currentColor!important}
 html body[data-gg41][data-gg4] .app #nativeContent :is(#nativeHomeScreen,#nativeCommunityScreen,#nativePlayScreen,#nativeMyGallaspyScreen,#nativeShopScreen,#playGolfCalendar,#ggScheduleHub,#communityTimelineView,.play-dashboard-nav){background:transparent!important;min-width:0!important;max-width:100%!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:6px!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;padding:0!important;margin:0!important;overflow:visible!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero .gd-pulse-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;position:static!important;width:100%!important;min-width:0!important;max-width:none!important;padding:0!important;margin:0!important;gap:5px!important;overflow-wrap:normal!important;word-break:normal!important}
@@ -323,17 +314,6 @@ html body[data-gg41][data-gg4] .app .topbar button.gg41-coin .gg41-coin-lid {
 }
 html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab[data-route="/play"]:not([hidden]) svg path {
   fill:currentColor;stroke:none;
-}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab:not([data-route="/play"])[aria-current="page"]::after {
-  content:''!important;width:50%!important;height:3px!important;
-  position:absolute;bottom:2px;left:25%;background:#15803d;border-radius:3px;
-}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab {
-  position:relative;min-width:0!important;
-}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab .tab-label {
-  font-size:clamp(9px,2.75vw,11px)!important;line-height:1.12!important;
-  white-space:normal!important;letter-spacing:0!important;text-align:center;
 }
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg42-welcome {
   text-transform:uppercase;letter-spacing:-.028em!important;word-spacing:.045em!important;
@@ -573,8 +553,6 @@ html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myClubhou
 
 /* V4.13 precision polish. Preserve original navigation and action nodes. */
 html body[data-gg41][data-gg4] .app #nativeContent{padding-bottom:calc(115px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(115px + env(safe-area-inset-bottom))!important}
-html body[data-gg41][data-gg4] .app .tabbar{left:16px!important;right:16px!important;bottom:calc(16px + env(safe-area-inset-bottom))!important;border-radius:32px!important}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab[data-route="/play"]:not([hidden]){transform:translateY(-22px)!important;background:radial-gradient(circle at 32% 24%,#34c66c,#15803d 48%,#0d5c2b)!important;box-shadow:0 0 20px #15803d70,inset 0 2px 3px #ffffff90!important}
 html body[data-gg41][data-gg4] .app .topbar .identity-copy{border-left:1px solid #a9b5bf;padding-left:10px!important}
 html body[data-gg41][data-gg4] .app .topbar .identity-copy .club-name{font-family:'Plus Jakarta Sans',sans-serif!important;font-weight:800!important;text-transform:uppercase!important;line-height:1.15!important;font-size:13px!important;letter-spacing:.015em!important}
 html body[data-gg41][data-gg4] .app .topbar .identity-copy .eyebrow{display:none!important}
@@ -652,9 +630,6 @@ html body[data-gg41][data-gg4] .app #nativeContent {
   padding-inline:20px!important;
   padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;
   scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;
-}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab[data-route="/play"]:not([hidden]) {
-  width:64px!important;height:64px!important;min-height:64px!important;
 }
 html body[data-gg41][data-gg4] .app .topbar button.gg41-coin .gg301-balance strong {
   font-family:var(--mono)!important;font-variant-numeric:tabular-nums;
@@ -953,8 +928,6 @@ html body[data-gg41][data-gg4] #nativeContent #playScorecard .gg54-gps-art{backg
 
 /* V5.8: reference composition and photographic framing. No route or state overrides. */
 html body[data-gg41][data-gg4] .app .topbar{min-height:64px!important;padding:4px 16px 6px!important}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab:not([data-route="/play"])[aria-current="page"]::after{background:#15803d!important}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab .tab-label{font-size:10px!important;text-transform:uppercase;letter-spacing:.025em}
 html body[data-gg41][data-gg4] .app #nativeContent{padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;scroll-padding-bottom:calc(120px + env(safe-area-inset-bottom))!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero{padding-block:8px!important;margin-bottom:0!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg4-editorial-hero .gg42-welcome{font:800 clamp(27px,7.6vw,36px)/1.04 'Plus Jakarta Sans',sans-serif!important}
@@ -1022,8 +995,6 @@ html body[data-gg41][data-gg4] #nativeContent #playScorecard .gallaspy-hole-edit
 
 /* V5.11 reference density: compact editorial hierarchy and consistent material depth. */
 html body[data-gg41][data-gg4] .app .topbar .club-name{font-weight:800!important;letter-spacing:-.025em!important;line-height:1.02!important}
-html body[data-gg41][data-gg4] .app .tabbar{filter:drop-shadow(0 8px 16px #0b122119)}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab[data-route="/play"]{box-shadow:0 0 18px #22c55e66,inset 0 1px 3px #d1fae5!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-tee{position:relative!important;padding:0!important;margin:0 0 8px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-tee .gg43-tee-art{height:clamp(112px,40vw,164px)!important;aspect-ratio:auto!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-track{position:absolute!important;bottom:12px!important;left:10%!important;right:10%!important;margin:0!important;width:auto!important;height:44px!important;min-height:44px!important;z-index:4}
@@ -1310,8 +1281,6 @@ html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen .gg-compac
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg413-lockers .gg41-keycard{min-height:128px!important;padding:10px!important;gap:4px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg413-lockers .gg41-keycard h3{font-size:14px!important;line-height:1.2!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg413-lockers .gg41-keycard .gg412-key-action{min-height:44px!important;padding:6px!important}
-html body[data-gg41][data-gg4] .app .tabbar{box-shadow:0 4px 12px #0b122119!important;filter:none!important}
-html body[data-gg41][data-gg4] .app .tabbar .tabs>button.tab[data-route="/play"]:not([hidden]){box-shadow:0 3px 12px #15803d40,inset 0 1px 3px #ffffff65!important}
 
 /* V5.21: shared light social surfaces and compact editorial retail. */
 html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityFeed .gg-compact-social-post,html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .home-community-section .gg-rich-post{display:flex!important;flex-direction:column!important;gap:9px!important;min-height:0!important;height:auto!important;margin:0 0 10px!important;padding:12px!important;background:#fff!important;border:1px solid #dce4e9!important;border-radius:17px!important;box-shadow:0 3px 12px #0b12210b!important;color:#0b1221!important}
@@ -1652,13 +1621,11 @@ html body[data-gg41][data-gg4] :is(.gg41-mono,.gg-ref-count-cell,.gg-tour-ribbon
 html body[data-gg41][data-gg4] .app #nativeContent :is(.gg301-next-round,.gg319-next,.gg-round-disclosure,.gg412-ticket,.gg-compact-social-post,.gg-rich-post,.gg41-carry,.gg-tour-ribbon,.gg4-play-preferences,.gg414-tile:not([data-gg414-tile=flight])){background-color:var(--gg-glass-light)!important;border-top-color:#fff!important;box-shadow:var(--gg-ambient),inset 0 1px 0 #fff!important}
 html body[data-gg41][data-gg4] .app #nativeContent :is(.gg301-next-round,.gg319-next,.gg-round-disclosure,.gg-compact-social-post,.gg-rich-post,.gg41-carry,.gg-tour-ribbon){border-color:rgba(15,23,42,.06)!important;border-top-color:#fff!important}
 html body[data-gg41][data-gg4] .app #nativeContent :is(.gg-state-bento>button,.gg-major-row-v528,.gg-state-round-lead,.ng3-championship,.gg41-keycard,#myPlayerIdentity,.gg24-banner,.gg414-tile[data-gg414-tile=flight],.native-shop-product,.gg-tour-stamp){border-top-color:var(--gg-metal-rim)!important;box-shadow:0 8px 20px rgba(11,25,44,.15),0 3px 12px rgba(14,77,49,.08),inset 0 1px 0 rgba(212,175,55,.22)!important}
-html body[data-gg41][data-gg4] .app .tabbar{box-shadow:0 8px 22px rgba(11,25,44,.1),inset 0 1px 0 #fff!important}
 html body[data-gg41][data-gg4] .app .topbar .identity>img.falcon{filter:drop-shadow(0 2px 2px rgba(11,25,44,.16)) drop-shadow(0 5px 7px rgba(11,25,44,.08))!important;animation:gg-v528-falcon-turn 12s linear infinite!important}
 html body[data-gg41][data-gg4] .app #nativeContent .gg-art-v529:not(.gg-art-caddie){filter:drop-shadow(0 3px 2px rgba(11,25,44,.22)) drop-shadow(0 9px 12px rgba(11,25,44,.13))!important}
 html body[data-gg41][data-gg4] .app #nativeContent :is(.gg-art-tile){scale:1.08}
 html body[data-gg41][data-gg4] .app #nativeContent .gg-compact-retail>img{filter:drop-shadow(0 3px 4px rgba(11,25,44,.12)) drop-shadow(0 10px 14px rgba(11,25,44,.1))!important}
 html body[data-gg41][data-gg4] .app #nativeContent .gg-strike-hero .gg-strike-turf{filter:drop-shadow(0 3px 2px rgba(11,25,44,.18)) drop-shadow(0 9px 8px rgba(11,25,44,.12))!important}
-html body[data-gg41][data-gg4] :is(.gg-state-bento>button,.gg414-tile,.gg415-swatch,.gg-major-row-v528,.gg-compact-register,.gg-compact-portal,.gg-state-round-lead,.gg-compact-host,.gg415-quick-add,.gg-polish-explore,.gg41-segments>button,.gg23-tabs>button,.gg412-key-action,.native-shop-bag-trigger,.native-shop-product,.tabbar button.tab){transition:scale 240ms cubic-bezier(.22,1.4,.36,1)!important}
 html body[data-gg41][data-gg4] .gg-tactile-down:not(.gg-swing-surface):not(.gg-strike-driver){scale:.96!important;transition:scale 110ms ease-out!important}
 @keyframes gg-sheen-v530{0%,35%{background-position:200% 0;opacity:0}45%{opacity:.75}70%{background-position:-100% 0;opacity:.55}75%,100%{opacity:0}}
 html body[data-gg41][data-gg4] :is(#myPlayerIdentity,.gg41-coin){position:relative!important;isolation:isolate}
@@ -1892,19 +1859,6 @@ html body[data-gg41][data-gg4] #nativeContent #playScorecard[data-gg-tour].gg-v5
   font-size: 12px !important;
   line-height: 1.2 !important;
 }
-
-/* Keep the saved-round shortcut clear of the raised Play tab. */
-html body[data-gg41][data-gg4].gg-has-live-round {
-  --gg-live-round-clearance: calc(116px + env(safe-area-inset-bottom, 0px));
-}
-html body[data-gg41][data-gg4].gg-has-live-round .gg-live-round-pill:not([hidden]) {
-  bottom: var(--gg-live-round-clearance);
-}
-html body[data-gg41][data-gg4].gg-has-live-round:not(.gg54-active) .app #nativeContent {
-  padding-bottom: calc(var(--gg-live-round-clearance) + 64px) !important;
-  scroll-padding-bottom: calc(var(--gg-live-round-clearance) + 64px) !important;
-}
-
 
 /* Use the same event artwork on discovery cards and in the event portal. */
 :is(.ng3-championship,
