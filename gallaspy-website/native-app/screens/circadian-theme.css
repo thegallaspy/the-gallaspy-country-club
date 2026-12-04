@@ -610,7 +610,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativeCommunityScreen #communityR
 
 /* Shared presentation for the five-tab shell and its primary actions. */
 :root {
-  --gg-editorial: "New York", Georgia, ui-serif, serif;
+  --gg-editorial: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --gg-shell-gutter: 130px;
   --gg-hairline: #c9d4dd;
   --gg-primary-fill: #185a37;
@@ -917,4 +917,53 @@ html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboa
 html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .home-community-section .gg-rich-post .gg-preview-author-copy > strong {
   color: #F8FAFC !important;
   -webkit-text-fill-color: #F8FAFC !important;
+}
+
+/* V4.2.1: shared presentation refinements; no route or access changes. */
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .home-community-section .gg-rich-post {
+  border: 1px solid var(--circadian-border) !important;
+  border-radius: 18px !important;
+  padding: 14px !important;
+  overflow-wrap: anywhere;
+}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .home-community-section .gg-rich-post button {
+  background: var(--circadian-canvas) !important;
+  color: var(--circadian-ink) !important;
+  -webkit-text-fill-color: var(--circadian-ink) !important;
+  border: 1px solid var(--circadian-border) !important;
+  min-height: 44px;
+}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #myGolfPassport :is(.passport-empty,#passportNextMilestone) {
+  color: var(--circadian-muted) !important;
+  -webkit-text-fill-color: var(--circadian-muted) !important;
+  opacity: 1 !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #myGolfPassport .my-passport-stats > div {
+  background: var(--circadian-canvas) !important;
+  border: 1px solid var(--circadian-border) !important;
+  border-radius: 14px !important;
+  min-width: 0;
+}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #myGolfPassport .my-passport-stats :is(strong,span) {
+  color: var(--circadian-ink) !important;
+  -webkit-text-fill-color: var(--circadian-ink) !important;
+  overflow-wrap: anywhere;
+}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button.gg414-tile {
+  border-radius: 18px !important;
+  min-width: 0;
+}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button.gg414-tile > .gg-ref-tile > :is(.gg414-title,small,.gg414-metric) {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #myGolfPassport details {
+  color: var(--circadian-muted);
+  margin-block: 12px;
+}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #myGolfPassport details summary {
+  min-height: 44px;
+  display: list-item;
+  padding-block: 12px;
+  cursor: pointer;
 }
