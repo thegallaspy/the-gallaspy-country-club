@@ -401,7 +401,7 @@ function init(){
   if(daily&&heading){
    const tabs=el('div','gg41-segments'),majors=el('section','gg41-majors');majors.hidden=true;majors.setAttribute('aria-label','The Gallaspy Majors');majors.tabIndex=0;
    let mode='daily',majorScroll=0;majors.addEventListener('scroll',()=>{if(!majors.hidden&&majors.clientWidth)majorScroll=majors.scrollLeft;},{passive:true});const choose=v=>{mode=v;daily.hidden=v!=='daily';majors.hidden=v!=='majors';majorsTitle.hidden=v!=='majors';if(upcoming)upcoming.classList.toggle('gg41-schedule-suppressed',v==='majors');d.setAttribute('aria-pressed',String(v==='daily'));m.setAttribute('aria-pressed',String(v==='majors'));if(next)next.hidden=v!=='daily';if(v==='daily')loadTickets();else requestAnimationFrame(()=>{majors.scrollLeft=majorScroll;});};
-   const tickets=el('section','gg412-tickets');const disclosure=el('details','gg-round-disclosure');disclosure.append(el('summary','','View upcoming club rounds'));const ticketList=el('div','gg412-ticket-list');disclosure.append(ticketList);tickets.append(disclosure);
+   const tickets=el('section','gg412-tickets');const disclosure=el('details','gg-round-disclosure');disclosure.open=true;disclosure.append(el('summary','','Upcoming club rounds'));const ticketList=el('div','gg412-ticket-list');disclosure.append(ticketList);tickets.append(disclosure);
    const host=q('[data-gg-schedule-action=host]',daily);if(host){host.classList.add('gg-compact-host');
     const copy=q('.gg-schedule-copy',host);if(copy)copy.replaceChildren(el('strong','','Host a round'));
     const rows=q('.gg4-schedule-rows',daily);
