@@ -538,7 +538,7 @@ function init(){
   for(const event of ['gallaspy:auth-changed','gallaspy:practice-changed','gallaspy:rounds-changed','gallaspy:personal-storage-changed'])window.addEventListener(event,refreshMetrics);
   refreshMetrics();
  }
- if(directory){for(const tile of directory.querySelectorAll('.gg414-tile')){if(tile.dataset.gg414Tile==='flight')continue;const icon=q('svg',tile),title=q('.gg414-title',tile),metric=q('.gg414-metric',tile),desc=q('small',tile);if(!title||!metric||!desc)continue;const visual=el('span','gg-ref-tile');if(icon)visual.append(icon);visual.append(title,desc,metric);for(const n of [...tile.children])n.classList.add('gg-ref-legacy');tile.append(visual);}}
+ if(directory){for(const tile of directory.querySelectorAll('.gg414-tile')){for(const icon of tile.querySelectorAll('svg'))icon.remove();if(tile.dataset.gg414Tile==='flight')continue;const title=q('.gg414-title',tile),metric=q('.gg414-metric',tile),desc=q('small',tile);if(!title||!metric||!desc)continue;const visual=el('span','gg-ref-tile');visual.append(title,desc,metric);for(const n of [...tile.children])n.classList.add('gg-ref-legacy');tile.append(visual);}}
  // V5.22: retain performance modules in their original node, below the primary navigation.
  const performance=$('myGolfPerformance');
  if(directory&&performance){
@@ -618,9 +618,6 @@ function decorate(){
  const caddieTile=document.querySelector('.gg-caddie-tile-v531');
  mount(caddieTile,'ai-caddie-hero.png','caddie-tile');
  const files={bag:'my-bag-clubs.png',passport:'golf-passport-crest.png',practice:'practice-launch-monitor.png',flight:'flight-log-trophy.png'};
- for(const [key,file] of Object.entries(files)){
-  const tile=document.querySelector('#myDashboardNavigation [data-gg414-tile="'+key+'"]');mount(tile,file,key==='flight'?'flight-banner':'journey','prepend',tile?.querySelector('.gg-ref-tile > svg'));
- }
  for(const node of document.querySelectorAll('#nativeMyGallaspyScreen .gg-bag'))mount(node,files.bag,'header');
  mount(document.getElementById('myGolfPassport'),files.passport,'header');
  mount(document.querySelector('.gg18-range'),files.practice,'header');
