@@ -36,7 +36,7 @@
 	<key>NSCameraUsageDescription</key>
 	<string>The Gallaspy Golf Club uses your camera when you choose to record a golf shot for Shot Tracer or take photos for Community posts and your profile.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>The Gallaspy uses your location when you request GPS yardages or choose to log a golf shot.</string>
+	<string>The Gallaspy uses your location for local weather, GPS yardages, and golf shots you choose to log.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>The Gallaspy Golf Club uses your microphone to capture sound when you choose to record a golf video for Shot Tracer.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

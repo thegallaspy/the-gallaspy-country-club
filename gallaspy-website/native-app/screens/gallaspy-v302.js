@@ -25,7 +25,7 @@
     // Do not fabricate release status, tier, discount or prices.
     const shop = $('nativeShopScreen');
     const decorate = () => {
-      shop?.querySelectorAll('.gg-collection-copy,.native-shop-product-info').forEach(copy => {
+      shop?.querySelectorAll('.gg-collection-copy').forEach(copy => {
         if (!q('.gh-collection-badge',copy)) copy.prepend(make('small','gh-collection-badge','GALLASPY COLLECTION'));
       });
     };

@@ -11,6 +11,14 @@
 
   const region = $("weatherRegion");
   let requestVersion = 0;
+  let snapshot = null;
+  let lastAttempt = 0;
+  window.gallaspyWeather = Object.freeze({ snapshot: () => snapshot });
+
+  function publish(value) {
+    snapshot = value;
+    window.dispatchEvent(new Event("gallaspy:weather-changed"));
+  }
 
   function formatTime(value) {
     // ISO forecast periods include an offset in the forecast location's time zone.
@@ -20,6 +28,7 @@
 
   async function loadWeather() {
     const version = ++requestVersion;
+    lastAttempt = Date.now();
     const [lat, lon] = (region?.value || "33.7490,-84.3880").split(",");
     const params = new URLSearchParams({lat, lon});
     const status = $("weatherStatus");
@@ -86,10 +95,12 @@
 
       $("weatherLocation").dataset.forecastTime = current.time || "";
       status.textContent = "Forecast updated.";
+      publish({ ...data, label: $("weatherLocation").textContent });
 
     } catch (error) {
       if (version !== requestVersion) return;
       $("weatherConditions").textContent = "Forecast unavailable";
+      publish(null);
       status.textContent =
         "Unable to load weather. Please try again.";
     } finally {
@@ -98,6 +109,17 @@
   }
 
   refresh.addEventListener("click", loadWeather);
-  region?.addEventListener("change", loadWeather);
+  region?.addEventListener("change", () => {
+    publish(null);
+    loadWeather();
+  });
+
+  function refreshWhenVisible() {
+    if (!document.hidden && Date.now() - lastAttempt >= 20 * 60_000) {
+      loadWeather();
+    }
+  }
+  setInterval(refreshWhenVisible, 60_000);
+  document.addEventListener("visibilitychange", refreshWhenVisible);
   loadWeather();
 })();

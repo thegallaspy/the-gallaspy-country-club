@@ -271,6 +271,7 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
   const region=$('weatherLocation'),forecast=region?.dataset.forecastTime,raw=$('weatherWind')?.textContent||'';
   const dir=raw.trim().match(/\b(NNE|ENE|ESE|SSE|SSW|WSW|WNW|NNW|NE|SE|SW|NW|N|E|S|W)$/i)?.[1]?.toUpperCase();
   const arrows={N:'↑',NNE:'↗',NE:'↗',ENE:'↗',E:'→',ESE:'↘',SE:'↘',SSE:'↘',S:'↓',SSW:'↙',SW:'↙',WSW:'↙',W:'←',WNW:'↖',NW:'↖',NNW:'↖'};
+  wind.hidden=!(forecast&&dir);
   wind.textContent=forecast&&dir?'Regional forecast · '+arrows[dir]+' '+raw+' ('+region.textContent+')':'Wind forecast unavailable';
   const entered=(d.strokes||[]).map((n,j)=>({n,p:d.pars?.[j]})).filter(x=>Number.isInteger(x.n)&&Number.isInteger(x.p));
   const relative=entered.reduce((sum,x)=>sum+x.n-x.p,0);
@@ -291,10 +292,11 @@ new MutationObserver(render).observe(form,{attributes:true,attributeFilter:['hid
  if(badge)new MutationObserver(render).observe(badge,{childList:true,subtree:true,characterData:true});
  setInterval(()=>{if(!form.hidden&&!play.hidden)render();},1000);render();form.dataset.ggTour='true';save.classList.add('gg-tour-native-save');
  // V5.34: keep the active hole controls first; secondary tools remain available.
- const extras=el('details','gg-tour-extras');extras.append(el('summary','','Round tools & details'));
+ const extras=el('details','gg-tour-extras');extras.append(el('summary','','Hole stats & round tools'));
  const gps=form.querySelector('.gg-compact-gps'),advanced=form.querySelector('.gg-compact-advanced'),penalties=form.querySelector('.gg-compact-optional-stats');
  editor.after(extras);
- for(const node of [gps,advanced,penalties,sheet,selector,details])if(node)extras.append(node);
+ const holeStats=form.querySelector('.gg55-stats'),caddie=form.querySelector('.gg-round-caddie');
+ for(const node of [holeStats,penalties,caddie,gps,advanced,sheet,selector,details])if(node)extras.append(node);
  // Course edit must expose the original controls even when tools are collapsed.
  edit.addEventListener('click',()=>{if(selector&&!selector.hidden){extras.open=true;if(details)details.open=true;selector.scrollIntoView({block:'nearest'});}});
  form.classList.add('gg-v534-scorecard');

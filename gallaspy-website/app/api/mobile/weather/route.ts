@@ -100,8 +100,11 @@ export async function GET(request: NextRequest) {
         state: point.properties?.relativeLocation?.properties?.state ?? null,
       },
       updated: forecast.properties?.updateTime ?? null,
+      timeZone: point.properties?.timeZone ?? null,
       hourly: periods.slice(0, 24).map((period) => ({
         time: period.startTime,
+        endTime: period.endTime,
+        isDaytime: period.isDaytime,
         temperature: period.temperature,
         temperatureUnit: period.temperatureUnit,
         windSpeed: period.windSpeed,

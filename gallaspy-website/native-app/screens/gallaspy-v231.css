@@ -30,37 +30,6 @@ button[data-my-view="overview"]::after {
   content: none !important;
 }
 
-/* PRO SHOP — BALANCED COLLECTIONS */
-
-@media (max-width:600px) {
-
-  #nativeContent #nativeShopScreen[data-proshop-ready]
-  .shop-landing-categories
-  button[data-shop-landing-category="headwear"] {
-    grid-column: 1 / -1 !important;
-    display: grid !important;
-    grid-template-columns:
-      minmax(0, 42%) minmax(0, 1fr) !important;
-    align-items: center !important;
-    gap: 16px !important;
-    text-align: left !important;
-  }
-
-  #nativeContent #nativeShopScreen[data-proshop-ready]
-  .shop-landing-categories
-  button[data-shop-landing-category="headwear"] img {
-    width: 100% !important;
-    object-fit: contain !important;
-  }
-
-  #nativeContent #nativeShopScreen
-  button[data-shop-landing-category="headwear"]
-  .gg-collection-copy {
-    min-width: 0 !important;
-    align-content: center !important;
-  }
-}
-
 /* PLAYER HQ — COMPACT JOURNEY GRID */
 
 #nativeContent #nativeMyGallaspyScreen[data-identity-ready]

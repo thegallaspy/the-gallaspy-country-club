@@ -130,10 +130,23 @@
       ?.focus({ preventScroll: true });
   });
 
+  const screen = grid.closest("#nativeShopScreen");
+  const landingStatus = document.createElement("p");
+  landingStatus.setAttribute("role", "status");
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.textContent = "Retry collection";
+  retry.hidden = true;
+  const landingRetry = retry.cloneNode(true);
+  status.after(retry);
+  screen.querySelector(".shop-landing-categories").after(landingStatus, landingRetry);
+
+  let catalogState = "idle";
   let products = [];
   let category = "men";
 
   function render() {
+    if (catalogState !== "ready") return;
     grid.replaceChildren();
 
     const selected = products.filter(
@@ -208,7 +221,15 @@
   colorFilter?.addEventListener("change", render);
 
   async function loadCatalog() {
-    status.textContent = "Loading The Gallaspy Collection...";
+    if (catalogState === "loading" || catalogState === "ready") return;
+    catalogState = "loading";
+    screen.dataset.catalogLoading = "";
+    grid.setAttribute("aria-busy", "true");
+    retry.hidden = landingRetry.hidden = true;
+    status.textContent = landingStatus.textContent = "Loading The Gallaspy Collection…";
+    grid.innerHTML = ('<article class="native-shop-product shop-card-skeleton" aria-hidden="true">' +
+      '<div class="shop-skeleton-photo"></div><div class="native-shop-product-info">' +
+      '<span></span><span></span><span></span></div></article>').repeat(4);
 
     try {
       const response = await fetch("./data/apparel-catalog.json");
@@ -224,11 +245,19 @@
       }
 
       products = catalog.products;
+      catalogState = "ready";
+      landingStatus.textContent = "";
       render();
     } catch (error) {
-      status.textContent =
-        "Unable to load the collection. Please try again later.";
+      catalogState = "error";
+      grid.replaceChildren();
+      retry.hidden = landingRetry.hidden = false;
+      status.textContent = landingStatus.textContent =
+        "Unable to load the collection. Check your connection and retry.";
       console.error("Native shop catalog:", error);
+    } finally {
+      delete screen.dataset.catalogLoading;
+      grid.removeAttribute("aria-busy");
     }
   }
 
@@ -240,7 +269,13 @@
         ?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
+  retry.addEventListener("click", loadCatalog);
+  landingRetry.addEventListener("click", loadCatalog);
+
   window.gallaspyShopCatalog = {
+    load() {
+      if (catalogState === "idle") void loadCatalog();
+    },
     open(productSlug) {
       const product = products.find(item => item.slug === productSlug);
       if (!product) return false;

@@ -34,6 +34,7 @@
     }
     if (play) play.hidden = screen !== "play";
     if (shop) shop.hidden = screen !== "shop";
+    if (screen === "shop") window.gallaspyShopCatalog?.load();
     if (checkout) checkout.hidden = screen !== "checkout";
     if (my) my.hidden = screen !== "my-gallaspy";
     document.querySelectorAll(".tab").forEach((tab) => {
@@ -157,10 +158,17 @@
   window.showNativeScreen = show;
 
   document.querySelectorAll("[data-route]").forEach((element) => {
-    element.addEventListener("click", () => {
+    element.addEventListener("click", event => {
       const route = element.dataset.route;
       if (route === "/rounds" || route === "/play") show("play");
-      else if (route === "/shop") show("shop");
+      else if (route === "/shop") {
+        const entering = shop?.hidden;
+        const returningFromCheckout = checkout && !checkout.hidden;
+        show("shop");
+        if (event.isTrusted && entering && !returningFromCheckout && element.matches(".tabbar .tab")) {
+          window.playGallaspyShopEntrance?.();
+        }
+      }
       else if (route === "/my-gallaspy") show("my-gallaspy");
       else window.openClubRoute(route);
     });

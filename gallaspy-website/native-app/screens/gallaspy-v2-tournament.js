@@ -2,9 +2,9 @@
 (() => {
   'use strict';
   const events=[
-    {id:'championship',title:'The Gallaspy Championship I & Summer Festival',date:'2027-06-21',next:'20270622',asset:'the-gallaspy-championship.png',view:'championship',place:'Metro Atlanta',label:'01 / CHAMPIONSHIP'},
-    {id:'cup',title:'The Gallaspy Cup',date:'2027-10-23',next:'20271024',asset:'the-gallaspy-cup.png',view:'cup',place:'',label:'02 / TEAM MATCH'},
-    {id:'gala',title:'Night at the Nest',date:'2027-12-11',next:'20271212',asset:'night-at-the-nest.png',view:'gala',place:'',label:'03 / GALA'}
+    {id:'championship',title:'The Gallaspy Championship I & Summer Festival',date:'2027-06-21',next:'20270622',asset:'championship-logo-3d.webp',view:'championship',place:'Metro Atlanta',label:'01 / CHAMPIONSHIP'},
+    {id:'cup',title:'The Gallaspy Cup',date:'2027-10-23',next:'20271024',asset:'cup-logo-3d.webp',view:'cup',place:'',label:'02 / TEAM MATCH'},
+    {id:'gala',title:'Night at the Nest',date:'2027-12-11',next:'20271212',asset:'gala-logo-3d.webp',view:'gala',place:'',label:'03 / GALA'}
   ];
   function daysUntil(date,now=new Date()){
     const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
