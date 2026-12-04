@@ -14,7 +14,7 @@
     const overview=q('[data-ng2-tab=today]',tabs);
     if(overview){overview.textContent='CLUBHOUSE';overview.setAttribute('aria-current','page');}
     for(const name of ['tools','club']){const old=q('[data-ng2-tab='+name+']',tabs);if(old)old.hidden=true;}
-    overview?.click();tabs.hidden=true;
+    overview?.click();tabs.remove();
   }
   const bar=document.createElement('nav');bar.className='gg23-tabs';bar.setAttribute('aria-label','Clubhouse navigation');
   bar.append(button('← Clubhouse',openHome));timeline.prepend(bar);

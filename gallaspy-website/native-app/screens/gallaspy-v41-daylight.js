@@ -616,16 +616,7 @@ function decorate(){
  }
  const caddieTile=document.querySelector('.gg-caddie-tile-v531');
  mount(caddieTile,'ai-caddie-hero.png','caddie-tile');
- const files={bag:'my-bag-clubs.png',passport:'golf-passport-crest.png',practice:'practice-launch-monitor.png',flight:'flight-log-trophy.png'};
- for(const [key,file] of Object.entries(files)){
-  const tile=document.querySelector('#myDashboardNavigation [data-gg414-tile="'+key+'"]');
-  mount(tile,file,'journey','append');
- }
- for(const node of document.querySelectorAll('#nativeMyGallaspyScreen .gg-bag'))mount(node,files.bag,'header');
- mount(document.getElementById('myGolfPassport'),files.passport,'header');
- mount(document.querySelector('.gg18-range'),files.practice,'header');
- mount(document.querySelector('.gg24-flight'),files.flight,'flight-header');
- mount(document.querySelector('.gg24-banner'),files.flight,'flight-banner');
+
 }
 function start(){
  decorate();
@@ -642,7 +633,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* V5.30: additive surface effects; no navigation, storage or action mutations. */
 (() => {
 'use strict';
-const assets=['./assets/falcon-G.png',...['ai-caddie-hero','my-bag-clubs','golf-passport-crest','practice-launch-monitor','flight-log-trophy','clubhouse-turf-tee','clubhouse-tee-ball','clubhouse-driver'].map(n=>'./assets/3d/'+n+'.png')];
+const assets=['./assets/falcon-G.png',...['ai-caddie-hero','clubhouse-turf-tee','clubhouse-tee-ball','clubhouse-driver'].map(n=>'./assets/3d/'+n+'.png')];
 const cache=[];
 function preload(){
  for(const src of assets){const img=new Image();img.decoding='async';img.src=src;cache.push(img);if(img.decode)img.decode().catch(()=>{});}

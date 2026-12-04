@@ -106,7 +106,7 @@ html body[data-gg41] #nativeContent #nativeHomeScreen .gg4-edition {color:#15803
 .gg41-track>span:not(.gg42-slide-arrows){font-size:11px;text-transform:uppercase;letter-spacing:.055em;padding-left:65px}
 .gg42-slide-arrows{position:absolute;left:53px;color:#15803d;font-size:23px!important;letter-spacing:-.18em;padding:0!important;pointer-events:none}
 .gg41-slider::-webkit-slider-thumb{background-image:radial-gradient(circle at 35% 25%,#fff8,transparent 60%),radial-gradient(circle,#9da9b955 0 1px,transparent 1.5px),radial-gradient(circle at 30% 25%,white,#cbd5db);background-size:100% 100%,6px 6px,100% 100%;border-color:white}
-html body[data-gg41] #nativeContent #nativeHomeScreen .gg23-tabs{margin-top:10px!important}
+html body[data-gg41] #nativeContent #nativeHomeScreen .gg23-tabs:not([hidden]){margin-top:10px!important}
 html body[data-gg41] #nativeContent #nativeShopScreen .gg42-shop-mast{padding:8px 0 12px;color:#0b1221}
 html body[data-gg41] #nativeContent #nativeShopScreen .gg42-shop-mast p{font-size:10px!important;letter-spacing:.15em!important;text-transform:uppercase;color:#15803d!important}
 html body[data-gg41] #nativeContent #nativeShopScreen .gg42-shop-mast h2{font-size:clamp(34px,11vw,52px)!important;line-height:.96!important;margin:8px 0!important;color:#0b1221!important}
@@ -965,7 +965,7 @@ html body[data-gg41][data-gg4] #nativeContent .gg-photo-turf .gg43-tee-mark[hidd
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-track{margin:-48px 8% 8px!important;height:44px!important;min-height:44px!important;border-radius:26px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-track .gg42-slide-arrows{display:none!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-track>span:not(.gg42-slide-arrows){font:700 clamp(9px,2.7vw,12px)/1.2 'JetBrains Mono',monospace!important;padding:0 8px 0 44px!important;letter-spacing:.04em!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg23-tabs{margin-block:8px!important;min-height:44px!important}
+html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .gg23-tabs:not([hidden]){margin-block:8px!important;min-height:44px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay .gg413-featured-round:not([hidden]){margin-block:10px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay .gg413-featured-round .home-club-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:4px 8px!important;min-height:0!important;height:auto!important;padding:10px 12px!important;border-radius:18px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen #ggHomePlay .home-club-card .gg413-eyebrow{font:700 10px/1.2 'JetBrains Mono',monospace!important;margin:0!important}
@@ -1644,13 +1644,6 @@ html body[data-gg41][data-gg4] #nativeAiCaddieScreen .caddie-panel{min-width:0!i
 html body[data-gg41][data-gg4] #nativeContent .gg-state-bag.gg-has-art-tile{overflow:hidden!important;isolation:isolate}
 html body[data-gg41][data-gg4] #nativeContent .gg-state-bag>.gg-art-tile{position:relative!important;align-self:center!important;height:clamp(64px,21vw,112px)!important;width:100%!important;max-width:100%!important;min-height:0!important;margin:0 auto 4px!important;filter:drop-shadow(0 6px 9px rgba(0,0,0,.25))}
 html body[data-gg41][data-gg4] #nativeContent .gg-state-bag .gg-bag-symbol-v528[hidden]{display:none!important}
-html body[data-gg41][data-gg4] #myDashboardNavigation .gg414-tile.gg-has-art-journey{position:relative!important;isolation:isolate;overflow:hidden!important;min-height:96px!important;aspect-ratio:auto!important;padding-right:clamp(50px,16vw,84px)!important}
-html body[data-gg41][data-gg4] #myDashboardNavigation .gg414-tile>.gg-art-journey{position:absolute!important;right:5px!important;top:8px!important;width:clamp(44px,14vw,76px)!important;height:72px!important;max-height:80%!important;margin:0!important;z-index:0!important}
-html body[data-gg41][data-gg4] #myDashboardNavigation .gg414-tile.gg-has-art-journey .gg-ref-tile{display:none!important}
-html body[data-gg41][data-gg4] .gg-has-art-flight-banner{position:relative!important;isolation:isolate;overflow:hidden!important;padding-right:clamp(92px,30vw,146px)!important;min-height:100px!important}
-html body[data-gg41][data-gg4] .gg-has-art-flight-banner>.gg-art-flight-banner{position:absolute!important;right:8px!important;top:8px!important;width:clamp(80px,26vw,132px)!important;height:calc(100% - 16px)!important;max-height:110px!important;margin:0!important}
-html body[data-gg41][data-gg4] .gg-art-header,html body[data-gg41][data-gg4] .gg-art-flight-header{position:relative!important;width:min(72%,200px)!important;height:142px!important;margin:10px auto 12px!important;filter:drop-shadow(0 7px 12px rgba(11,25,44,.19))}
-html body[data-gg41][data-gg4] .gg18-range>.gg-art-header,html body[data-gg41][data-gg4] .gg24-flight>.gg-art-flight-header{height:104px!important;margin:4px auto 8px!important}
 @media(prefers-reduced-motion:reduce){html body[data-gg41][data-gg4] .gg-art-v529{animation:none!important;transform:none!important}}
 
 /* V5.30 — surface-only finish. Existing dimensions and grid placement are untouched. */
@@ -1662,8 +1655,7 @@ html body[data-gg41][data-gg4] .app #nativeContent :is(.gg-state-bento>button,.g
 html body[data-gg41][data-gg4] .app .tabbar{box-shadow:0 8px 22px rgba(11,25,44,.1),inset 0 1px 0 #fff!important}
 html body[data-gg41][data-gg4] .app .topbar .identity>img.falcon{filter:drop-shadow(0 2px 2px rgba(11,25,44,.16)) drop-shadow(0 5px 7px rgba(11,25,44,.08))!important;animation:gg-v528-falcon-turn 12s linear infinite!important}
 html body[data-gg41][data-gg4] .app #nativeContent .gg-art-v529:not(.gg-art-caddie){filter:drop-shadow(0 3px 2px rgba(11,25,44,.22)) drop-shadow(0 9px 12px rgba(11,25,44,.13))!important}
-html body[data-gg41][data-gg4] .app #nativeContent :is(.gg-art-tile,.gg-art-journey,.gg-art-flight-banner){scale:1.08}
-html body[data-gg41][data-gg4] .app #nativeContent .gg-has-art-journey,html body[data-gg41][data-gg4] .app #nativeContent .gg-has-art-tile,html body[data-gg41][data-gg4] .app #nativeContent .gg-has-art-flight-banner{overflow:visible!important}
+html body[data-gg41][data-gg4] .app #nativeContent :is(.gg-art-tile){scale:1.08}
 html body[data-gg41][data-gg4] .app #nativeContent .gg-compact-retail>img{filter:drop-shadow(0 3px 4px rgba(11,25,44,.12)) drop-shadow(0 10px 14px rgba(11,25,44,.1))!important}
 html body[data-gg41][data-gg4] .app #nativeContent .gg-strike-hero .gg-strike-turf{filter:drop-shadow(0 3px 2px rgba(11,25,44,.18)) drop-shadow(0 9px 8px rgba(11,25,44,.12))!important}
 html body[data-gg41][data-gg4] :is(.gg-state-bento>button,.gg414-tile,.gg415-swatch,.gg-major-row-v528,.gg-compact-register,.gg-compact-portal,.gg-state-round-lead,.gg-compact-host,.gg415-quick-add,.gg-polish-explore,.gg41-segments>button,.gg23-tabs>button,.gg412-key-action,.native-shop-bag-trigger,.native-shop-product,.tabbar button.tab){transition:scale 240ms cubic-bezier(.22,1.4,.36,1)!important}
@@ -1694,21 +1686,9 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg4-play-prefer
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg4-play-preferences .gg325-sunlight *{color:#0B192C!important;-webkit-text-fill-color:#0B192C!important}
 
 /* V5.32: correct actual device regressions without replacing existing actions. */
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button.gg-has-art-journey:has(>.gg-ref-tile):not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(36px,30%)!important;gap:5px!important;align-items:center!important;padding:9px!important;overflow:hidden!important;min-height:96px!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button.gg-has-art-journey:has(>.gg-ref-tile)>.gg-art-journey:not([hidden]){display:block!important;position:static!important;grid-column:2!important;grid-row:1!important;width:100%!important;height:65px!important;max-height:none!important;scale:1!important;margin:0!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button.gg-has-art-journey:has(>.gg-ref-tile)>.gg-ref-tile{display:grid!important;grid-column:1!important;grid-row:1!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button.gg-has-art-journey .gg-ref-tile>svg{display:none!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button.gg-has-art-journey .gg-ref-tile>:is(.gg414-title,small,.gg414-metric){grid-column:1!important;overflow-wrap:anywhere!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight].gg-has-art-flight-banner:not([hidden]){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(70px,28%)!important;grid-template-rows:auto auto auto!important;gap:4px 10px!important;padding:12px!important;height:auto!important;min-height:110px!important;overflow:hidden!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight].gg-has-art-flight-banner>svg{display:none!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight].gg-has-art-flight-banner>.gg414-title{grid-column:1!important;grid-row:1!important;position:static!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight].gg-has-art-flight-banner>small{grid-column:1!important;grid-row:2!important;position:static!important;color:#dbe6f0!important;-webkit-text-fill-color:#dbe6f0!important;opacity:1!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight].gg-has-art-flight-banner>.gg414-metric{grid-column:1!important;grid-row:3!important;position:static!important;justify-self:start!important;max-width:100%!important;white-space:normal!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory>button[data-gg414-tile=flight].gg-has-art-flight-banner>.gg-art-flight-banner:not([hidden]){display:block!important;position:static!important;grid-column:2!important;grid-row:1/4!important;width:100%!important;height:86px!important;max-height:none!important;scale:1!important;margin:0!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen .gg-compact-performance[open]>#myGolfPerformance:not([hidden]){padding:12px!important;box-sizing:border-box!important;min-width:0!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myGolfPerformance :is(.gg21-hero,.gg21-section){padding:10px!important;box-sizing:border-box!important;min-width:0!important;max-width:100%!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen .gg-bag{box-sizing:border-box!important;min-width:0!important;max-width:100%!important;padding:12px!important;border-radius:16px!important}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen .gg-bag>.gg-art-header:not([hidden]){height:clamp(115px,37vw,180px)!important;width:80%!important;margin:0 auto 8px!important}
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen .gg-bag>.gg21-section{padding:10px!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento>button.gg-has-art-tile>.gg-bag-symbol-v528{display:none!important}
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento>button.gg-has-art-tile>.gg-art-tile:not([hidden]){display:block!important;position:absolute!important;inset:0 0 auto!important;width:100%!important;height:76%!important;object-fit:contain!important;scale:1!important;z-index:0!important}
@@ -2068,8 +2048,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento.gg-s
   border-radius: 15px !important;
 }
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg41-bento.gg-state-bento > .gg-play-range-tile {
-  background: linear-gradient(180deg,#0B13201A 18%,#0B1320 100%),
-    url('../assets/3d/practice-launch-monitor.png') 84% 22% / 58% auto no-repeat #122638 !important;
+  background: linear-gradient(145deg, #163a3d, #0b192c) !important;
 }
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento > button > small {
   font-size: 11px !important;
@@ -2165,20 +2144,9 @@ html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboa
   min-height: 72px !important;
   padding: 8px !important;
 }
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button.gg-has-art-journey:has(> .gg-ref-tile):not([hidden]) {
-  min-height: 72px !important;
-}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button.gg-has-art-journey:has(> .gg-ref-tile) > .gg-art-journey:not([hidden]) {
-  height: 46px !important;
-}
 
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen #ggScheduleHub .gg415-schedule-actions > .gg-compact-host svg {
   color: #fff !important;
-}
-html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button.gg-has-art-journey:has(> .gg-ref-tile):not([hidden]) {
-  grid-template-columns: minmax(0, 1fr) minmax(28px, 24%) !important;
-  grid-template-rows: auto !important;
-  align-content: center !important;
 }
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory .gg-ref-tile > small {
   overflow-wrap: break-word !important;

@@ -833,12 +833,13 @@ html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboa
   overflow-wrap: normal !important;
 }
 html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button[data-gg414-tile="flight"] > .gg-ref-tile > .gg414-metric {
+  align-self: flex-start;
   inline-size: auto !important;
   margin-block-start: 3px !important;
-  padding: 5px 9px !important;
-  background: #15803d !important;
-  color: #F8FAFC !important;
-  -webkit-text-fill-color: #F8FAFC !important;
+  padding: 0 !important;
+  background: transparent !important;
+  color: #f5df9b !important;
+  -webkit-text-fill-color: #f5df9b !important;
 }
 
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav .gg-state-bento > button.gg-play-tool {

@@ -79,6 +79,9 @@
           billing.renewal_amount_cents === 100000)
       );
 
+    const profileNote = $("nativeMyGallaspyScreen")?.querySelector(".my-identity-note");
+    if (profileNote) profileNote.hidden = verified;
+
     const collectionMember = verified && (isFounder || membershipType === "FALCON SOCIETY");
     for (const field of [recurringDues, periodEnd, renewal]) {
       if (field?.parentElement) field.parentElement.hidden = !validBilling || collectionMember;

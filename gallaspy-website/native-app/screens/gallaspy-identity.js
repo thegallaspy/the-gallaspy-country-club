@@ -6,7 +6,6 @@
   const identity=document.getElementById('myPlayerIdentity');
   const nav=document.getElementById('myDashboardNavigation');
   const heading=screen.querySelector('.my-heading');
-  const intro=document.getElementById('myClubhouseIntro');
   const performance=document.getElementById('myGolfPerformance');
   heading.querySelector('.intro-label').textContent='THE GALLASPY / PLAYER HQ';
   heading.querySelector('h2').textContent='My Gallaspy';
@@ -20,7 +19,6 @@
     const subtitle=performance.querySelector('.my-empty');
     if(subtitle)subtitle.textContent='Personal scorecards on this device. Separate from official handicap and verified club records.';
   }
-  if(intro){intro.querySelector('p').textContent='YOUR PLAYER HQ';intro.querySelector('h3').textContent='Explore your journey';}
   const rewards=screen.querySelector('.ng3-profile-rewards');
   if(rewards){
     const note=rewards.querySelector('p');
