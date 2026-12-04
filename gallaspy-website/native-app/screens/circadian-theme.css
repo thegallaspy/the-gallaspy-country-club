@@ -642,8 +642,8 @@ html body[data-gg41][data-gg4] #nativeContent :is(
   #nativeMyGallaspyScreen .my-heading h2, #nativeMyGallaspyScreen #myIdentityName,
   #nativeMyGallaspyScreen #myClubhouseIntro h3, #nativeCommunityScreen .community-feed-heading
 ) {
-  font-family: var(--gg-editorial) !important;
-  font-weight: 700 !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 800 !important;
   letter-spacing: -.025em !important;
   line-height: 1.12 !important;
   text-transform: none !important;
@@ -653,8 +653,8 @@ html body[data-gg41][data-gg4] .app #nativeContent :is(
   #nativeHomeScreen .gg42-welcome, #ggScheduleHub .gg-schedule-heading,
   #nativeShopScreen .native-shop-heading-row, #nativeMyGallaspyScreen .my-heading
 ) {
-  background: linear-gradient(100deg, color-mix(in srgb, var(--circadian-surface) 80%, transparent), transparent 90%) !important;
-  border-block-end: 1px solid var(--gg-hairline);
+  background: transparent !important;
+  border-block-end: 0;
 }
 
 html body[data-gg41][data-gg4] .app #nativeContent :is(
