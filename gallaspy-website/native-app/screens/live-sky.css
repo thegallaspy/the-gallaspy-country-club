@@ -229,3 +229,11 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .
 @media (prefers-reduced-motion: reduce) {
   .live-sky-scene * { translate: none !important; }
 }
+.live-sky-drawer .live-sky-nearby-status { margin-block: 5px 0; }
+.live-sky-nearby-status:empty, .live-sky-map-credit[hidden] { display: none; }
+.live-sky-map-credit {
+  display: inline-block;
+  margin-block: 2px 8px;
+  color: var(--circadian-accent);
+  font-size: 11px;
+}

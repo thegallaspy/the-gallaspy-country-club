@@ -118,6 +118,54 @@
       window.dispatchEvent(new Event("gallaspy:live-weather-changed"));
       void refresh();
     });
+    const nearbyCourses = new Map();
+    const nearbyButton = make("button", "live-sky-retry", "Find nearby courses");
+    nearbyButton.type = "button";
+    const nearbyStatus = make("p", "live-sky-location live-sky-nearby-status");
+    nearbyStatus.setAttribute("role", "status");
+    const attribution = make("a", "live-sky-map-credit", "© OpenStreetMap contributors");
+    attribution.href = "https://www.openstreetmap.org/copyright";
+    attribution.target = "_blank";
+    attribution.rel = "noopener noreferrer";
+    attribution.hidden = true;
+    nearbyButton.addEventListener("click", async () => {
+      nearbyButton.disabled = true;
+      nearbyStatus.textContent = "Finding nearby courses…";
+      try {
+        const point = await (deviceLocation ??= locate());
+        if (point === ATLANTA) {
+          deviceLocation = undefined;
+          nearbyStatus.textContent = "Allow location access to find nearby courses, or choose an Atlanta preset.";
+          return;
+        }
+        const found = await window.gallaspyNearbyCourses.fetchNearby(point);
+        if (!found.length) {
+          nearbyStatus.textContent = "No mapped courses found within about 25 miles.";
+          return;
+        }
+        course.select.querySelector("optgroup")?.remove();
+        const group = document.createElement("optgroup");
+        group.label = "Nearby courses";
+        nearbyCourses.clear();
+        for (const result of found) {
+          nearbyCourses.set(result.id, { ...result, label: result.name });
+          const access = result.publicAccess ? "" : " · access unverified";
+          group.append(new Option(`${result.name} · ${result.distanceMiles.toFixed(1)} mi${access}`, result.id));
+        }
+        course.select.append(group);
+        if (nearbyCourses.has(source)) course.select.value = source;
+        else if (source.startsWith("osm-")) {
+          course.select.value = "current";
+          course.select.dispatchEvent(new Event("change"));
+        }
+        nearbyStatus.textContent = "Choose a nearby course above. Distances are straight-line estimates.";
+        attribution.hidden = false;
+      } catch {
+        nearbyStatus.textContent = "Couldn’t load nearby courses. Try again or choose a preset.";
+      } finally {
+        nearbyButton.disabled = false;
+      }
+    });
     const hourly = make("ul", "live-sky-hourly");
     hourly.setAttribute("aria-label", "Next six hours");
     const advice = make("p", "live-sky-advice");
@@ -160,7 +208,7 @@
       motion.setAttribute("aria-pressed", String(tiltEnabled));
     });
     motion.setAttribute("aria-pressed", "false");
-    drawer.append(course.label, location, hourly, advice, retry, motion);
+    drawer.append(course.label, nearbyButton, nearbyStatus, attribution, location, hourly, advice, retry, motion);
     disclosure.append(trigger, drawer);
     heading.replaceChildren(disclosure);
     heading.classList.add("live-sky-heading");
@@ -228,7 +276,7 @@
       lastAttempt = Date.now();
       render();
       try {
-        const preset = courses[selected];
+        const preset = courses[selected] || nearbyCourses.get(selected);
         const coordinates = preset || await (deviceLocation ??= locate());
         if (controller.signal.aborted) return;
         const url = new URL("https://api.open-meteo.com/v1/forecast");
