@@ -855,3 +855,66 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-dashboard-
 html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-dashboard-nav > :is(.gg41-conditions, .gg4-play-preferences)[hidden] {
   display: none !important;
 }
+
+/* Settings contains separately rendered avatar, account and sky controls. */
+:root[data-circadian="night"] {
+  --gg-settings-heading: #F8FAFC;
+  --gg-settings-copy: #CBD5E1;
+  --gg-settings-label: #94A3B8;
+}
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel,
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel .gg339-account-resources {
+  background: var(--circadian-surface) !important;
+  border-color: var(--circadian-border) !important;
+  color: var(--gg-settings-copy) !important;
+}
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel :is(h3, h4) {
+  color: var(--gg-settings-heading) !important;
+  -webkit-text-fill-color: var(--gg-settings-heading) !important;
+}
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel :is(p, .live-sky-field) {
+  color: var(--gg-settings-copy) !important;
+  -webkit-text-fill-color: var(--gg-settings-copy) !important;
+}
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel :is(p.intro-label, label[for="myPlayerName"]) {
+  color: var(--gg-settings-label) !important;
+  -webkit-text-fill-color: var(--gg-settings-label) !important;
+}
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel :is(input, select) {
+  background: var(--circadian-canvas) !important;
+  border-color: var(--circadian-border) !important;
+  color: var(--gg-settings-heading) !important;
+  -webkit-text-fill-color: var(--gg-settings-heading) !important;
+  color-scheme: dark;
+}
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel input::placeholder {
+  color: var(--gg-settings-label) !important;
+  -webkit-text-fill-color: var(--gg-settings-label) !important;
+  opacity: 1;
+}
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel :is(#myCloseSettings, .gg339-account-resources button, .gallaspy-avatar-remove) {
+  background: var(--circadian-canvas) !important;
+  border-color: var(--circadian-border) !important;
+  color: var(--gg-settings-heading) !important;
+  -webkit-text-fill-color: var(--gg-settings-heading) !important;
+}
+
+/* The shell is the scroll container for all four views. Live rounds retain their larger inset. */
+html body[data-gg41][data-gg4]:not(.gg54-active, .gg-has-live-round) .app #nativeContent:has(
+  #nativeHomeScreen:not([hidden]), #nativePlayScreen:not([hidden]),
+  #nativeMyGallaspyScreen:not([hidden]) #mySettingsPanel:not([hidden])
+) {
+  --gg-shell-gutter: 140px;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #mySettingsPanel {
+  scroll-margin-block-start: 12px;
+}
+html body[data-gg41][data-gg4] #nativeContent #nativeMyGallaspyScreen #myDashboardNavigation.gg414-bento-directory > button[data-gg414-tile="points"] > .gg-ref-tile > .gg414-metric {
+  overflow: visible !important;
+  white-space: normal !important;
+  text-overflow: clip !important;
+}
+html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #nativeHomeScreen .home-community-section .gg-rich-post .gg-preview-author-copy > strong {
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}
