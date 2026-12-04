@@ -392,10 +392,9 @@ function init(){
    arrow.setAttribute('aria-hidden','true');
    tile.append(arrow);
   }
-  const utilities=el('details','gg-play-utilities');
-  utilities.append(el('summary','','Conditions & display'),strip);
-  if(prefs)utilities.append(prefs);
-  nav.append(utilities);
+  // Live Sky owns the dashboard weather summary. The scorecard retains its Sunlight Mode control.
+  strip.hidden=true;
+  if(prefs)prefs.hidden=true;
  }
  if(hub){
   const daily=q('.gg-schedule-list',hub), next=q('.gg319-next',hub), heading=q('.gg-schedule-heading',hub), upcoming=q('.gg-schedule-upcoming',hub);
@@ -452,8 +451,7 @@ function init(){
   const shortcuts=el('div','gg414-play-shortcuts');shortcuts.setAttribute('role','group');shortcuts.setAttribute('aria-label','Golf tools');
   const rules=q('[data-play-target="playGolfRules"]',nav);
   if(rules)shortcuts.append(rules);
-  const utilities=q('.gg-play-utilities',nav);
-  if(utilities)utilities.before(shortcuts);else nav.append(shortcuts);
+  nav.append(shortcuts);
   for(const b of nav.querySelectorAll(':scope > button'))if((/^(Host (your own |a )?round|Find a round|Gallaspy rounds|My rounds|Calendar|Championship I|The Gallaspy Cup|My progress)$/i.test((q('span:not(.ng4-icon)',b)?.textContent||[...b.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('')).trim())||['playFoursomes','playClubRounds','playGolfCalendar','playProgressSection'].includes(b.dataset.playTarget)))b.classList.add('gg414-retired');
  }
  // Keep native form controls and existing click listeners; group fields for compact mobile entry.
@@ -494,8 +492,9 @@ function init(){
  if(directory&&intro){
   directory.classList.add('gg414-bento-directory');
   const originalBack=q('[data-my-view="overview"]',directory);
+  if(originalBack)originalBack.classList.add('gg-journey-original-back');
   const back=button('gg414-back','← Back to profile',()=>originalBack?.click());back.setAttribute('aria-label','Back to profile');intro.prepend(back);
-  const syncBack=()=>{const visible=!!originalBack&&!originalBack.hidden&&directory.classList.contains('my-v3-detail-open');back.hidden=!visible;intro.classList.toggle('gg-journey-back-visible',visible);if(originalBack)originalBack.classList.toggle('gg-journey-original-back',visible);};
+  const syncBack=()=>{const visible=!!originalBack&&directory.classList.contains('my-v3-detail-open');back.hidden=!visible;intro.classList.toggle('gg-journey-back-visible',visible);};
   new MutationObserver(syncBack).observe(directory,{attributes:true,attributeFilter:['class','hidden']});if(originalBack)new MutationObserver(syncBack).observe(originalBack,{attributes:true,attributeFilter:['hidden']});syncBack();
   const labels={golf:['My Golf','Scorecards & history'],passport:['Golf Passport','Courses & milestones'],bag:['My Bag','Club intelligence'],practice:['Practice','Range sessions'],points:['Club Points','Rewards & activity'],membership:['Membership','Club privileges'],flight:['Flight Log','Your year in golf']};
   const order=['flight','golf','passport','bag','practice','points','membership'];
@@ -542,13 +541,9 @@ function init(){
    if(!title||!metric||!description)continue;
    const copy=el('span','gg-ref-tile');
    copy.append(title,description);
-   if(tile.dataset.gg414Tile!=='flight')copy.append(metric);
+   copy.append(metric);
    for(const child of tile.children)child.classList.add('gg-ref-legacy');
    tile.append(copy);
-   if(tile.dataset.gg414Tile==='flight'){
-    metric.classList.remove('gg-ref-legacy');
-    tile.append(metric);
-   }
   }
  }
  // V5.22: retain performance modules in their original node, below the primary navigation.

@@ -246,3 +246,11 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .live-sky-hero .
   color: var(--circadian-accent);
   font-size: 11px;
 }
+
+html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .play-heading.live-sky-heading .live-sky-hero :is(.live-sky-pill, .live-sky-pill > span, .live-sky-expand) {
+  color: var(--sky-ink) !important;
+  -webkit-text-fill-color: var(--sky-ink) !important;
+}
+.live-sky-hero:is([data-sky="rain"], [data-sky="clear-night"]) {
+  --sky-ink: #F8FAFC;
+}

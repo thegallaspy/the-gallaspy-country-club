@@ -24,7 +24,7 @@
   scheduleTab.addEventListener('click',event=>choose('schedule',event),true);playTab.addEventListener('click',event=>choose('play',event),true);
   back.addEventListener('click',()=>sync());
   const observer=new MutationObserver(sync);for(const el of [play,nav,...coordination])observer.observe(el,{attributes:true,attributeFilter:['hidden']});
-  heading.querySelector('h2').textContent='PLAY';heading.querySelector('.intro-label').textContent='THE GALLASPY / PERFORMANCE';heading.querySelector('p:last-child').textContent='Tools for your game, from the first tee to the final score.';
+  heading.querySelector('h2').textContent='Play';heading.querySelector('.intro-label').textContent='THE GALLASPY / PERFORMANCE';heading.querySelector('p:last-child').textContent='Tools for your game, from the first tee to the final score.';
   const score=nav.querySelector('[data-play-target="playScorecardLaunch"]');if(score){score.querySelector('span:not(.ng4-icon)').textContent='Start or continue round';score.querySelector('small').textContent='Open your personal scorecard';nav.prepend(score);}
   sync();
 })();

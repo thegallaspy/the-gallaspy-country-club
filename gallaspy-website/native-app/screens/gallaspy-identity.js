@@ -9,7 +9,7 @@
   const intro=document.getElementById('myClubhouseIntro');
   const performance=document.getElementById('myGolfPerformance');
   heading.querySelector('.intro-label').textContent='THE GALLASPY / PLAYER HQ';
-  heading.querySelector('h2').textContent='MY GALLASPY.';
+  heading.querySelector('h2').textContent='My Gallaspy';
   heading.querySelector('p:last-child').textContent='Your identity. Your game. Your legacy.';
   if(identity){
     const mark=document.createElement('img');mark.className='gd-identity-mark';mark.src='./assets/gallaspy-events/falcon-G.png';mark.alt='';identity.append(mark);
