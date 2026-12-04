@@ -254,8 +254,10 @@
       const golden = daylight && live &&
         (snapshot.condition === "clear-day" || snapshot.condition === "clear-night") &&
         snapshot.solarTransitions.some(event => Math.abs(event.time - now) <= 45 * 60);
-      const daytimeScene = snapshot?.condition === "clear-night" ? "clear-day" : snapshot?.condition || "cloudy";
+      const daytimeScene = live?.condition === "clear-night" ? "clear-day" : live?.condition || "cloudy";
       trigger.dataset.sky = preview?.[0] || (daylight ? golden ? "golden-hour" : daytimeScene : live?.condition === "rain" ? "rain" : live?.condition === "cloudy" || !live ? "cloudy-night" : "clear-night");
+      document.documentElement.dataset.golfWeather = trigger.dataset.sky;
+      document.documentElement.dataset.golfStorm = String(!preview && live?.label === "Thunderstorms");
       icon.textContent = preview?.[2] || (live?.condition === "rain" || live?.condition === "cloudy" ? live.icon : daylight ? live?.icon === "☾" ? "☀" : live?.icon || "☁" : live ? "☾" : "☁");
       const wind = Math.max(0, Math.min(45, preview?.[3] ?? snapshot?.windMph ?? 0));
       scene.style.setProperty("--cloud-speed", `${36 - wind * 0.62}s`);
@@ -373,7 +375,7 @@
 
     function refreshIfVisible() {
       if (document.hidden) return;
-      if (!loading && ((!play.hidden && !heading.hidden) || lastAttempt) &&
+      if (!loading && 
           Date.now() - lastAttempt >= REFRESH_MS) refresh();
       else if (!play.hidden && !heading.hidden) render();
     }
