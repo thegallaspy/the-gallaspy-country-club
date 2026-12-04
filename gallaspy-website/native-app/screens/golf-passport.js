@@ -131,7 +131,9 @@
 
       const stamp = document.createElement("div");
       stamp.className = "passport-stamp";
-      stamp.textContent = "PLAYED";
+      stamp.innerHTML = `<svg viewBox="0 0 28 20" aria-hidden="true" focusable="false">
+        <path fill="currentColor" d="M3 13c3-2 6-2 9-1V1l10 4-8 4v4c7 1 11 4 10 5-1 2-7 2-13 1C5 19 1 17 1 15c0-1 1-2 2-2Z"/>
+      </svg><span>Played</span>`;
       stamp.setAttribute("aria-label", "Course played");
 
       item.append(details, stamp);

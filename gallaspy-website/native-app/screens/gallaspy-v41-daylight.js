@@ -374,10 +374,7 @@ function init(){
     window.addEventListener('gallaspy:auth-changed',()=>{recommendation.textContent='Get a recommendation';});
    }if(kind==='arc'){
     b.classList.add('gg415-tracer');
-    const flight=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    flight.setAttribute('viewBox','0 0 200 96');flight.setAttribute('aria-hidden','true');flight.classList.add('gg415-tracer-arc');
-    const path=document.createElementNS(flight.namespaceURI,'path');path.setAttribute('d','M12 80 Q72 -37 185 64');path.setAttribute('pathLength','1');
-    flight.append(path);b.prepend(flight);
+    q('.ng4-icon',b)?.remove();
     b.append(el('small','gg43-preview-label','Illustrative flight path'));
    }grid.append(b);}
   const range=q('.gg18-launch',nav);
@@ -389,6 +386,10 @@ function init(){
    grid.append(range);
   }
   for(const tile of grid.children){
+   tile.classList.add('gg-play-tool');
+   const title=q(':scope > strong, :scope > span:not(.ng4-icon)',tile);
+   const name=tile===gps?'Live GPS':tile===caddie?'AI Caddie':tile===tracer?'Shot Tracer':'Range Mode';
+   if(title){title.classList.add('gg-play-tool-title');title.textContent=name;}
    const arrow=el('span','gg-polish-tile-arrow','↗');
    arrow.setAttribute('aria-hidden','true');
    tile.append(arrow);

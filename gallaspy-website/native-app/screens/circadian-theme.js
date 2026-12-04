@@ -105,10 +105,10 @@
   }
 
   function start() {
-    const hero = document.querySelector("#nativeHomeScreen .gg4-editorial-hero");
+    const roundLead = document.querySelector("#nativePlayScreen .gg-state-round-lead");
     const toolbar = document.querySelector("#playScorecard .gg-round-toolbar");
     const badges = [
-      makeBadge(hero),
+      makeBadge(roundLead?.parentElement, roundLead?.nextElementSibling),
       makeBadge(toolbar, toolbar?.lastElementChild),
     ].filter(Boolean);
     const heading = document.querySelector("#nativeMyGallaspyScreen .my-heading");
@@ -162,7 +162,7 @@
         view.badge.title = [weather?.label, period?.conditions].filter(Boolean).join(" · ");
         const weatherText = conditions(period);
         view.current.textContent = weatherText
-          ? [view === badges[0] ? weather?.label : null, weatherText].filter(Boolean).join(" · ")
+          ? [view.badge.parentElement === roundLead?.parentElement ? weather?.label : null, weatherText].filter(Boolean).join(" · ")
           : "Weather unavailable";
         view.morning.hidden = !next;
         if (next) {
