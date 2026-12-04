@@ -199,7 +199,7 @@ public class GallaspyPaymentPlugin: CAPPlugin, CAPBridgedPlugin,
 final class GallaspyAppearancePlugin: CAPPlugin, CAPBridgedPlugin {
     let identifier = "GallaspyAppearancePlugin"
     let jsName = "GallaspyAppearance"
-    let pluginMethods = [CAPPluginMethod(name: "setTheme", returnType: CAPPluginReturnPromise)]
+    let pluginMethods: [CAPPluginMethod] = [CAPPluginMethod(name: "setTheme", returnType: CAPPluginReturnPromise)]
 
     @objc func setTheme(_ call: CAPPluginCall) {
         guard let theme = call.getString("theme"), theme == "day" || theme == "night" else {
