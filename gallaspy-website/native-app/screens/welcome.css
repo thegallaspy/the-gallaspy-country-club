@@ -189,8 +189,56 @@
 }
 
 .gallaspy-welcome-title span {
+  color: var(--gg-alabaster, #f8f9fa) !important;
+  -webkit-text-fill-color: var(--gg-alabaster, #f8f9fa) !important;
   display: block;
   width: 100%;
   white-space: nowrap;
   text-align: center;
+}
+
+/* The same three-color lockup is shared by launch and selected editorial surfaces. */
+.gg-pillar-lockup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .3em .48em;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  margin: 8px 0;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: var(--gg-navy, #0b1320);
+  font: 800 clamp(.72rem, 3vw, .94rem)/1.2 var(--gg-ui-font, system-ui);
+  letter-spacing: .07em;
+  white-space: normal;
+}
+
+.gg-pillar-lockup .gg-pillar-play { color: #fff !important; -webkit-text-fill-color: #fff !important; }
+.gg-pillar-lockup .gg-pillar-compete { color: #6ed18d !important; -webkit-text-fill-color: #6ed18d !important; }
+.gg-pillar-lockup .gg-pillar-gather { color: #ff8286 !important; -webkit-text-fill-color: #ff8286 !important; }
+
+.gallaspy-welcome .gg-pillar-lockup {
+  justify-content: center;
+  margin: 12px auto 0;
+  background: transparent;
+  font-size: clamp(.95rem, 4.6vw, 1.5rem);
+}
+
+.gallaspy-welcome .gallaspy-welcome-logo { margin: 20px 0 0; }
+.gallaspy-welcome .gallaspy-welcome-actions { margin-top: 24px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .gg-pillar-reveal .gg-pillar-lockup > span,
+  .gg-pillar-reveal .gallaspy-welcome-logo {
+    animation: gg-pillar-arrive 220ms ease-out backwards;
+  }
+  .gg-pillar-reveal .gg-pillar-compete { animation-delay: 120ms !important; }
+  .gg-pillar-reveal .gg-pillar-gather { animation-delay: 240ms !important; }
+  .gg-pillar-reveal .gallaspy-welcome-logo { animation-delay: 360ms; }
+}
+
+@keyframes gg-pillar-arrive {
+  from { opacity: .25; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
 }

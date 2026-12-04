@@ -1053,3 +1053,21 @@ html[data-circadian] body[data-gg41][data-gg4] #nativeContent :is(.gg23-tabs,.gg
   outline: 2px solid var(--circadian-accent);
   outline-offset: 2px;
 }
+
+#myMembershipSection .gg-membership-pillars {
+  display: grid;
+  gap: var(--gg-ui-space);
+  margin: var(--gg-ui-section-space) 0;
+}
+#myMembershipSection .gg-membership-pillars > div {
+  padding-block-start: 8px;
+  border-block-start: 1px solid var(--circadian-border);
+}
+#myMembershipSection .gg-membership-pillars dt {
+  color: var(--circadian-ink);
+  font-weight: 800;
+}
+#myMembershipSection .gg-membership-pillars dd {
+  margin: 4px 0 0;
+  color: var(--circadian-muted);
+}

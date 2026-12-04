@@ -1,10 +1,6 @@
 (() => {
   'use strict';
   if(document.body.dataset.ggPolished)return;document.body.dataset.ggPolished='true';
-  for(const selector of ['.gallaspy-welcome-tagline','.gallaspy-auth-tagline']){
-    const el=document.querySelector(selector);if(!el)continue;el.classList.add('gg-auth-lockup');el.replaceChildren();
-    for(const [label,cls] of [['PLAY.','gg-play'],['COMPETE.','gg-compete'],['GATHER.','gg-gather']]){const span=document.createElement('span');span.className=cls;span.textContent=label;el.append(span);}
-  }
   const create=document.getElementById('gallaspyWelcomeCreate');if(create)create.textContent='CREATE AN ACCOUNT';
   const auth=document.querySelector('#gallaspyAuthScreen .my-auth-panel');const copy=auth?.querySelector('p:not(.intro-label)');if(copy&&copy.textContent.includes('Accounts are available at no cost'))copy.textContent='Use your email to access My Gallaspy.';
   const nav=document.querySelector('.tabbar');if(nav)nav.setAttribute('aria-label','Main navigation');

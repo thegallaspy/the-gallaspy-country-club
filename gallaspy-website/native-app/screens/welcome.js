@@ -8,14 +8,20 @@
   if (!welcome || !signInButton || !createButton) return;
 
   const app = document.querySelector(".app");
+  let introduced = false;
 
   function showWelcome() {
     if (authScreen) authScreen.hidden = true;
     if (app) app.hidden = true;
     welcome.hidden = false;
+    if (!introduced) {
+      introduced = true;
+      welcome.classList.add("gg-pillar-reveal");
+    }
   }
 
   function hideWelcome() {
+    welcome.classList.remove("gg-pillar-reveal");
     welcome.hidden = true;
   }
 

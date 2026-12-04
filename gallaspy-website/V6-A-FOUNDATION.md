@@ -63,3 +63,17 @@ No concept imagery or invented live data is introduced. Auth, Supabase endpoints
 - Chromium fixtures at 320, 390 and 768px covered navigation, club and member views, Play tee-off keyboard entry, My Golf and My Bag isolation, active-round recovery, theme-specific Settings and the mocked secure checkout handoff.
 - Checked that Play and Settings have matte scrolling surfaces and that both the dock and saved-round resume row stay outside the scroll viewport. The exercised local asset requests returned without asset 404s.
 - Physical iPhone safe areas, keyboard and outdoor contrast, VoiceOver, GPS, protected services and performance remain unverified. No signing workaround was applied to this checkout.
+
+## Brand philosophy
+
+Urban Heritage governs the visual direction. The established philosophy remains **Play. Compete. Gather.** White, green and red stay in that order, with lighter green and red on the midnight lockup for legibility.
+
+| Pillar | Purpose | Existing destinations |
+| --- | --- | --- |
+| Play | Experience the game | Scorecard, Live GPS, AI Caddie, Shot Tracer, Range Mode, Rules, My Golf and Practice |
+| Compete | Challenge your potential | Club rounds, Club Majors, personal records, Golf Passport milestones and annual Flight Log |
+| Gather | Find your community | Clubhouse, golfer discovery, shared rounds, invitations, club events, collections and membership |
+
+The welcome screen has a one-time sequential reveal of the three words and the official Falcon. Auth actions work throughout the reveal. Reduced-motion settings show the complete composition immediately. Returning to welcome does not replay the reveal. The same static lockup carries the philosophy into Clubhouse, event campaigns, the Pro Shop collection landing, Membership and onboarding. It introduces no routes or permissions.
+
+Brand follow-up files are `native-app/index.html`, `native-app/screens/gallaspy-pillars.js`, `welcome.js`, `welcome.css`, `circadian-theme.css` and `gallaspy-v2-polish.js` / `gallaspy-v2-polish.css`.

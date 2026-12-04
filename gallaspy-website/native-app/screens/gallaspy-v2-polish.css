@@ -1,7 +1,5 @@
 /* V2.12 — remaining utility views, entrance screens and safe-area consistency. */
 #gallaspyWelcome,#gallaspyAuthScreen{background:var(--gg-midnight)!important;font-family:var(--gg-font)!important;color:var(--gg-white)!important}
-.gg-auth-lockup{display:flex!important;flex-wrap:wrap;justify-content:center;gap:8px;letter-spacing:.04em;font-weight:900}
-.gg-auth-lockup .gg-play{color:var(--gg-white)!important}.gg-auth-lockup .gg-compete{color:var(--gg-forest)!important;background:var(--gg-white);padding:0 4px}.gg-auth-lockup .gg-gather{color:var(--gg-red)!important}
 #gallaspyWelcome .gallaspy-welcome-button:not(.secondary),#gallaspyAuthScreen .my-auth-panel :is(#myAuthSubmit,#myAuthVerifySubmit):not(:disabled){background:var(--gg-forest)!important;color:var(--gg-white)!important;border-radius:6px!important;min-height:48px}
 #gallaspyWelcome .gallaspy-welcome-button.secondary{background:var(--gg-white)!important;color:var(--gg-navy)!important;border-radius:6px!important;min-height:48px}
 #gallaspyAuthScreen .my-auth-panel{background:var(--gg-white)!important;color:var(--gg-navy)!important;border:1px solid var(--gg-line)!important;border-radius:10px!important;padding:20px!important;box-shadow:none!important}
