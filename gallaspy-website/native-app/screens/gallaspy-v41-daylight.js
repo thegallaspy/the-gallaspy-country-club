@@ -561,7 +561,11 @@ function init(){
    if(!name)continue;
    const old=q('.gg-collection-copy',b);
    if(old)old.hidden=true;
-   b.append(el('span','gg-studio-caption-v528',name+' →'));
+   const caption=el('span','gg-studio-caption-v528',name);
+   const arrow=el('span','gg-shop-tile-arrow','↗');
+   arrow.setAttribute('aria-hidden','true');
+   caption.append(arrow);
+   b.append(caption);
    b.setAttribute('aria-label','Shop '+name);
   }
  }
@@ -581,9 +585,6 @@ function init(){
   for(const key of keys)if(!key.hidden)tilt(key,(event.beta-45)/8,event.gamma/8);
  },{passive:true});
  for(const key of keys){
-  if(key.matches('.gg331-society-access')){
-   const lock=el('span','gg415-lock-dials','••••');lock.setAttribute('aria-hidden','true');key.prepend(lock);
-  }
   key.classList.add('gg41-keycard');const action=q('[data-shop-exclusive]',key);if(action)action.classList.add('gg412-key-action');key.addEventListener('click',e=>{if(e.target.closest('button,a,input,select,textarea'))return;const action=q('[data-shop-exclusive]',key);if(action&&!action.disabled)action.click();});
   key.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&e.buttons===0)return;const r=key.getBoundingClientRect();if(r.width&&r.height)tilt(key,((e.clientY-r.top)/r.height-.5)*-12,((e.clientX-r.left)/r.width-.5)*12);});
   for(const type of ['pointerleave','pointerup','pointercancel','focusout'])key.addEventListener(type,()=>reset(key));

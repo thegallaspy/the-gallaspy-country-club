@@ -2291,3 +2291,93 @@ html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen .gg413-lockers {
 html body[data-gg41][data-gg4] #nativeContent #nativeShopScreen:has(#nativeShopLanding[hidden]) .gg413-lockers {
   display: none !important;
 }
+
+/* Pro Shop storefront and catalog share the same merchandise and control surfaces. */
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen {
+  --shop-studio: radial-gradient(ellipse at 49% 24%, #f6f5ef, #c9d4d8 94%);
+  --shop-panel: var(--circadian-surface, #fff);
+  --shop-ink: var(--circadian-ink, #0b192c);
+  --shop-border: var(--circadian-border, #d0dae1);
+  --shop-muted: var(--circadian-muted, #526174);
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories > button {
+  display: grid !important;
+  grid-template-rows: auto minmax(44px, auto);
+  padding: 0 !important;
+  aspect-ratio: auto !important;
+  border: 1px solid var(--shop-border) !important;
+  background: var(--shop-studio) !important;
+  box-shadow: 0 4px 12px #0b192c12 !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories > button img.ng2-category-image {
+  position: static !important;
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1.04;
+  object-fit: cover !important;
+  object-position: center 38%;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories > button > .gg-studio-caption-v528 {
+  position: static !important;
+  height: auto !important;
+  min-height: 44px;
+  justify-content: space-between !important;
+  gap: 4px;
+  padding-inline: clamp(6px, 2vw, 12px);
+  background: var(--shop-panel) !important;
+  color: var(--shop-ink) !important;
+  -webkit-text-fill-color: var(--shop-ink) !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen #nativeShopLanding .shop-landing-categories .gg-shop-tile-arrow {
+  color: var(--circadian-accent, #185a37) !important;
+  -webkit-text-fill-color: var(--circadian-accent, #185a37) !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen .gg413-lockers > .gg41-keycard {
+  --shop-locker-bg: linear-gradient(145deg, #1b4c3c, #102c27 85%);
+  padding: 12px !important;
+  gap: 6px !important;
+  border-color: #bba365 !important;
+  background: var(--shop-locker-bg) !important;
+  box-shadow: 0 4px 12px #07122326 !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen .gg413-lockers > .gg331-society-access {
+  --shop-locker-bg: linear-gradient(145deg, #2a3e5b, #15243a 85%);
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen .gg413-lockers > .gg41-keycard::after {
+  background: none !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen .gg413-lockers > .gg41-keycard > .gg412-key-action {
+  color: #f5dc9e !important;
+  -webkit-text-fill-color: #f5dc9e !important;
+  background: #07122345 !important;
+  border: 1px solid #d9bf7c73 !important;
+  border-radius: 9px !important;
+  text-align: center !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen #nativeShopGrid .native-shop-product {
+  background: var(--shop-panel) !important;
+  border-color: var(--shop-border) !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen #nativeShopGrid .native-shop-cutout {
+  background: var(--shop-studio) !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen #nativeShopGrid .native-shop-product-info {
+  background: var(--shop-panel) !important;
+  border-color: var(--shop-border) !important;
+}
+
+html body[data-gg41][data-gg4] .app #nativeContent #nativeShopScreen #nativeShopGrid .native-shop-product-info p {
+  color: var(--shop-muted) !important;
+  -webkit-text-fill-color: var(--shop-muted) !important;
+}
