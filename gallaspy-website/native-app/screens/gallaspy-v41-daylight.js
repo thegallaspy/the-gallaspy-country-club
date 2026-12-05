@@ -434,9 +434,9 @@ function init(){
    heading.after(tabs);if(next){next.classList.remove('gg41-schedule-suppressed');tabs.after(next);}daily.after(majorsTitle,majors);const guidance=q('.gg-schedule-note',hub);if(guidance){const actionRow=q('.gg415-schedule-actions',daily);if(actionRow)actionRow.after(guidance);}
    majors.className='gg-major-directory-v528';
    for(const [view,name,date,status,art] of [
-    ['overview','Championship I','June 21, 2027 · Metro Atlanta','Register','the-gallaspy-championship.png'],
-    ['cup','The Gallaspy Cup','October 23, 2027','Event details','the-gallaspy-cup.png'],
-    ['gala','Night at the Nest','December 11, 2027','Event details','gala-logo-3d.webp']]){
+    ['overview','Championship I','June 21, 2027 · Metro Atlanta','Register','championship-official-transparent.png'],
+    ['cup','The Gallaspy Cup','October 23, 2027','Event details','cup-official-transparent.png'],
+    ['gala','Night at the Nest','December 11, 2027','Event details','gala-official-transparent.png']]){
     const card=button('gg-major-row-v528','',()=>{window.gallaspyScheduleEventReturn=window.openGallaspyClubMajors;openEvent(view);});
     card.dataset.event=view;
     const image=el('img','gg-major-art');
