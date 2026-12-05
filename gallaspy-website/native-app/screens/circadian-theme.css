@@ -1152,3 +1152,16 @@ html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg
 html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-row-v528 .gg-major-art {width:100%!important;height:112px!important;max-height:112px!important;object-fit:contain!important;object-position:center!important;filter:none!important;border-radius:0!important;}
 html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-copy-v528 span {color:var(--circadian-ink)!important;-webkit-text-fill-color:var(--circadian-ink)!important;}
 html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-open-v528 {display:grid!important;place-items:center!important;min-height:44px!important;width:100%!important;background:#185A37!important;color:white!important;-webkit-text-fill-color:white!important;border-radius:12px!important;}
+
+/* Official club news: shared adaptive surfaces, not a separate theme. */
+#clubhouseNews,#myNewsAdmin{color:var(--circadian-ink);background:var(--circadian-surface);border:1px solid var(--circadian-border);border-radius:16px;padding:16px;margin-block:16px;overflow-wrap:anywhere}
+#clubhouseNews h2,#myNewsAdmin h2,#clubhouseNews h3{color:var(--circadian-ink);font-family:"Plus Jakarta Sans",sans-serif;letter-spacing:-.025em}
+#clubhouseNews p,#clubhouseNews time,#myNewsAdmin label,#myNewsAdmin p{color:var(--circadian-ink);line-height:1.5}
+#clubhouseNews article{padding-block:16px;border-bottom:1px solid var(--circadian-border)}
+#clubhouseNews img,#myNewsAdmin img{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:12px;margin-block:12px}
+#myNewsAdmin img[hidden],#myNewsAdmin[hidden],#myNewsAdmin form[hidden],#myNewsAdmin section[hidden]{display:none!important}
+#myNewsAdmin form:not([hidden]){display:grid;gap:12px}
+#myNewsAdmin label{display:grid;gap:6px}
+#myNewsAdmin input:not([type=checkbox]),#myNewsAdmin textarea,#myNewsAdmin select{width:100%;min-height:44px;border:1px solid var(--circadian-border);border-radius:10px;padding:10px;background:var(--circadian-surface);color:var(--circadian-ink);font:inherit}
+#clubhouseNews button,#myNewsAdmin button{min-height:44px;border-radius:10px;padding:10px 16px;background:#185A37;color:white;font:inherit;font-weight:700}
+#clubhouseNews summary{min-height:44px;padding-block:10px;cursor:pointer;color:var(--circadian-ink)}
