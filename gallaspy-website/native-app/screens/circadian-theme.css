@@ -21,16 +21,18 @@
   --circadian-muted: #505C50;
   --circadian-border: #C4C7B8;
   --circadian-accent: var(--gg-green);
+  --circadian-action-ink: #185A37;
 }
 
 :root[data-circadian="night"] {
   color-scheme: dark;
   --circadian-canvas: #202820;
   --circadian-surface: #343C32;
-  --circadian-ink: #F8F9FA;
-  --circadian-muted: #D2D6C9;
+  --circadian-ink: #F5F0E6;
+  --circadian-muted: #DCE1D5;
   --circadian-border: #657060;
   --circadian-accent: var(--gg-green);
+  --circadian-action-ink: #A8D8B5;
 }
 
 html[data-circadian] body[data-gg41][data-gg4] {
@@ -98,8 +100,8 @@ html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent :is(
   #myClubhouseIntro > p, #ggScheduleHub .gg413-eyebrow, #nativeShopLanding > .intro-label,
   #nativeHomeScreen #ggHomeCompete > p, #nativeShopScreen .gg-compact-retail .gg-polish-explore > span
 ) {
-  color: var(--circadian-accent) !important;
-  -webkit-text-fill-color: var(--circadian-accent) !important;
+  color: var(--circadian-action-ink) !important;
+  -webkit-text-fill-color: var(--circadian-action-ink) !important;
 }
 html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent :is(#nativeHomeScreen,#nativeCommunityScreen) .gg23-tabs,
 html[data-circadian="night"] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg41-segments {
@@ -1071,7 +1073,7 @@ html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab
   white-space: nowrap;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[aria-current="page"] {
-  color: var(--circadian-accent) !important;
+  color: var(--circadian-action-ink) !important;
   background: color-mix(in srgb, var(--circadian-surface), var(--circadian-accent) 10%) !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[data-route="/play"] > svg {
@@ -1079,7 +1081,7 @@ html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab
   padding: 5px 10px;
   border: 1px solid currentColor;
   border-radius: 999px;
-  color: var(--circadian-accent) !important;
+  color: var(--circadian-action-ink) !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app > .tabbar .tabs > button.tab[data-route="/play"][aria-current="page"] > svg {
   border-color: transparent;
@@ -1128,12 +1130,14 @@ html[data-circadian] body[data-gg41][data-gg4] #nativeContent :is(.gg23-tabs,.gg
   border-block-start: 1px solid var(--circadian-border);
 }
 #myMembershipSection .gg-membership-pillars dt {
-  color: var(--circadian-ink);
+  color: var(--circadian-ink) !important;
+  -webkit-text-fill-color: var(--circadian-ink) !important;
   font-weight: 800;
 }
 #myMembershipSection .gg-membership-pillars dd {
   margin: 4px 0 0;
-  color: var(--circadian-muted);
+  color: var(--circadian-muted) !important;
+  -webkit-text-fill-color: var(--circadian-muted) !important;
 }
 
 /* V8.2: night is an independent lighting state, never a daylight photograph. */
