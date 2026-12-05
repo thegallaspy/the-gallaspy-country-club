@@ -1191,3 +1191,16 @@ html[data-environment-light="day"]:is([data-environment="sunny"],[data-environme
 @keyframes ggPhotoDrift{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(105vw,0,0)}}
 html[data-environment-paused] .gg-photo-cloud,.app:has(#nativeShopScreen:not([hidden])) .gg-photo-cloud{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){.gg-photo-cloud{animation:none!important;transform:translateX(calc(8vw + var(--sky-y)))}} 
+
+/* Live wind, independent precipitation, and clear-night celestial layers. */
+html[data-environment="clear-night"] #ggPhotoSky{display:block}
+.gg-photo-cloud{animation-direction:var(--gg-wind-direction,normal);animation-duration:calc(var(--sky-duration) * var(--gg-wind-factor,1))}
+.gg-photo-moon{display:none;position:absolute;right:8%;top:4%;width:18vw;max-width:100px;height:auto}
+.gg-photo-stars,.gg-photo-rain{display:none;position:absolute;inset:0;pointer-events:none}
+html[data-environment="clear-night"] :is(.gg-photo-moon,.gg-photo-stars){display:block}
+.gg-photo-stars i{position:absolute;width:1.5px;height:1.5px;border-radius:50%;background:#f4f5ff;box-shadow:0 0 3px #c7d9ff}
+html:is([data-environment="rain"],[data-environment="night-rain"],[data-environment="thunderstorm"]) .gg-photo-rain{display:block}
+.gg-photo-rain i{position:absolute;left:var(--x);top:-20%;height:24px;width:1px;background:linear-gradient(transparent,#d8e9f9a0);animation:ggRainFall var(--duration) linear infinite;animation-delay:var(--delay)}
+@keyframes ggRainFall{from{transform:translate3d(0,0,0)}to{transform:translate3d(-8vw,55vh,0)}}
+html[data-environment-paused] .gg-photo-rain i{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.gg-photo-rain i{animation:none;top:var(--x)}}
