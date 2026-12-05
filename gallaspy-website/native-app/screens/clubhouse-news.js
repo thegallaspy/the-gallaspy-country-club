@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const home = document.getElementById("nativeHomeScreen");
-  const hero = home?.querySelector(".gd-pulse-hero");
+  const hero = home?.querySelector(".gd-pulse-hero") || home?.querySelector(".gg23-tabs") || home?.firstElementChild;
   if (!hero || document.getElementById("clubhouseNews")) return;
   const make = (tag, value) => { const n = document.createElement(tag); if (value) n.textContent = value; return n; };
   const section = make("section"); section.id = "clubhouseNews"; section.className = "my-panel clubhouse-news";
@@ -33,7 +33,7 @@
         const details = make("details"); const summary = make("summary","Read more");
         const body = make("p",entry.body); body.style.whiteSpace = "pre-wrap";
         details.append(summary,body);
-        article.append(meta,title,date,make("p",entry.excerpt),details); articles.append(article);
+        article.append(meta,title,date); if(entry.cover_image_url && /^https:\/\//.test(entry.cover_image_url)){const image=make("img");image.src=entry.cover_image_url;image.alt=entry.title;image.loading="lazy";article.append(image);} article.append(make("p",entry.excerpt),details); articles.append(article);
       }
       status.textContent = entries.length ? "" : "No club news or announcements yet.";
       lastLoad = Date.now();
