@@ -26,7 +26,7 @@
 :root[data-circadian="night"] {
   color-scheme: dark;
   --circadian-canvas: var(--gg-navy);
-  --circadian-surface: var(--gg-slate);
+  --circadian-surface: #202923;
   --circadian-ink: #F8F9FA;
   --circadian-muted: #C4D1E4;
   --circadian-border: #40536B;
@@ -524,32 +524,33 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
   --gg-weather-tint: #889acf;
   --gallaspy-shell-art: url("../assets/backgrounds/weather/clear-night.webp");
 }
+/* V8: the shell owns the scenery; scrolling content never paints over it. */
 html[data-circadian] body[data-gg41][data-gg4] .app {
-  background: linear-gradient(
-    color-mix(in srgb, var(--gg-weather-tint) 22%, transparent),
-    color-mix(in srgb, var(--circadian-canvas) 20%, transparent) 42%,
-    var(--circadian-canvas) 100%
-  ), var(--gallaspy-shell-art) center top / cover no-repeat var(--circadian-canvas) !important;
+  isolation: isolate;
+  background: var(--circadian-canvas) !important;
+}
+html[data-circadian] body[data-gg41][data-gg4] .app::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,.16), transparent 45%, rgba(0,0,0,.12)), var(--gallaspy-shell-art) center / cover no-repeat;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent {
-  background: var(--circadian-canvas) !important;
+  background: transparent !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app :is(.status-safe, .topbar) {
-  background: color-mix(in srgb, var(--circadian-canvas), var(--gg-weather-tint) 14%) !important;
+  background: color-mix(in srgb, var(--circadian-surface) 92%, transparent) !important;
 }
-html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(
-  > #nativeHomeScreen:not([hidden]),
-  > #nativePlayScreen:not([hidden]):not(.gg-schedule-mode) .live-sky-heading:not([hidden]),
-  > #nativePlayScreen:not([hidden]) #ggScheduleHub:not([hidden]),
-  > #nativeShopScreen:not([hidden]) #nativeShopLanding:not([hidden]),
-  > #nativeMyGallaspyScreen:not([hidden]) #myPlayerIdentity:not([hidden])
-) {
-  background: linear-gradient(transparent 120px, var(--circadian-canvas) 540px) !important;
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent > :is(#nativeHomeScreen,#nativePlayScreen,#nativeShopScreen,#nativeMyGallaspyScreen,#nativeCommunityScreen,#nativeEventScreen) {
+  background: transparent !important;
 }
-html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent:has(
-  > #nativeMyGallaspyScreen:not([hidden]) #mySettingsPanel:not([hidden])
-) {
-  background: var(--circadian-canvas) !important;
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent :is(.play-heading,.my-heading,.native-shop-heading-row,.home-section-heading,#ggScheduleTitle) {
+  background: var(--circadian-surface);
+  color: var(--circadian-ink);
+  border-radius: 12px;
+  padding: 12px 16px;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app:has(
   #nativePlayScreen:not([hidden]) .gallaspy-tool-header:not([hidden]),
