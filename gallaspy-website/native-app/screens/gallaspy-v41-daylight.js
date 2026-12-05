@@ -333,7 +333,7 @@ function init(){
    if(personal)round.before(personal);
   }
   const community=q('.home-community-section',home), competition=$('ggHomeCompete');
-  if(community&&competition)competition.before(community);if(competition){competition.classList.remove('gg-majors-schedule-only');competition.hidden=false;}if(competition){for(const child of competition.children){if(!child.matches('.ng3-championship')&&!child.querySelector('.ng3-championship')&&(child.matches('h2,h3,p,button')||child.classList.contains('gg4-event-more'))){child.hidden=true;child.classList.add('gg-v529-retired-event-copy');}}}if(community){const title=q('#homeCommunityTitle',community);if(title)title.textContent='Community';const action=q('[data-home-community]',community);if(action){action.textContent='View all →';q('.home-section-heading',community)?.append(action);}}
+  if(community){community.hidden=true;community.style.setProperty('display','none','important');}if(competition){competition.classList.remove('gg-majors-schedule-only');competition.hidden=false;}if(competition){for(const child of competition.children){if(!child.matches('.ng3-championship')&&!child.querySelector('.ng3-championship')&&(child.matches('h2,h3,p,button')||child.classList.contains('gg4-event-more'))){child.hidden=true;child.classList.add('gg-v529-retired-event-copy');}}}if(community){const title=q('#homeCommunityTitle',community);if(title)title.textContent='Community';const action=q('[data-home-community]',community);if(action){action.textContent='View all →';q('.home-section-heading',community)?.append(action);}}
   const event=q('.ng3-championship',home);
   if(event){
    event.hidden=false;event.classList.remove('gg-majors-schedule-only');event.classList.add('gg-compact-championship');
