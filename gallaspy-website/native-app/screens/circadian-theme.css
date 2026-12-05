@@ -1136,3 +1136,16 @@ html[data-circadian] body[data-gg41][data-gg4] #nativeContent :is(.gg23-tabs,.gg
   margin: 4px 0 0;
   color: var(--circadian-muted);
 }
+
+/* V8.2: night is an independent lighting state, never a daylight photograph. */
+html[data-environment-light="night"] body[data-gg41][data-gg4] .app::before,
+html[data-circadian="night"]:not([data-environment-light]) body[data-gg41][data-gg4] .app::before {
+  filter: none;
+  background: linear-gradient(180deg, #03060980, #03060920 60%, #03060970), var(--gallaspy-shell-art) center / cover no-repeat;
+}
+html[data-environment="clear-night"] body[data-gg41][data-gg4] .app::before { background-image: linear-gradient(180deg,#03060935,#03060910 60%,#03060950),var(--gallaspy-shell-art); }
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-directory-v528:not([hidden]) {display:grid!important;gap:16px!important;overflow:visible!important;}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-row-v528 {display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;gap:12px!important;padding:20px!important;min-height:0!important;height:auto!important;background:var(--circadian-surface)!important;color:var(--circadian-ink)!important;border:1px solid var(--circadian-border)!important;border-radius:18px!important;box-shadow:none!important;text-align:center!important;}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-row-v528 .gg-major-art {width:100%!important;height:112px!important;max-height:112px!important;object-fit:contain!important;object-position:center!important;filter:none!important;border-radius:0!important;}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-copy-v528 span {color:var(--circadian-ink)!important;-webkit-text-fill-color:var(--circadian-ink)!important;}
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg-major-open-v528 {display:grid!important;place-items:center!important;min-height:44px!important;width:100%!important;background:#185A37!important;color:white!important;-webkit-text-fill-color:white!important;border-radius:12px!important;}
