@@ -77,7 +77,7 @@
       if (state.value === "published" && !window.confirm("Publish this article to Clubhouse?")) return;
       const result = await request("POST", { id: list.value || undefined, title: title.value, body: body.value, entry_type: type.value, publication_status: state.value, is_featured: pin.checked, published_at: state.value === "scheduled" ? new Date(date.value).toISOString() : null });
       if (version !== generation) return;
-      await load(result.entry.id); if (version === generation) status.textContent = "Article saved.";
+      await load(result.entry.id); if (version === generation) { status.textContent = "Article saved."; window.dispatchEvent(new Event("gallaspy:news-updated")); }
     } catch(e) { if (version === generation) status.textContent = e.message; } finally { save.disabled = false; }
   });
   window.addEventListener("gallaspy:auth-changed", refreshAccess);
