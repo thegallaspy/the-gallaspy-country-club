@@ -1170,3 +1170,24 @@ html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg
 html body #nativeContent :is(#gallaspyClubhouseTabs,#gallaspyFeedTabs){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px;width:100%;box-sizing:border-box;position:relative;flex:none;margin-block:8px 16px;padding:5px;border:1px solid var(--circadian-border);border-radius:14px;background:var(--circadian-surface)}
 html body #nativeContent :is(#gallaspyClubhouseTabs,#gallaspyFeedTabs)>button{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-width:0;width:100%;min-height:44px;position:static!important;transform:none!important;color:var(--circadian-ink)!important;-webkit-text-fill-color:var(--circadian-ink)!important;background:transparent!important;border-radius:10px;font-weight:800;font-size:13px;white-space:nowrap}
 html body #nativeContent :is(#gallaspyClubhouseTabs,#gallaspyFeedTabs)>button[aria-current="page"]{background:#185A37!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* Photographic sky: decorative, independent sprites behind interactive content. */
+#ggPhotoSky{position:fixed;inset:0 0 auto;height:42vh;overflow:hidden;pointer-events:none;z-index:-1;display:none;contain:layout paint}
+html:is([data-environment="partly-cloudy"],[data-environment="overcast"],[data-environment="rain"],[data-environment="night-rain"],[data-environment="thunderstorm"],[data-environment="cloudy-night"],[data-environment="sunny"],[data-environment="sunrise"],[data-environment="sunset"]) #ggPhotoSky{display:block}
+.app:has(#nativeShopScreen:not([hidden])) #ggPhotoSky{display:none!important}
+#ggPhotoSky img[hidden]{display:none!important}
+.gg-photo-cloud{position:absolute;left:0;top:var(--sky-y);width:var(--sky-w);height:auto;opacity:var(--sky-opacity,.65);animation:ggPhotoDrift var(--sky-duration) linear infinite;animation-delay:var(--sky-delay);display:none}
+#ggPhotoSky .gg-photo-cloud:nth-child(1){--sky-y:0%;--sky-w:68vw;--sky-duration:92s;--sky-delay:-22s}
+#ggPhotoSky .gg-photo-cloud:nth-child(2){--sky-y:17%;--sky-w:45vw;--sky-duration:126s;--sky-delay:-83s}
+#ggPhotoSky .gg-photo-cloud:nth-child(3){--sky-y:5%;--sky-w:58vw;--sky-duration:160s;--sky-delay:-110s}
+#ggPhotoSky .gg-photo-cloud:nth-child(4){--sky-y:30%;--sky-w:74vw;--sky-duration:105s;--sky-delay:-61s}
+#ggPhotoSky .gg-photo-cloud:nth-child(5){--sky-y:44%;--sky-w:38vw;--sky-duration:140s;--sky-delay:-33s}
+html:is([data-environment="partly-cloudy"],[data-environment="overcast"],[data-environment="rain"],[data-environment="night-rain"],[data-environment="thunderstorm"],[data-environment="cloudy-night"]) .gg-photo-cloud{display:block}
+html[data-environment="partly-cloudy"] .gg-photo-cloud:nth-child(n+4){display:none}
+html:is([data-environment="rain"],[data-environment="thunderstorm"]) .gg-photo-cloud{filter:brightness(.62) saturate(.6);--sky-opacity:.8}
+html[data-environment-light="night"] .gg-photo-cloud{filter:brightness(.32) saturate(.65);--sky-opacity:.7}
+.gg-photo-sun{position:absolute;right:3%;top:0;width:25vw;max-width:160px;opacity:.55;display:none}
+html[data-environment-light="day"]:is([data-environment="sunny"],[data-environment="partly-cloudy"],[data-environment="sunrise"],[data-environment="sunset"]) .gg-photo-sun{display:block}
+@keyframes ggPhotoDrift{from{transform:translate3d(-100%,0,0)}to{transform:translate3d(105vw,0,0)}}
+html[data-environment-paused] .gg-photo-cloud,.app:has(#nativeShopScreen:not([hidden])) .gg-photo-cloud{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.gg-photo-cloud{animation:none!important;transform:translateX(calc(8vw + var(--sky-y)))}} 
