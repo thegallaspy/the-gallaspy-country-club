@@ -434,17 +434,17 @@ function init(){
    heading.after(tabs);if(next){next.classList.remove('gg41-schedule-suppressed');tabs.after(next);}daily.after(majorsTitle,majors);const guidance=q('.gg-schedule-note',hub);if(guidance){const actionRow=q('.gg415-schedule-actions',daily);if(actionRow)actionRow.after(guidance);}
    majors.className='gg-major-directory-v528';
    for(const [view,name,date,status,art] of [
-    ['overview','Championship I','June 21, 2027 · Metro Atlanta','Player registration & event details','championship-hero.webp'],
-    ['cup','The Gallaspy Cup','October 23, 2027','Team match play · Details pending','cup-hero.webp'],
-    ['gala','Night at the Nest','December 11, 2027','Venue & admission details pending','gala-hero.webp']]){
+    ['overview','Championship I','June 21, 2027 · Metro Atlanta','Register','the-gallaspy-championship.png'],
+    ['cup','The Gallaspy Cup','October 23, 2027','Event details','the-gallaspy-cup.png'],
+    ['gala','Night at the Nest','December 11, 2027','Event details','gala-logo-3d.webp']]){
     const card=button('gg-major-row-v528','',()=>{window.gallaspyScheduleEventReturn=window.openGallaspyClubMajors;openEvent(view);});
     card.dataset.event=view;
     const image=el('img','gg-major-art');
-    image.alt='';image.loading='lazy';image.decoding='async';
+    image.alt=name;image.loading='lazy';image.decoding='async';
     image.src='./assets/gallaspy-events/'+art;
     card.append(image);
-    const info=el('span','gg-major-copy-v528');info.append(el('strong','',name),el('span','',date),el('small','',status));
-    card.append(info,el('span','gg-major-open-v528','Explore event →'));majors.append(card);
+    const info=el('span','gg-major-copy-v528');info.append(el('span','',date));
+    card.append(info,el('span','gg-major-open-v528',status));majors.append(card);
    }
    majors.append(button('gg315-calendar','View club calendar →',()=>window.openGallaspyClubCalendar?.()));
    choose(mode);
