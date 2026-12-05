@@ -40,7 +40,13 @@ export async function GET(request: NextRequest) {
     if (!manage) query = query.in("publication_status", ["published", "scheduled"]).lte("published_at", new Date().toISOString());
     const { data, error } = await query.order("is_featured", { ascending: false }).order("published_at", { ascending: false, nullsFirst: false }).limit(100);
     if (error) return reply({ success: false, error: "News unavailable." }, 503);
-    return reply({ success: true, entries: data ?? [] });
+    const entries = await Promise.all((data ?? []).map(async entry => {
+      const key = entry.cover_image_url;
+      const image = typeof key === "string" && /^news\/[a-f0-9-]+\.(jpg|png|webp)$/.test(key)
+        ? await c.db.storage.from("gallaspy-news").createSignedUrl(key, 300) : null;
+      return { ...entry, cover_image_url: image?.data?.signedUrl ?? null };
+    }));
+    return reply({ success: true, entries });
   } catch { return reply({ success: false, error: "News unavailable." }, 503); }
 }
 export async function POST(request: NextRequest) {
@@ -48,7 +54,10 @@ export async function POST(request: NextRequest) {
     const c = clients();
     if (!c) return reply({ success: false }, 503);
     if (!await authorized(request, c)) return reply({ success: false, error: "Administrator access required." }, 403);
-    const input = await request.json();
+    const multipart = request.headers.get("content-type")?.includes("multipart/form-data");
+    const form = multipart ? await request.formData() : null;
+    const input = form ? JSON.parse(String(form.get("article"))) : await request.json();
+    const photo = form?.get("photo");
     if (!input || typeof input !== "object" || Array.isArray(input)) return reply({ success: false }, 400);
     const title = typeof input.title === "string" ? input.title.trim() : "";
     const body = typeof input.body === "string" ? input.body.trim() : "";
@@ -61,8 +70,21 @@ export async function POST(request: NextRequest) {
     } else if (input.publication_status === "published") date = now;
     const row = { title, body, excerpt: body.slice(0, 240), entry_type: input.entry_type, publication_status: input.publication_status, is_featured: input.is_featured === true, published_at: date, updated_at: now };
     if (input.id != null && (typeof input.id !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(input.id))) return reply({ success: false, error: "Invalid article ID." }, 400);
-    const result = input.id ? await c.db.from("gallaspy_journal_entries").update(row).eq("id", input.id).in("entry_type", types).select(fields).single() : await c.db.from("gallaspy_journal_entries").insert({ ...row, slug: "club-news-" + crypto.randomUUID(), eyebrow: "Club news", author_name: "The Gallaspy Golf Club" }).select(fields).single();
-    if (result.error) return reply({ success: false, error: "Unable to save article." }, 409);
-    return reply({ success: true, entry: result.data });
+    let imageKey: string | null = null;
+    if (photo instanceof File && photo.size) {
+      const extensions: Record<string,string> = { "image/jpeg":"jpg", "image/png":"png", "image/webp":"webp" };
+      const ext = extensions[photo.type];
+      if (!ext || photo.size > 3 * 1024 * 1024) return reply({ success:false,error:"Choose a JPEG, PNG or WebP under 3 MB." },400);
+      const bytes = new Uint8Array(await photo.arrayBuffer());
+      const valid = ext === "jpg" ? bytes[0]===255 && bytes[1]===216 && bytes[2]===255 : ext === "png" ? [137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v) : String.fromCharCode(...bytes.slice(0,4))==="RIFF" && String.fromCharCode(...bytes.slice(8,12))==="WEBP";
+      if (!valid) return reply({success:false,error:"Invalid image file."},400);
+      imageKey = "news/" + crypto.randomUUID() + "." + ext;
+      const upload = await c.db.storage.from("gallaspy-news").upload(imageKey,bytes,{contentType:photo.type,upsert:false});
+      if (upload.error) return reply({success:false,error:"Image upload unavailable."},503);
+    }
+    const changes = { ...row, ...(imageKey ? {cover_image_url:imageKey} : input.remove_image === true ? {cover_image_url:null} : {}) };
+    const result = input.id ? await c.db.from("gallaspy_journal_entries").update(changes).eq("id", input.id).in("entry_type", types).select(fields).single() : await c.db.from("gallaspy_journal_entries").insert({ ...changes, slug: "club-news-" + crypto.randomUUID(), eyebrow: "Club news", author_name: "The Gallaspy Golf Club" }).select(fields).single();
+    if (result.error) { if (imageKey) await c.db.storage.from("gallaspy-news").remove([imageKey]); return reply({ success: false, error: "Unable to save article." }, 409); }
+    return reply({ success: true, entry: { ...result.data, cover_image_url: null } });
   } catch { return reply({ success: false, error: "Unable to save article." }, 400); }
 }
