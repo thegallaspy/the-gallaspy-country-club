@@ -485,8 +485,8 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
 /* Weather comes from Live Sky's unexpired local forecast. Appearance still sets contrast. */
 :root {
   --gg-weather-tint: transparent;
-  --gg-light-course: url("../assets/backgrounds/gallaspy-sun.webp");
-  --gg-dark-course: url("../assets/backgrounds/gallaspy-moon.webp");
+  --gg-light-course: url("../assets/backgrounds/weather/partly-cloudy-day.webp");
+  --gg-dark-course: url("../assets/backgrounds/weather/clear-night.webp");
   --gallaspy-shell-art: var(--gg-light-course);
 }
 :root[data-circadian="night"]:not([data-environment]) { --gallaspy-shell-art: var(--gg-dark-course); }
@@ -496,7 +496,7 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
   --gg-weather-tint: #dbb469;
   --gallaspy-shell-art: url("../assets/backgrounds/weather/clear-day.webp");
 }
-:root[data-environment="sunrise"] { --gg-weather-tint: #e4ae83; }
+:root[data-environment="sunrise"] { --gg-weather-tint: #e4ae83; --gallaspy-shell-art: url("../assets/backgrounds/weather/sunrise.webp"); }
 :root[data-environment="sunset"] { --gg-weather-tint: #d69853; }
 :root[data-environment="partly-cloudy"] {
   --gg-weather-tint: #9ab5ca;
