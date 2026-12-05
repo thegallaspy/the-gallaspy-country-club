@@ -1165,3 +1165,8 @@ html[data-circadian] body[data-gg41][data-gg4] #nativeContent #ggScheduleHub .gg
 #myNewsAdmin input:not([type=checkbox]),#myNewsAdmin textarea,#myNewsAdmin select{width:100%;min-height:44px;border:1px solid var(--circadian-border);border-radius:10px;padding:10px;background:var(--circadian-surface);color:var(--circadian-ink);font:inherit}
 #clubhouseNews button,#myNewsAdmin button{min-height:44px;border-radius:10px;padding:10px 16px;background:#185A37;color:white;font:inherit;font-weight:700}
 #clubhouseNews summary{min-height:44px;padding-block:10px;cursor:pointer;color:var(--circadian-ink)}
+
+/* V8: preserve both navigation choices on narrow iPhone screens. */
+html body #nativeContent :is(#gallaspyClubhouseTabs,#gallaspyFeedTabs){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px;width:100%;box-sizing:border-box;position:relative;flex:none;margin-block:8px 16px;padding:5px;border:1px solid var(--circadian-border);border-radius:14px;background:var(--circadian-surface)}
+html body #nativeContent :is(#gallaspyClubhouseTabs,#gallaspyFeedTabs)>button{display:flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-width:0;width:100%;min-height:44px;position:static!important;transform:none!important;color:var(--circadian-ink)!important;-webkit-text-fill-color:var(--circadian-ink)!important;background:transparent!important;border-radius:10px;font-weight:800;font-size:13px;white-space:nowrap}
+html body #nativeContent :is(#gallaspyClubhouseTabs,#gallaspyFeedTabs)>button[aria-current="page"]{background:#185A37!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
