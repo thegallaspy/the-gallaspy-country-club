@@ -98,6 +98,26 @@
     sun.src = "./assets/3d/weather/sun.png";
     sun.addEventListener("error", () => sun.hidden = true);
     layer.append(sun);
+    const moon = document.createElement("img");
+    moon.className = "gg-photo-moon"; moon.alt = "";
+    moon.src = "./assets/3d/weather/moon.png";
+    moon.addEventListener("error", () => moon.hidden = true);
+    layer.append(moon);
+    const stars = document.createElement("div"); stars.className = "gg-photo-stars";
+    const rain = document.createElement("div"); rain.className = "gg-photo-rain";
+    for (let i=0;i<48;i++) {
+      const drop = document.createElement("i");
+      drop.style.setProperty("--x", ((i*37)%101)+"%");
+      drop.style.setProperty("--delay", -(i%17)/10+"s");
+      drop.style.setProperty("--duration", (.55+(i%7)*.08)+"s");
+      rain.append(drop);
+      const star = document.createElement("i");
+      star.style.left = ((i*37)%97)+"%";
+      star.style.top = ((i*23)%91)+"%";
+      star.style.opacity = String(.25+(i%5)*.14);
+      stars.append(star);
+    }
+    layer.append(stars,rain);
     app.prepend(layer);
   }
 
@@ -109,12 +129,17 @@
       delete root.dataset.environment;
       delete root.dataset.environmentLight;
       root.style.removeProperty("--gg-cloud-cover");
+      root.style.removeProperty("--gg-wind-direction");
+      root.style.removeProperty("--gg-wind-factor");
       return;
     }
 
     const { environment, daylight } = state;
     root.dataset.environment = environment;
     root.dataset.environmentLight = daylight ? "day" : "night";
+    const eastward = -Math.sin(localSnapshot.windDeg * Math.PI / 180);
+    root.style.setProperty("--gg-wind-direction", eastward < -.1 ? "reverse" : "normal");
+    root.style.setProperty("--gg-wind-factor", String(Math.max(.45,Math.min(2,1.4-localSnapshot.windMph/30))));
     if (Number.isFinite(localSnapshot.cloudCover)) {
       root.style.setProperty("--gg-cloud-cover", String(Math.max(0, Math.min(100, localSnapshot.cloudCover)) / 100));
     } else {
