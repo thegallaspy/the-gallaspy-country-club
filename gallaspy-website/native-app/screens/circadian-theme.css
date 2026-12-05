@@ -487,8 +487,9 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
   --gg-weather-tint: transparent;
   --gg-light-course: url("../assets/backgrounds/gallaspy-sun.webp");
   --gg-dark-course: url("../assets/backgrounds/gallaspy-moon.webp");
-  --gallaspy-shell-art: none;
+  --gallaspy-shell-art: var(--gg-light-course);
 }
+:root[data-circadian="night"]:not([data-environment]) { --gallaspy-shell-art: var(--gg-dark-course); }
 :root[data-environment-light="day"]:where(:not([data-environment="snow"])) { --gallaspy-shell-art: var(--gg-light-course); }
 :root[data-environment-light="night"]:where(:not([data-environment="snow"])) { --gallaspy-shell-art: var(--gg-dark-course); }
 :root[data-environment="sunny"] {
@@ -516,6 +517,8 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
 :root[data-environment="night-rain"] { --gg-weather-tint: #74819c; }
 :root[data-environment="snow"] { --gg-weather-tint: #b4c4cd; }
 :root[data-environment="fog"] { --gg-weather-tint: #c6c8bd; }
+:root[data-environment="fog"][data-environment-light="day"] { --gallaspy-shell-art: url("../assets/backgrounds/weather/overcast-day.webp"); }
+:root[data-environment="fog"][data-environment-light="night"] { --gallaspy-shell-art: url("../assets/backgrounds/weather/cloudy-night.webp"); }
 :root:is([data-environment="cloudy-night"], [data-environment="night-rain"], [data-environment="thunderstorm"][data-environment-light="night"]) {
   --gallaspy-shell-art: url("../assets/backgrounds/weather/cloudy-night.webp");
 }
@@ -536,6 +539,10 @@ html[data-circadian] body[data-gg41][data-gg4] .app::before {
   z-index: -1;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(0,0,0,.16), transparent 45%, rgba(0,0,0,.12)), var(--gallaspy-shell-art) center / cover no-repeat;
+}
+html[data-environment="fog"] body[data-gg41][data-gg4] .app::before {
+  filter: saturate(.65) contrast(.78);
+  background: linear-gradient(180deg, #bfc6c240, #c6c8bd55 55%, transparent), var(--gallaspy-shell-art) center / cover no-repeat;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent {
   background: transparent !important;
