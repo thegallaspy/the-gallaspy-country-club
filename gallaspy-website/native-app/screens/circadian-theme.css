@@ -10,27 +10,27 @@
   --gg-ui-card-padding: 16px;
   --gg-ui-section-space: 24px;
   --gg-ui-feedback: 160ms;
-  --gg-ui-radius: 12px;
+  --gg-ui-radius: 16px;
   --gg-ui-touch: 44px;
   --gg-ui-space: 12px;
   --gg-ui-elevation: 0 8px 22px rgb(11 25 44 / 12%);
   --gg-ui-mono: "JetBrains Mono", ui-monospace, monospace;
-  --circadian-canvas: var(--gg-alabaster);
-  --circadian-surface: #FFFFFF;
-  --circadian-ink: var(--gg-navy);
-  --circadian-muted: #526174;
-  --circadian-border: #D0DAE1;
+  --circadian-canvas: #E5DFD0;
+  --circadian-surface: #F0ECE2;
+  --circadian-ink: #242D25;
+  --circadian-muted: #505C50;
+  --circadian-border: #C4C7B8;
   --circadian-accent: var(--gg-green);
 }
 
 :root[data-circadian="night"] {
   color-scheme: dark;
-  --circadian-canvas: var(--gg-navy);
-  --circadian-surface: #202923;
+  --circadian-canvas: #202820;
+  --circadian-surface: #343C32;
   --circadian-ink: #F8F9FA;
-  --circadian-muted: #C4D1E4;
-  --circadian-border: #40536B;
-  --circadian-accent: var(--gg-gold);
+  --circadian-muted: #D2D6C9;
+  --circadian-border: #657060;
+  --circadian-accent: var(--gg-green);
 }
 
 html[data-circadian] body[data-gg41][data-gg4] {
@@ -527,10 +527,13 @@ html body[data-gg41][data-gg4] #nativeContent #nativePlayScreen .gg-state-bento 
   --gg-weather-tint: #889acf;
   --gallaspy-shell-art: url("../assets/backgrounds/weather/clear-night.webp");
 }
-/* V8: the shell owns the scenery; scrolling content never paints over it. */
+/* Shared environmental canvas: one fixed photograph, independent of route. */
+html[data-circadian] body[data-gg41][data-gg4] {
+  background: var(--gallaspy-shell-art) center / cover no-repeat fixed !important;
+}
 html[data-circadian] body[data-gg41][data-gg4] .app {
   isolation: isolate;
-  background: var(--circadian-canvas) !important;
+  background: transparent !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app::before {
   content: "";
@@ -538,26 +541,22 @@ html[data-circadian] body[data-gg41][data-gg4] .app::before {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(0,0,0,.16), transparent 45%, rgba(0,0,0,.12)), var(--gallaspy-shell-art) center / cover no-repeat;
+  filter: none;
+  background: var(--gallaspy-shell-art) center / cover no-repeat;
 }
-html[data-environment="fog"] body[data-gg41][data-gg4] .app::before {
-  filter: saturate(.65) contrast(.78);
-  background: linear-gradient(180deg, #bfc6c240, #c6c8bd55 55%, transparent), var(--gallaspy-shell-art) center / cover no-repeat;
-}
-html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent {
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent,
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent > :is(#nativeHomeScreen,#nativePlayScreen,#nativeShopScreen,#nativeMyGallaspyScreen,#nativeCommunityScreen,#nativeEventScreen,#nativeAiCaddieScreen),
+html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent #ggScheduleHub {
   background: transparent !important;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app :is(.status-safe, .topbar) {
   background: color-mix(in srgb, var(--circadian-surface) 92%, transparent) !important;
 }
-html[data-circadian] body[data-gg41][data-gg4] .app #nativeContent > :is(#nativeHomeScreen,#nativePlayScreen,#nativeShopScreen,#nativeMyGallaspyScreen,#nativeCommunityScreen,#nativeEventScreen) {
-  background: transparent !important;
-}
-html[data-circadian] body[data-gg41][data-gg4] #nativeContent :is(.play-heading,.my-heading,.native-shop-heading-row,.home-section-heading,#ggScheduleTitle) {
-  background: var(--circadian-surface);
+html[data-circadian] body[data-gg41][data-gg4] #nativeContent :is(.play-heading:not(.live-sky-heading),.my-heading,.native-shop-heading-row,.home-section-heading,#ggScheduleTitle) {
+  background: transparent;
   color: var(--circadian-ink);
-  border-radius: 12px;
-  padding: 12px 16px;
+  border-radius: 0;
+  padding: 12px 0;
 }
 html[data-circadian] body[data-gg41][data-gg4] .app:has(
   #nativePlayScreen:not([hidden]) .gallaspy-tool-header:not([hidden]),
