@@ -77,7 +77,32 @@
   }
 
   // Only fresh, authorized local weather controls the shared shell.
+  function ensurePhotoSky() {
+    const app = document.querySelector(".app");
+    if (!app || app.querySelector("#ggPhotoSky")) return;
+    const layer = document.createElement("div");
+    layer.id = "ggPhotoSky";
+    layer.setAttribute("aria-hidden", "true");
+    for (let i = 0; i < 5; i++) {
+      const cloud = document.createElement("img");
+      cloud.className = "gg-photo-cloud";
+      cloud.alt = "";
+      cloud.decoding = "async";
+      cloud.src = "./assets/3d/weather/cloud-day-0" + (i+1) + ".png";
+      cloud.addEventListener("error", () => cloud.hidden = true);
+      layer.append(cloud);
+    }
+    const sun = document.createElement("img");
+    sun.className = "gg-photo-sun";
+    sun.alt = "";
+    sun.src = "./assets/3d/weather/sun.png";
+    sun.addEventListener("error", () => sun.hidden = true);
+    layer.append(sun);
+    app.prepend(layer);
+  }
+
   function paintEnvironment(now = Date.now()) {
+    ensurePhotoSky();
     const root = document.documentElement;
     const state = localSnapshot?.expiresAt > now ? environmentFor(localSnapshot, now / 1000) : null;
     if (!state?.environment) {
