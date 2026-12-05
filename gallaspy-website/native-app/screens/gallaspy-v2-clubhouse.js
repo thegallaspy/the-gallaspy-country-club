@@ -8,15 +8,20 @@
   const button=(label,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',fn);return b;};
   const openHome=()=>{window.showNativeScreen?.('home');q('[data-ng2-tab=today]',home)?.click();};
   const tabs=q('.ng2-segments',home);
-  if(tabs){
-    tabs.classList.add('gg23-tabs');tabs.setAttribute('aria-label','Clubhouse navigation');
-    const overview=q('[data-ng2-tab=today]',tabs);
-    if(overview){overview.textContent='CLUBHOUSE';overview.setAttribute('aria-current','page');}
-    for(const name of ['tools','club']){const old=q('[data-ng2-tab='+name+']',tabs);if(old)old.hidden=true;}
-    overview?.click();tabs.remove();
-  }
-  const bar=document.createElement('nav');bar.className='gg23-tabs';bar.setAttribute('aria-label','Clubhouse navigation');
-  bar.append(button('← Clubhouse',openHome));timeline.prepend(bar);
+  const openFeed=()=>{const trigger=q('[data-home-community]',home);if(trigger)trigger.click();else window.showNativeScreen?.('community');};
+  const makeTabs=active=>{
+    const bar=document.createElement('nav');bar.className='gg23-tabs';bar.setAttribute('aria-label','Clubhouse navigation');
+    for(const [key,label,action] of [['clubhouse','CLUBHOUSE',openHome],['feed','FEED',openFeed]]){
+      const tab=button(label,action);if(key===active)tab.setAttribute('aria-current','page');bar.append(tab);
+    }
+    return bar;
+  };
+  const overview=q('[data-ng2-tab=today]',tabs);
+  overview?.click();
+  const homeBar=makeTabs('clubhouse');
+  if(tabs){tabs.before(homeBar);tabs.hidden=true;tabs.style.setProperty('display','none','important');}
+  else home.prepend(homeBar);
+  const bar=makeTabs('feed');timeline.prepend(bar);
   const title=q('.community-title',timeline);if(title)title.hidden=true;
   const heading=q('.community-feed-heading',timeline);if(heading)heading.textContent='Community';
   const search=$('communityGolferSearch'),query=$('communityGolferQuery'),old=search?.closest('details');
