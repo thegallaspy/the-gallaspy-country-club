@@ -19,9 +19,10 @@
   const overview=q('[data-ng2-tab=today]',tabs);
   overview?.click();
   const homeBar=makeTabs('clubhouse');
-  if(tabs){tabs.before(homeBar);tabs.hidden=true;tabs.style.setProperty('display','none','important');}
-  else home.prepend(homeBar);
-  const bar=makeTabs('feed');timeline.prepend(bar);
+  if(tabs){tabs.hidden=true;tabs.style.setProperty('display','none','important');}
+  home.prepend(homeBar);
+  homeBar.id='gallaspyClubhouseTabs';
+  const bar=makeTabs('feed');bar.id='gallaspyFeedTabs';timeline.prepend(bar);
   const title=q('.community-title',timeline);if(title)title.hidden=true;
   const heading=q('.community-feed-heading',timeline);if(heading)heading.textContent='Community';
   const search=$('communityGolferSearch'),query=$('communityGolferQuery'),old=search?.closest('details');
