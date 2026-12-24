@@ -46,9 +46,13 @@ node --test supabase/account-deletion/operations/catalog-review.test.mjs lib/acc
 
 The offline review detects direct and transitive FK restrictions, potential financial cascades, retained refs, unclassified relations and public tables lacking RLS. All results are explicitly review-only. Unknown tables or absent expected tables require investigation, not deletion. The financial archive already provides source evidence of restrictions; the SQL has not been executed here because the isolated database/CLI is unavailable in this environment. Nine catalog tests used synthetic metadata; they do not validate PostgreSQL execution or the production schema.
 
+## Approved operating policy — December 24, 2026
+
+The business owner confirmed a seven-calendar-day processing window, managed by The Gallaspy Development Group, LLC. The deadline is calculated starting from the recorded, email-verified request, using Eastern calendar time. This approval does not authorize live rollout, billing modifications, refund rules, actual record destruction, or a particular staff identity.
+
 ## Staff fulfillment checklist (draft; not a worker or live API)
 
-- Assign an authorized operator and monitor the request's approved deadline. Do not let a request sit unmonitored.
+- Assign an authorized operator within The Gallaspy Development Group, LLC and monitor the request's seven-calendar-day deadline. Do not let a request sit unmonitored.
 - Fetch the durable verified request and lock/claim it for a single authorized operator; ensure the account matches the verified immutable UUID and that there is no conflicting job.
 - Inventory all account-associated data, shared records, providers, paid entitlements, admin roles, storage ownership and scheduled communications.
 - Establish whether records must be retained and in what location, for what specific purpose/duration, with access controls; no default indefinite retention. Obtain qualified legal/accounting review.
@@ -60,7 +64,7 @@ The offline review detects direct and transitive FK restrictions, potential fina
 
 ## Before production enablement
 
-Approved timeframe, operator, cancellation/refund disclosure and data retention decisions; actual schema and provider inventory; reviewed migration; synthetic DB/Auth/Storage/Square workflow tests; completion notification and monitoring; native release and real public endpoint validation; privacy policy update; separate production approval. Keep both live feature gates false.
+Assign the authorized staff operator and verify deadline monitoring for the approved seven-calendar-day window; approve cancellation/refund disclosure and data retention decisions; actual schema and provider inventory; reviewed migration; synthetic DB/Auth/Storage/Square workflow tests; completion notification and monitoring; native release and real public endpoint validation; privacy policy update; separate production approval. Keep both live feature gates false.
 
 ## Source pointers
 
