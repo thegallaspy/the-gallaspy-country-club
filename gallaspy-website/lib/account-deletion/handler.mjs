@@ -1,3 +1,4 @@
+const APPROVED_DAYS = 7;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const headers = { "Cache-Control": "no-store", "Content-Type": "application/json", "X-Content-Type-Options": "nosniff" };
 const send = (body, status = 200) => Response.json(body, {status, headers});
@@ -8,6 +9,10 @@ function publicRequest(row) {
       || !Number.isFinite(Date.parse(row.requested_at)) || !Number.isFinite(Date.parse(row.due_at))) {
     throw new Error("Invalid deletion request");
   }
+  // Seven Eastern calendar days may be 167, 168, or 169 elapsed hours
+  // across daylight-saving transitions.
+  const hours = (Date.parse(row.due_at) - Date.parse(row.requested_at)) / 3600000;
+  if (hours < 167 || hours > 169) throw new Error("Invalid deletion deadline");
   return {id:row.id,status:row.status,requestedAt:row.requested_at,dueAt:row.due_at};
 }
 async function readBody(request) {
@@ -36,14 +41,11 @@ export function deletionDays(env) {
   if (env.GALLASPY_ACCOUNT_DELETION_ENABLED !== "true" ||
       env.GALLASPY_ACCOUNT_DELETION_FULFILLMENT_READY !== "true" ||
       (env.VERCEL_ENV && env.VERCEL_ENV !== "production")) return null;
-  const value = env.GALLASPY_ACCOUNT_DELETION_MAX_DAYS;
-  if (!/^[1-9][0-9]?$/.test(value || "")) return null;
-  const days = Number(value);
-  return days <= 30 ? days : null;
+  return env.GALLASPY_ACCOUNT_DELETION_MAX_DAYS === String(APPROVED_DAYS) ? APPROVED_DAYS : null;
 }
 // All dependencies operate using a verified user ID only; no user target is accepted from JSON.
 export async function handleDeletion(request, deps, days) {
-  if (!Number.isInteger(days) || days < 1 || days > 30) return unavailable();
+  if (days !== APPROVED_DAYS) return unavailable();
   if (!["GET","POST"].includes(request.method)) return fail("Method not allowed.",405);
   const bearer = request.headers.get("authorization")?.match(/^Bearer ([^\s]{1,8192})$/);
   if (!bearer) return fail("Authentication required.",401);
