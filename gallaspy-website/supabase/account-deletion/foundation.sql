@@ -57,7 +57,7 @@ end; $$;
 create function public.gallaspy_confirm_deletion_request_v1(p_user uuid,p_challenge uuid,p_email_binding text,p_days integer)
 returns boolean language plpgsql security invoker set search_path = '' as $$
 begin
-  if p_days is null or p_days not between 1 and 30 then return false; end if;
+  if p_days is distinct from 7 then return false; end if;
   -- The server-only caller must have verified the OTP for this same user before calling.
   delete from public.gallaspy_account_deletion_challenges
    where user_id=p_user and id=p_challenge and email_binding=p_email_binding
@@ -66,7 +66,7 @@ begin
     return exists(select 1 from public.gallaspy_account_deletion_requests where user_id=p_user);
   end if;
   insert into public.gallaspy_account_deletion_requests (user_id,due_at)
-    values (p_user,now()+make_interval(days=>p_days)) on conflict(user_id) do nothing;
+    values (p_user,((now() at time zone 'America/New_York') + interval '7 days') at time zone 'America/New_York') on conflict(user_id) do nothing;
   return true;
 end; $$;
 
