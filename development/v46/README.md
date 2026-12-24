@@ -1,0 +1,16 @@
+# V4.6A — Native Championship entry, local sandbox
+This is the first native integration gate after the four successful V4.5 Sandbox purchase quantities. This test-only stage uses the actual server quote and reservation APIs, with five newly created verified synthetic Supabase identities. It deliberately does not expose a payment or claim mutation endpoint yet. Existing membership, live Auth/session, existing website checkout, native Square SDK, and iOS build remain unchanged. There are no real golfer details or fabricated confirmations.
+
+## Install
+From the Mac repo, test the package, then run `bash development/v46/install.sh`. It checks the existing TypeScript baseline; confirms the expected portal anchor and isolated port; backs up the original portal; adds two Expo files and two server bridge files; checks TypeScript and rolls back on failure. Does not replace existing files other than the specific Portal rendering branch. No dependency changes.
+
+## Test the connection and reserve
+Keep the local Supabase named stack and loopback Next dev server running. Start the bridge on the Mac from the website directory:
+```
+env -u NODE_OPTIONS node --env-file="$HOME/.gallaspy-v45-sandbox.env" lib/championship-v45/gateway-v46.mjs --loopback
+```
+Loopback works only with simulator/Mac (subject to iOS networking). For a physical device, use ONLY a trusted private home network, verify the Mac and iPhone private IPv4 separately, then explicitly choose `--private-synthetic-lan MAC_PRIVATE_IPV4 IPHONE_PRIVATE_IPV4`. HTTP on this private test path is not encrypted: only generated example.test profiles and synthetic reservation data are permitted; payment nonce and real Auth credentials are never transmitted. Exact source IP, Host, pair code, 45-minute expiry, request limit, body size limit, fixed loopback upstream and action allowlist are enforced; no public tunnel, port forwarding, CORS, or production keys. Never share pair code or use live customer data. Do not turn off ATS or device security if network access fails; use a simulator or plan a narrower HTTPS transport.
+
+The Metro launcher must use `EXPO_PUBLIC_GALLASPY_V46_ENABLED=true` for this iOS development-only screen. With that flag off or on a release build, the original portal notice remains unchanged. Enter the private URL and pairing code on the device. Select a synthetic identity, choose 1–4 separate golfers and their divisions, accept synthetic test policies and reserve. Verify server quote, total, unpaid status and absence of a credential; switch test identity to confirm it cannot see the purchaser's purchase. The bridge maintains one test purchase per identity; a lost reserve response can only resume the original server-generated request key. Pairing and profiles last for the current bridge process only. Stop the bridge with Ctrl+C when done. Unpaid reservations expire normally.
+ 
+The next phase integrates the installed Square sandbox SDK through an independently verified, authorized test transport and implements claim mutation. No real card entry/charge in this phase. Production rollout still requires final capacity, approved policies, actual account integration, safe transport, webhook/reconciliation/refunds, device QA and release review.
