@@ -73,3 +73,31 @@ test('invalid backend data and internal errors fail safely without detail',async
     const r=await harness(deps).run();assert.equal(r.status,503);assert.ok(!(await r.text()).includes('private server details'));
   }
 });
+
+test('case inventory is read only, bound to the verified actor and lease; zero is not authorization',async()=>{
+  const h=harness({inventory:async(rid,actor,l)=>{
+    assert.equal(rid,id);assert.equal(actor,owner);assert.equal(l,lease);
+    return [{relation_name:'public.gallaspy_memberships',column_name:'user_id',delete_action:'RESTRICT',matched_rows:0,coverage:'direct_fk_count_only',private:'not returned'},
+      {relation_name:'public.gallaspy_finance',column_name:'user_id',delete_action:'CASCADE',matched_rows:null,coverage:'unreadable_requires_review'}];
+  }});
+  const response=await h.run({action:'inventory',requestId:id,lease});
+  assert.equal(response.status,200);const data=await response.json();assert.equal(data.readyToDelete,false);
+  assert.equal(data.coverage,'direct_public_uuid_foreign_keys_only');assert.equal(data.rows.length,2);assert.equal(data.rows[1].matchedRows,null);assert.equal(data.rows[0].private,undefined);
+  assert.deepEqual(h.calls,['target']);
+});
+test('inventory invalid lease and own case cannot generate inventory',async()=>{
+  let ran=false;
+  const h=harness({target:async()=>({...row,user_id:owner}),inventory:async()=>{ran=true;return []}});
+  assert.equal((await h.run({action:'inventory',requestId:id,lease})).status,403);
+  assert.equal(ran,false);
+  const noLease=harness({inventory:async()=>{ran=true;return []}});
+  assert.equal((await noLease.run({action:'inventory',requestId:id})).status,400);assert.equal(ran,false);
+  const rejected=harness({inventory:async()=>{throw Error('expired lease');}});
+  assert.equal((await rejected.run({action:'inventory',requestId:id,lease})).status,503);
+});
+test('malformed or unreadable inventory never implies zero linked records',async()=>{
+  for(const data of [[{relation_name:'public.financial_records',column_name:'user_id',delete_action:'RESTRICT',matched_rows:0,coverage:'unreadable_requires_review'}],
+    [{relation_name:'public.financial_records',column_name:'user_id',delete_action:'RESTRICT',matched_rows:null,coverage:'direct_fk_count_only'}]]){
+    assert.equal((await harness({inventory:async()=>data}).run({action:'inventory',requestId:id,lease})).status,503);
+  }
+});
