@@ -28,3 +28,7 @@ Vercel preview environments are rejected. The approved operator is The Gallaspy 
 6. Only then approve production migration and deployment, configure server settings, and verify the real public HTTPS route before App Store submission.
 
 The mobile PR can be prepared now but is **not release-ready** until deletion is operational. No production deployment, live data, actual deletion or payment changes are authorized by this branch.
+
+## Rollback-only hosted development database verification — December 28, 2026
+
+The existing isolated `gallaspy-membership-dev` database (project ref `jyjxrnvnakxdrnqnwkjp`) was confirmed to have neither account-deletion table. Ran the review-only foundation plus `operations/rollback-smoke.sql` checks as a single explicitly rolled-back SQL transaction in development. Both tables were confirmed absent after rollback. Results: client grants denied for anon/authenticated, both tables have RLS enabled, and service-role exercises passed for cooldown, identity/email binding, attempts, expired challenge, required seven-day deadline, durable request receipt, and idempotent replay. Generated UUIDs only; no Auth accounts, actual OTPs, payment records, or production database changes. This is evidence of PostgreSQL execution and server-only grants, not a live migration, integrated API/Auth test, staff fulfillment, or complete deletion service. Keep both feature gates disabled until the remaining requirements are met.
