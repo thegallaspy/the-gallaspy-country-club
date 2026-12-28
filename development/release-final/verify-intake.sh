@@ -13,17 +13,17 @@ for tool in docker python3; do command -v "$tool" >/dev/null || { echo "STOP: $t
 HOST="$(docker context inspect --format '{{.Endpoints.docker.Host}}')"
 case "$HOST" in unix://*) ;; *) echo "STOP: Docker context is not local"; exit 1;; esac
 case "${DOCKER_HOST:-unix://local}" in unix://*) ;; *) echo "STOP: DOCKER_HOST is not local"; exit 1;; esac
-PROJECT="$(python3 - "$WORK/supabase/config.toml" <<'PY'
-import re,sys
+# Avoid a here-document inside command substitution: macOS Bash 3.2
+# can misparse quotes in that construct.
+PROJECT="gallaspy-championship-sandbox-v45"
+python3 - "$WORK/supabase/config.toml" "$PROJECT" <<'PYCONFIG'
+import re, sys
 from pathlib import Path
-p=Path(sys.argv[1])
-text=p.read_text()
-m=re.search(r'^\s*project_id\s*=\s*["\']([A-Za-z0-9_-]+)["\']\s*(?:#.*)?$',text,re.M)
-if not m: raise SystemExit("STOP: unable to verify sandbox project ID")
-print(m.group(1))
-PY
-)"
-[ "$PROJECT" = "gallaspy-championship-sandbox-v45" ] || { echo "STOP: sandbox project identifier not expected: $PROJECT"; exit 1; }
+config = Path(sys.argv[1]).read_text()
+match = re.search(r'^\s*project_id\s*=\s*["\x27]([A-Za-z0-9_-]+)["\x27]\s*(?:#.*)?$', config, re.M)
+if not match or match.group(1) != sys.argv[2]:
+    raise SystemExit("STOP: unexpected local sandbox project identifier")
+PYCONFIG
 CONTAINER="supabase_db_$PROJECT"
 [ "$(docker inspect --format '{{.State.Running}}' "$CONTAINER" 2>/dev/null)" = true ] || { echo "STOP: isolated Supabase database is not running; Docker Desktop alone does not start it"; exit 1; }
 echo "PASS: identified running local V4.5 sandbox database"
