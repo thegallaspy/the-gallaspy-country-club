@@ -38,6 +38,19 @@ function normalizeSummary(s){
     (s.pending===0?s.next_due!==null:!validDate(s.next_due)))throw Error('invalid summary');
   return {pending:s.pending,unclaimed:s.unclaimed,dueWithin24h:s.due_within_24h,overdue:s.overdue,nextDue:s.next_due};
 }
+function normalizeInventory(rows){
+  if(!Array.isArray(rows)||rows.length>500)throw Error('invalid inventory');
+  const ident=/^[A-Za-z_][A-Za-z0-9_]{0,62}$/;
+  const actions=new Set(['NO ACTION','RESTRICT','CASCADE','SET NULL','SET DEFAULT','UNKNOWN']);
+  return rows.map(row=>{
+    if(!row||typeof row.relation_name!=='string'||!row.relation_name.startsWith('public.')||
+       !ident.test(row.relation_name.slice(7))||typeof row.column_name!=='string'||!ident.test(row.column_name)||
+       !actions.has(row.delete_action)||!['direct_fk_count_only','unreadable_requires_review'].includes(row.coverage)||
+       (row.coverage==='direct_fk_count_only'?!Number.isSafeInteger(row.matched_rows)||row.matched_rows<0:row.matched_rows!==null))
+       throw Error('invalid inventory row');
+    return {relation:row.relation_name,column:row.column_name,deleteAction:row.delete_action,matchedRows:row.matched_rows,coverage:row.coverage};
+  });
+}
 // All identities and permissions come from server adapters, never client fields.
 export async function handleOperator(req,deps,allowed) {
   if(!(allowed instanceof Set)||allowed.size===0)return unavailable();
@@ -61,10 +74,16 @@ export async function handleOperator(req,deps,allowed) {
     const claim=input.action==='claim'&&keys==='action,requestId';
     const renewal=input.action==='renew'&&keys==='action,lease,requestId'&&typeof input.lease==='string'&&UUID.test(input.lease);
     const release=input.action==='release'&&keys==='action,lease,reason,requestId'&&typeof input.lease==='string'&&UUID.test(input.lease)&&REASONS.has(input.reason);
-    if(!claim&&!renewal&&!release)return fail(400,'Invalid request.');
+    const inventory=input.action==='inventory'&&keys==='action,lease,requestId'&&typeof input.lease==='string'&&UUID.test(input.lease);
+    if(!claim&&!renewal&&!release&&!inventory)return fail(400,'Invalid request.');
     const target=await deps.target(input.requestId);
     if(!target||!UUID.test(target.user_id)||!['requested','processing'].includes(target.status))return fail(409,'Request is unavailable.');
     if(target.user_id.toLowerCase()===actor)return fail(403,'An independent operator must handle this request.');
+    if(inventory){
+      const rows=normalizeInventory(await deps.inventory(input.requestId,actor,input.lease));
+      return send({success:true,requestId:input.requestId,coverage:'direct_public_uuid_foreign_keys_only',
+        readyToDelete:false,rows});
+    }
     if(claim){
       const lease=await deps.claim(input.requestId,actor);
       if(lease===null)return fail(409,'Request is unavailable or already assigned.');
