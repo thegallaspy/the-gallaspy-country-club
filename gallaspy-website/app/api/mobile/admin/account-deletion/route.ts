@@ -47,6 +47,7 @@ async function run(request:Request){
         if(error)throw Error("Request lookup failed");
         return data;
       },
+      inventory:(id:string,actor:string,lease:string)=>rpc("gallaspy_deletion_case_inventory_v1",{p_request:id,p_operator:actor,p_lease:lease}),
       claim:(id:string,actor:string)=>rpc("gallaspy_claim_deletion_v1",{p_request:id,p_operator:actor}),
       renew:(id:string,actor:string,lease:string)=>rpc("gallaspy_renew_deletion_v1",{p_request:id,p_operator:actor,p_lease:lease}),
       release:(id:string,actor:string,lease:string,reason:string)=>rpc("gallaspy_release_deletion_v1",{p_request:id,p_operator:actor,p_lease:lease,p_reason:reason})
