@@ -77,27 +77,50 @@ def docker(*args):
         stop("unable to inspect local Docker sandbox")
 names = docker("ps","--filter","name="+project,"--format","{{.Names}}").splitlines()
 candidates = []
+legacy_name = "supabase_db_" + project
+modern_name = re.compile(r"supabase-"+re.escape(project)+r"-[a-z0-9_-]+-database-[a-f0-9]{12}")
 for name in names:
-    if not name or project not in name: continue
+    legacy = name == legacy_name
+    modern = bool(modern_name.fullmatch(name))
+    if not (legacy or modern): continue
     try:
         info = json.loads(docker("inspect","--type","container",name))[0]
-        image=info.get("Config",{}).get("Image","")
-        ports=info.get("NetworkSettings",{}).get("Ports",{}).get("5432/tcp") or []
+        image = info.get("Config",{}).get("Image","")
+        ports = info.get("NetworkSettings",{}).get("Ports",{}).get("5432/tcp") or []
+        # Modern CLI service containers publish dynamic loopback ports.
+        # The SQL test connects through docker exec, not a host TCP port.
+        supabase_image = bool(re.search(r'(^|/)supabase/postgres(?=[:@]|$)', image))
+        # Also recognize the official postgres image for the exact modern
+        # project/database name, with the schema guard below mandatory.
+        official_image = bool(re.fullmatch(r'(?:(?:docker\.io|registry-1\.docker\.io)/)?(?:library/)?postgres(?::[A-Za-z0-9_.-]+|@sha256:[a-f0-9]{64})?', image))
+        fixed = legacy and supabase_image and any(p.get("HostPort")==str(db_port) for p in ports)
+        dynamic = (modern and (supabase_image or official_image) and len(ports)==1
+                   and ports[0].get("HostIp") in ("127.0.0.1","::1")
+                   and str(ports[0].get("HostPort","")).isdigit()
+                   and 1024 <= int(ports[0]["HostPort"]) <= 65535)
         if (info.get("State",{}).get("Running") is True
-            and re.search(r'(^|/)supabase/postgres(?=[:@]|$)', image)
             and info.get("Name","").lstrip("/") == name
-            and any(p.get("HostPort")==str(db_port) for p in ports)):
+            and (fixed or dynamic)):
             candidates.append(name)
-    except (ValueError,IndexError,AttributeError,TypeError):
+    except (ValueError,IndexError,AttributeError,TypeError,KeyError):
         stop("Docker container inspection was malformed")
 if len(candidates)!=1:
-    stop("expected exactly one running sandbox PostgreSQL container on port 55322. Start the existing sandbox; do not reset it.")
+    stop("expected exactly one running isolated V4.5 database (legacy fixed port or modern private dynamic port)")
 target.write_text(candidates[0]+"\n",encoding="utf-8")
 PYCONFIG
 CONTAINER="$(cat "$TARGET")"
 echo "PASS: identified running local V4.5 sandbox database"
 echo "=== REAL POSTGRESQL INTAKE VERIFICATION (ROLLBACK ONLY) ==="
-docker exec -i "$CONTAINER" psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres <<'GALLASPY_ROLLBACK_SQL'
+# Known local Supabase role names only. Probe without a password prompt or any data writes.
+DB_ROLE=""
+for role in postgres supabase_admin; do
+    if docker exec "$CONTAINER" psql -X -w -Atq -v ON_ERROR_STOP=1 -U "$role" -d postgres -c 'select 1' >/dev/null 2>&1; then
+        DB_ROLE="$role"
+        break
+    fi
+done
+[ -n "$DB_ROLE" ] || { echo "STOP: neither local Supabase database role is available through the container socket"; exit 1; }
+docker exec -i "$CONTAINER" psql -X -w -q -v ON_ERROR_STOP=1 -U "$DB_ROLE" -d postgres <<'GALLASPY_ROLLBACK_SQL'
 \set ON_ERROR_STOP on
 begin;
 set local lock_timeout='3s';
@@ -112,6 +135,18 @@ begin
  if to_regclass('auth.users') is null or not exists(select 1 from pg_roles where rolname='service_role') then
  raise exception 'STOP: not the expected local Supabase database';
  end if;
+ if to_regclass('public.championship_events') is null
+ or to_regclass('public.championship_registration_operations') is null
+ or to_regclass('public.championship_players') is null then
+ raise exception 'STOP: V4.5 championship sandbox schema missing';
+ end if;
+ if not exists(select 1 from public.championship_events where event_code='the-gallaspy-2027'
+ and square_environment='sandbox' and capacity=24)
+ or exists(select 1 from public.championship_events where square_environment='production')
+ or exists(select 1 from public.championship_registration_operations where square_environment='production') then
+ raise exception 'STOP: existing 24-seat synthetic event is not confirmed as sandbox only';
+ end if;
+ raise notice 'PASS: existing championship schema and synthetic sandbox event verified';
 end $$;
 
 -- THE GALLASPY 2027
