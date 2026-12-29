@@ -59,3 +59,31 @@ Suggested customer-facing privacy language for adoption only once fulfillment is
 > You may request permanent deletion of your Gallaspy account in the app's account settings. We verify the request using your existing account email, allow up to seven calendar days for processing, and confirm when it is complete. We remove associated personal data and stop future automatic membership renewals, while retaining only records required for applicable legal, tax, accounting or transaction obligations. Existing paid benefits, open orders, registrations, refunds and disputes are handled separately under the applicable terms and law; deletion does not automatically issue a refund or remove another participant's independent credential. Contact info@thegallaspy.com for support.
 
 Do not publish that notice or enable staff/customer gates until the workflow is operational and terms/retention decisions reviewed.
+
+
+
+## Dedicated operator permission — December 28, 2026
+
+This revision supersedes the owner-only access design described above. Account-deletion
+coordination requires a verified, nonanonymous, active Auth account, the explicitly configured
+server allowlist AND an active row in the separate database-owner-managed
+`public.gallaspy_account_deletion_operator_grants` table from
+`operations/manual-completion-review.sql`. No broad admin access, paid membership or payment
+authority is implied. Initially no operators are granted. Both the HTTP handler and database
+queue guard reject self-processing and protected targets; revoke the dedicated grant to block
+new operations on the next access check. The service role cannot assign privileges. The private
+closure check requires two distinct independently authorized and confirmed operators and verified
+case evidence; never expose the private completion operation to the client.
+
+Apply all reviewed SQL in order in an isolated environment first. The legacy operator-only test
+covers the historical coordination foundation in isolation; the combined manual-completion smoke
+exercises the added grant guard. The operator and customer gates remain disabled.
+
+All 16 handler tests passed. The combined SQL passed in membership-dev under an explicit
+rollback with the actual service role: scoped table RLS and grants, unapproved lease rejection,
+service-role self-grant rejection, approved synthetic lease, revoked lease renewal, actual Auth
+account-presence guard, private completion permissions, synthetic two-operator closure and
+idempotency. The proposed requests/grants tables and private/fixture schemas were confirmed
+absent afterward. No real operator or customer account was changed. The closure success path
+uses fixture-backed verification helpers only inside the rollback. No integrated Next.js build,
+real staff mobile sign-in/authorization test, or real data removal was performed.
