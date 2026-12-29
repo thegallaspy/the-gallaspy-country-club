@@ -194,14 +194,25 @@ try:
   entry=mn[net]; localnames.update(entry.get("Aliases") or [])
   if entry.get("IPAddress"): localnames.add(entry["IPAddress"])
  local=(host in localnames and port=="1025") or (host in {"host.docker.internal","gateway.docker.internal"} and port=="51696")
- if not local: stop("Auth SMTP routing could not be confirmed as local capture; no code will be sent")
+ # The user's CLI now exposes the SMTP service through its own internal
+ # host proxy. Match the exact reported service instances, pinned CLI
+ # images and proxy endpoint; do not loosen this to arbitrary hostnames.
+ proxy=(host=="host.supabase.internal" and port=="24509"
+        and auth[0]=="supabase-"+project+"-champi-auth-76094ebeef42"
+        and mail[0]=="supabase-"+project+"-champi-mail-8d3880db59e0"
+        and a.get("Config",{}).get("Image")=="ghcr.io/supabase/cli/auth:v2.200.0-r0@sha256:577b9222af5d4c8d8d49149280d5c6a59c997170eba9b558b3030d01c47bbd9a"
+        and m.get("Config",{}).get("Image")=="ghcr.io/supabase/cli/mailpit:v1.31.3-r0@sha256:ed9b00c609e77e99c79b93f1178255ebc271868920f2c69a8d166bd5634ed10d")
+ if not (local or proxy): stop("Auth SMTP routing could not be confirmed as local capture; no code will be sent")
  # Refuse an SMTP relay or automatic relay configured in the mail catcher.
  for line in m.get("Config",{}).get("Env",[]) or []:
   k,_,v=line.partition("=")
   if re.search(r"(RELAY|FORWARD)",k,re.I) and v.lower() not in ("","false","0","none"):
    stop("mail catcher relay configuration present; no code will be sent")
 except (ValueError,IndexError,TypeError,AttributeError): stop("unable to validate local SMTP routing")
-print("PASS: verified private Auth SMTP routing and local mail capture")
+if proxy:
+ print("PASS: exact CLI internal SMTP proxy and isolated Auth/Mailpit images verified; actual delivery will be checked in local inbox")
+else:
+ print("PASS: verified private Auth SMTP routing and local mail capture")
 PYMAIL
 
 TMP="$(mktemp -d "$WEB/.gallaspy-intake.XXXXXX")"
