@@ -1,4 +1,4 @@
-// Server-only account deletion coordination. No live deletion or completion action.
+// Server-only scoped account deletion coordination. No live deletion or completion action.
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const REASONS=new Set(['handoff','billing','identity','storage','retention','other']);
 const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
@@ -59,9 +59,10 @@ export async function handleOperator(req,deps,allowed) {
   if(!bearer)return fail(401,'Sign in required.');
   try {
     const u=await deps.authenticate(bearer[1]);
-    if(!u||!UUID.test(u.id)||!u.email_confirmed_at||u.is_anonymous)return fail(401,'Verified account required.');
+    if(!u||!UUID.test(u.id)||!validDate(u.email_confirmed_at)||u.is_anonymous!==false||u.deleted_at||
+      (u.banned_until&&(!validDate(u.banned_until)||Date.parse(u.banned_until)>Date.now())))return fail(401,'Verified account required.');
     const actor=u.id.toLowerCase();
-    if(!allowed.has(actor)||await deps.role(actor)!=='owner')return fail(403,'Authorized account-deletion operator required.');
+    if(!allowed.has(actor)||await deps.operatorGrant(actor)!==true)return fail(403,'Authorized account-deletion operator required.');
     if(req.method==='GET'){
       const [rows,summary]=await Promise.all([deps.list(),deps.summary()]);
       if(!Array.isArray(rows)||rows.length>101)throw Error('invalid list');
@@ -79,6 +80,7 @@ export async function handleOperator(req,deps,allowed) {
     const target=await deps.target(input.requestId);
     if(!target||!UUID.test(target.user_id)||!['requested','processing'].includes(target.status))return fail(409,'Request is unavailable.');
     if(target.user_id.toLowerCase()===actor)return fail(403,'An independent operator must handle this request.');
+    if(target.privileged!==false)return fail(403,'Independent governance review is required.');
     if(inventory){
       const rows=normalizeInventory(await deps.inventory(input.requestId,actor,input.lease));
       return send({success:true,requestId:input.requestId,coverage:'direct_public_uuid_foreign_keys_only',
@@ -95,3 +97,4 @@ export async function handleOperator(req,deps,allowed) {
     return send({success:true,requestId:input.requestId});
   }catch{return unavailable();}
 }
+
