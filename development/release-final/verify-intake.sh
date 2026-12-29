@@ -15,9 +15,16 @@ case "$HOST" in unix://*) ;; *) echo "STOP: Docker context is not local"; exit 1
 case "${DOCKER_HOST:-unix://local}" in unix://*) ;; *) echo "STOP: DOCKER_HOST is not local"; exit 1;; esac
 # macOS Bash 3.2 compatible: no nested heredoc inside command substitution.
 PROJECT="gallaspy-championship-sandbox-v45"
+CONFIRMED_NAME=""
+CONFIRMED_PORT=""
+if [ "$#" -ne 0 ]; then
+    [ "$#" -eq 3 ] && [ "$1" = "--confirmed-local-container" ] || { echo "STOP: unexpected verification arguments"; exit 1; }
+    CONFIRMED_NAME="$2"
+    CONFIRMED_PORT="$3"
+fi
 TARGET="$(mktemp /tmp/gallaspy-db-target.XXXXXX)"
 trap 'rm -f "$TARGET"' EXIT
-python3 - "$WORK/supabase" "$PROJECT" "$TARGET" <<'PYCONFIG'
+python3 - "$WORK/supabase" "$PROJECT" "$TARGET" "$CONFIRMED_NAME" "$CONFIRMED_PORT" <<'PYCONFIG'
 import json, re, subprocess, sys
 from pathlib import Path
 
@@ -75,6 +82,33 @@ def docker(*args):
         return subprocess.run(["docker",*args],check=True,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True).stdout
     except (OSError,subprocess.CalledProcessError):
         stop("unable to inspect local Docker sandbox")
+confirmed_name, confirmed_port = sys.argv[4:6]
+if confirmed_name:
+    # User's actual docker ps output is authoritative for this explicit
+    # local target. Require exact project/database name, exact loopback
+    # mapping, a single running match, and use its immutable container ID.
+    if not re.fullmatch(r"supabase-"+re.escape(project)+r"-[a-z0-9_-]+-database-[a-f0-9]{12}", confirmed_name):
+        stop("confirmed container is not a V4.5 project database")
+    if not re.fullmatch(r"[0-9]{4,5}",confirmed_port) or not 1024 <= int(confirmed_port) <= 65535:
+        stop("invalid confirmed local port")
+    rows = docker("ps","--no-trunc","--filter","name="+project,"--format","{{.Names}}|{{.ID}}|{{.Ports}}").splitlines()
+    matches = []
+    for row in rows:
+        fields = row.split("|",2)
+        if len(fields)!=3: stop("unexpected Docker list output")
+        name, container_id, exposed = fields
+        if name != confirmed_name: continue
+        if not re.fullmatch(r"[a-f0-9]{12,64}",container_id):
+            stop("unexpected confirmed container ID")
+        expected = "127.0.0.1:"+confirmed_port+"->5432/tcp"
+        if exposed.strip() != expected:
+            stop("confirmed container no longer has the exact private PostgreSQL mapping")
+        matches.append(container_id)
+    if len(matches)!=1:
+        stop("confirmed running V4.5 database not found uniquely")
+    target.write_text(matches[0]+"\n",encoding="utf-8")
+    print("PASS: matched exact confirmed local Docker database and loopback port "+confirmed_port, flush=True)
+    sys.exit(0)
 names = docker("ps","--filter","name="+project,"--format","{{.Names}}").splitlines()
 candidates = []
 legacy_name = "supabase_db_" + project
