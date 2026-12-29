@@ -249,7 +249,7 @@ begin
 end $$;
 drop function public.gallaspy_intake_qa_probe_v1();
 drop function public.gallaspy_reserve_deletion_challenge_v1(uuid,text);
-drop function public.gallaspy_take_deletion_attempt_v1(uuid,text);
+drop function public.gallaspy_take_deletion_attempt_v1(uuid,uuid,text);
 drop function public.gallaspy_confirm_deletion_request_v1(uuid,uuid,text,integer);
 drop function public.gallaspy_native_inquiry_ready();
 drop function public.gallaspy_submit_native_inquiry(uuid,text,jsonb);
