@@ -5,14 +5,22 @@ No real operator permissions, data removal, billing changes, or production confi
 
 ## Staff assignment and coverage
 
-Proposed primary: Cameron Gallaspy-Davis. Proposed backup/reviewer: Deja McCoy. Confirm both distinct,
-existing verified Auth identities and their actual permissions before assigning access. Do not use names,
-email alone, shared credentials, or user-editable metadata as authorization. The existing staff API requires
-the live owner role AND an explicit allowlist. The private completion safeguard independently requires
-two active approved owner UUIDs, distinct from each other and from the target account. For an owner
-request, the company must establish an independent authorized path and preserve corporate control;
-never elevate an account merely to bypass a case. The read-only counts reported one eligible owner in
-production and zero in development; do not infer which person is the owner or grant a new role automatically.
+Proposed primary: Cameron Gallaspy-Davis. Proposed backup/reviewer: Deja McCoy.
+Deja does not yet have an app account; she can create a normal account later without purchasing
+a membership. No account is created or assigned a grant here. Confirm both distinct, existing verified
+Auth identities and their actual permissions before assignment. Names, email alone, shared
+credentials and user-editable metadata must never authorize staff access.
+
+The revised staff endpoint requires a dedicated, active account-deletion grant AND an explicit
+server-only allowlist entry, checked on each request. It does not require or assign broad owner
+or membership privileges. The database-owner-managed RLS table is empty initially, readable but
+not writable by the service role, and inaccessible to ordinary clients. The queue's database
+trigger blocks a claim or renewal for an unapproved operator, self case, or other protected account
+(current admin role or active scoped grant). The private completion safeguard independently requires
+two confirmed, active scoped operators, distinct from each other and from the target. Privileged
+accounts require a separate governance path; never elevate an account merely to bypass a case.
+The prior owner-role counts do not identify a specific person or establish authority.
+No production permissions are assigned by this work.
 
 ## Daily operation (before enabling intake)
 
@@ -42,7 +50,7 @@ production and zero in development; do not infer which person is the owner or gr
    The owner-only closure procedure is a final safeguard, not an authorization or deletion worker.
 7. The closure transaction records a completed receipt only for the active correct lease with two distinct
    currently authorized operators and evidence references when Auth, Auth sessions, direct Storage ownership,
-   owner role and challenge records are absent. It preserves the original deadline, blocks false completion
+   admin roles, active operator grants and challenge records are absent. It preserves the original deadline, blocks false completion
    by the queue service role and keeps completed receipts immutable. No public completion route is added.
    Plan retention review/disposition including the request ledger itself; no indefinite retention is implied.
 
@@ -52,8 +60,10 @@ Ran foundation, operator-workflow and manual-completion-review SQL plus the roll
 the existing isolated membership development project. The test:
 
 - verified private grants/RLS and that the existing known development Auth identity is not treated as erased;
-- verified the actual service-role claim still works and direct completed insert/update and due-date changes fail;
-- redirected only the two private read helpers to synthetic Auth/Storage/owner fixture tables inside the
+- verified the dedicated permission table has RLS and cannot be written by the service role or read
+  by ordinary clients; unapproved claim and self-grant fail, an approved synthetic processor can claim,
+  and revocation prevents lease renewal; direct completed insert/update and due-date changes fail;
+- redirected only the two private read helpers to synthetic Auth/Storage/admin fixture tables inside the
   rolled-back transaction for the success path; tested surviving account/session/storage, wrong reviewer or
   lease, expired claim, missing evidence/review date, disabled reviewer, valid closure, idempotent replay
   and immutable completed receipt;
