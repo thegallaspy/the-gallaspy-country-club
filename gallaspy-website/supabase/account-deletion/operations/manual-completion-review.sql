@@ -4,7 +4,7 @@
 begin;
 create schema gallaspy_deletion_internal;
 revoke all on schema gallaspy_deletion_internal from public,anon,authenticated,service_role;
-create table gallaspy_deletion_internal.approved_operators (
+create table public.gallaspy_account_deletion_operator_grants (
   user_id uuid primary key,
   approved_at timestamptz not null default clock_timestamp(),
   active boolean not null default true
@@ -21,7 +21,10 @@ create table gallaspy_deletion_internal.completion_evidence (
   check (case_evidence_ref <> completion_notice_ref),
   check (retention_review_on > (recorded_at at time zone 'America/New_York')::date)
 );
-alter table gallaspy_deletion_internal.approved_operators enable row level security;
+alter table public.gallaspy_account_deletion_operator_grants enable row level security;
+revoke all on public.gallaspy_account_deletion_operator_grants from public,anon,authenticated,service_role;
+grant select on public.gallaspy_account_deletion_operator_grants to service_role;
+-- No initial grants. Only a database owner may provision or revoke approved UUIDs.
 alter table gallaspy_deletion_internal.completion_evidence enable row level security;
 revoke all on all tables in schema gallaspy_deletion_internal from public,anon,authenticated,service_role;
 
@@ -32,10 +35,9 @@ revoke all on all tables in schema gallaspy_deletion_internal from public,anon,a
 create function gallaspy_deletion_internal.eligible_operator(p_user uuid)
 returns boolean language sql stable security invoker set search_path='' as $$
   select exists (
-    select 1 from gallaspy_deletion_internal.approved_operators ap
-    join public.gallaspy_admin_users a on a.user_id=ap.user_id
+    select 1 from public.gallaspy_account_deletion_operator_grants ap
     join auth.users u on u.id=ap.user_id
-    where ap.user_id=p_user and ap.active and a.role='owner'
+    where ap.user_id=p_user and ap.active
       and u.email_confirmed_at is not null and u.is_anonymous is false
       and u.deleted_at is null and (u.banned_until is null or u.banned_until<=now())
   );
@@ -52,6 +54,7 @@ returns boolean language sql stable security invoker set search_path='' as $$
     and not exists (select 1 from auth.sessions where user_id=p_user)
     and not exists (select 1 from storage.objects where owner=p_user or owner_id=p_user::text)
     and not exists (select 1 from public.gallaspy_admin_users where user_id=p_user)
+    and not exists (select 1 from public.gallaspy_account_deletion_operator_grants where user_id=p_user and active)
     and not exists (select 1 from public.gallaspy_account_deletion_challenges where user_id=p_user);
 $$;
 
@@ -62,8 +65,8 @@ create function gallaspy_deletion_internal.guard_request_update()
 returns trigger language plpgsql security invoker set search_path='' as $$
 begin
   if tg_op='INSERT' then
-    if new.status='completed' or new.completed_at is not null then
-      raise exception 'New request cannot be completed' using errcode='42501';
+    if new.status<>'requested' or new.completed_at is not null or new.operator_id is not null then
+      raise exception 'New request must be unclaimed and requested' using errcode='42501';
     end if;
     return new;
   end if;
@@ -72,6 +75,13 @@ begin
     then raise exception 'Immutable receipt' using errcode='42501'; end if;
   if old.status='completed' and new is distinct from old
     then raise exception 'Completed receipt is immutable' using errcode='42501'; end if;
+  if new.status='processing' and new.operator_id is not null and (
+    not exists(select 1 from public.gallaspy_account_deletion_operator_grants
+      where user_id=new.operator_id and active)
+    or new.operator_id=new.user_id
+    or exists(select 1 from public.gallaspy_admin_users where user_id=new.user_id)
+    or exists(select 1 from public.gallaspy_account_deletion_operator_grants where user_id=new.user_id and active)
+  ) then raise exception 'Scoped lease denied' using errcode='42501'; end if;
   if new.status='completed' and old.status<>'completed' then
     if not exists (
       select 1 from gallaspy_deletion_internal.completion_evidence e
