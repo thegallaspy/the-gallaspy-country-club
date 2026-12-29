@@ -13,19 +13,88 @@ for tool in docker python3; do command -v "$tool" >/dev/null || { echo "STOP: $t
 HOST="$(docker context inspect --format '{{.Endpoints.docker.Host}}')"
 case "$HOST" in unix://*) ;; *) echo "STOP: Docker context is not local"; exit 1;; esac
 case "${DOCKER_HOST:-unix://local}" in unix://*) ;; *) echo "STOP: DOCKER_HOST is not local"; exit 1;; esac
-# Avoid a here-document inside command substitution: macOS Bash 3.2
-# can misparse quotes in that construct.
+# macOS Bash 3.2 compatible: no nested heredoc inside command substitution.
 PROJECT="gallaspy-championship-sandbox-v45"
-python3 - "$WORK/supabase/config.toml" "$PROJECT" <<'PYCONFIG'
-import re, sys
+TARGET="$(mktemp /tmp/gallaspy-db-target.XXXXXX)"
+trap 'rm -f "$TARGET"' EXIT
+python3 - "$WORK/supabase" "$PROJECT" "$TARGET" <<'PYCONFIG'
+import json, re, subprocess, sys
 from pathlib import Path
-config = Path(sys.argv[1]).read_text()
-match = re.search(r'^\s*project_id\s*=\s*["\x27]([A-Za-z0-9_-]+)["\x27]\s*(?:#.*)?$', config, re.M)
-if not match or match.group(1) != sys.argv[2]:
-    raise SystemExit("STOP: unexpected local sandbox project identifier")
+
+root, project, target = Path(sys.argv[1]), sys.argv[2], Path(sys.argv[3])
+def stop(message):
+    raise SystemExit("STOP: " + message)
+
+# Supabase CLI 3.4+ writes JSONC; JSON/JSONC take precedence over TOML.
+json_configs = [p for p in (root/"config.jsonc",root/"config.json") if p.is_file()]
+if len(json_configs) > 1:
+    stop("ambiguous JSON and JSONC configuration")
+if json_configs:
+    path = json_configs[0]
+    text = path.read_text(encoding="utf-8-sig")
+    # Preserve quoted strings (including embedded URLs) while removing comments.
+    pattern = r'"(?:\\.|[^"\\])*"|//[^\r\n]*|/\*[\s\S]*?\*/'
+    text = re.sub(pattern, lambda m: m.group(0) if m.group(0).startswith('"') else " ", text)
+    # Remove trailing commas only outside quoted strings.
+    text = re.sub(r'"(?:\\.|[^"\\])*"|,\s*(?=[}\]])',
+                  lambda m: m.group(0) if m.group(0).startswith('"') else "", text)
+    def strict_pairs(items):
+        result = {}
+        for k, v in items:
+            if k in result: stop("duplicate configuration key")
+            result[k] = v
+        return result
+    try:
+        cfg = json.loads(text, object_pairs_hook=strict_pairs)
+        identifier = cfg.get("project_id")
+        db_port = cfg.get("db", {}).get("port")
+        api_port = cfg.get("api", {}).get("port")
+    except (ValueError, AttributeError, TypeError):
+        stop("unable to parse isolated JSON/JSONC configuration")
+elif (root/"config.toml").is_file():
+    path = root/"config.toml"
+    text = path.read_text(encoding="utf-8-sig")
+    m = re.search(r'^\s*project_id\s*=\s*["\x27]([A-Za-z0-9_-]+)["\x27]\s*(?:#.*)?$', text, re.M)
+    identifier = m.group(1) if m else None
+    def section_port(name):
+        match = re.search(r'^\s*\['+name+r'\]\s*(?:#.*)?$([\s\S]*?)(?=^\s*\[|\Z)', text, re.M)
+        if not match: return None
+        port = re.search(r'^\s*port\s*=\s*(\d+)\s*(?:#.*)?$', match.group(1), re.M)
+        return int(port.group(1)) if port else None
+    db_port, api_port = section_port("db"), section_port("api")
+else:
+    stop("local Supabase configuration missing")
+if identifier != project or db_port != 55322 or api_port != 55321:
+    stop("sandbox identifier or isolated V4.5 port mapping does not match")
+print("PASS: verified "+path.name+" and isolated API/DB ports 55321/55322", flush=True)
+
+# Match exactly one running PostgreSQL container belonging to the sandbox.
+# Capture inspect JSON in memory; never print environment variables or passwords.
+def docker(*args):
+    try:
+        return subprocess.run(["docker",*args],check=True,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,text=True).stdout
+    except (OSError,subprocess.CalledProcessError):
+        stop("unable to inspect local Docker sandbox")
+names = docker("ps","--filter","name="+project,"--format","{{.Names}}").splitlines()
+candidates = []
+for name in names:
+    if not name or project not in name: continue
+    try:
+        info = json.loads(docker("inspect","--type","container",name))[0]
+        image=info.get("Config",{}).get("Image","")
+        ports=info.get("NetworkSettings",{}).get("Ports",{}).get("5432/tcp") or []
+        if (info.get("State",{}).get("Running") is True
+            and re.search(r'(^|/)supabase/postgres(?=[:@]|$)', image)
+            and info.get("Name","").lstrip("/") == name
+            and any(p.get("HostPort")==str(db_port) for p in ports)):
+            candidates.append(name)
+    except (ValueError,IndexError,AttributeError,TypeError):
+        stop("Docker container inspection was malformed")
+if len(candidates)!=1:
+    stop("expected exactly one running sandbox PostgreSQL container on port 55322. Start the existing sandbox; do not reset it.")
+target.write_text(candidates[0]+"\n",encoding="utf-8")
 PYCONFIG
-CONTAINER="supabase_db_$PROJECT"
-[ "$(docker inspect --format '{{.State.Running}}' "$CONTAINER" 2>/dev/null)" = true ] || { echo "STOP: isolated Supabase database is not running; Docker Desktop alone does not start it"; exit 1; }
+CONTAINER="$(cat "$TARGET")"
 echo "PASS: identified running local V4.5 sandbox database"
 echo "=== REAL POSTGRESQL INTAKE VERIFICATION (ROLLBACK ONLY) ==="
 docker exec -i "$CONTAINER" psql -X -q -v ON_ERROR_STOP=1 -U postgres -d postgres <<'GALLASPY_ROLLBACK_SQL'
