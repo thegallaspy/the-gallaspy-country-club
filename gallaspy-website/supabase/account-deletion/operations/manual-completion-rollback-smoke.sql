@@ -15,6 +15,12 @@ begin
   if not exists (select 1 from pg_class c join pg_namespace n on c.relnamespace=n.oid
     where n.nspname='gallaspy_deletion_internal' and c.relname='completion_evidence' and c.relrowsecurity)
     then raise exception 'Evidence RLS missing'; end if;
+  if not exists(select 1 from pg_class c where c.oid='public.gallaspy_account_deletion_operator_grants'::regclass and c.relrowsecurity)
+    or not has_table_privilege('service_role','public.gallaspy_account_deletion_operator_grants','SELECT')
+    or has_table_privilege('service_role','public.gallaspy_account_deletion_operator_grants','INSERT,UPDATE,DELETE')
+    or has_table_privilege('anon','public.gallaspy_account_deletion_operator_grants','SELECT')
+    or has_table_privilege('authenticated','public.gallaspy_account_deletion_operator_grants','SELECT')
+    then raise exception 'Scoped grant permissions incorrect'; end if;
   select id into v_test from auth.users where id=nullif(current_setting('gallaspy.qa_confirmed_test_user',true),'')::uuid and email_confirmed_at is not null;
   if v_test is null then raise exception 'Expected approved development test identity absent'; end if;
   if gallaspy_deletion_internal.account_absent(v_test) is distinct from false then
@@ -28,6 +34,19 @@ end $$;
 set local role service_role;
 insert into public.gallaspy_account_deletion_requests(user_id,id,due_at)
 values ('11111111-1111-4111-8111-111111111111','11111111-1111-4111-8111-111111111112',now()+interval '7 days');
+do $$ begin
+  begin
+    perform public.gallaspy_claim_deletion_v1('11111111-1111-4111-8111-111111111112','22222222-2222-4222-8222-222222222222');
+    raise exception 'Unapproved lease permitted';
+  exception when insufficient_privilege then null; end;
+  begin
+    insert into public.gallaspy_account_deletion_operator_grants(user_id) values('22222222-2222-4222-8222-222222222222');
+    raise exception 'Service role assigned operator';
+  exception when insufficient_privilege then null; end;
+end $$;
+reset role;
+insert into public.gallaspy_account_deletion_operator_grants(user_id) values('22222222-2222-4222-8222-222222222222');
+set local role service_role;
 do $$ declare x uuid;
 begin
   x:=public.gallaspy_claim_deletion_v1('11111111-1111-4111-8111-111111111112','22222222-2222-4222-8222-222222222222');
@@ -62,10 +81,9 @@ create table gallaspy_closure_qa_mock.admin_users(user_id uuid,role text);
 create or replace function gallaspy_deletion_internal.eligible_operator(p_user uuid)
 returns boolean language sql stable security invoker set search_path='' as $$
   select exists (
-    select 1 from gallaspy_deletion_internal.approved_operators ap
-    join gallaspy_closure_qa_mock.admin_users a on a.user_id=ap.user_id
+    select 1 from public.gallaspy_account_deletion_operator_grants ap
     join gallaspy_closure_qa_mock.users u on u.id=ap.user_id
-    where ap.user_id=p_user and ap.active and a.role='owner'
+    where ap.user_id=p_user and ap.active
       and u.email_confirmed_at is not null and u.is_anonymous is false
       and u.deleted_at is null and (u.banned_until is null or u.banned_until<=now())
   );
@@ -77,6 +95,7 @@ returns boolean language sql stable security invoker set search_path='' as $$
     and not exists (select 1 from gallaspy_closure_qa_mock.sessions where user_id=p_user)
     and not exists (select 1 from gallaspy_closure_qa_mock.objects where owner=p_user or owner_id=p_user::text)
     and not exists (select 1 from gallaspy_closure_qa_mock.admin_users where user_id=p_user)
+    and not exists (select 1 from public.gallaspy_account_deletion_operator_grants where user_id=p_user and active)
     and not exists (select 1 from public.gallaspy_account_deletion_challenges where user_id=p_user);
 $$;
 
@@ -93,9 +112,9 @@ declare
   rev date:=(now() at time zone 'America/New_York')::date+30;
 begin
   select lease_id into x from public.gallaspy_account_deletion_requests where id=rid;
-  insert into gallaspy_deletion_internal.approved_operators(user_id) values(p),(q);
+  insert into public.gallaspy_account_deletion_operator_grants(user_id) values(p),(q) on conflict(user_id) do nothing;
   insert into gallaspy_closure_qa_mock.users(id,email_confirmed_at,is_anonymous) values(p,now(),false),(q,now(),false),(uid,now(),false);
-  insert into gallaspy_closure_qa_mock.admin_users(user_id,role) values(p,'owner'),(q,'owner');
+
   if gallaspy_deletion_internal.close_reviewed_case(rid,p,q,x,ev,note,rev) then raise exception 'Live fixture Auth row allowed'; end if;
   delete from gallaspy_closure_qa_mock.users where id=uid;
   insert into gallaspy_closure_qa_mock.sessions(user_id) values(uid);
@@ -109,9 +128,15 @@ begin
     or gallaspy_deletion_internal.close_reviewed_case(rid,p,q,x,ev,ev,rev)
     or gallaspy_deletion_internal.close_reviewed_case(rid,p,q,x,ev,note,rev-30)
     then raise exception 'Wrong reviewer, lease, evidence or date accepted'; end if;
-  update gallaspy_deletion_internal.approved_operators set active=false where user_id=q;
+  update public.gallaspy_account_deletion_operator_grants set active=false where user_id=q;
   if gallaspy_deletion_internal.close_reviewed_case(rid,p,q,x,ev,note,rev) then raise exception 'Revoked reviewer accepted'; end if;
-  update gallaspy_deletion_internal.approved_operators set active=true where user_id=q;
+  update public.gallaspy_account_deletion_operator_grants set active=true where user_id=q;
+  update public.gallaspy_account_deletion_operator_grants set active=false where user_id=p;
+  begin
+    perform public.gallaspy_renew_deletion_v1(rid,p,x);
+    raise exception 'Revoked processor renewed lease';
+  exception when insufficient_privilege then null; end;
+  update public.gallaspy_account_deletion_operator_grants set active=true where user_id=p;
   update public.gallaspy_account_deletion_requests set lease_until=now()-interval '1 minute' where id=rid;
   if gallaspy_deletion_internal.close_reviewed_case(rid,p,q,x,ev,note,rev) then raise exception 'Expired lease accepted'; end if;
   update public.gallaspy_account_deletion_requests set lease_until=now()+interval '10 minutes' where id=rid;
@@ -127,4 +152,4 @@ begin
     raise exception 'Completed receipt reopened';
   exception when insufficient_privilege then null; end;
 end $$;
-select 'PASS: private closure grants; real existing Auth blocks; real service role lease and false completion guards; synthetic evidence, session, storage, independent review, deadline and replay checks' as result;
+select 'PASS: scoped non-owner permissions, denied self-grant and revoked lease; private closure grants; real existing Auth blocks; real service role lease and false completion guards; synthetic evidence, session, storage, independent review, deadline and replay checks' as result;
