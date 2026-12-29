@@ -24,10 +24,11 @@ async function run(request:Request){
         const {data,error}=await auth.auth.getUser(token);
         return error?null:data.user;
       },
-      async role(id:string){
-        const {data,error}=await admin.from("gallaspy_admin_users").select("role").eq("user_id",id).maybeSingle();
-        if(error)throw Error("Role check failed");
-        return data?.role??null;
+      async operatorGrant(id:string){
+        const {data,error}=await admin.from("gallaspy_account_deletion_operator_grants")
+          .select("active").eq("user_id",id).maybeSingle();
+        if(error)throw Error("Scoped grant check failed");
+        return data?.active===true;
       },
       async list(){
         const {data,error}=await admin.from("gallaspy_account_deletion_requests")
@@ -45,7 +46,15 @@ async function run(request:Request){
         const {data,error}=await admin.from("gallaspy_account_deletion_requests")
           .select("user_id,status").eq("id",id).maybeSingle();
         if(error)throw Error("Request lookup failed");
-        return data;
+        if(!data)return null;
+        // Ordinary scoped operators cannot handle accounts with any current admin role.
+        const privileged=await admin.from("gallaspy_admin_users").select("user_id")
+          .eq("user_id",data.user_id).maybeSingle();
+        if(privileged.error)throw Error("Protected identity check failed");
+        const scoped=await admin.from("gallaspy_account_deletion_operator_grants").select("active")
+          .eq("user_id",data.user_id).maybeSingle();
+        if(scoped.error)throw Error("Protected identity check failed");
+        return {...data,privileged:privileged.data!==null||scoped.data?.active===true};
       },
       inventory:(id:string,actor:string,lease:string)=>rpc("gallaspy_deletion_case_inventory_v1",{p_request:id,p_operator:actor,p_lease:lease}),
       claim:(id:string,actor:string)=>rpc("gallaspy_claim_deletion_v1",{p_request:id,p_operator:actor}),
@@ -56,3 +65,4 @@ async function run(request:Request){
 }
 export const GET=run;
 export const POST=run;
+
