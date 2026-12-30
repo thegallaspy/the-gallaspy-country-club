@@ -8,6 +8,8 @@ import {
 
 export const dynamic = "force-dynamic";
 
+const AI_CADDIE_DAILY_LIMIT = 20;
+
 const headers = {
   "Access-Control-Allow-Origin": "capacitor://localhost",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -108,7 +110,7 @@ export async function POST(request: NextRequest) {
     "claim_gallaspy_ai_caddie_request",
     {
       p_user_id: data.user.id,
-      p_daily_limit: 20,
+      p_daily_limit: AI_CADDIE_DAILY_LIMIT,
     }
   );
 
@@ -124,6 +126,8 @@ export async function POST(request: NextRequest) {
   if (allowed !== true) {
     return reply({
       success: false,
+      code: "AI_CADDIE_DAILY_LIMIT",
+      dailyLimit: AI_CADDIE_DAILY_LIMIT,
       error: "Daily AI Caddie limit reached. Try again tomorrow.",
     }, 429);
   }
@@ -137,7 +141,7 @@ export async function POST(request: NextRequest) {
         question: shot.question as string,
       });
 
-      return reply({ success: true, advice });
+      return reply({ success: true, advice, dailyLimit: AI_CADDIE_DAILY_LIMIT });
     }
 
     const response = await fetch("https://api.openai.com/v1/responses", {
@@ -173,9 +177,23 @@ export async function POST(request: NextRequest) {
     });
 
     if (!response.ok) {
-      console.error("AI Caddie provider error:", response.status);
+      // Never expose upstream error bodies or credentials to the client.
+      let code = "AI_CADDIE_PROVIDER_UNAVAILABLE";
+      if (response.status === 429) {
+        const detail = await response.json().catch(() => null);
+        code = detail?.error?.code === "insufficient_quota"
+          ? "AI_CADDIE_PROVIDER_QUOTA"
+          : "AI_CADDIE_PROVIDER_RATE_LIMIT";
+        if (detail?.error?.code !== "insufficient_quota" &&
+            detail?.error?.code !== "rate_limit_exceeded") {
+          code = "AI_CADDIE_PROVIDER_LIMIT";
+        }
+      }
+      console.error("AI Caddie provider error:", response.status, code);
       return reply({
         success: false,
+        code,
+        dailyLimit: AI_CADDIE_DAILY_LIMIT,
         error: "AI Caddie is temporarily unavailable. Please try again.",
       }, 503);
     }
@@ -198,11 +216,13 @@ export async function POST(request: NextRequest) {
       }, 503);
     }
 
-    return reply({ success: true, advice });
+    return reply({ success: true, advice, dailyLimit: AI_CADDIE_DAILY_LIMIT });
   } catch (error) {
-    console.error("AI Caddie request failed:", error);
+    console.error("AI Caddie request failed:", error instanceof Error ? error.name : "unknown");
     return reply({
       success: false,
+      code: "AI_CADDIE_PROVIDER_UNAVAILABLE",
+      dailyLimit: AI_CADDIE_DAILY_LIMIT,
       error: "Unable to reach AI Caddie. Please try again.",
     }, 503);
   }

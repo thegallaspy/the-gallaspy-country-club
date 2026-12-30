@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { FormEvent, useState } from "react";
 
 export default function FalconSocietyMembersLoginPage() {
@@ -96,6 +97,8 @@ export default function FalconSocietyMembersLoginPage() {
             </h2>
 
             <div className="mt-6 h-[3px] w-12 bg-[#0A2F29]" />
+
+            <p className="mt-6 text-sm text-white/75">Have a Falcon Society or founding leadership account? <Link href="/my-gallaspy" className="font-semibold underline">Sign in to My Gallaspy</Link> before entering the Members Room.</p>
 
             <form onSubmit={handleSubmit} className="mt-10">
               <label

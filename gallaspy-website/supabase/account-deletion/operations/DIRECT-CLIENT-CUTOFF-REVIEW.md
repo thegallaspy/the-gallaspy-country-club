@@ -1,0 +1,11 @@
+# Direct client cutoff — review candidate, not a production migration
+
+Catalog inspected December 30. Existing public app relations with authenticated client policies retain all existing policies; this adds a restrictive cutoff on the 14 observed tables and the two community storage buckets. The eight user-bound SECURITY DEFINER RPCs receive the same deadline/session gate. The fingerprint checks prevent replacing changed definitions. Other previously inspected RPCs: community engagement is invoker and relies on the RLS-protected tables; feature flags do not disclose account data; guest round registration is intentionally public.
+
+Do not run this file on production. The dev project does not have a corresponding full community schema; the rollback-only synthetic test does not certify real community functionality. Recheck all policies, grants and new functions immediately before applying an approved migration. Also verify public asset exposure, signed URL TTL, realtime, native cached data, and service-role routes. No production cutover or data removal is authorized by this document.
+
+AI Caddie keeps the existing cap (20 attempted requests per account per day). Upstream 429 is not the golfer's own cap; internal diagnostics classify quota, rate or unknown provider limit without passing upstream details. No provider call or new paid usage is made by tests. No provider configuration is changed. Existing attempt-counter behavior is unchanged; a failed provider attempt may use a daily slot. Native user-facing error handling and real provider billing/quota still require verification.
+
+Falcon login requires a verified identity and fresh server grant in enforcement mode, without promoting standard members or bypassing the existing passcode requirement. Identity-bound cookies are checked every request; legacy cookies only work when enforcement is disabled. No production flag is enabled.
+
+December 30: executed the rollback-only test on the isolated membership development project using synthetic community fixtures. All eight RPCs denied missing/stale sessions; valid synthetic grace access persisted until the recorded deadline, then RLS and RPC access denied. The rollback was checked against the catalog. Real community and native testing remain pending.
