@@ -5,7 +5,7 @@ const user={id:'11111111-1111-4111-8111-111111111111',email:'fake@example.test',
 const id='22222222-2222-4222-8222-222222222222';
 const challenge='33333333-3333-4333-8333-333333333333';
 const row={id,status:'requested',requested_at:'2026-12-24T12:00:00Z',due_at:'2026-12-31T12:00:00Z',user_id:user.id};
-const config={GALLASPY_ACCOUNT_DELETION_ENABLED:'true',GALLASPY_ACCOUNT_DELETION_FULFILLMENT_READY:'true',GALLASPY_ACCOUNT_DELETION_MAX_DAYS:'7'};
+const config={GALLASPY_ACCOUNT_DELETION_ENABLED:'true',GALLASPY_ACCOUNT_DELETION_FULFILLMENT_READY:'true',GALLASPY_ACCOUNT_ACCESS_CUTOFF_ENABLED:'true',GALLASPY_ACCOUNT_ACCESS_CUTOFF_COVERAGE_VERIFIED:'true',GALLASPY_ACCOUNT_DELETION_MAX_DAYS:'7'};
 function harness(overrides={}) {
   let receipt=null;const calls=[];
   const deps={
@@ -28,6 +28,10 @@ test('fail closed without explicit fulfillment readiness and reject previews',()
   assert.equal(deletionDays({}),null);assert.equal(deletionDays(config),7);
   assert.equal(deletionDays({...config,VERCEL_ENV:'preview'}),null);
   assert.equal(deletionDays({...config,GALLASPY_ACCOUNT_DELETION_FULFILLMENT_READY:'false'}),null);
+  for(const flag of ['GALLASPY_ACCOUNT_ACCESS_CUTOFF_ENABLED','GALLASPY_ACCOUNT_ACCESS_CUTOFF_COVERAGE_VERIFIED']){
+    assert.equal(deletionDays({...config,[flag]:undefined}),null);
+    assert.equal(deletionDays({...config,[flag]:'false'}),null);
+  }
   for (const value of ['1','6','8','14','30','31','07',' 7 ','']) {
     assert.equal(deletionDays({...config,GALLASPY_ACCOUNT_DELETION_MAX_DAYS:value}),null);
   }

@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { createHash, randomBytes } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -202,6 +203,8 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      const accountAccess=await checkAccountAccess(authData.user.id,supabaseUrl);
+      if(!accountAccess.ok)return checkoutError(accountAccess.message,accountAccess.status);
       verifiedUserId = authData.user.id;
     }
 

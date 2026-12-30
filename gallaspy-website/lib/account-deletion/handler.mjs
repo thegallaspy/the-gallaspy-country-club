@@ -39,6 +39,8 @@ async function readBody(request) {
 }
 export function deletionDays(env) {
   if (env.GALLASPY_ACCOUNT_DELETION_ENABLED !== "true" ||
+      env.GALLASPY_ACCOUNT_ACCESS_CUTOFF_ENABLED !== "true" ||
+      env.GALLASPY_ACCOUNT_ACCESS_CUTOFF_COVERAGE_VERIFIED !== "true" ||
       env.GALLASPY_ACCOUNT_DELETION_FULFILLMENT_READY !== "true" ||
       (env.VERCEL_ENV && env.VERCEL_ENV !== "production")) return null;
   return env.GALLASPY_ACCOUNT_DELETION_MAX_DAYS === String(APPROVED_DAYS) ? APPROVED_DAYS : null;

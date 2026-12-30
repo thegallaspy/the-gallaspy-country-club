@@ -1,3 +1,4 @@
+import { requireAccountAccess, AccountAccessFault } from "@/lib/account-deletion/account-access";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
@@ -71,6 +72,7 @@ async function authenticatedPlayer(
 
   if (error || !data.user?.email) return null;
 
+  await requireAccountAccess(data.user.id);
   const { data: player, error: playerError } = await admin
     .from("gallaspy_players")
     .select("id")
@@ -197,7 +199,8 @@ export async function GET(request: NextRequest) {
       }),
       player_id: player.id,
     });
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault)return respond({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return respond(
       { success: false, error: "Foursome service unavailable." },
       503,
@@ -333,7 +336,8 @@ export async function POST(request: NextRequest) {
     }
 
     return respond({ success: true, foursome: data }, 201);
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault)return respond({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return respond(
       { success: false, error: "Foursome service unavailable." },
       503,

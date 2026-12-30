@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -62,6 +63,9 @@ export async function POST(request: NextRequest) {
         401,
       );
     }
+
+    const accountAccess = await checkAccountAccess(identity.user.id, url);
+    if (!accountAccess.ok) return reply({ success: false, code: accountAccess.code, error: accountAccess.message }, accountAccess.status);
 
     const { data: administrator, error: adminError } =
       await admin

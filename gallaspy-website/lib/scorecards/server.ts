@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { createClient } from "@supabase/supabase-js";
 import type { ScorecardErrorCode } from "./contracts";
 
@@ -92,6 +93,9 @@ export async function authenticate(request: Request) {
       "FORBIDDEN", 403, "Verify your email first."
     );
   }
+
+  const accountAccess=await checkAccountAccess(data.user.id,url);
+  if(!accountAccess.ok)throw new ScorecardError(accountAccess.status===403?"FORBIDDEN":"INTERNAL_ERROR",accountAccess.status,accountAccess.message);
 
   const db = createClient(url, secret, options);
 

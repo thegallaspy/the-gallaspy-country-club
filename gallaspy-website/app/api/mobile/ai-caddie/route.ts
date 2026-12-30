@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import {
@@ -48,6 +49,9 @@ export async function POST(request: NextRequest) {
   if (error || !data.user) {
     return reply({ success: false, error: "Invalid session." }, 401);
   }
+
+  const accountAccess = await checkAccountAccess(data.user.id, url);
+  if (!accountAccess.ok) return reply({ success: false, code: accountAccess.code, error: accountAccess.message }, accountAccess.status);
 
   let input: unknown;
 

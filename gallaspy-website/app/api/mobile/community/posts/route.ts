@@ -1,3 +1,4 @@
+import { requireAccountAccess, AccountAccessFault } from "@/lib/account-deletion/account-access";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -58,6 +59,7 @@ async function authenticateCommunityUser(request: NextRequest) {
     return null;
   }
 
+  await requireAccountAccess(data.user.id,url);
   return data.user;
 }
 
@@ -240,7 +242,8 @@ export async function GET(request: NextRequest) {
         photos: photosByPost.get(post.id) ?? [],
       })),
     });
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault) return respond({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return respond(
       { success: false, error: "Community unavailable." },
       503,
@@ -317,6 +320,7 @@ export async function POST(request: NextRequest) {
 
     return respond({ success: true, post: { id: postId, user_id: user.id, body: text } }, 201);
   } catch (error) {
+    if(error instanceof AccountAccessFault) return respond({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     console.error("Community POST unexpected error:", error);
     return respond({ success: false, error: "Unable to publish post." }, 503);
   }

@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import Link from "next/link";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
 import { redirect } from "next/navigation";
@@ -47,6 +48,9 @@ export default async function MyGallaspyHomePage() {
   if (!user?.email) {
     redirect("/my-gallaspy");
   }
+
+  const accountAccess=await checkAccountAccess(user.id);
+  if(!accountAccess.ok)redirect("/my-gallaspy/account-access");
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseServiceRoleKey =

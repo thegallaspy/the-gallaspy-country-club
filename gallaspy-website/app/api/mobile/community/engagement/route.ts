@@ -1,3 +1,4 @@
+import { requireAccountAccess, AccountAccessFault } from "@/lib/account-deletion/account-access";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -43,6 +44,7 @@ async function auth(request: NextRequest): Promise<Context | null> {
   const clients = createCommunityClients(url, anon, secret, token);
   const {data, error} = await clients.client.auth.getUser(token);
   if (error || !data.user || !UUID.test(data.user.id)) return null;
+  await requireAccountAccess(data.user.id,url);
   return { userId: data.user.id, ...clients };
 }
 
@@ -106,7 +108,8 @@ export async function GET(request: NextRequest) {
     const {data, error} = await ctx.client.rpc("gallaspy_community_engagement", {p_post_ids:ids});
     if (error) throw new Error("Engagement lookup unavailable");
     return result({success:true,engagement:data??[]});
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault) return result({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return result({success:false,error:"Community interaction unavailable."},503);
   }
 }
@@ -184,7 +187,8 @@ export async function POST(request: NextRequest) {
       return result({success:true});
     }
     return result({success:false,error:"Unsupported action."},400);
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault) return result({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return result({success:false,error:"Community interaction unavailable."},503);
   }
 }

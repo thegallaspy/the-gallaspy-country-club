@@ -22,6 +22,10 @@ export default async function BenefitsPage() {
   if (!session?.access_token) redirect("/my-gallaspy?next=%2Fmy-gallaspy%2Fbenefits");
   const response = await verifyMembership(new NextRequest("https://thegallaspy.com/api/mobile/membership", { headers: { Authorization: `Bearer ${session.access_token}` } }));
   if (response.status === 401) redirect("/my-gallaspy");
+  if(!response.ok){
+    const denial=await response.clone().json().catch(()=>null);
+    if(denial?.code==="ACCOUNT_CLOSED"||denial?.code==="ACCOUNT_ACCESS_UNAVAILABLE")redirect("/my-gallaspy/account-access");
+  }
   const result = response.ok ? await response.json() : null;
   const verified = result?.membership?.is_official_member === true;
   const falcon = verified && result.membership.is_falcon_society_member === true;

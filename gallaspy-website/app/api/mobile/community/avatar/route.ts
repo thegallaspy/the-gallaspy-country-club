@@ -1,3 +1,4 @@
+import { requireAccountAccess, AccountAccessFault } from "@/lib/account-deletion/account-access";
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -50,6 +51,7 @@ async function authorize(request: NextRequest): Promise<{
   });
   const { data, error } = await auth.auth.getUser(authorization.slice(7));
   if (error || !data.user) return null;
+  await requireAccountAccess(data.user.id,url);
   return {
     admin: createClient(url, secret, {
       auth: { persistSession: false, autoRefreshToken: false },
@@ -84,7 +86,8 @@ export async function GET(request: NextRequest) {
     if (!context) return respond({ success: false, error: "Sign in to view your photo." }, 401);
     const path = await getExisting(context.admin, context.userId);
     return respond({ success: true, avatar_url: await getSigned(context.admin, path) });
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault) return respond({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return respond({ success: false, error: "Photo unavailable." }, 503);
   }
 }
@@ -146,7 +149,8 @@ export async function POST(request: NextRequest) {
       await context.admin.storage.from(BUCKET).remove([previous]);
     }
     return respond({ success: true, avatar_url: await getSigned(context.admin, path) });
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault) return respond({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return respond({ success: false, error: "Unable to process photo." }, 503);
   }
 }
@@ -160,7 +164,8 @@ export async function DELETE(request: NextRequest) {
     if (error) return respond({ success: false, error: "Unable to remove photo." }, 503);
     if (previous) await context.admin.storage.from(BUCKET).remove([previous]);
     return respond({ success: true, avatar_url: null });
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault) return respond({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return respond({ success: false, error: "Unable to remove photo." }, 503);
   }
 }

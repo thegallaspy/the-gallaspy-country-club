@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { GET as membership } from "@/app/api/mobile/membership/route";
@@ -94,6 +95,9 @@ export async function GET(request: NextRequest) {
         401,
       );
     }
+
+    const accountAccess = await checkAccountAccess(authData.user.id, url);
+    if (!accountAccess.ok) return respond({ success: false, code: accountAccess.code, error: accountAccess.message }, accountAccess.status);
 
     const viewerId = authData.user.id;
     const admin = createClient(url, secret, options);
