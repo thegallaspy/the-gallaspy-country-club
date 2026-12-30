@@ -77,9 +77,13 @@ BEGIN ... ROLLBACK and set local gallaspy.qa_confirmed_test_user to the UUID of 
 approved development test user that is not an operator. Append the rollback smoke then ROLLBACK.
 Never run the smoke independently or on production. Mock helper replacements are test-only.
 
+## December 30 update: automatic cutoff and read-only queue
+
+The approved seven-calendar-day app access cutoff is separate from permanent deletion and the financial workflow. Honor legitimate paid entitlements; stop future renewals through the payment provider. See `AUTOMATIC-ACCESS-CUTOFF.md`. The private dashboard source is at `/operations/account-deletion`, with no public navigation link. It renders only case IDs, deadlines, assignment and aggregate counts after the existing verified bearer, server allowlist and explicit grant checks; errors never imply an empty queue. No mutation controls are enabled. Six queue-view tests and sixteen existing operator-handler tests passed using synthetic responses; the full hosted website build and real staff sign-in remain unverified. The reviewed cutoff and dashboard are not active in production.
+
 ## Remaining release gates
 
-Actual restricted operator case UI/access and deadline monitoring; case-specific provider reconciliation,
+Verify the new restricted read-only case UI, real operator access and deadline monitoring; integrate and verify automatic cutoff across every protected path; case-specific provider reconciliation,
 retention, data/Storage/Auth removal and completion mail with synthetic end-to-end fulfillment evidence;
 public privacy/support disclosures aligned with the implemented process; separate production migration and
 feature activation approval; controlled final device/standalone archive and App Store review. Keep
