@@ -1,12 +1,13 @@
 # Account closure, deletion and financial-record protection policy
 
 **The Gallaspy Development Group, LLC — operating The Gallaspy Golf Club**  
-**Business policy approved December 28, 2026.** Release implementation draft; not yet active and subject to legal/accounting review of retention periods, consumer obligations and the live data inventory.
+**Business policy approved December 28, 2026; automatic access cutoff and paid-entitlement clarification approved December 30, 2026.** Release implementation draft; not yet active and subject to legal/accounting review of retention periods, consumer obligations and the live data inventory.
 
 ## Member rights and processing
 
 - An ordinary verified app account holder may initiate permanent account deletion inside the app. Verify control of the account by its existing email, without creating another account or requiring a phone call.
 - Record a receipt and seven-calendar-day processing deadline in America/New_York. Give the account holder a confirmation when removal is actually fulfilled. Do not misrepresent a received request or disabled account as permanent deletion.
+- Ordinary application privileges remain subject to existing authorization during the seven-calendar-day window, then end automatically at the recorded deadline even if fulfillment is delayed. This is a server-enforced cutoff, not confirmation that personal data or recurring billing has been removed. A completed deletion denies access immediately. Existing public/guest services remain public; no new privilege is granted by requesting closure.
 - The Gallaspy Development Group, LLC manages processing. An approved operator handles the request, monitors the deadline, and escalates obstacles promptly. No self-handling of a privileged owner request; preserve independent company control. Handle statutory requirements that override the ordinary policy.
 - Delete account-linked profile/contact data, user-generated text, photos, videos and associated owned objects, authentication identity, sessions and unnecessary personal data when safe and required. No blanket delete by email or shared receipt; verify ownership using immutable identifiers and reconcile historical links.
 - Account deletion is separate from cancellation of a membership, claim of a tournament credential, or refund. A user can cancel renewal without deleting the account.
@@ -14,7 +15,7 @@
 ## Financial and competition protection
 
 - Once a verified deletion request is received, promptly reconcile recurring memberships and any outstanding enrollment/payment operations; stop future automatic renewal charges through the actual provider. Confirm the provider outcome independently; a local cancellation flag is not proof. Escalate inconsistent identities, pending operations and provider errors. Do not initiate new charges to close an account.
-- Preserve existing verified paid-through dates, paid benefits, open order and tournament obligations for separate resolution through club support. Account removal must not silently forfeit a benefit or cancel another golfer's valid entry. Arrange support for remaining entitlements without requiring a deleted account to be recreated.
+- Preserve existing verified paid-through dates, paid benefits, open order and tournament obligations for separate resolution through club support. Account removal must not silently forfeit a benefit or cancel another golfer's valid entry. Honor paid membership terms separately from app access: the seven-day account cutoff does not forfeit or shorten existing legitimate paid entitlements. Arrange support for remaining entitlements without requiring a deleted account to be recreated.
 - Account deletion does **not automatically issue a refund or reverse a settled transaction**. Review refunds, chargebacks, any required consumer remedies and disputes separately under applicable law and the approved payment/refund terms; neither this policy nor account deletion overrides those obligations.
 - Retain only records necessary for legal, tax, accounting, transaction and dispute obligations, with a documented lawful purpose and review/disposal schedule. Examples may include necessary invoices, receipts, billing authorizations, consent and transaction reconciliation evidence. Minimize identifying fields and restrict access; never retain a full active account/profile simply to preserve finances. Do not invent a universal retention duration or store OTPs, passwords, unrestricted payment details or full card data.
 - Preserve necessary shared registrations, individually earned credentials and other golfers' independent scores. Remove or minimize the deleting person's associated personal data without deleting unrelated players' records.
@@ -31,6 +32,7 @@
 
 ## Release gates
 
+- Enforce the recorded deadline across every protected API, direct data access policy, Storage and Realtime path; verify expired/stale sessions cannot restore access. See `AUTOMATIC-ACCESS-CUTOFF.md` for the review-only tested component and outstanding integration.
 - Verify the live schema and authorized owner identities, retention mapping and independent handling; document lawful retention periods with qualified counsel/accountant.
 - Test using isolated synthetic accounts: monthly/annual/pending billing, unrelated golfers, ambiguous historic ownership, user-generated media, stale access, failure and retry, confirmation delivery, and protected financial records.
 - Confirm the public privacy notice matches actual processing, including how paid benefits and retained records are handled.
