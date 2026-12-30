@@ -4,6 +4,7 @@ Approved December 30, 2026 by the business owner:
 - On a verified account closure request, ordinary application privileges continue for seven Eastern calendar days, subject to all existing permissions, then end automatically.
 - Stop future recurring membership renewals; honor existing paid membership terms and obligations separately, through club support if the app account is closed. Do not extend app access merely because a paid entitlement remains. No automatic refund, forfeiture, or change to another golfer's entitlement.
 - A renewal-only membership cancellation remains separate from permanent account deletion.
+- Prepare fulfillment during the grace period. Do not deliberately terminate ordinary account access early through deletion merely to clear a queue; coordinate the actual closure at the cutoff, subject to separately requested immediate deletion or overriding obligations. The completed-case denial is a fail-closed safety condition, not permission to cut the grace period short.
 - The Gallaspy Development Group, LLC still handles actual deletion, applicable retention, notification, and paid-obligation reconciliation within the approved process. Ending app access is not proof of deletion or renewal cancellation.
 
 ## Source review
