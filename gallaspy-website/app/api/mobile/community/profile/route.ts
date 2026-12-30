@@ -1,3 +1,4 @@
+import { requireAccountAccess, AccountAccessFault } from "@/lib/account-deletion/account-access";
 
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -68,6 +69,7 @@ async function getContext(request: NextRequest) {
     return null;
   }
 
+  await requireAccountAccess(authData.user.id,url);
   const admin = createClient(url, secretKey, {
     auth: {
       persistSession: false,
@@ -109,7 +111,8 @@ export async function GET(request: NextRequest) {
       success: true,
       profile: data ?? null,
     });
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault) return respond({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return respond(
       { success: false, error: "Community unavailable." },
       503
@@ -270,7 +273,8 @@ export async function POST(request: NextRequest) {
       { success: true, profile: data },
       201
     );
-  } catch {
+  } catch (error) {
+    if(error instanceof AccountAccessFault) return respond({success:false,code:error.decision.code,error:error.decision.message},error.decision.status);
     return respond(
       { success: false, error: "Community unavailable." },
       503

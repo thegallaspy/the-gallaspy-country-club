@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { isProductionMembershipEnrollmentEnabled } from "@/lib/square/membership-client";
 import { NextResponse } from "next/server";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
@@ -35,6 +36,8 @@ export async function POST(request: Request) {
     if (authError || !user || !user.email || !user.email_confirmed_at) {
       return NextResponse.json({error: "Verified sign-in required"}, {status: 401});
     }
+    const accountAccess=await checkAccountAccess(user.id);
+    if(!accountAccess.ok)return NextResponse.json({code:accountAccess.code,error:accountAccess.message},{status:accountAccess.status,headers:{"Cache-Control":"private, no-store"}});
     const raw = await request.text();
     if (raw.length > 4096) {
       return NextResponse.json({error: "Invalid enrollment request"}, {status: 413});

@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
@@ -27,6 +28,8 @@ async function actor(req: NextRequest) {
   const {data,error}=await auth.auth.getUser(token);
   if(error||!data.user)throw new Fault(401,"Sign in again to continue.");
   if(!data.user.email_confirmed_at)throw new Fault(403,"Verify your email first.");
+  const accountAccess=await checkAccountAccess(data.user.id,url);
+  if(!accountAccess.ok)throw new Fault(accountAccess.status,accountAccess.message);
   const player=await db.from("gallaspy_players").select("id,golf_id_number").eq("auth_user_id",data.user.id).eq("player_status","active").maybeSingle();
   if(player.error)throw player.error;
   if(!player.data||player.data.golf_id_number==null)throw new Fault(403,"A linked, active Gallaspy Player ID is required.");

@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { createClient as createAdminClient } from "@supabase/supabase-js";
@@ -18,6 +19,9 @@ export default async function RewardsPage() {
   const session = await createClient();
   const { data: { user } } = await session.auth.getUser();
   if (!user?.id) redirect("/my-gallaspy?next=%2Fmy-gallaspy%2Frewards");
+
+  const accountAccess=await checkAccountAccess(user.id);
+  if(!accountAccess.ok)redirect("/my-gallaspy/account-access");
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;

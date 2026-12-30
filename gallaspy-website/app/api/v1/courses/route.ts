@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { createClient } from "@supabase/supabase-js";
 
 export const dynamic = "force-dynamic";
@@ -30,6 +31,8 @@ export async function GET(request: Request) {
     const { data: session, error: authError } = await auth.auth.getUser(token);
     if (authError || !session.user) return fail("UNAUTHENTICATED", "Sign in again to continue.", 401);
     if (!session.user.email_confirmed_at) return fail("FORBIDDEN", "Verify your email first.", 403);
+    const accountAccess=await checkAccountAccess(session.user.id,url);
+    if(!accountAccess.ok)return fail(accountAccess.status===403?"FORBIDDEN":"UNAVAILABLE",accountAccess.message,accountAccess.status);
     const db = createClient(url, secret, options);
     const params = new URL(request.url).searchParams;
     const q = params.get("q")?.trim();

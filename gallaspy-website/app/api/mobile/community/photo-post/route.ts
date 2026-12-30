@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -98,6 +99,8 @@ async function authenticatedClients(request: NextRequest) {
   });
   const { data, error } = await auth.auth.getUser(authorization.slice(7));
   if (error || !data.user) throw new PhotoError("Sign in to post photos.", 401);
+  const accountAccess=await checkAccountAccess(data.user.id,url);
+  if(!accountAccess.ok)throw new PhotoError(accountAccess.message,accountAccess.status);
   // Use authenticated RLS for all draft/upload/registration/publish operations.
   const member = createClient(url, anonKey, {
     global: { headers: { Authorization: authorization } },

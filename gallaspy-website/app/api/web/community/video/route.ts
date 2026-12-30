@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import { createHash, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -21,6 +22,8 @@ async function context(request:NextRequest) {
   const auth=createClient(url,anon,{auth:{persistSession:false,autoRefreshToken:false}});
   const {data,error}=await auth.auth.getUser(token);
   if(error||!data.user)return {error:reply({success:false,error:"Authentication required."},401)};
+  const accountAccess=await checkAccountAccess(data.user.id,url);
+  if(!accountAccess.ok)return {error:reply({success:false,code:accountAccess.code,error:accountAccess.message},accountAccess.status)};
   const verified=await membership(request);
   if(!verified.ok)return {error:reply({success:false,error:"Membership verification unavailable."},verified.status)};
   if((await verified.json()).membership?.is_official_member!==true)return {error:reply({success:false,error:"Active club membership required."},403)};

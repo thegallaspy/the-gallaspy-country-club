@@ -1,3 +1,4 @@
+import { checkAccountAccess } from "@/lib/account-deletion/account-access";
 import Link from "next/link";
 import { isProductionMembershipEnrollmentEnabled } from "@/lib/square/membership-client";
 import MembershipConsent from "./MembershipConsent";
@@ -51,6 +52,9 @@ export default async function MembershipCheckoutPage({
       "/membership/checkout?plan=" + selectedPlan
     ));
   }
+
+  const accountAccess=await checkAccountAccess(user.id);
+  if(!accountAccess.ok)redirect("/my-gallaspy/account-access");
 
   const productionEnrollmentEnabled =
     isProductionMembershipEnrollmentEnabled();

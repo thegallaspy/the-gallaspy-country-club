@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import {
   createFalconSocietySession,
+  currentFalconActor,
+  falconAccessMode,
   getFalconSocietyCookieName,
 } from "@/lib/falcon-society-auth";
 
@@ -9,6 +11,14 @@ export async function POST(request: Request) {
     const body = await request.json();
     const password =
       typeof body?.password === "string" ? body.password.trim() : "";
+
+    const mode = falconAccessMode();
+    if (mode === "invalid") return NextResponse.json({error:"Member access verification unavailable."},{status:503});
+    let actor: string | null = null;
+    if (mode === "enforce") {
+      actor = await currentFalconActor();
+      if (!actor) return NextResponse.json({error:"Sign in to an eligible Falcon Society or founding leadership account in My Gallaspy first."},{status:403});
+    }
 
     const memberPassword = process.env.FALCON_SOCIETY_MEMBER_PASSWORD;
 
@@ -28,7 +38,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const token = await createFalconSocietySession();
+    const token = await createFalconSocietySession(actor ?? undefined);
 
     const response = NextResponse.json({
       success: true,
