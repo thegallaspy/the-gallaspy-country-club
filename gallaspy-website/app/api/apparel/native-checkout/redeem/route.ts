@@ -1,3 +1,4 @@
+import { commerceCutoffMode } from "@/lib/account-deletion/commerce-access.mjs";
 import { createHash } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
@@ -53,37 +54,60 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    const { data: session, error } = await supabase
-      .from("native_apparel_checkout_sessions")
-      .select("items, expires_at, consumed_at, payment_state")
-      .eq("token_hash", tokenHash)
-      .maybeSingle();
+    const cutoff = commerceCutoffMode(process.env, supabaseUrl, true);
+    if (cutoff === "invalid") return fail("Account access verification is temporarily unavailable.", 503);
 
-    if (error || !session) {
-      return fail("Checkout session not found.", 404);
+    let checkoutItems: unknown;
+    if (cutoff === "enforce") {
+      const { data, error } = await supabase.rpc("gallaspy_redeem_native_apparel_checkout_v1", { p_token_hash: tokenHash });
+      const decision = Array.isArray(data) && data.length === 1 ? data[0] : null;
+      if (error || !decision) return fail("Account access verification is temporarily unavailable.", 503);
+      switch (decision.claim_status) {
+        case "account_closed": return fail("Account access has ended. Contact club support for existing purchases.", 403);
+        case "not_found": return fail("Checkout session not found.", 404);
+        case "consumed":
+        case "expired": return fail("Checkout session has expired.", 410);
+        case "completed":
+        case "processing":
+        case "needs_review": return fail("This checkout has already been submitted. If you may have been charged, contact The Gallaspy before trying again.", 409);
+        case "ready": checkoutItems = decision.items; break;
+        default: return fail("Account access verification is temporarily unavailable.", 503);
+      }
+    } else {
+      const { data: session, error } = await supabase
+        .from("native_apparel_checkout_sessions")
+        .select("items, expires_at, consumed_at, payment_state")
+        .eq("token_hash", tokenHash)
+        .maybeSingle();
+
+      if (error || !session) {
+        return fail("Checkout session not found.", 404);
+      }
+
+      if (
+        session.consumed_at ||
+        new Date(session.expires_at).getTime() <= Date.now()
+      ) {
+        return fail("Checkout session has expired.", 410);
+      }
+
+      if (session.payment_state !== "ready") {
+        return fail(
+          "This checkout has already been submitted. If you may have been charged, contact The Gallaspy before trying again.",
+          409
+        );
+      }
+
+      checkoutItems = session.items;
     }
 
-    if (
-      session.consumed_at ||
-      new Date(session.expires_at).getTime() <= Date.now()
-    ) {
-      return fail("Checkout session has expired.", 410);
-    }
-
-    if (session.payment_state !== "ready") {
-      return fail(
-        "This checkout has already been submitted. If you may have been charged, contact The Gallaspy before trying again.",
-        409
-      );
-    }
-
-    if (!Array.isArray(session.items)) {
+    if (!Array.isArray(checkoutItems)) {
       return fail("Invalid checkout session.", 400);
     }
 
     const cart = [];
 
-    for (const item of session.items) {
+    for (const item of checkoutItems) {
       const slug = item?.slug;
       const size = item?.size;
       const quantity = item?.quantity;

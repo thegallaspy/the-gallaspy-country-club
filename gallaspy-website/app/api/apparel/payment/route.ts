@@ -1,3 +1,4 @@
+import { commerceCutoffMode, accountCheckoutDenied } from "@/lib/account-deletion/commerce-access.mjs";
 import { createHash, randomUUID } from "crypto";
 import { PRODUCT_CATALOG } from "@/lib/apparel-catalog";
 import { NextRequest, NextResponse } from "next/server";
@@ -300,6 +301,11 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const cutoff = commerceCutoffMode(process.env, supabaseUrl, !!nativeCheckoutToken || rewardsPoints > 0);
+    if (cutoff === "invalid") return NextResponse.json({
+      success: false, error: "Account access verification is temporarily unavailable. No payment was submitted."
+    }, { status: 503, headers: { "Cache-Control": "no-store" } });
+
     let rewardsUserId: string | null = null;
 
     if (rewardsPoints > 0) {
@@ -436,7 +442,7 @@ export async function POST(request: NextRequest) {
       }));
 
       const { data, error } = rewardsPoints > 0
-        ? await client.rpc("prepare_rewards_apparel_payment", {
+        ? await client.rpc(cutoff === "enforce" ? "gallaspy_prepare_rewards_apparel_payment_v1" : "prepare_rewards_apparel_payment", {
             p_native_token_hash: nativeTokenHash,
             p_website_checkout_id: null,
             p_user_id: null,
@@ -448,7 +454,7 @@ export async function POST(request: NextRequest) {
             p_amount_cents: totalCents,
           })
         : await client.rpc(
-        "prepare_native_apparel_payment",
+        cutoff === "enforce" ? "gallaspy_prepare_native_apparel_payment_v1" : "prepare_native_apparel_payment",
         {
           p_token_hash: nativeTokenHash,
           p_items: cart,
@@ -471,6 +477,13 @@ export async function POST(request: NextRequest) {
       }
 
       const claim = Array.isArray(data) ? data[0] : null;
+
+      if (cutoff === "enforce" && accountCheckoutDenied(claim)) {
+        return NextResponse.json({
+          success: false, code: "ACCOUNT_ACCESS_DENIED",
+          error: "This account is not eligible for this checkout. No new payment was submitted. Contact club support for existing purchases."
+        }, { status: 403, headers: { "Cache-Control": "no-store" } });
+      }
 
       if (!claim?.claimed || !claim.attempt_id) {
         return NextResponse.json(
@@ -498,7 +511,7 @@ export async function POST(request: NextRequest) {
       );
 
       const { data, error } = rewardsPoints > 0
-        ? await websiteClient.rpc("prepare_rewards_apparel_payment", {
+        ? await websiteClient.rpc(cutoff === "enforce" ? "gallaspy_prepare_rewards_apparel_payment_v1" : "prepare_rewards_apparel_payment", {
             p_native_token_hash: null,
             p_website_checkout_id: websiteCheckoutId,
             p_user_id: rewardsUserId,
@@ -532,6 +545,13 @@ export async function POST(request: NextRequest) {
       }
 
       const claim = Array.isArray(data) ? data[0] : null;
+
+      if (cutoff === "enforce" && accountCheckoutDenied(claim)) {
+        return NextResponse.json({
+          success: false, code: "ACCOUNT_ACCESS_DENIED",
+          error: "This account is not eligible for this checkout. No new payment was submitted. Contact club support for existing purchases."
+        }, { status: 403, headers: { "Cache-Control": "no-store" } });
+      }
 
       if (!claim?.claimed || !claim.attempt_id) {
         return NextResponse.json(
